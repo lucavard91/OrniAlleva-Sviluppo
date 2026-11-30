@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.17"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.18"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -1357,7 +1357,7 @@ body{overflow-x:hidden;overscroll-behavior-x:none;}
   content:"";position:absolute;left:0;right:0;top:11px;border-top:2px solid #175d43
 }
 .ob-gene-parents{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ob-gene-grandparents{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ob-gene-branch{min-width:0}.ob-gene-grandparents{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 0 8px;padding:14px 0 0 10px;border-left:2px solid #175d43}.ob-gene-grandparents>.ob-gene-person{position:relative;overflow:visible}.ob-gene-grandparents>.ob-gene-person:before{content:"";position:absolute;left:-12px;top:20px;width:10px;border-top:2px solid #175d43}
 .ob-gene-person{
   border:1px solid rgba(184,149,64,.28);border-radius:16px;overflow:hidden;background:#fff;
   box-shadow:0 5px 15px rgba(30,75,48,.08);cursor:pointer
@@ -1436,7 +1436,7 @@ body{overflow-x:hidden;overscroll-behavior-x:none;}
   .ob-gene-person-data h4{font-size:13px;margin-bottom:2px}
   .ob-gene-person-data p{font-size:8.5px}
   .ob-gene-card-btn{min-height:25px!important;padding:3px 5px!important;font-size:8px!important}
-  .ob-gene-grandparents{grid-template-columns:1fr 1fr;gap:7px}
+  .ob-gene-grandparents{grid-template-columns:1fr;gap:7px}
   .ob-gene-grandparents .ob-gene-person-body{grid-template-columns:52px 1fr;padding:5px;gap:5px}.ob-gene-grandparents .ob-gene-photo{width:50px;height:50px}
   .ob-gene-lower-grid,.ob-gene-more-grid{grid-template-columns:1fr;gap:7px;margin-top:7px}
   .ob-gene-family-panel{padding:7px}.ob-gene-family-panel h3{font-size:14px}
@@ -2037,13 +2037,13 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
       <button type="button" class="ob-catalog-open" onclick="obStandardSuggest('Species',true)" aria-label="Seleziona specie">›</button>
     <div id="obStandardSpeciesHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti specie"></div>
     </div>
-    <label for="obStandardBreed">Razza</label>
+    <label for="obStandardBreed">Razza / gruppo</label>
     <div class="ob-catalog-field">
       <input id="obStandardBreed" type="text" autocomplete="off" placeholder="Scrivi o seleziona razza" oninput="obStandardInputChanged('Breed');obStandardSuggest('Breed')" onfocus="obStandardSuggest('Breed')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardBreedHints').classList.add('hidden')">
       <button type="button" class="ob-catalog-open" onclick="obStandardSuggest('Breed',true)" aria-label="Seleziona razza">›</button>
     <div id="obStandardBreedHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti razza"></div>
     </div>
-    <label for="obStandardMutation">Mutazione / varietà (facoltativa)</label>
+    <label for="obStandardMutation">Colore / varietà e categoria (facoltativa)</label>
     <div class="ob-catalog-field">
       <input id="obStandardMutation" type="text" autocomplete="off" placeholder="Scrivi o seleziona mutazione / varietà (facoltativa)" oninput="obStandardInputChanged('Mutation');obStandardSuggest('Mutation')" onfocus="obStandardSuggest('Mutation')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardMutationHints').classList.add('hidden')">
       <button type="button" class="ob-catalog-open" onclick="obStandardSuggest('Mutation',true)" aria-label="Seleziona mutazione / varietà (facoltativa)">›</button>
@@ -2977,7 +2977,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.17";
+const OB_APP_VERSION="34.18.18";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3053,8 +3053,8 @@ async function obV34161NotificaRelease(row){
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
 const OB_CURRENT_RELEASE={
- version:"34.18.17",title:"OrniAlleva V34.18.17 — Standard e schede di giudizio",
- notes:["Scheda di giudizio consultabile negli Standard con criteri e punteggi disponibili.","Ricerca con suggerimenti e descrizioni direttamente nell’app.","Allineate icone e avvio; funzioni AI disponibili per lo sviluppo."],published_at:null
+ version:"34.18.18",title:"OrniAlleva V34.18.18 — Pulli, genealogia e canarini di colore",
+ notes:["RNA precompilato e istruzioni prima della registrazione dei pulli.","Genealogia con rami paterno e materno separati.","Standard: Giallo intenso, Giallo brinato e Bianco recessivo con griglie di giudizio."],published_at:null
 };
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
@@ -4589,6 +4589,7 @@ async function salvaValutazioneFOI(criteri,nomeRazza,versioni){
   finally{if(btn)btn.disabled=false;}
 }
 // Catalogo documentale: consultazione indipendente dalla valutazione AI.
+const OB_COLOUR_READINGS=[{"id": "colour-0", "title": "Canarino di colore — Giallo intenso", "name": "Giallo intenso", "taxon_id": "089be9e7-9f81-4f94-a550-b7843c0d78e3", "is_current": true, "version_label": "Descrizioni 2024 · griglia 2026", "metadata": {"learning_reference": {"edition": "2024", "document": "Criteri_Di_Giudizio_Colore_2024.pdf", "source_file": "FOI_STANDARD_MYAGARI.zip", "criteria": [{"criterion_name": "Varietà", "ideal": "Giallo puro, vivo e uniforme. La valutazione delle ali dipende dalla varietà ad ali colorate o ad ali bianche dichiarata.", "defects": "Impurità del colore, disomogeneità e interferenze rossastre."}, {"criterion_name": "Categoria — Intenso", "ideal": "Assenza di brinatura; lipocromo esteso fino all'apice della piuma.", "defects": "Brinatura progressivamente più evidente/estesa; tendenza al brinato."}, {"criterion_name": "Piumaggio", "ideal": "Piumaggio integro, aderente, uniforme e coerente con la tipicità del soggetto.", "defects": "Piumaggio scomposto, non aderente, incompleto o con difetti che alterano l'armonia."}, {"criterion_name": "Proporzioni e forma", "ideal": "Lunghezza indicativa 13–14 cm, con lieve tolleranza superiore se proporzionata. Testa rotonda e larga, becco corto e conico, largo alla base. Collo proporzionato al tronco; insieme testa, spalle, corpo e coda armonioso.", "defects": "Squilibri di dimensione, proporzione o forma che alterano l'armonia complessiva."}, {"criterion_name": "Portamento", "ideal": "Atteggiamento naturale e corretto che consenta la piena osservazione del soggetto.", "defects": "Atteggiamento scorretto, statico/agitado o postura che compromette tipicità e osservazione."}, {"criterion_name": "Condizione e benessere", "ideal": "Soggetto in buone condizioni generali e di benessere.", "defects": "Difetti di condizione generale penalizzabili; i casi gravi possono ricadere nell'astensione dal giudizio."}]}, "display_grid": [["Categoria", 30], ["Varietà", 25], ["Piumaggio", 15], ["Proporzioni e forma", 15], ["Portamento", 10], ["Condizione e benessere", 5]]}}, {"id": "colour-1", "title": "Canarino di colore — Giallo brinato", "name": "Giallo brinato", "taxon_id": "089be9e7-9f81-4f94-a550-b7843c0d78e3", "is_current": true, "version_label": "Descrizioni 2024 · griglia 2026", "metadata": {"learning_reference": {"edition": "2024", "document": "Criteri_Di_Giudizio_Colore_2024.pdf", "source_file": "FOI_STANDARD_MYAGARI.zip", "criteria": [{"criterion_name": "Varietà", "ideal": "Giallo puro, vivo e uniforme. La valutazione delle ali dipende dalla varietà ad ali colorate o ad ali bianche dichiarata.", "defects": "Impurità del colore, disomogeneità e interferenze rossastre."}, {"criterion_name": "Categoria — Brinato", "ideal": "Brinatura fine, evidente e uniformemente distribuita, salvo naturali zone di elezione.", "defects": "Distribuzione irregolare, brinatura grossolana o poco percepibile; tendenza a mosaico/intenso."}, {"criterion_name": "Piumaggio", "ideal": "Piumaggio integro, aderente, uniforme e coerente con la tipicità del soggetto.", "defects": "Piumaggio scomposto, non aderente, incompleto o con difetti che alterano l'armonia."}, {"criterion_name": "Proporzioni e forma", "ideal": "Lunghezza indicativa 13–14 cm, con lieve tolleranza superiore se proporzionata. Testa rotonda e larga, becco corto e conico, largo alla base. Collo proporzionato al tronco; insieme testa, spalle, corpo e coda armonioso.", "defects": "Squilibri di dimensione, proporzione o forma che alterano l'armonia complessiva."}, {"criterion_name": "Portamento", "ideal": "Atteggiamento naturale e corretto che consenta la piena osservazione del soggetto.", "defects": "Atteggiamento scorretto, statico/agitado o postura che compromette tipicità e osservazione."}, {"criterion_name": "Condizione e benessere", "ideal": "Soggetto in buone condizioni generali e di benessere.", "defects": "Difetti di condizione generale penalizzabili; i casi gravi possono ricadere nell'astensione dal giudizio."}]}, "display_grid": [["Categoria", 30], ["Varietà", 25], ["Piumaggio", 15], ["Proporzioni e forma", 15], ["Portamento", 10], ["Condizione e benessere", 5]]}}, {"id": "colour-2", "title": "Canarino di colore — Bianco recessivo", "name": "Bianco recessivo", "taxon_id": "089be9e7-9f81-4f94-a550-b7843c0d78e3", "is_current": true, "version_label": "Descrizioni 2024 · griglia 2026", "metadata": {"learning_reference": {"edition": "2024", "document": "Criteri_Di_Giudizio_Colore_2024.pdf", "source_file": "FOI_STANDARD_MYAGARI.zip", "criteria": [{"criterion_name": "Varietà", "ideal": "Bianco luminoso e brillante, senza tracce di lipocromo nel piumaggio. Osservare anche dall’alto l’armonia di testa, spalle, tronco e coda.", "defects": "Bianco opaco o poco luminoso."}, {"criterion_name": "Piumaggio", "ideal": "Piumaggio integro, aderente, uniforme e coerente con la tipicità del soggetto.", "defects": "Piumaggio scomposto, non aderente, incompleto o con difetti che alterano l'armonia."}, {"criterion_name": "Proporzioni e forma", "ideal": "Lunghezza indicativa 13–14 cm, con lieve tolleranza superiore se proporzionata. Testa rotonda e larga, becco corto e conico, largo alla base. Collo proporzionato al tronco; insieme testa, spalle, corpo e coda armonioso.", "defects": "Squilibri di dimensione, proporzione o forma che alterano l'armonia complessiva."}, {"criterion_name": "Portamento", "ideal": "Atteggiamento naturale e corretto che consenta la piena osservazione del soggetto.", "defects": "Atteggiamento scorretto, statico/agitado o postura che compromette tipicità e osservazione."}, {"criterion_name": "Condizione e benessere", "ideal": "Soggetto in buone condizioni generali e di benessere.", "defects": "Difetti di condizione generale penalizzabili; i casi gravi possono ricadere nell'astensione dal giudizio."}]}, "display_grid": [["Varietà", 30], ["Piumaggio", 20], ["Proporzioni e forma", 30], ["Portamento", 15], ["Condizione e benessere", 5]]}}];
 let obStandardLibrary=null;
 let obStandardRequest=0;
 function obStandardNorm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
@@ -4607,7 +4608,7 @@ async function obLoadStandardLibrary(){
  obStandardRows('ob_breeds','id,taxon_id,name,aliases,metadata'),obStandardRows('ob_mutations','id,taxon_id,breed_id,name,aliases,metadata'),
  obStandardRows('ob_sources','id,title,url,status,version_label')]);
  const map=a=>new Map(a.map(x=>[x.id,x]));
- obStandardLibrary={versions:versions.filter(x=>x.status!=='SUPERSEDED'),taxa:map(taxa),breeds:map(breeds),mutations:map(mutations),sources:map(sources)};
+ obStandardLibrary={versions:[...versions.filter(x=>x.status!=='SUPERSEDED'),...OB_COLOUR_READINGS],taxa:map(taxa),breeds:map(breeds),mutations:map(mutations),sources:map(sources)};
  }
  obStandardInputChanged();
  const focused=document.activeElement?.id?.match(/^obStandard(Species|Breed|Mutation)$/);
@@ -4645,6 +4646,10 @@ function obStandardSuggest(kind,showAll=false){
   const ids=new Set([...obStandardLibrary.breeds.values()].filter(b=>obStandardNames("Breed",b).includes(breed)).map(b=>b.id));
   rows=rows.filter(r=>!r.breed_id||ids.has(r.breed_id));
  }
+ if(taxa.has('089be9e7-9f81-4f94-a550-b7843c0d78e3')){
+  if(kind==='Breed')rows.push({name:'Canarino di colore',aliases:['Canarini di colore']});
+  if(kind==='Mutation'&&(!obStandardNorm($('obStandardBreed').value)||obStandardNorm($('obStandardBreed').value).includes('colore')))rows.push(...OB_COLOUR_READINGS.map(v=>({name:v.name})));
+ }
  const unique=new Map();
  for(const row of rows){
   const label=obStandardLabel(kind,row);
@@ -4666,6 +4671,11 @@ function obStandardSuggest(kind,showAll=false){
  box.classList.remove('hidden');
 }
 function obStandardMatches(v,filters){
+ if(v.metadata?.display_grid){
+  const taxa=new Set(obStandardTaxa().map(t=>t.id));
+  return taxa.has(v.taxon_id)&&(!filters.breed||['canarino di colore','canarini di colore',obStandardNorm(v.name)].some(n=>n.includes(filters.breed)))&&(!filters.mutation||obStandardNorm(v.name).includes(filters.mutation));
+ }
+
  const c=obStandardLibrary,b=c.breeds.get(v.breed_id)||{},m=c.mutations.get(v.mutation_id)||{};
  const taxa=new Set(obStandardTaxa().map(t=>t.id));
  return (!filters.species||taxa.has(v.taxon_id))&&
@@ -4754,9 +4764,16 @@ async function obOpenStandard(id){
   root.replaceChildren();
   const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
   add(root,'h3',v.title);
-  add(root,'p',reading?'Descrizioni FOI di forma e posizione lisci · Edizione '+reading.edition:'Edizione '+(v.version_label||'non indicata'));
+  add(root,'p',reading?'Descrizioni FOI · Edizione '+reading.edition:'Edizione '+(v.version_label||'non indicata'));
   const judging=add(root,'div','Caricamento scheda di giudizio…');judging.className='card';
-  void obRenderStandardJudging(id,judging,request);
+  if(v.metadata?.display_grid){
+   judging.replaceChildren();add(judging,'h4','Scheda di giudizio — FOI 2026');
+   const table=add(judging,'table','');table.style.width='100%';
+   const head=add(add(table,'thead',''),'tr','');add(head,'th','Criterio');add(head,'th','Punti massimi');
+   const body=add(table,'tbody','');for(const [name,points] of v.metadata.display_grid){const row=add(body,'tr','');add(row,'td',name);add(row,'td',String(points));}
+   const foot=add(add(table,'tfoot',''),'tr','');add(foot,'th','Totale');add(foot,'td','100');
+   add(judging,'p','Fonte: Canarini_di_Colore_2026.pdf. Griglia 2026 distinta dalle descrizioni del 2024; non è una valutazione del soggetto.');
+  }else void obRenderStandardJudging(id,judging,request);
   const measures=criteria.filter(c=>/taglia|lunghezza|dimension/i.test(c.criterion_name||''));
   if(measures.length){
    const card=add(root,'div','');card.className="card";
@@ -6379,7 +6396,7 @@ async function obCreaSoggettiDaPulli(riproduzioneId){
   try{
     if(!allevamentoAttivo)throw new Error("Nessun allevamento attivo.");
     const inputs=[...document.querySelectorAll('[data-ob-pullo-input="'+CSS.escape(String(riproduzioneId))+'"]')];
-    const daCreare=inputs.map(input=>{const slot=Number(input.dataset.obPulloSlot);const q=(name)=>document.querySelector(`[data-ob-pullo-${name}="${CSS.escape(String(riproduzioneId))}"][data-ob-pullo-slot="${slot}"]`);const tipo=String(q("dest-tipo")?.value||"").trim(),num=String(q("dest-num")?.value||"").trim();const destinazione=(tipo&&num)?obGabbiaRef(tipo,num):"";return {slot,numero:String(input.value||"").trim().toUpperCase(),rna:String(q("rna")?.value||"").trim().toUpperCase(),data_nascita:String(q("nascita")?.value||"").trim(),destinazione};}).filter(x=>x.numero||x.rna||x.data_nascita||x.destinazione);
+    const daCreare=inputs.map(input=>{const slot=Number(input.dataset.obPulloSlot);const q=(name)=>document.querySelector(`[data-ob-pullo-${name}="${CSS.escape(String(riproduzioneId))}"][data-ob-pullo-slot="${slot}"]`);const tipo=String(q("dest-tipo")?.value||"").trim(),num=String(q("dest-num")?.value||"").trim();const destinazione=(tipo&&num)?obGabbiaRef(tipo,num):"";return {slot,numero:String(input.value||"").trim().toUpperCase(),rna:String(q("rna")?.value||"").trim().toUpperCase(),data_nascita:String(q("nascita")?.value||"").trim(),destinazione};}).filter(x=>x.numero||x.data_nascita||x.destinazione);
     if(!daCreare.length){if(window.v248OpHide)v248OpHide();obAvviso("Inserisci almeno un numero di anellino e la data di nascita effettiva del pullo.");return;}
     for(const x of daCreare){if(!x.numero)throw new Error("Inserisci il numero dell’anellino del pullo.");if(!x.rna)throw new Error("Inserisci l’RNA per ogni pullo.");if(!/^\d{4}-\d{2}-\d{2}$/.test(x.data_nascita))throw new Error("Inserisci la data di nascita effettiva del pullo.");if(!x.destinazione)throw new Error("Inserisci la destinazione / sistemazione per ogni pullo.");}
     const numeri=new Set();for(const x of daCreare){if(numeri.has(x.numero))throw new Error("Lo stesso numero di anellino è stato inserito più volte.");numeri.add(x.numero);}
@@ -6490,7 +6507,7 @@ async function obV436AggiornaRiproduzioneCompleto(){
           if(reg?.soggetto_id){
             return `<div class="ob-pullo-row"><span><b>${esc(v1818T("Pullo"))} ${slot+1}</b> — ${esc(v1818T("Anellino"))}: ${esc(reg.numero||"-")} · Nascita: ${esc(obFormatDate(reg.data_nascita))}</span><button class="secondary ob-action ob-new-soggetto-icon" onclick="obApriSoggettoRegistrato('${esc(reg.soggetto_id)}')">${esc(v1818T("Apri soggetto"))}</button></div>`;
           }
-          return `<details class="ob-v3078-chick"><summary>Pullo ${slot+1} ›</summary><div class="ob-pullo-row"><label><b>Numero anellino</b><input type="text" autocomplete="off" data-ob-pullo-input="${esc(r.id)}" data-ob-pullo-slot="${slot}"></label><label><b>RNA</b><input type="text" autocomplete="off" placeholder="RNA" data-ob-pullo-rna="${esc(r.id)}" data-ob-pullo-slot="${slot}"></label><label><b>Data di nascita effettiva</b><input type="date" autocomplete="off" data-ob-pullo-nascita="${esc(r.id)}" data-ob-pullo-slot="${slot}"></label><label><b>Destinazione / Sistemazione</b><div class="ob-pullo-dest-grid"><select data-ob-pullo-dest-tipo="${esc(r.id)}" data-ob-pullo-slot="${slot}"><option value="">Tipo</option><option>Riproduzione</option><option>Voliera</option><option>Gabbia singola</option><option>Svezzamento</option><option>Infermeria</option><option>Quarantena</option><option>Altro</option></select><input type="text" autocomplete="off" placeholder="Numero / Nome" data-ob-pullo-dest-num="${esc(r.id)}" data-ob-pullo-slot="${slot}"></div></label></div></details>`;
+          return `<details class="ob-v3078-chick"><summary>Pullo ${slot+1} ›</summary><div class="ob-pullo-row"><label><b>Numero anellino</b><input type="text" autocomplete="off" data-ob-pullo-input="${esc(r.id)}" data-ob-pullo-slot="${slot}"></label><label><b>RNA</b><input type="text" autocomplete="off" placeholder="RNA del profilo" value="${esc(String(allevamentoAttivo?.rna||profilo?.rna||sessionUser?.user_metadata?.rna||'').trim().toUpperCase())}" data-ob-pullo-rna="${esc(r.id)}" data-ob-pullo-slot="${slot}"></label><label><b>Data di nascita effettiva</b><input type="date" autocomplete="off" data-ob-pullo-nascita="${esc(r.id)}" data-ob-pullo-slot="${slot}"></label><label><b>Destinazione / Sistemazione</b><div class="ob-pullo-dest-grid"><select data-ob-pullo-dest-tipo="${esc(r.id)}" data-ob-pullo-slot="${slot}"><option value="">Tipo</option><option>Riproduzione</option><option>Voliera</option><option>Gabbia singola</option><option>Svezzamento</option><option>Infermeria</option><option>Quarantena</option><option>Altro</option></select><input type="text" autocomplete="off" placeholder="Numero / Nome" data-ob-pullo-dest-num="${esc(r.id)}" data-ob-pullo-slot="${slot}"></div></label></div></details>`;
         }).join(""):`<div class="small"><b>Nessun pullo registrabile.</b><br>Per questa covata risultano 0 uova schiuse. Aggiorna prima il numero delle uova schiuse.</div>`;
         const statoPulliHtml=tuttiRegistrati?`<div class="small ob-v3088-all-chicks"><b>Tutti i pulli sono già stati registrati.</b><br>Per questa covata risultano ${numeroPulli} ${numeroPulli===1?'uovo schiuso':'uova schiuse'} e ${registratiValidi.length} ${registratiValidi.length===1?'pullo registrato':'pulli registrati'}. Per registrarne un altro, prima aggiorna il numero delle uova schiuse.</div>`:'';
         return `<div class="ob-covata-subcard" data-ob-riprod-id="${esc(r.id)}">
@@ -6508,10 +6525,11 @@ async function obV436AggiornaRiproduzioneCompleto(){
           <p><b>Note:</b> ${esc(r.note||"-")}</p>
           <p><b>Pulli registrati:</b> ${registratiValidi.length}</p>
           ${figliRegistrati.length?`<p><b>Figli:</b> ${figliRegistrati.map(x=>esc(x)).join(", ")}</p>`:""}
+          ${!tuttiRegistrati?`<div class="ob-pulli-panel">            <div class="ob-pulli-title">ⓘ ${esc(v1818T("Avviso · Registrazione pulli"))}</div>
+            <div class="small ob-pulli-rule">${esc(v1818T("Registra ogni pullo inserendo numero dell’anellino, data di nascita effettiva e destinazione. L’RNA è precompilato dal profilo dell’allevamento; se manca, inseriscilo nel profilo o nel campo RNA. Padre, madre, anno e covata saranno collegati automaticamente. La data di nascita effettiva verrà utilizzata anche per i promemoria di anellamento al 5°, 6° e 7° giorno."))}</div>
+</div>`:""}
           <button class="secondary ob-action ob-act-pulli" onclick="obToggleRegistraPulli('${esc(r.id)}')">${esc(v1818T("Registra pulli"))}</button>
           <div class="ob-pulli-panel" data-ob-pulli-panel="${esc(r.id)}" hidden>
-            <div class="ob-pulli-title">ⓘ ${esc(v1818T("Avviso · Registrazione pulli"))}</div>
-            <div class="small ob-pulli-rule">${esc(v1818T("Registra ogni pullo inserendo numero dell’anellino, RNA, data di nascita effettiva e destinazione. Padre, madre, anno e covata saranno collegati automaticamente. La data di nascita effettiva verrà utilizzata anche per i promemoria di anellamento al 5°, 6° e 7° giorno."))}</div>
             ${statoPulliHtml}
             ${righePulli}
             ${numeroPulli>registratiValidi.length?`<button class="primary ob-action ob-v435-create-chick ob-new-soggetto-icon" onclick="obCreaSoggettiDaPulli('${esc(r.id)}')">${esc(v1818T("Crea soggetti"))}</button>`:""}
@@ -7237,15 +7255,20 @@ async function mostraGenealogia(){
           </section>
           <div class="ob-gene-connector ob-gene-connector-main"></div>
           <section class="ob-gene-parents">
-            ${miniCard(p,T.father||"Padre","parent")}
-            ${miniCard(m,T.mother||"Madre","parent")}
-          </section>
-          <div class="ob-gene-connector ob-gene-connector-grand"></div>
-          <section class="ob-gene-grandparents">
-            ${miniCard(pgf,T.pgf||"Nonno paterno","grand")}
-            ${miniCard(pgm,T.pgm||"Nonna paterna","grand")}
-            ${miniCard(mgf,T.mgf||"Nonno materno","grand")}
-            ${miniCard(mgm,T.mgm||"Nonna materna","grand")}
+            <div class="ob-gene-branch">
+              ${miniCard(p,T.father||"Padre","parent")}
+              <div class="ob-gene-grandparents">
+                ${miniCard(pgf,T.pgf||"Nonno paterno","grand")}
+                ${miniCard(pgm,T.pgm||"Nonna paterna","grand")}
+              </div>
+            </div>
+            <div class="ob-gene-branch">
+              ${miniCard(m,T.mother||"Madre","parent")}
+              <div class="ob-gene-grandparents">
+                ${miniCard(mgf,T.mgf||"Nonno materno","grand")}
+                ${miniCard(mgm,T.mgm||"Nonna materna","grand")}
+              </div>
+            </div>
           </section>
           <section class="ob-gene-lower-grid">
             <div class="ob-gene-family-panel">
