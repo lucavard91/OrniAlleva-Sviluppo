@@ -16,10 +16,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.7"><meta name="ornibreed-release-channel" content="development">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.17"><meta name="ornibreed-release-channel" content="development">
+<script defer src="./vendor/supabase.js"></script>
+<script defer src="./vendor/html2pdf.bundle.min.js"></script>
+<script defer src="./vendor/html2canvas.min.js"></script>
 <style>
  .autocomplete {
   position: relative;
@@ -1650,6 +1650,39 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 <body>
 <div id="obAdminReturnTransition" aria-live="polite" aria-label="OrniAlleva — Caricamento"><div class="ob-return-card"><div class="ob-return-mark" aria-hidden="true"></div><b>OrniAlleva</b><span>Caricamento…</span></div></div>
 <div id="v255BrandIntro" aria-label="OrniAlleva — Smart Aviculture Management"><div class="v261-intro-bg" aria-hidden="true"></div><picture class="v256-intro-picture"><source media="(min-width:701px)" srcset="OrniAlleva_Intro_Desktop.jpg?v=20261104"><img class="v256-intro-image" alt="OrniAlleva — La tua passione. Il tuo allevamento." src="ob_asset_051_3aefa10cbb.jpg?oa=20261028"></picture></div></div>
+<script id="v255-brand-intro-script">
+(function(){
+  var dismissed=false;
+  var obReturnFromAdmin=false;
+  try{obReturnFromAdmin=(new URLSearchParams(window.location.search).get('from')==='admin');}catch(_){}
+  function prepareV264Intro(){
+    var el=document.getElementById('v255BrandIntro');if(!el)return;
+    var img=el.querySelector('.v256-intro-image'),bg=el.querySelector('.v261-intro-bg');
+    if(img&&img.src){
+      if(bg&&window.matchMedia&&window.matchMedia('(max-width:700px)').matches)bg.style.backgroundImage='url("'+img.src+'")';
+      try{document.documentElement.style.setProperty('--v264-auth-bg','url("'+img.src+'")');}catch(_){}
+    }
+  }
+  function dismissV255Intro(){
+    if(dismissed)return;dismissed=true;
+    var el=document.getElementById('v255BrandIntro');if(!el)return;
+    el.classList.add('v255-hide');
+    window.setTimeout(function(){if(el&&el.parentNode)el.parentNode.removeChild(el);},1150);
+  }
+  if(obReturnFromAdmin){
+    var intro=document.getElementById('v255BrandIntro');
+    if(intro&&intro.parentNode)intro.parentNode.removeChild(intro);
+    dismissed=true;
+    try{history.replaceState(null,'',window.location.pathname+window.location.hash);}catch(_){}
+    return;
+  }
+  prepareV264Intro();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prepareV264Intro,{once:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){window.setTimeout(dismissV255Intro,2700);},{once:true});
+  else window.setTimeout(dismissV255Intro,2700);
+  window.setTimeout(dismissV255Intro,4500);
+})();
+</script>
 <div id="allevamentoLoading" aria-live="polite" aria-busy="true"><div class="loading-card"><div class="spinner" aria-hidden="true"></div><p id="allevamentoLoadingTitle">Cambio allevamento…</p><div class="small" style="margin-top:6px;">Caricamento dei dati in corso</div></div></div>
 <div id="loginScreen">
   <div class="v264-auth-card">
@@ -1952,12 +1985,12 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
     <div data-page="agenda_allevatori" role="button" tabindex="0" class="card ob-home-nav-card ob-v2615-agenda-home"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_034_877cc268ae.jpg" alt=""><span>Contatti / Agenda allevatori</span></h2><p>Rubrica personale degli allevatori con contatti, RNA, specie e note.</p><span class="ob-home-nav-chevron" aria-hidden="true">›</span></div>
     <div data-page="contabilita" role="button" tabindex="0" class="card ob-home-nav-card"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_033_9d3816e888.jpg" alt=""> <span>Entrate e uscite</span></h2><p>Gestisci costi, entrate e saldo dell'allevamento.</p><span class="ob-home-nav-chevron" aria-hidden="true">›</span></div>
     <div data-page="guida" role="button" tabindex="0" class="card ob-home-nav-card">
-      <h2 class="ob-icon-title"><span class="ob-section-icon" style="position:relative;display:block;overflow:hidden;flex-shrink:0;width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;flex-basis:38px!important;transform:none"><img src="ornialleva_icona_guida.png?v=20261103-brand2" alt="" style="position:absolute;width:132%;height:132%;left:-16%;top:-16%;max-width:none;object-fit:cover"></span> <span>Guida all'uso di OrniAlleva</span></h2>
+      <h2 class="ob-icon-title"><span class="ob-section-icon" style="position:relative;display:block;overflow:hidden;flex-shrink:0"><img src="ornialleva_icona_guida.png?v=20261103-brand2" alt="" style="position:absolute;width:132%;height:132%;left:-16%;top:-16%;max-width:none;object-fit:cover"></span> <span>Guida all'uso di OrniAlleva</span></h2>
       <p>Istruzioni semplici, passo per passo, per utilizzare tutte le sezioni dell'applicazione.</p>
       <span class="ob-home-nav-chevron" aria-hidden="true">›</span>
     </div>
     <div data-page="impostazioni" role="button" tabindex="0" class="card ob-home-nav-card ob-v2612-settings-home">
-      <h2 class="ob-icon-title"><span class="ob-section-icon" style="position:relative;display:block;overflow:hidden;flex-shrink:0;width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;flex-basis:38px!important;transform:none"><img src="ornibreed_impostazioni_v2.png?v=20261110-icons" alt="" style="position:absolute;width:114%;height:114%;left:-7%;top:-7%;max-width:none;object-fit:cover"></span><span>Impostazioni</span></h2>
+      <h2 class="ob-icon-title"><span class="ob-section-icon" style="position:relative;display:block;overflow:hidden;flex-shrink:0"><img src="ornibreed_impostazioni_v2.png?v=20261110-icons" alt="" style="position:absolute;width:114%;height:114%;left:-7%;top:-7%;max-width:none;object-fit:cover"></span><span>Impostazioni</span></h2>
       <p>Personalizza OrniAlleva, gestisci contatti, notifiche, temi e dati.</p>
       <span class="ob-home-nav-chevron" aria-hidden="true">›</span>
     </div>
@@ -1997,44 +2030,29 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_056_963496f37a.jpg" alt=""> <span>Standard FOI</span></h2></div>
   <div class="card">
     <h3>Ricerca standard per specie, razza e varietà</h3>
-    <p>Consulta i documenti disponibili e le loro fonti. Edizione del documento, verifica documentale e vigenza sono informazioni distinte: il catalogo non è ancora completo per tutte le varietà.</p>
-    <label for="obStandardSpecies">Specie (nome italiano o scientifico)</label><input id="obStandardSpecies" type="search" placeholder="Es. Canarino, Cardellino" oninput="obRenderStandardLibrary()">
-    <label for="obStandardBreed">Razza</label><input id="obStandardBreed" type="search" placeholder="Es. Gloster, Razza Spagnola" oninput="obRenderStandardLibrary()">
-    <label for="obStandardMutation">Mutazione / varietà</label><input id="obStandardMutation" type="search" placeholder="Cerca riferimenti specifici alla varietà" oninput="obRenderStandardLibrary()">
-    <button type="button" class="secondary" onclick="obStandardLibrary=null;obLoadStandardLibrary()">Ricarica catalogo</button>
+    <p>Inserisci la specie e la razza, poi premi Cerca standard. Leggi le misure, la forma della testa, il piumaggio e gli altri caratteri descritti nella scheda. La mutazione è facoltativa. Le descrizioni ancora da completare sono indicate.</p>
+    <label for="obStandardSpecies">Specie</label>
+    <div class="ob-catalog-field">
+      <input id="obStandardSpecies" type="text" autocomplete="off" placeholder="Scrivi o seleziona specie" oninput="obStandardInputChanged('Species');obStandardSuggest('Species')" onfocus="obStandardSuggest('Species')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardSpeciesHints').classList.add('hidden')">
+      <button type="button" class="ob-catalog-open" onclick="obStandardSuggest('Species',true)" aria-label="Seleziona specie">›</button>
+    <div id="obStandardSpeciesHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti specie"></div>
+    </div>
+    <label for="obStandardBreed">Razza</label>
+    <div class="ob-catalog-field">
+      <input id="obStandardBreed" type="text" autocomplete="off" placeholder="Scrivi o seleziona razza" oninput="obStandardInputChanged('Breed');obStandardSuggest('Breed')" onfocus="obStandardSuggest('Breed')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardBreedHints').classList.add('hidden')">
+      <button type="button" class="ob-catalog-open" onclick="obStandardSuggest('Breed',true)" aria-label="Seleziona razza">›</button>
+    <div id="obStandardBreedHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti razza"></div>
+    </div>
+    <label for="obStandardMutation">Mutazione / varietà (facoltativa)</label>
+    <div class="ob-catalog-field">
+      <input id="obStandardMutation" type="text" autocomplete="off" placeholder="Scrivi o seleziona mutazione / varietà (facoltativa)" oninput="obStandardInputChanged('Mutation');obStandardSuggest('Mutation')" onfocus="obStandardSuggest('Mutation')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardMutationHints').classList.add('hidden')">
+      <button type="button" class="ob-catalog-open" onclick="obStandardSuggest('Mutation',true)" aria-label="Seleziona mutazione / varietà (facoltativa)">›</button>
+    <div id="obStandardMutationHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti mutazione / varietà (facoltativa)"></div>
+    </div>
+    <button type="button" class="secondary" onclick="obSearchStandard()">Cerca standard</button>
     <div id="obStandardResults" aria-live="polite"></div>
     <article id="obStandardDetail" aria-live="polite"></article>
   </div>
-  <div class="card">
-    <h3>Consultazione e registrazione manuale dei criteri FOI</h3>
-    <p class="small">Seleziona prima la <b>specie</b>, poi la <b>mutazione / varietà</b>. La categoria FOI viene individuata automaticamente. La valutazione del singolo soggetto viene avviata dalla scheda del soggetto tramite <b>🤖 Valuta con AI</b>.</p>
-    <label>Specie</label>
-    <div class="autocomplete"><input id="foiSpecie" type="text" placeholder="Scrivi o seleziona la specie..." autocomplete="off"><div id="foiSuggerimentiSpecie" class="suggerimenti"></div></div>
-    <label>Mutazione</label>
-    <div class="autocomplete"><input id="foiMutazione" type="text" placeholder="Scrivi o seleziona la mutazione / varietà..." autocomplete="off"><div id="foiSuggerimentiMutazione" class="suggerimenti"></div></div>
-    <label>Categoria FOI</label>
-    <select id="foiCategoriaFOI"><option value="">— Seleziona prima la specie —</option></select>
-    <label>Soggetto da consultare (facoltativo)</label>
-    <select id="foiSoggetto"><option value="">— Nessun soggetto selezionato —</option></select>
-    <label>Criterio FOI</label>
-    <select id="foiCriterio"><option value="">— Tutti i criteri —</option></select>
-    <button id="caricaStandardFOI" class="success ob-action-foi" type="button">Consulta criteri FOI</button>
-    <p class="small">La specie viene utilizzata per cercare i criteri FOI presenti nel database; la mutazione / varietà serve a identificare correttamente il soggetto e la categoria di appartenenza.</p>
-    <div class="card" style="margin-top:12px;">
-      <h3>📚 Standard ufficiali FOI</h3>
-      <p class="small">Pagine di riferimento FOI: consulta la fonte per eventuali aggiornamenti.</p>
-      <ul style="padding-left:20px;">
-        <li><a href="https://www.foi.it/mostre-ornitologiche-giudici/standard/criteri-di-giudizio-canarini-da-canto-malinois-2022.html" target="_blank" rel="noopener">Canarini da Canto Malinois — 2022 / edizione 2023</a></li>
-        <li><a href="https://www.foi.it/mostre-ornitologiche-giudici/standard/standard-canarini-di-forma-e-posizione-lisci-edizione-2020.html" target="_blank" rel="noopener">Canarini F.P. Lisci — edizione 2020, aggiornamenti 2023</a></li>
-        <li><a href="https://www.foi.it/mostre-ornitologiche-giudici/standard/standard-canarini-di-forma-e-posizione-arricciati-2020.html" target="_blank" rel="noopener">Canarini F.P. Arricciati — 2020, aggiornamento TorZuino 2023</a></li>
-        <li><a href="https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini" target="_blank" rel="noopener">Estrildidi, Fringillidi, Ibridi ed affini</a></li>
-        <li><a href="https://www.foi.it/mostre-ornitologiche-giudici/standard.html" target="_blank" rel="noopener">Ondulati ed altri Psittaciformi — standard corrente</a></li>
-        <li><a href="https://www.foi.it/standard-canarini-di-colore-2024-aggiornamento-standard-provvisorio-jaspe-doppio-fattore" target="_blank" rel="noopener">Canarini di Colore — 2024 / Jaspe doppio fattore</a></li>
-      </ul>
-      <p class="small"><a href="https://www.foi.it/mostre-ornitologiche-giudici/standard.html" target="_blank" rel="noopener">🔗 Apri la pagina Standard FOI ufficiale</a></p>
-    </div>
-  </div>
-  <div id="risultatoStandardFOI"></div>
 </section>
 <section id="aiValutazione" class="hidden">
   <button type="button" class="secondary v17-close-x ai-v17-page-close" id="closeAIPageX" aria-label="Chiudi valutazione">✕</button>
@@ -2959,7 +2977,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.7";
+const OB_APP_VERSION="34.18.17";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3035,13 +3053,8 @@ async function obV34161NotificaRelease(row){
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
 const OB_CURRENT_RELEASE={
- version:"34.18.7",title:"OrniAlleva V34.18.7 — Catalogo genetico e stabilità",
- notes:[
-  "Catalogo genetico: 802 combinazioni sottoposte a controllo strutturale; ereditarietà non verificate restano escluse dalle previsioni.",
-  "Registrata la fonte FOI per il riconoscimento espositivo del canarino Mogano, distinta dall’ereditarietà ancora da verificare.",
-  "Confermate le correzioni della stampa su iPhone e dell’icona Questa settimana.",
-  "Allineato il sistema di aggiornamento della PWA."
- ],published_at:null
+ version:"34.18.17",title:"OrniAlleva V34.18.17 — Standard e schede di giudizio",
+ notes:["Scheda di giudizio consultabile negli Standard con criteri e punteggi disponibili.","Ricerca con suggerimenti e descrizioni direttamente nell’app.","Allineate icone e avvio; funzioni AI disponibili per lo sviluppo."],published_at:null
 };
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
@@ -3246,7 +3259,14 @@ async function obV3415AggiornaOra(origine="avviso"){
  if(!window.confirm("Hai salvato tutte le modifiche? L'app verrà ricaricata per installare la nuova versione."))return;
  const url=obV3415DestinazioneSicura(r.update_url);if(!url)return;
  if(status)status.textContent="Preparazione aggiornamento…";
- try{const reg=await navigator.serviceWorker?.getRegistration?.();if(reg)await reg.update();}catch(e){console.warn("Service worker:",e);}
+ let updateTimer;
+ try{
+  await Promise.race([
+   (async()=>{const reg=await navigator.serviceWorker?.getRegistration?.();if(reg)await reg.update();})(),
+   new Promise(resolve=>{updateTimer=setTimeout(resolve,8000);})
+  ]);
+ }catch(e){console.warn("Service worker:",e);}
+ finally{clearTimeout(updateTimer);}
  url.searchParams.set("ob_release",String(r.version));
  url.searchParams.set("ob_refresh",String(Date.now()));
  location.assign(url.href);
@@ -3270,6 +3290,7 @@ let sb=null;
 let profilo=null;
 let allevamentoAttivo=null;
 let mostraAppPromise=null;
+let obAppLoadedUserId=null;
 let sessionUser=null;
 // Stato globale lingua: deve esistere prima di autenticazione e bootstrap app.
 let v1811Lingua="it";
@@ -4434,7 +4455,7 @@ async function mostraApp(){
       (settingsHomeCard||$("homeGrid")).insertAdjacentHTML(
         settingsHomeCard?"beforebegin":"beforeend",
         '<div class="card ob-home-nav-card" id="adminCard" data-page="admin" role="button" tabindex="0">'+
-        '<h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_073_93bcf5099a.jpg" alt=""> <span style="font-size:12px;letter-spacing:-.35px;overflow-wrap:normal;word-break:keep-all">Amministrazione</span></h2>'+
+        '<h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_073_93bcf5099a.jpg" alt=""> <span>Amministrazione</span></h2>'+
         '<p>Gestisci utenti e scadenze.</p>'+
         '<span class="ob-home-nav-chevron" aria-hidden="true">›</span>'+
         '</div>'
@@ -4475,6 +4496,7 @@ async function mostraApp(){
       const paginaCorrente=[...document.querySelectorAll("#app > .container > section")].find(el=>!el.classList.contains("hidden")&&getComputedStyle(el).display!=="none");
       if(!paginaCorrente)await ripristinaUltimaSchermata();
     }
+    obAppLoadedUserId=sessionUser?.id||null;
     if(!window.__obGuestMode){
       obV3415AvviaAggiornamenti();
       void obV34181CaricaCronologiaRemota();
@@ -4581,21 +4603,93 @@ async function obLoadStandardLibrary(){
  if(!obStandardLibrary){
  const [versions,taxa,breeds,mutations,sources]=await Promise.all([
  obStandardRows('ob_standard_versions','id,title,taxon_id,breed_id,mutation_id,status,is_current,version_label,source_id,metadata'),
- obStandardRows('ob_taxa','id,common_name,scientific_name,aliases'),
- obStandardRows('ob_breeds','id,name,aliases'),obStandardRows('ob_mutations','id,name,aliases'),
+ obStandardRows('ob_taxa','id,common_name,scientific_name,aliases,rank,metadata'),
+ obStandardRows('ob_breeds','id,taxon_id,name,aliases,metadata'),obStandardRows('ob_mutations','id,taxon_id,breed_id,name,aliases,metadata'),
  obStandardRows('ob_sources','id,title,url,status,version_label')]);
  const map=a=>new Map(a.map(x=>[x.id,x]));
  obStandardLibrary={versions:versions.filter(x=>x.status!=='SUPERSEDED'),taxa:map(taxa),breeds:map(breeds),mutations:map(mutations),sources:map(sources)};
  }
- obRenderStandardLibrary();
+ obStandardInputChanged();
+ const focused=document.activeElement?.id?.match(/^obStandard(Species|Breed|Mutation)$/);
+ if(focused)obStandardSuggest(focused[1]);
  }catch(e){obStandardLibrary=null;root.textContent='Catalogo non disponibile. Riprova; nessun dato è stato modificato.';console.warn('Standard documentali',e);}
 }
+function obStandardLabel(kind,row){
+ const h=window.OB_CATALOG_HELPERS;
+ if(kind==="Species")return h?h.taxLabel(row):(row.common_name||row.scientific_name||"");
+ if(kind==="Breed")return h?h.breedLabel(row):(row.name||"");
+ return h?h.mutLabel(row):(row.name||"");
+}
+function obStandardNames(kind,row){
+ return [obStandardLabel(kind,row),row.common_name,row.scientific_name,row.name,...(row.aliases||[])].filter(Boolean).map(obStandardNorm);
+}
+function obStandardTaxa(){
+ if(!obStandardLibrary)return [];
+ const term=obStandardNorm($('obStandardSpecies').value);
+ if(!term)return [];
+ const all=[...obStandardLibrary.taxa.values()];
+ const exact=all.filter(t=>obStandardNames("Species",t).includes(term));
+ return exact.length?exact:all.filter(t=>obStandardNames("Species",t).some(n=>n.includes(term)));
+}
+function obStandardSuggest(kind,showAll=false){
+ const box=$('obStandard'+kind+'Hints');
+ box.replaceChildren();
+ if(!obStandardLibrary){box.textContent="Caricamento del catalogo…";box.classList.remove("hidden");return;}
+ const query=showAll?"":obStandardNorm($('obStandard'+kind).value);
+ const taxa=new Set(obStandardTaxa().map(t=>t.id));
+ let rows=kind==="Species"?[...obStandardLibrary.taxa.values()].filter(t=>!t.rank||t.rank==="species"):
+  [...(kind==="Breed"?obStandardLibrary.breeds:obStandardLibrary.mutations).values()].filter(r=>taxa.has(r.taxon_id));
+ if(kind!=="Species"&&!taxa.size){box.textContent="Seleziona prima la specie.";box.classList.remove("hidden");return;}
+ if(kind==="Mutation"){
+  const breed=obStandardNorm($('obStandardBreed').value);
+  const ids=new Set([...obStandardLibrary.breeds.values()].filter(b=>obStandardNames("Breed",b).includes(breed)).map(b=>b.id));
+  rows=rows.filter(r=>!r.breed_id||ids.has(r.breed_id));
+ }
+ const unique=new Map();
+ for(const row of rows){
+  const label=obStandardLabel(kind,row);
+  if(label&&(!query||obStandardNames(kind,row).some(n=>n.includes(query))))unique.set(label,row);
+ }
+ const labels=[...unique.keys()].sort((a,b)=>a.localeCompare(b,'it'));
+ for(const label of labels.slice(0,40)){
+  const row=unique.get(label),button=document.createElement('button');
+  button.type="button";button.className="ob-inline-suggestion";
+  button.textContent=label+(kind==="Species"&&row.scientific_name?" ("+row.scientific_name+")":"");
+  button.onclick=()=>{
+   $('obStandard'+kind).value=label;
+   obStandardInputChanged(kind);
+   document.querySelectorAll('#standardFOI .ob-inline-suggestions').forEach(el=>el.classList.add('hidden'));
+  };
+  box.append(button);
+ }
+ if(!labels.length)box.textContent="Nessuna voce corrispondente nel catalogo.";
+ box.classList.remove('hidden');
+}
 function obStandardMatches(v,filters){
- const c=obStandardLibrary,t=c.taxa.get(v.taxon_id)||{},b=c.breeds.get(v.breed_id)||{},m=c.mutations.get(v.mutation_id)||{};
- const names=x=>[x.name,x.common_name,x.scientific_name,...(x.aliases||[])].filter(Boolean).join(' ');
- // Una corrispondenza nel titolo trova documenti esplicitamente dedicati alla varietà;
- // uno standard generico non viene presentato come standard di una mutazione.
- return (!filters.species||obStandardNorm(names(t)).includes(filters.species))&&(!filters.breed||obStandardNorm(names(b)+' '+v.title).includes(filters.breed))&&(!filters.mutation||obStandardNorm(names(m)+' '+v.title).includes(filters.mutation));
+ const c=obStandardLibrary,b=c.breeds.get(v.breed_id)||{},m=c.mutations.get(v.mutation_id)||{};
+ const taxa=new Set(obStandardTaxa().map(t=>t.id));
+ return (!filters.species||taxa.has(v.taxon_id))&&
+  (!filters.breed||obStandardNames("Breed",b).some(n=>n.includes(filters.breed))||obStandardNorm(v.title).includes(filters.breed))&&
+  (!filters.mutation||obStandardNames("Mutation",m).some(n=>n.includes(filters.mutation))||obStandardNorm(v.title).includes(filters.mutation));
+}
+function obStandardInputChanged(kind){
+ ++obStandardRequest;
+ if(kind==="Species"){$('obStandardBreed').value="";$('obStandardMutation').value="";}
+ if(kind==="Breed")$('obStandardMutation').value="";
+ document.querySelectorAll('#standardFOI .ob-inline-suggestions').forEach(el=>el.classList.add('hidden'));
+ $('obStandardResults').textContent='Scegli specie e razza, poi premi Cerca standard.';
+ $('obStandardDetail').replaceChildren();
+}
+function obStandardLoading(root,text){
+ root.replaceChildren();const progress=document.createElement('div');progress.className='v248-spinner';progress.setAttribute('role','status');
+ progress.setAttribute('aria-label',text);root.append(progress,document.createTextNode(' '+text));
+}
+async function obSearchStandard(){
+ document.querySelectorAll('#standardFOI .ob-inline-suggestions').forEach(el=>el.classList.add('hidden'));
+ if(!$('obStandardSpecies').value.trim()){obStandardInputChanged();return;}
+ obStandardLoading($('obStandardResults'),'Ricerca dello standard…');
+ if(!obStandardLibrary)await obLoadStandardLibrary();
+ if(obStandardLibrary)obRenderStandardLibrary();
 }
 function obRenderStandardLibrary(){
  if(!obStandardLibrary)return;
@@ -4603,32 +4697,88 @@ function obRenderStandardLibrary(){
  const filters={species:obStandardNorm($('obStandardSpecies').value),breed:obStandardNorm($('obStandardBreed').value),mutation:obStandardNorm($('obStandardMutation').value)};
  const rows=obStandardLibrary.versions.filter(v=>obStandardMatches(v,filters)).sort((a,b)=>a.title.localeCompare(b.title,'it'));
  root.replaceChildren();const count=document.createElement('p');count.textContent=rows.length+' documenti trovati. Seleziona uno standard per leggere criteri e fonti.';root.append(count);
+ if(rows.length===1){root.textContent='Standard corrispondente alla ricerca';obOpenStandard(rows[0].id);return;}
  if(!rows.length){const p=document.createElement('p');p.textContent='Nessuno standard specifico corrispondente nel catalogo. Non significa che la varietà sia priva di uno standard ufficiale. Prova a cercare la sola specie o razza per consultare i riferimenti generali.';root.append(p);}
- for(const v of rows){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=v.title+' — '+(v.version_label||'Edizione non indicata')+' — '+(v.status==='VERIFIED'?'Documentazione verificata':'Documentazione da completare');b.onclick=()=>obOpenStandard(v.id);const p=document.createElement('p');p.append(b);root.append(p);}
+ for(const v of rows){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=v.title+' — '+(v.metadata?.learning_reference?.edition||v.version_label||'Edizione non indicata')+' — '+(v.metadata?.learning_reference?'Scheda descrittiva':v.status==='VERIFIED'?'Documentazione verificata':'Documentazione da completare');b.onclick=()=>obOpenStandard(v.id);const p=document.createElement('p');p.append(b);root.append(p);}
  $('obStandardDetail').replaceChildren();
 }
-async function obOpenStandard(id){
- const request=++obStandardRequest,root=$('obStandardDetail'),v=obStandardLibrary.versions.find(x=>x.id===id);if(!v)return;
- root.textContent='Caricamento dello standard…';
+async function obRenderStandardJudging(id,container,request){
+ const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
  try{
- const [cr,tr]=await Promise.all([sb.from('ob_standard_criteria').select('*').eq('standard_version_id',id).order('sort_order'),sb.from('ob_judging_sheet_templates').select('id,title,status,source_id,metadata').eq('standard_version_id',id)]);
- if(cr.error||tr.error)throw cr.error||tr.error;
- const templates=(tr.data||[]).filter(x=>x.status!=='SUPERSEDED');let fields=[];
- if(templates.length){const r=await sb.from('ob_judging_sheet_fields').select('*').in('template_id',templates.map(x=>x.id)).order('sort_order');if(r.error)throw r.error;fields=r.data||[];}
- if(request!==obStandardRequest)return;root.replaceChildren();
- const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;root.append(e);return e;};
- add('h3',v.title);add('p','Edizione: '+(v.version_label||'non indicata')+'. Stato documentale: '+(v.status==='VERIFIED'?'verificato':'incompleto / da verificare')+'.');
- add('p','La presenza nel catalogo e lo stato VERIFIED non certificano da soli la vigenza nel 2026 o la completezza per tutte le mutazioni.');
- if(!v.is_current)add('p','Documento non attivo come riferimento corrente nell’app; consultazione documentale.');
- const sourceIds=new Set([v.source_id,...templates.map(t=>t.source_id)].filter(Boolean));let linked=false;
- for(const sid of sourceIds){const s=obStandardLibrary.sources.get(sid);if(!s)continue;add('p','Fonte: '+(s.title||sid));try{const u=new URL(s.url);if(u.protocol==='https:'){const a=add('a','Apri il documento o la pagina della fonte');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';linked=true;}}catch(_){}}
- if(!linked)add('p','Collegamento alla fonte non disponibile in questa scheda.');
- const criteria=cr.data||[];if(!criteria.length)add('p','Descrizioni analitiche non ancora disponibili.');
- for(const c of criteria){add('h4',c.criterion_name+(c.official_max!=null?' — massimo documentato '+c.official_max+' punti':''));add('p','Ideale: '+(c.ideal||'Da completare.'));add('p','Difetti: '+(c.defects||'Da completare.'));if(c.exclusions)add('p','Esclusioni: '+c.exclusions);
- const evidence=c.metadata?.cfpl_documentary_validation_20261127||c.metadata||{};
- if(evidence.document)add('p','Riferimento: '+evidence.document+(evidence.pages?' — pagine '+evidence.pages.join(', '):evidence.pdf_page?' — pagina '+evidence.pdf_page:''));
- if(evidence.verified_on||evidence.validated_on)add('p','Verifica documentale registrata: '+(evidence.verified_on||evidence.validated_on));}
- for(const t of templates){const fs=fields.filter(f=>f.template_id===t.id);if(!fs.length)continue;add('h4','Griglia: '+t.title);for(const f of fs)add('p',f.criterion_name+' — '+(f.official_max==null?'massimo non verificato':f.official_max+' punti'));if(t.metadata?.scale_conflict)add('p','Attenzione: conflitto documentato nei massimi. Griglia da verificare; non utilizzare per calcolare un voto.');}
+  const templates=await sb.from('ob_judging_sheet_templates').select('id,title,version_label,status,is_current,metadata').eq('standard_version_id',id).order('title');
+  if(templates.error)throw templates.error;
+  const rows=(templates.data||[]).filter(t=>t.status!=='SUPERSEDED');
+  if(request!==obStandardRequest)return;
+  if(!rows.length){container.textContent='Scheda di giudizio non ancora disponibile per questo standard.';return;}
+  const fields=await sb.from('ob_judging_sheet_fields').select('template_id,criterion_name,official_max,sort_order').in('template_id',rows.map(t=>t.id)).order('sort_order');
+  if(fields.error)throw fields.error;
+  if(request!==obStandardRequest)return;
+  container.replaceChildren();
+  for(const sheet of rows){
+   const section=add(container,'details','');section.open=true;
+   add(section,'summary','Scheda di giudizio · '+sheet.title);
+   if(sheet.version_label)add(section,'p','Edizione della griglia: '+sheet.version_label);
+   if(!sheet.is_current)add(section,'p','Scheda storica presente nel catalogo.');
+   const criteria=(fields.data||[]).filter(f=>f.template_id===sheet.id);
+   if(!criteria.length){add(section,'p','Criteri della scheda ancora da collegare.');continue;}
+   const confirmed=sheet.status==='VERIFIED'&&sheet.metadata?.official_scoring_sheet_verified===true&&!sheet.metadata?.scale_conflict;
+   add(section,'p',confirmed?'Griglia dei punteggi documentata. I punti indicano il massimo previsto per ogni criterio.':'Griglia da verificare: i valori disponibili non costituiscono una scheda ufficiale completa.');
+   const table=add(section,'table','');table.style.width='100%';
+   const head=add(add(table,'thead',''),'tr','');
+   for(const label of ['Criterio','Punti massimi']){const th=add(head,'th',label);th.scope='col';}
+   const body=add(table,'tbody','');let total=0,complete=true;
+   for(const criterion of criteria){
+    const row=add(body,'tr','');add(row,'td',criterion.criterion_name);
+    const max=criterion.official_max,known=max!==null&&max!==undefined&&String(max).trim()!==''&&Number.isFinite(Number(max));
+    add(row,'td',known?String(max):'Da verificare');if(known)total+=Number(max);else complete=false;
+   }
+   if(confirmed&&complete){const foot=add(add(table,'tfoot',''),'tr','');add(foot,'th','Totale');add(foot,'td',String(total));}
+   add(section,'p','Scheda consultabile per imparare i criteri: non è una valutazione del tuo soggetto.');
+  }
+ }catch(e){if(request===obStandardRequest)container.textContent='Scheda di giudizio non caricata. Riapri lo standard per riprovare.';console.warn('Scheda di giudizio',e);}
+}
+
+async function obOpenStandard(id){
+ const request=++obStandardRequest,root=$('obStandardDetail'),v=obStandardLibrary.versions.find(x=>x.id===id);
+ if(!v)return;
+ obStandardLoading(root,'Caricamento dello standard…');
+ try{
+  const reading=v.metadata?.learning_reference;
+  let criteria=reading?.criteria||[];
+  if(!criteria.length){
+   const result=await sb.from('ob_standard_criteria').select('*').eq('standard_version_id',id).order('sort_order');
+   if(result.error)throw result.error;
+   criteria=result.data||[];
+  }
+  if(request!==obStandardRequest)return;
+  root.replaceChildren();
+  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
+  add(root,'h3',v.title);
+  add(root,'p',reading?'Descrizioni FOI di forma e posizione lisci · Edizione '+reading.edition:'Edizione '+(v.version_label||'non indicata'));
+  const judging=add(root,'div','Caricamento scheda di giudizio…');judging.className='card';
+  void obRenderStandardJudging(id,judging,request);
+  const measures=criteria.filter(c=>/taglia|lunghezza|dimension/i.test(c.criterion_name||''));
+  if(measures.length){
+   const card=add(root,'div','');card.className="card";
+   add(card,'h4','Taglia e misure');
+   for(const c of measures)add(card,'p',c.ideal||'Descrizione da completare.');
+  }
+  if(!criteria.length)add(root,'p','Le descrizioni di questo standard devono ancora essere collegate al materiale disponibile.');
+  for(const c of criteria){
+   const card=add(root,'div','');card.className="card";
+   add(card,'h4',c.criterion_name);
+   add(card,'p',c.ideal||'Descrizione da completare.');
+   if(c.defects){add(card,'h5','Difetti da osservare');add(card,'p',c.defects);}
+   if(c.exclusions){add(card,'h5','Esclusioni dal giudizio');add(card,'p',c.exclusions);}
+  }
+  const details=add(root,'details','');add(details,'summary','Fonte e note della scheda');
+  const source=obStandardLibrary.sources.get(v.source_id);
+  add(details,'p',reading?.document||source?.title||'Fonte da completare.');
+  if(reading){
+   add(details,'p','Trascrizione dal materiale salvato · '+reading.source_file);
+   for(const note of [...new Set(criteria.map(c=>c.note).filter(Boolean))])add(details,'p',note);
+  }
+  if(!v.is_current)add(details,'p','Riferimento storico presente nel catalogo.');
  }catch(e){if(request===obStandardRequest)root.textContent='Impossibile leggere questo standard. Riprova.';console.warn('Lettura standard',e);}
 }
 
@@ -8758,7 +8908,7 @@ const OB_STAY_SIGNED_KEY="ornialleva_stay_signed_in_v1";
 function obStaySignedIn(){try{return localStorage.getItem(OB_STAY_SIGNED_KEY)==="1";}catch(_){return false;}}
 function obSetStaySignedIn(yes){try{if(yes)localStorage.setItem(OB_STAY_SIGNED_KEY,"1");else localStorage.removeItem(OB_STAY_SIGNED_KEY);}catch(_){}}
 function obV2630SegnaRuntimeAutenticato(){try{sessionStorage.setItem(OB_V2630_RUNTIME_AUTH_KEY,"1");}catch(_){}}
-function obV2630AzzeraRuntimeAutenticato(){try{sessionStorage.removeItem(OB_V2630_RUNTIME_AUTH_KEY);}catch(_){}}
+function obV2630AzzeraRuntimeAutenticato(){obAppLoadedUserId=null;try{sessionStorage.removeItem(OB_V2630_RUNTIME_AUTH_KEY);}catch(_){}}
 function obV2630PulisciNavigazionePrecedente(){try{const remove=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("myagari_nav_state_"))remove.push(k);}remove.forEach(k=>localStorage.removeItem(k));}catch(e){console.warn("Pulizia navigazione precedente non disponibile",e);}}
 async function obV2630RichiediLoginSuNuovaApertura(){
   let obRefPartner="";
@@ -8810,10 +8960,13 @@ async function init(){
   }
   if(await obV2630RichiediLoginSuNuovaApertura())return;
   sb.auth.onAuthStateChange((event,session)=>{
+   if(window.__obGuestMode||window.__obGuestBooting)return;
    sessionUser=session?.user||null;
+   if(event==="SIGNED_OUT")obAppLoadedUserId=null;
    if(event==="PASSWORD_RECOVERY"){toggle("loginScreen",false);toggle("app",false);toggle("resetScreen",true);return;}
    if(session && (event==="INITIAL_SESSION" || event==="SIGNED_IN" || event==="TOKEN_REFRESHED" || event==="USER_UPDATED")){
-     if(window.__obGuestBooting)return;
+     // Session renewal keeps the current page and any open form.
+     if(event!=="USER_UPDATED"&&obAppLoadedUserId===session.user.id&&!$("app")?.classList.contains("hidden"))return;
      if(session.user?.is_anonymous){setTimeout(()=>{void obGuestResume(session);},0);return;}
      setTimeout(()=>{void avviaMostraApp(session);},0);
    }
@@ -12608,151 +12761,7 @@ section:not(#home) > button.back[data-page="home"].v251-home-fixed{
 .v251-home-fixed .v251-home-text{font-size:11px;font-weight:700;margin-top:3px;white-space:nowrap}
 .page-title.v249-with-home{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}
 </style>
-<script id="v251-ui-js">
-(function(){
-  const SUPPORTED=["it","fr","en","de","es"];
-  const LANG_KEY="myagari_lang";
-  const LANG_LABELS={
-    it:{select:"Seleziona lingua",logout:"Vuoi davvero uscire dall’applicazione?",home:"Home"},
-    fr:{select:"Choisir la langue",logout:"Voulez-vous vraiment vous déconnecter de l’application ?",home:"Accueil"},
-    en:{select:"Select language",logout:"Do you really want to sign out of the application?",home:"Home"},
-    de:{select:"Sprache wählen",logout:"Möchten Sie sich wirklich von der Anwendung abmelden?",home:"Home"},
-    es:{select:"Seleccionar idioma",logout:"¿Realmente quieres cerrar sesión en la aplicación?",home:"Inicio"}
-  };
-  const FLAG_META=[
-    ["it","Italiano"],["fr","Français"],["en","English"],["de","Deutsch"],["es","Español"]
-  ];
-  function flagSVG(code){
-    const common='viewBox="0 0 30 20" width="30" height="20" aria-hidden="true" focusable="false" style="display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)"';
-    if(code==="it")return '<svg '+common+'><rect width="10" height="20" x="0" fill="#009246"/><rect width="10" height="20" x="10" fill="#fff"/><rect width="10" height="20" x="20" fill="#ce2b37"/></svg>';
-    if(code==="fr")return '<svg '+common+'><rect width="10" height="20" x="0" fill="#0055a4"/><rect width="10" height="20" x="10" fill="#fff"/><rect width="10" height="20" x="20" fill="#ef4135"/></svg>';
-    if(code==="de")return '<svg '+common+'><rect width="30" height="6.67" y="0" fill="#000"/><rect width="30" height="6.67" y="6.67" fill="#dd0000"/><rect width="30" height="6.66" y="13.34" fill="#ffce00"/></svg>';
-    if(code==="es")return '<svg '+common+'><rect width="30" height="5" y="0" fill="#aa151b"/><rect width="30" height="10" y="5" fill="#f1bf00"/><rect width="30" height="5" y="15" fill="#aa151b"/></svg>';
-    return '<svg '+common+'><rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="5"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="2.2"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.4"/></svg>';
-  }
-  function normalizeLang(raw){
-    const code=String(raw||"").trim().toLowerCase().split(/[-_]/)[0];
-    return SUPPORTED.includes(code)?code:"en";
-  }
-  function deviceLang(){
-    try{
-      const langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||navigator.userLanguage]);
-      for(const l of langs){
-        const code=String(l||"").trim().toLowerCase().split(/[-_]/)[0];
-        if(SUPPORTED.includes(code)) return code;
-      }
-    }catch(_){ }
-    return "en";
-  }
-  function savedLang(){
-    try{const x=localStorage.getItem(LANG_KEY); return SUPPORTED.includes(x)?x:null;}catch(_){return null;}
-  }
-  function rememberLang(lang){try{localStorage.setItem(LANG_KEY,normalizeLang(lang));}catch(_){}}
-  function currentLang(){return normalizeLang(typeof v1811Lingua!=="undefined"?v1811Lingua:(savedLang()||deviceLang()));}
-  function makeFlags(onChoose){
-    const wrap=document.createElement("div"); wrap.className="v251-lang-flags";
-    FLAG_META.forEach(([code,name])=>{
-      const b=document.createElement("button");
-      b.type="button"; b.className="secondary v251-lang-flag"; b.dataset.lang=code;
-      b.innerHTML=flagSVG(code); b.title=name; b.setAttribute("aria-label",name);
-      b.addEventListener("click",()=>onChoose(code));
-      wrap.appendChild(b);
-    });
-    return wrap;
-  }
-  async function manualLanguage(lang){
-    lang=normalizeLang(lang); rememberLang(lang);
-    if(typeof v1813CambiaLinguaConCaricamento==="function") await v1813CambiaLinguaConCaricamento(lang);
-    else if(typeof v1811ApplicaLingua==="function") v1811ApplicaLingua(lang);
-    renderLanguageUI();
-  }
-  function renderLanguageUI(){
-    const lang=currentLang(), pack=LANG_LABELS[lang]||LANG_LABELS.it;
-    const trigger=document.getElementById("v1820LangBtn");
-    if(trigger){
-      trigger.classList.add("v251-language-trigger");
-      trigger.innerHTML='<img class="v251-globe-img" src="02_icon_lingua.png?v=263731" alt="Lingua"><span class="v251-language-label">Lingua</span>';
-      const lab=trigger.querySelector(".v251-language-label"); if(lab)lab.textContent=pack.select;
-      trigger.title=pack.select; trigger.setAttribute("aria-label",pack.select);
-    }
-    const drawerBtn=document.getElementById("v251DrawerLanguage");
-    if(drawerBtn)drawerBtn.innerHTML='<img class="ob-drawer-icon" src="assets_embedded/assets_embedded/ob_asset_081_57a68c65d7.jpg" alt="">'+pack.select;
-    document.querySelectorAll('.v251-lang-flag').forEach(b=>{
-      b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false");
-      b.style.fontWeight=b.dataset.lang===lang?"700":"400";
-    });
-    document.querySelectorAll('.v252-home-standard .v252-home-text').forEach(el=>el.textContent=homeLabel());
-  }
-  function installHomeLanguage(){
-    const popup=document.getElementById("v1820LangPopup");
-    const sel=document.getElementById("v1811LangHome");
-    if(sel)sel.classList.add("v251-hidden-select");
-    if(popup && !popup.querySelector(".v251-lang-flags")){
-      const label=popup.querySelector("label");
-      if(label){label.classList.add("v251-lang-caption"); label.innerHTML='<img src="02_icon_lingua.png?v=263731" alt="Lingua"> Seleziona lingua';}
-      popup.appendChild(makeFlags(async code=>{
-        await manualLanguage(code);
-        popup.classList.add("hidden");
-        document.getElementById("v1820LangBtn")?.setAttribute("aria-expanded","false");
-      }));
-    }
-  }
-  function installDrawerLanguage(){
-    const menu=document.querySelector(".v18-drawer-menu"); if(!menu)return;
-    if(document.getElementById("v251DrawerLanguage"))return;
-    const profileBtn=document.getElementById("v188DrawerProfilo");
-    const btn=document.createElement("button"); btn.id="v251DrawerLanguage"; btn.type="button"; btn.innerHTML='<img class="ob-drawer-icon" src="assets_embedded/assets_embedded/ob_asset_081_57a68c65d7.jpg" alt="">Seleziona lingua';
-    const panel=document.createElement("div"); panel.id="v251DrawerLanguagePanel"; panel.className="hidden";
-    panel.appendChild(makeFlags(async code=>{await manualLanguage(code); panel.classList.add("hidden");}));
-    btn.addEventListener("click",()=>panel.classList.toggle("hidden"));
-    if(profileBtn){profileBtn.insertAdjacentElement("afterend",panel); profileBtn.insertAdjacentElement("afterend",btn);} else {menu.prepend(panel);menu.prepend(btn);}
-  }
-  function homeLabel(){
-    const lang=currentLang();
-    return lang==="fr"?"← Accueil":lang==="es"?"← Inicio":lang==="de"?"← Start":lang==="en"?"← Home":"← Home";
-  }
-  function homeIconSVG(){
-    return '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2v8.3a1.5 1.5 0 0 1-1.5 1.5h-5v-6h-5v6h-5A1.5 1.5 0 0 1 3 19.5z" fill="currentColor"/></svg>';
-  }
-  function installUniformHome(){
-    document.querySelectorAll('section:not(#home)').forEach(section=>{
-      const hasHome=section.querySelector('button.back[data-page="home"],button.v17-close-x[data-page="home"]');
-      if(!hasHome)return;
-      section.querySelectorAll('button.back[data-page="home"]').forEach(old=>old.classList.add("v252-old-home-hidden"));
-      let btn=section.querySelector(':scope > .v252-home-standard');
-      if(!btn){
-        btn=document.createElement("button");
-        btn.type="button"; btn.className="secondary v252-home-standard";
-        btn.addEventListener("click",()=>{if(typeof apriPagina==="function")apriPagina("home");});
-        section.insertBefore(btn,section.firstElementChild);
-      }
-      btn.innerHTML='<span class="v252-home-icon">'+homeIconSVG()+'</span><span class="v252-home-text">'+homeLabel()+'</span>';
-    });
-  }
-  function installSinglePasswordEye(){ /* V25.2: gestito direttamente da v252ToggleLoginPassword */ }
-  // Override inizializzazione lingua: preferenza manuale > lingua dispositivo/browser > italiano fallback.
-  v1811InitLingua=function(){
-    const initial=savedLang()||deviceLang();
-    v1811Lingua=initial;
-    v1811ApplicaLingua(initial);
-    const homeSel=document.getElementById("v1811LangHome");
-    const drawerSel=document.getElementById("v1811LangDrawer");
-    if(homeSel)homeSel.addEventListener("change",e=>manualLanguage(e.target.value));
-    if(drawerSel)drawerSel.addEventListener("change",async e=>{const lang=e.target.value; if(typeof v18ChiudiDrawer==="function")v18ChiudiDrawer(); await manualLanguage(lang);});
-    const obs=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{
-      if(n.nodeType===Node.ELEMENT_NODE){v1811TraduciElemento(n,v1811Lingua);n.querySelectorAll?.("*").forEach(el=>v1811TraduciElemento(el,v1811Lingua));}
-      else if(n.nodeType===Node.TEXT_NODE&&n.parentElement)v1811TraduciElemento(n.parentElement,v1811Lingua);
-    })));
-    obs.observe(document.body,{childList:true,subtree:true,characterData:true});
-  };
-  // Logout gestito dalla funzione canonica definita nel blocco autenticazione.
-  function boot(){
-    installHomeLanguage(); installDrawerLanguage(); installUniformHome(); installSinglePasswordEye(); renderLanguageUI();
-    setTimeout(()=>{installUniformHome();renderLanguageUI();},900);
-  }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true}); else boot();
-})();
-</script>
+
 <!-- ===== OrniAlleva V25.2 — FIX DEFINITIVO occhio/Home/bandiere/fallback lingua ===== -->
 <style id="v252-final-fix-css">
 .v252-old-home-hidden{display:none!important}
@@ -12872,7 +12881,6 @@ section:not(#home) > .v252-home-standard{
     document.querySelectorAll(".v263734-auto-lang").forEach(btn=>{
       const label=LABELS[ui]||LABELS.en;
       const pressed=getMode()==="auto"?"true":"false";
-      // L'observer richiama install(): non generare altre mutazioni se nulla cambia.
       if(btn.textContent!==label)btn.textContent=label;
       if(btn.getAttribute("aria-pressed")!==pressed)btn.setAttribute("aria-pressed",pressed);
     });
@@ -12958,39 +12966,7 @@ section:not(#home) > .v254-home-fixed{
   setTimeout(install,1200);
 })();
 </script>
-<script id="v255-brand-intro-script">
-(function(){
-  var dismissed=false;
-  var obReturnFromAdmin=false;
-  try{obReturnFromAdmin=(new URLSearchParams(window.location.search).get('from')==='admin');}catch(_){}
-  function prepareV264Intro(){
-    var el=document.getElementById('v255BrandIntro');if(!el)return;
-    var img=el.querySelector('.v256-intro-image'),bg=el.querySelector('.v261-intro-bg');
-    if(img&&img.src){
-      if(bg&&window.matchMedia&&window.matchMedia('(max-width:700px)').matches)bg.style.backgroundImage='url("'+img.src+'")';
-      try{document.documentElement.style.setProperty('--v264-auth-bg','url("'+img.src+'")');}catch(_){}
-    }
-  }
-  function dismissV255Intro(){
-    if(dismissed)return;dismissed=true;
-    var el=document.getElementById('v255BrandIntro');if(!el)return;
-    el.classList.add('v255-hide');
-    window.setTimeout(function(){if(el&&el.parentNode)el.parentNode.removeChild(el);},1150);
-  }
-  if(obReturnFromAdmin){
-    var intro=document.getElementById('v255BrandIntro');
-    if(intro&&intro.parentNode)intro.parentNode.removeChild(intro);
-    dismissed=true;
-    try{history.replaceState(null,'',window.location.pathname+window.location.hash);}catch(_){}
-    return;
-  }
-  prepareV264Intro();
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prepareV264Intro,{once:true});
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){window.setTimeout(dismissV255Intro,2700);},{once:true});
-  else window.setTimeout(dismissV255Intro,2700);
-  window.setTimeout(dismissV255Intro,4500);
-})();
-</script>
+
 <script>
 /* ===== OrniAlleva V26.37.43.9.7.2.21 — moduli approvati: una funzione, una sorgente ===== */
 const OB_APPROVED_PRINT_ASSETS={coppie:'Registro_Coppie_Versione_2_Originale.png?v=20261103',soggetti:'Registro_Soggetti_OrniAlleva_Approvato.png?v=20261104',cova:'assets_embedded/assets_embedded/ob_asset_084_435e157910.png'};
@@ -13677,7 +13653,7 @@ table{max-width:100%}
     overflow-wrap:break-word!important;
     word-break:normal!important;
   }
-  #homeGrid.ob-v26372-grid>.card>.ob-icon-title>img.ob-section-icon,
+  #homeGrid.ob-v26372-grid>.card>.ob-icon-title>.ob-section-icon,
   #homeGrid.ob-v26372-grid>.card img.ob-section-icon,
   #homeGrid.ob-v26372-grid>.ob-v3078-kin-home .ob-v3079-kin-thumb{
     width:38px!important;
@@ -13740,7 +13716,7 @@ table{max-width:100%}
   #homeGrid.ob-v26372-grid>.card>.ob-icon-title{grid-template-columns:34px minmax(0,1fr)!important;font-size:13px!important;column-gap:6px!important}
   #homeGrid.ob-v26372-grid>.card>h2:not(.ob-icon-title),
   #homeGrid.ob-v26372-grid>.card>h3:not(.ob-icon-title){font-size:13px!important}
-  #homeGrid.ob-v26372-grid>.card>.ob-icon-title>img.ob-section-icon,
+  #homeGrid.ob-v26372-grid>.card>.ob-icon-title>.ob-section-icon,
   #homeGrid.ob-v26372-grid>.card img.ob-section-icon,
   #homeGrid.ob-v26372-grid>.ob-v3078-kin-home .ob-v3079-kin-thumb{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;flex:0 0 34px!important;margin-right:0!important;background-size:contain!important}
   #homeGrid.ob-v26372-grid>.card>button:not(.v222-info-btn),
