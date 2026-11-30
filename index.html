@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.20"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.21"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2977,7 +2977,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.20";
+const OB_APP_VERSION="34.18.21";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3053,8 +3053,8 @@ async function obV34161NotificaRelease(row){
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
 const OB_CURRENT_RELEASE={
- version:"34.18.20",title:"OrniAlleva Sviluppo — Verifica motori genetici",
- notes:["Riepiloghi Jaspe, Diluito e Isabella allineati agli ambiti di calcolo disponibili.","Motori genetici: rifiuto esplicito dei genotipi non validi.","Verificati 38 casi positivi e 58 casi di rifiuto. Il catalogo generale è ancora in completamento."],published_at:null
+ version:"34.18.21",title:"OrniAlleva Sviluppo — Cardellino Lutino",
+ notes:["Aggiunto il calcolo del fattore Lutino nel Cardellino con genotipi certi.","Incroci allelici e combinazioni con altri fattori esclusi; ambito mostrato nel risultato."],published_at:null
 };
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
@@ -11700,6 +11700,7 @@ const V239_COMPLEX_RULES = [
   {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; richiede motore allelico prima dell'attivazione.",engine:"BLOCCATA"},
 ];
 const V21_GENETIC_RULES = [
+{"species": "Cardellino", "mutation": "Lutino", "aliases": ["Lutino (Ino)"], "inheritance": "SLR", "status": "VERIFICATA_CON_RELAZIONE_ALLELICA", "source": "FOI — Scheda standard Cardellino, pagina 1", "note": "Solo Lutino e allele ancestrale con genotipi certi. Esclusi Agata, Mascherato, Satiné e combinazioni con altri fattori. Non dedurre il genotipo dalle foto o dal solo colore. La nomenclatura storica del documento non certifica la vigenza espositiva.", "requiresExplicitGenotypes": true, "excludedParentTraits": ["agata", "mascherato", "satine", "satiné", "isabella"]},
 {"species": "Diamante di Gould", "mutation": "Avorio", "aliases": [], "inheritance": "SLR", "status": "VERIFICATA_AMBITO_LIMITATO", "source": "NBvV — Gouldamadine 2017–2025, pp. 12, 15, 18", "note": "Solo il fattore selezionato e il suo allele ancestrale, con genotipi esplicitamente noti. Altri alleli dello stesso locus e combinazioni esclusi.", "requiresExplicitGenotypes": true},
 {"species": "Diamante di Gould", "mutation": "Cannella", "aliases": [], "inheritance": "SLR", "status": "VERIFICATA_AMBITO_LIMITATO", "source": "NBvV — Gouldamadine 2017–2025, pp. 12, 15, 18", "note": "Solo il fattore selezionato e il suo allele ancestrale, con genotipi esplicitamente noti. Altri alleli dello stesso locus e combinazioni esclusi.", "requiresExplicitGenotypes": true},
 {"species": "Diamante di Gould", "mutation": "Lutino", "aliases": [], "inheritance": "SLR", "status": "VERIFICATA_AMBITO_LIMITATO", "source": "NBvV — Gouldamadine 2017–2025, pp. 12, 15, 18", "note": "Solo il fattore selezionato e il suo allele ancestrale, con genotipi esplicitamente noti. Altri alleli dello stesso locus e combinazioni esclusi.", "requiresExplicitGenotypes": true},
@@ -12027,6 +12028,7 @@ function v21RenderCalc(rows,rule){
   }
   box.innerHTML='<h4>'+esc(v221gt("Risultato teorico"))+'</h4><div class="v18-table-wrap"><table class="v18-table"><thead><tr><th>'+esc(v221gt("Sesso"))+'</th><th>'+esc(v221gt("Fenotipo"))+'</th><th>'+esc(v221gt("Genotipo"))+'</th><th>'+esc(v221gt("Portatore"))+'</th><th>'+esc(v221gt("Probabilità"))+'</th></tr></thead><tbody>'+body+'</tbody></table></div>'+
     '<p class="small"><b>'+esc(v221gt("Regola"))+':</b> '+esc(v221gt(v232InheritanceLabel(rule.inheritance)))+' · <b>'+esc(v221gt("Fonte"))+':</b> '+esc(rule.source)+' · <b>'+esc(v221gt("Stato"))+':</b> '+esc(rule.status)+'</p>'+warn+
+    (rule.note?'<p class="small"><b>Ambito del calcolo:</b> '+esc(rule.note)+'</p>':'')+
     '<p class="small">'+esc(v221gt("Le percentuali descrivono probabilità genetiche teoriche su un numero elevato di nati; una singola covata può avere proporzioni differenti."))+'</p>';
 }
 function v21SearchChoices(kind,open=false){
@@ -12307,6 +12309,10 @@ function v235Precheck(rule){
   if(male && female){
     const a=v22Norm(male.specie), b=v22Norm(female.specie);
     if(!obSameCatalogSpecies(a,b))return {ok:false,msg:"I due soggetti registrati appartengono a specie differenti. Il calcolo automatico viene bloccato."};
+  }
+  if(rule.excludedParentTraits){
+    const incompatible=[male,female].filter(Boolean).some(parent=>rule.excludedParentTraits.some(trait=>v22Norm([parent.mutazione,parent.portatore,parent.portatori].filter(Boolean).join(' ')).includes(v22Norm(trait))));
+    if(incompatible)return {ok:false,msg:"Questa combinazione richiede il modello allelico: il calcolo del singolo fattore Lutino non è applicabile."};
   }
   if(rule.inheritance==="ZBA")return {ok:true,warn:"Bruno + Agata: solo genotipi espliciti e incroci indipendenti dal tasso di ricombinazione. Altri fattori esclusi."};
   if(String(rule.status||"").includes("RELAZIONE_ALLELICA")){
