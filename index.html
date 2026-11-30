@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.19"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.20"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2977,7 +2977,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.19";
+const OB_APP_VERSION="34.18.20";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3053,8 +3053,8 @@ async function obV34161NotificaRelease(row){
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
 const OB_CURRENT_RELEASE={
- version:"34.18.19",title:"OrniAlleva V34.18.19 — Suggerimenti e aggiornamenti",
- notes:["Eliminati i suggerimenti ripetuti con maiuscole o spazi differenti.","Aggiornamento: accettate anche versioni più recenti di quella proposta; errori mostrati senza riaprire silenziosamente la vecchia copia."],published_at:null
+ version:"34.18.20",title:"OrniAlleva Sviluppo — Verifica motori genetici",
+ notes:["Riepiloghi Jaspe, Diluito e Isabella allineati agli ambiti di calcolo disponibili.","Motori genetici: rifiuto esplicito dei genotipi non validi.","Verificati 38 casi positivi e 58 casi di rifiuto. Il catalogo generale è ancora in completamento."],published_at:null
 };
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
@@ -11692,10 +11692,10 @@ const V239_COMPLEX_RULES = [
   {species:"Fringuello", mutation:"Isabella", reason:"Combinazione Bruno + Agata sesso-legata; richiede modellazione multilocus/crossing-over e non viene trattata come singolo allele semplice.", source:"FOI - articolo/scheda Fringuello", status:"COMPLESSA_PROTETTA"},
   {species:"Cardellino", mutation:"Isabella", reason:"Combinazione Bruno + Agata sesso-legata: richiede modellazione multilocus/collegamento genetico; non trattata come singolo allele semplice.", source:"FOI - Scheda standard Cardellino", status:"COMPLESSA_PROTETTA"},
   {species:"Canarino domestico",mutation:"Isabella",reason:"Modello Bruno + Agata disponibile per genotipi certi senza dipendenza dalla ricombinazione. Doppi eterozigoti bloccati.",engine:"AMBITO_LIMITATO"},
-  {species:"Canarino domestico",mutation:"Jaspe",reason:"Carattere semidominante; il motore AR/AD/SLR non è sufficiente.",engine:"BLOCCATA"},
+  {species:"Canarino domestico",mutation:"Jaspe",reason:"Modello a dominanza incompleta disponibile per il singolo fattore Jaspe con genotipi certi. Combinazioni con altri fattori escluse.",engine:"AMBITO_LIMITATO"},
   {species:"Canarino domestico",mutation:"Intenso",reason:"Dominanza con aspetti di subletalità/omozigosi; richiede gestione dedicata.",engine:"BLOCCATA"},
   {species:"Lucherino",mutation:"Isabella / Pastello-Bruno",reason:"Combinazione di caratteri; non va ridotta a un singolo locus.",engine:"BLOCCATA"},
-  {species:"Lucherino",mutation:"Diluito S.F./D.F.",reason:"Lo standard distingue singolo e doppio fattore; richiede modello semidominante/incompleto.",engine:"BLOCCATA"},
+  {species:"Lucherino",mutation:"Diluito S.F./D.F.",reason:"Modello singolo/doppio fattore disponibile per il Lucherino europeo con genotipi certi; combinazioni escluse.",engine:"AMBITO_LIMITATO"},
   {species:"Ciuffolotto",mutation:"Bruno-Pastello",reason:"Combinazione di due mutazioni legate al sesso; il motore corrente calcola i caratteri singolarmente.",engine:"BLOCCATA"},
   {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; richiede motore allelico prima dell'attivazione.",engine:"BLOCCATA"},
 ];
@@ -11806,12 +11806,14 @@ function v232StatusLabel(status){
 function v239RenderComplexRules(){
   const box=document.getElementById("v239ComplexBox");
   if(!box)return;
-  box.innerHTML='<table class="v18-table"><thead><tr><th>Specie</th><th>Mutazione / combinazione</th><th>Motivo del blocco</th></tr></thead><tbody>'+
+  box.innerHTML='<table class="v18-table"><thead><tr><th>Specie</th><th>Mutazione / combinazione</th><th>Ambito e limiti del calcolo</th></tr></thead><tbody>'+
     V239_COMPLEX_RULES.map(r=>'<tr><td><b>'+esc(v222OrnithoName(r.species))+'</b></td><td>'+esc(v222OrnithoName(r.mutation))+'</td><td>'+esc(r.reason)+'</td></tr>').join("")+
     '</tbody></table>';
 }
 function v2310EngineSupport(rule){
   const st=String(rule?.status||"");
+  if(rule?.inheritance==="ZBA")return {code:"LIMITED",label:"Bruno + Agata: ambito limitato"};
+  if(st.includes("AMBITO_LIMITATO"))return {code:"LIMITED",label:"Solo genotipi certi, singolo carattere"};
   if(st.includes("RELAZIONE_ALLELICA")) return {code:"SAME_TRAIT_ONLY",label:"Solo stesso carattere"};
   if(["AR","AD","ADL","ID","SLR"].includes(String(rule?.inheritance||""))) return {code:"FULL_SIMPLE",label:"Supportata"};
   return {code:"BLOCKED",label:"Non calcolabile"};
@@ -11944,6 +11946,8 @@ function v21GametesAutosomal(g){
   if(g==="AA")return {A:1}; if(g==="aa")return {a:1}; return {A:.5,a:.5};
 }
 function v21Autosomal(m,f,inh){
+  if(!["AR","AD","ADL","ID"].includes(inh)||!["AA","Aa","aa"].includes(m)||!["AA","Aa","aa"].includes(f))return null;
+  if(inh==="ADL"&&(m==="AA"||f==="AA"))return null;
   const gm=v21GametesAutosomal(m), gf=v21GametesAutosomal(f), z={};
   for(const [a,pa] of Object.entries(gm))for(const [b,pb] of Object.entries(gf)){
     const geno=[a,b].sort((x,y)=>x==="A"?-1:1).join("");
@@ -11964,6 +11968,7 @@ function v21MaleGametesSL(g){
   return {Z:.5,Zm:.5};
 }
 function v21SexLinked(m,f){
+  if(!["ZZ","ZmZ","ZmZm"].includes(m)||!["ZW","ZmW"].includes(f))return null;
   let mg;
   if(m==="ZZ")mg={Z:1}; else if(m==="ZmZm")mg={Zm:1}; else mg={Z:.5,Zm:.5};
   const fg=f==="ZmW"?{Zm:.5,W:.5}:{Z:.5,W:.5};
