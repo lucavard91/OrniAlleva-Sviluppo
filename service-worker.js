@@ -8,10 +8,10 @@ self.addEventListener("install", event => {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 15000);
       try {
-        const fresh = await fetch("./?ob_recovery=34.18.18", {cache:"no-store", signal:controller.signal});
+        const fresh = await fetch("./?ob_recovery=34.18.19", {cache:"no-store", signal:controller.signal});
         if (!fresh.ok) throw new Error("Recovery HTTP " + fresh.status);
         const html = await fresh.clone().text();
-        if (!html.includes('name="ornibreed-version" content="V34.18.18"')) throw new Error("Recovery release not ready");
+        if (!html.includes('name="ornibreed-version" content="V34.18.19"')) throw new Error("Recovery release not ready");
         await cache.addAll(OB_STATIC.slice(1).map(url => new Request(url, {cache:"reload"})));
         await cache.put("./", fresh);
       } finally {
@@ -52,12 +52,15 @@ self.addEventListener("fetch", event => {
           const fresh = await fetch(req, {cache:"no-store"});
           if (!fresh.ok) throw new Error("HTTP " + fresh.status);
           const html = await fresh.clone().text();
-          const escaped = target.replace(/\./g, "\\.");
-          if (!new RegExp('name="ornibreed-version"\\s+content="V?' + escaped + '"').test(html)) throw new Error("Version mismatch");
+          const installed=html.match(/name="ornibreed-version"\s+content="V?(\d+\.\d+\.\d+)"/)?.[1];
+          const parts=v=>v.split('.').map(Number);
+          const actual=installed?parts(installed):[],wanted=parts(target);
+          const delta=actual.map((n,i)=>n-wanted[i]).find(n=>n!==0)||0;
+          if(!installed||delta<0)throw new Error("Requested release not available");
           await cache.put("./", fresh.clone());
           return fresh;
         } catch (e) {
-          return (await cache.match("./")) || Response.error();
+          return new Response('<!doctype html><html lang="it"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aggiornamento non completato</title><body><h1>Aggiornamento non completato</h1><p>La nuova versione non è ancora disponibile oppure manca la connessione. Nessun dato è stato cancellato.</p><button onclick="location.reload()">Riprova</button><p><a href="./">Torna alla versione installata</a></p></body></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
         }
       }
       return (await cache.match("./")) || fetch(req);

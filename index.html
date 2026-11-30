@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.18"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.19"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2977,7 +2977,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.18";
+const OB_APP_VERSION="34.18.19";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3053,8 +3053,8 @@ async function obV34161NotificaRelease(row){
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
 const OB_CURRENT_RELEASE={
- version:"34.18.18",title:"OrniAlleva V34.18.18 — Pulli, genealogia e canarini di colore",
- notes:["RNA precompilato e istruzioni prima della registrazione dei pulli.","Genealogia con rami paterno e materno separati.","Standard: Giallo intenso, Giallo brinato e Bianco recessivo con griglie di giudizio."],published_at:null
+ version:"34.18.19",title:"OrniAlleva V34.18.19 — Suggerimenti e aggiornamenti",
+ notes:["Eliminati i suggerimenti ripetuti con maiuscole o spazi differenti.","Aggiornamento: accettate anche versioni più recenti di quella proposta; errori mostrati senza riaprire silenziosamente la vecchia copia."],published_at:null
 };
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
@@ -4592,7 +4592,7 @@ async function salvaValutazioneFOI(criteri,nomeRazza,versioni){
 const OB_COLOUR_READINGS=[{"id": "colour-0", "title": "Canarino di colore — Giallo intenso", "name": "Giallo intenso", "taxon_id": "089be9e7-9f81-4f94-a550-b7843c0d78e3", "is_current": true, "version_label": "Descrizioni 2024 · griglia 2026", "metadata": {"learning_reference": {"edition": "2024", "document": "Criteri_Di_Giudizio_Colore_2024.pdf", "source_file": "FOI_STANDARD_MYAGARI.zip", "criteria": [{"criterion_name": "Varietà", "ideal": "Giallo puro, vivo e uniforme. La valutazione delle ali dipende dalla varietà ad ali colorate o ad ali bianche dichiarata.", "defects": "Impurità del colore, disomogeneità e interferenze rossastre."}, {"criterion_name": "Categoria — Intenso", "ideal": "Assenza di brinatura; lipocromo esteso fino all'apice della piuma.", "defects": "Brinatura progressivamente più evidente/estesa; tendenza al brinato."}, {"criterion_name": "Piumaggio", "ideal": "Piumaggio integro, aderente, uniforme e coerente con la tipicità del soggetto.", "defects": "Piumaggio scomposto, non aderente, incompleto o con difetti che alterano l'armonia."}, {"criterion_name": "Proporzioni e forma", "ideal": "Lunghezza indicativa 13–14 cm, con lieve tolleranza superiore se proporzionata. Testa rotonda e larga, becco corto e conico, largo alla base. Collo proporzionato al tronco; insieme testa, spalle, corpo e coda armonioso.", "defects": "Squilibri di dimensione, proporzione o forma che alterano l'armonia complessiva."}, {"criterion_name": "Portamento", "ideal": "Atteggiamento naturale e corretto che consenta la piena osservazione del soggetto.", "defects": "Atteggiamento scorretto, statico/agitado o postura che compromette tipicità e osservazione."}, {"criterion_name": "Condizione e benessere", "ideal": "Soggetto in buone condizioni generali e di benessere.", "defects": "Difetti di condizione generale penalizzabili; i casi gravi possono ricadere nell'astensione dal giudizio."}]}, "display_grid": [["Categoria", 30], ["Varietà", 25], ["Piumaggio", 15], ["Proporzioni e forma", 15], ["Portamento", 10], ["Condizione e benessere", 5]]}}, {"id": "colour-1", "title": "Canarino di colore — Giallo brinato", "name": "Giallo brinato", "taxon_id": "089be9e7-9f81-4f94-a550-b7843c0d78e3", "is_current": true, "version_label": "Descrizioni 2024 · griglia 2026", "metadata": {"learning_reference": {"edition": "2024", "document": "Criteri_Di_Giudizio_Colore_2024.pdf", "source_file": "FOI_STANDARD_MYAGARI.zip", "criteria": [{"criterion_name": "Varietà", "ideal": "Giallo puro, vivo e uniforme. La valutazione delle ali dipende dalla varietà ad ali colorate o ad ali bianche dichiarata.", "defects": "Impurità del colore, disomogeneità e interferenze rossastre."}, {"criterion_name": "Categoria — Brinato", "ideal": "Brinatura fine, evidente e uniformemente distribuita, salvo naturali zone di elezione.", "defects": "Distribuzione irregolare, brinatura grossolana o poco percepibile; tendenza a mosaico/intenso."}, {"criterion_name": "Piumaggio", "ideal": "Piumaggio integro, aderente, uniforme e coerente con la tipicità del soggetto.", "defects": "Piumaggio scomposto, non aderente, incompleto o con difetti che alterano l'armonia."}, {"criterion_name": "Proporzioni e forma", "ideal": "Lunghezza indicativa 13–14 cm, con lieve tolleranza superiore se proporzionata. Testa rotonda e larga, becco corto e conico, largo alla base. Collo proporzionato al tronco; insieme testa, spalle, corpo e coda armonioso.", "defects": "Squilibri di dimensione, proporzione o forma che alterano l'armonia complessiva."}, {"criterion_name": "Portamento", "ideal": "Atteggiamento naturale e corretto che consenta la piena osservazione del soggetto.", "defects": "Atteggiamento scorretto, statico/agitado o postura che compromette tipicità e osservazione."}, {"criterion_name": "Condizione e benessere", "ideal": "Soggetto in buone condizioni generali e di benessere.", "defects": "Difetti di condizione generale penalizzabili; i casi gravi possono ricadere nell'astensione dal giudizio."}]}, "display_grid": [["Categoria", 30], ["Varietà", 25], ["Piumaggio", 15], ["Proporzioni e forma", 15], ["Portamento", 10], ["Condizione e benessere", 5]]}}, {"id": "colour-2", "title": "Canarino di colore — Bianco recessivo", "name": "Bianco recessivo", "taxon_id": "089be9e7-9f81-4f94-a550-b7843c0d78e3", "is_current": true, "version_label": "Descrizioni 2024 · griglia 2026", "metadata": {"learning_reference": {"edition": "2024", "document": "Criteri_Di_Giudizio_Colore_2024.pdf", "source_file": "FOI_STANDARD_MYAGARI.zip", "criteria": [{"criterion_name": "Varietà", "ideal": "Bianco luminoso e brillante, senza tracce di lipocromo nel piumaggio. Osservare anche dall’alto l’armonia di testa, spalle, tronco e coda.", "defects": "Bianco opaco o poco luminoso."}, {"criterion_name": "Piumaggio", "ideal": "Piumaggio integro, aderente, uniforme e coerente con la tipicità del soggetto.", "defects": "Piumaggio scomposto, non aderente, incompleto o con difetti che alterano l'armonia."}, {"criterion_name": "Proporzioni e forma", "ideal": "Lunghezza indicativa 13–14 cm, con lieve tolleranza superiore se proporzionata. Testa rotonda e larga, becco corto e conico, largo alla base. Collo proporzionato al tronco; insieme testa, spalle, corpo e coda armonioso.", "defects": "Squilibri di dimensione, proporzione o forma che alterano l'armonia complessiva."}, {"criterion_name": "Portamento", "ideal": "Atteggiamento naturale e corretto che consenta la piena osservazione del soggetto.", "defects": "Atteggiamento scorretto, statico/agitado o postura che compromette tipicità e osservazione."}, {"criterion_name": "Condizione e benessere", "ideal": "Soggetto in buone condizioni generali e di benessere.", "defects": "Difetti di condizione generale penalizzabili; i casi gravi possono ricadere nell'astensione dal giudizio."}]}, "display_grid": [["Varietà", 30], ["Piumaggio", 20], ["Proporzioni e forma", 30], ["Portamento", 15], ["Condizione e benessere", 5]]}}];
 let obStandardLibrary=null;
 let obStandardRequest=0;
-function obStandardNorm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+function obStandardNorm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');}
 async function obStandardRows(table,columns){
  const rows=[];
  for(let start=0;;start+=500){const r=await sb.from(table).select(columns).order('id').range(start,start+499);if(r.error)throw r.error;rows.push(...(r.data||[]));if((r.data||[]).length<500)return rows;}
@@ -4653,11 +4653,11 @@ function obStandardSuggest(kind,showAll=false){
  const unique=new Map();
  for(const row of rows){
   const label=obStandardLabel(kind,row);
-  if(label&&(!query||obStandardNames(kind,row).some(n=>n.includes(query))))unique.set(label,row);
+  if(label&&(!query||obStandardNames(kind,row).some(n=>n.includes(query))))unique.set(obStandardNorm(label),row);
  }
  const labels=[...unique.keys()].sort((a,b)=>a.localeCompare(b,'it'));
- for(const label of labels.slice(0,40)){
-  const row=unique.get(label),button=document.createElement('button');
+ for(const key of labels.slice(0,40)){
+  const row=unique.get(key),label=obStandardLabel(kind,row),button=document.createElement('button');
   button.type="button";button.className="ob-inline-suggestion";
   button.textContent=label+(kind==="Species"&&row.scientific_name?" ("+row.scientific_name+")":"");
   button.onclick=()=>{
