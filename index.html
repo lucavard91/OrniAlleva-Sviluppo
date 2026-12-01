@@ -11697,9 +11697,10 @@ const V239_COMPLEX_RULES = [
   {species:"Lucherino",mutation:"Isabella / Pastello-Bruno",reason:"Combinazione di caratteri; non va ridotta a un singolo locus.",engine:"BLOCCATA"},
   {species:"Lucherino",mutation:"Diluito S.F./D.F.",reason:"Modello singolo/doppio fattore disponibile per il Lucherino europeo con genotipi certi; combinazioni escluse.",engine:"AMBITO_LIMITATO"},
   {species:"Ciuffolotto",mutation:"Bruno-Pastello",reason:"Combinazione di due mutazioni legate al sesso; il motore corrente calcola i caratteri singolarmente.",engine:"BLOCCATA"},
-  {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; richiede motore allelico prima dell'attivazione.",engine:"BLOCCATA"},
+  {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; modello allelico con genotipi espliciti; altri fattori esclusi.",engine:"AMBITO_LIMITATO"},
 ];
 const V21_GENETIC_RULES = [
+  {species:"Cardellino",mutation:"Mascherato",inheritance:"ZAL",status:"VERIFICATA_AMBITO_LIMITATO",source:"FOI CTN EFI 09/06/2018, https://www.foi.it/verbale-ctn-efi-n-1-2018",note:"Serie allelica Agata / Mascherato / Lutino con ancestrale. Solo genotipi espliciti del singolo locus; nessuna previsione di tonalità o altri fattori.",requiresExplicitGenotypes:true},
 {"species": "Cardellino", "mutation": "Lutino", "aliases": ["Lutino (Ino)"], "inheritance": "SLR", "status": "VERIFICATA_CON_RELAZIONE_ALLELICA", "source": "FOI — Scheda standard Cardellino, pagina 1", "note": "Solo Lutino e allele ancestrale con genotipi certi. Esclusi Agata, Mascherato, Satiné e combinazioni con altri fattori. Non dedurre il genotipo dalle foto o dal solo colore. La nomenclatura storica del documento non certifica la vigenza espositiva.", "requiresExplicitGenotypes": true, "excludedParentTraits": ["agata", "mascherato", "satine", "satiné", "isabella"]},
 {"species": "Diamante di Gould", "mutation": "Avorio", "aliases": [], "inheritance": "SLR", "status": "VERIFICATA_AMBITO_LIMITATO", "source": "NBvV — Gouldamadine 2017–2025, pp. 12, 15, 18", "note": "Solo il fattore selezionato e il suo allele ancestrale, con genotipi esplicitamente noti. Altri alleli dello stesso locus e combinazioni esclusi.", "requiresExplicitGenotypes": true},
 {"species": "Diamante di Gould", "mutation": "Cannella", "aliases": [], "inheritance": "SLR", "status": "VERIFICATA_AMBITO_LIMITATO", "source": "NBvV — Gouldamadine 2017–2025, pp. 12, 15, 18", "note": "Solo il fattore selezionato e il suo allele ancestrale, con genotipi esplicitamente noti. Altri alleli dello stesso locus e combinazioni esclusi.", "requiresExplicitGenotypes": true},
@@ -11793,7 +11794,7 @@ function v231CarrierDisplay(raw){
   return arr.length?arr.map(v222OrnithoName).join(" · "):"—";
 }
 function v232InheritanceLabel(code){
-  return ({AR:"Autosomica recessiva",AD:"Autosomica dominante",ADL:"Autosomica dominante con omozigosi letale",ID:"Autosomica a dominanza incompleta",SLR:"Recessiva legata al sesso",ZBA:"Bruno + Agata, due fattori legati al sesso"})[code]||code||"—";
+  return ({AR:"Autosomica recessiva",AD:"Autosomica dominante",ADL:"Autosomica dominante con omozigosi letale",ID:"Autosomica a dominanza incompleta",SLR:"Recessiva legata al sesso",ZAL:"Serie allelica recessiva legata al sesso",ZBA:"Bruno + Agata, due fattori legati al sesso"})[code]||code||"—";
 }
 function v232StatusLabel(status){
   const map={
@@ -11920,7 +11921,26 @@ async function v21LoadCatalogChoices(){
   }catch(e){console.warn("Catalogo genetico consultazione non disponibile",e);}
 }
 function v21Pct(n){return (Math.round(n*1000)/10).toLocaleString("it-IT")+"%";}
+function v21CardellinoAlleles(m,f){
+ const names=["Ancestrale","Agata","Mascherato","Lutino"], a=String(m).split("/"), b=String(f).split("/");
+ if(a.length!==2||b.length!==2||!a.every(x=>names.includes(x))||!names.includes(b[0])||b[1]!=="W")return null;
+ const out=new Map();
+ for(const x of a)for(const y of b){
+ const female=y==="W", alleles=female?[x]:[x,y].sort((u,v)=>names.indexOf(u)-names.indexOf(v));
+ const dominant=alleles[0], lower=!female&&alleles[0]!==alleles[1]?alleles[1]:"No";
+ const row={sex:female?"Femmina":"Maschio",genotype:female?x+"/W":alleles.join("/"),phenotype:lower!=="No"&&dominant!=="Ancestrale"?dominant+" (allele prevalente; tonalità non prevista)":dominant,carrier:lower,p:0};
+ const key=row.sex+"|"+row.genotype;if(!out.has(key))out.set(key,row);out.get(key).p+=.25;
+ }
+ return [...out.values()];
+}
+function v21CardellinoOptions(sex){
+ const names=["Ancestrale","Agata","Mascherato","Lutino"], out=[{v:"?",t:"Stato genetico non determinabile"}];
+ if(sex==="F")return out.concat(names.map(x=>({v:x+"/W",t:x+" / W"})));
+ for(let i=0;i<names.length;i++)for(let j=i;j<names.length;j++)out.push({v:names[i]+"/"+names[j],t:names[i]+" / "+names[j]});
+ return out;
+}
 function v21Options(inh, sex){
+  if(inh==="ZAL")return v21CardellinoOptions(sex);
   const u={v:"?",t:"Stato genetico non determinabile"};
   if(inh==="ZBA"){
     const h=[["BA","Nero"],["bA","Bruno"],["Ba","Agata"],["ba","Isabella"]];
@@ -12121,7 +12141,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         deny("Per il Bianco recessivo è validato l’incrocio tra due soggetti mutati. Questo incrocio richiede una verifica separata.");
         return;
       }
-      const rows=r.inheritance==="ZBA"?v21LinkedBrunoAgata(m,f):r.inheritance==="SLR"?v21SexLinked(m,f):v21Autosomal(m,f,r.inheritance);
+      const rows=r.inheritance==="ZAL"?v21CardellinoAlleles(m,f):r.inheritance==="ZBA"?v21LinkedBrunoAgata(m,f):r.inheritance==="SLR"?v21SexLinked(m,f):v21Autosomal(m,f,r.inheritance);
       if(!rows){deny("Calcolo bloccato: il doppio eterozigote Bruno/Agata richiede fase e tasso di ricombinazione validati. Nessuna percentuale viene supposta.");return;}
       v21RenderCalc(rows,r);
       if(box){box.setAttribute("tabindex","-1");box.scrollIntoView({behavior:"smooth",block:"start"});box.focus({preventScroll:true});}
@@ -12260,7 +12280,7 @@ function v22ResolveParent(ref,sex){
 function v22RowsFor(rule,mg,fg){
   if(mg==="?"||fg==="?")return null;
   if(!v21Options(rule.inheritance,"M").some(o=>o.v===mg)||!v21Options(rule.inheritance,"F").some(o=>o.v===fg))return null;
-  return rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg):rule.inheritance==="SLR"?v21SexLinked(mg,fg):v21Autosomal(mg,fg,rule.inheritance);
+  return rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg):rule.inheritance==="SLR"?v21SexLinked(mg,fg):v21Autosomal(mg,fg,rule.inheritance);
 }
 function v235SelectedSubject(which){
   const id=document.getElementById(which==="M"?"v22GenMaschioSoggetto":"v22GenFemminaSoggetto")?.value;
@@ -12314,6 +12334,7 @@ function v235Precheck(rule){
     const incompatible=[male,female].filter(Boolean).some(parent=>rule.excludedParentTraits.some(trait=>v22Norm([parent.mutazione,parent.portatore,parent.portatori].filter(Boolean).join(' ')).includes(v22Norm(trait))));
     if(incompatible)return {ok:false,msg:"Questa combinazione richiede il modello allelico: il calcolo del singolo fattore Lutino non è applicabile."};
   }
+  if(rule.inheritance==="ZAL")return {ok:true,warn:"Serie allelica del Cardellino: genotipi espliciti, nessuna previsione di altri loci."};
   if(rule.inheritance==="ZBA")return {ok:true,warn:"Bruno + Agata: solo genotipi espliciti e incroci indipendenti dal tasso di ricombinazione. Altri fattori esclusi."};
   if(String(rule.status||"").includes("RELAZIONE_ALLELICA")){
     return {ok:true,warn:"⚠️ Questa regola ha una relazione allelica nota. Il calcolo corrente considera soltanto il singolo carattere selezionato e non combina automaticamente alleli differenti."};
@@ -12706,6 +12727,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     function pct(n){return v21Pct(n/total);}
     function simpleLabel(r){
       if(rule.inheritance==="ID")return (r.phenotype+" — "+mut).toUpperCase();
+      if(rule.inheritance==="ZAL")return (r.sex+" — "+r.phenotype).toUpperCase();
       if(rule.inheritance==="ZBA")return (r.sex+" — "+r.phenotype+(r.carrier!=="No"?" / portatore "+r.carrier:"")).toUpperCase();
       if(rule.inheritance==="AR"){
         if(r.phenotype==="Mutato")return mut.toUpperCase();
@@ -12723,6 +12745,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     }
     function desc(r){
       if(rule.inheritance==="ID")return "Genotipo "+r.genotype+": "+r.phenotype.toLowerCase()+" per "+mut+". Nessuna previsione di altri fattori.";
+      if(rule.inheritance==="ZAL")return "Genotipo "+r.genotype+(r.carrier!=="No"?"; secondo allele: "+r.carrier:"")+". Solo il locus selezionato.";
       if(rule.inheritance==="ZBA")return "Genotipo "+r.genotype+". "+(r.carrier!=="No"?"Portatore di "+r.carrier+".":"Nessun fattore recessivo nascosto tra Bruno e Agata.");
       if(rule.inheritance==="AR"){if(r.phenotype==="Mutato")return t("manifest");if(r.carrier==="Sì")return t("hidden");return t("notCarry");}
       if(rule.inheritance==="AD"){if(r.genotype==="AA"&&rule.mutation==="Bianco dominante")return t("criticalDesc");return r.phenotype==="Mutato"?t("manifest"):t("notCarry");}
