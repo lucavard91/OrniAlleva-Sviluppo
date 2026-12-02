@@ -65,7 +65,7 @@ async function run(rule,male,female,expected,species=rule.species,mutation=rule.
   records.push({species,mutation,male,female,expected:actual});
 }
 (async()=>{
- const rule=context.rules.find(r=>r.inheritance==='ZBA');
+ const rule=context.rules.find(r=>r.inheritance==='ZBA' && r.species==='Canarino domestico');
  context.permissions=[{specie:'Canarino',mutazione:'Isabella',previsione_autorizzata:true}];
  const perms=context.permissions;
  const hs=['BA','bA','Ba','ba'];
