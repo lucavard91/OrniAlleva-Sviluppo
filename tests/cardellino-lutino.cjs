@@ -1,13 +1,39 @@
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
-const c={v22Norm:x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),v235SelectedSubject:()=>null};vm.createContext(c);
-let start=html.indexOf('const V21_GENETIC_RULES = ');vm.runInContext(html.slice(start,html.indexOf('\n];',start)+3)+';this.rule=V21_GENETIC_RULES.find(r=>r.species==="Cardellino"&&r.mutation==="Lutino");',c);
-vm.runInContext(html.slice(html.indexOf('function v21GametesAutosomal'),html.indexOf('function v21RenderCalc')),c);
-start=html.indexOf('function v235Precheck');vm.runInContext(html.slice(start,html.indexOf('\nfunction ',start+1)),c);
-assert(c.rule.requiresExplicitGenotypes);assert.equal(c.rule.inheritance,'SLR');
-const cases=[['ZZ','ZW',[0,0]],['ZZ','ZmW',[0,0]],['ZmZ','ZW',[.25,0]],['ZmZ','ZmW',[.25,.25]],['ZmZm','ZW',[.5,0]],['ZmZm','ZmW',[.5,.5]]];
-for(const [m,f,[fm,mm]] of cases){const rows=c.v21SexLinked(m,f);assert.equal(rows.filter(r=>r.sex==='Femmina'&&r.phenotype==='Mutata').reduce((n,r)=>n+r.p,0),fm);assert.equal(rows.filter(r=>r.sex==='Maschio'&&r.phenotype==='Mutato').reduce((n,r)=>n+r.p,0),mm);assert(rows.filter(r=>r.sex==='Femmina').every(r=>r.carrier==='No'));}
-c.v22SpeciesCompatible=()=>true;c.obSameCatalogSpecies=()=>true;
-for(const trait of ['Agata','Mascherato','Satiné','Isabella']){c.v235SelectedSubject=sex=>sex==='M'?{sesso:'Maschio',specie:'Cardellino',mutazione:trait}:null;assert.equal(c.v235Precheck(c.rule).ok,false);}
-c.v235SelectedSubject=()=>null;assert.equal(c.v235Precheck(c.rule).ok,true);
-console.log('PASS: Cardellino Lutino, 6 crosses and 4 incompatible-parent checks; single trait only');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+const context = vm.createContext({});
+const start = html.indexOf('const V21_GENETIC_RULES =');
+vm.runInContext(html.slice(start, html.indexOf('\n];', start) + 3) + ';this.rules=V21_GENETIC_RULES;', context);
+vm.runInContext(html.slice(html.indexOf('function v21CardellinoAlleles'), html.indexOf('function v21FillSelect')), context);
+for (const mutation of ['Agata','Mascherato','Lutino']) {
+  const rule = context.rules.find(r => r.species === 'Cardellino' && r.mutation === mutation);
+  assert(rule.requiresExplicitGenotypes);
+  assert.equal(rule.inheritance, 'ZAL');
+}
+const alleles = ['Ancestrale','Agata','Mascherato','Lutino'];
+let crosses = 0;
+for (const male of context.v21Options('ZAL','M').slice(1)) {
+  for (const maternal of alleles) {
+    const expected = new Map();
+    for (const paternal of male.v.split('/')) {
+      const pair = [paternal,maternal].sort((a,b) => alleles.indexOf(a)-alleles.indexOf(b));
+      for (const genotype of [paternal+'/W',pair.join('/')]) {
+        expected.set(genotype,(expected.get(genotype)||0)+0.25);
+      }
+    }
+    const rows = context.v21CardellinoAlleles(male.v,maternal+'/W');
+    assert.equal(rows.length,expected.size);
+    for (const row of rows) {
+      assert.equal(row.p,expected.get(row.genotype));
+      assert.equal(row.sex,row.genotype.endsWith('/W')?'Femmina':'Maschio');
+      if(row.sex==='Femmina')assert.equal(row.carrier,'No');
+    }
+    crosses++;
+  }
+}
+for (const [m,f] of [['?','Lutino/W'],['Lutino/Lutino','?'],['ZZ','ZW'],['Lutino/Lutino','Lutino/Lutino']]) {
+  assert.equal(context.v21CardellinoAlleles(m,f),null);
+}
+console.log(JSON.stringify({crosses,blocked:4}));
