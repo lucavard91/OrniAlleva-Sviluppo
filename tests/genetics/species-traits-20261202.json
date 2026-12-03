@@ -177,5 +177,22 @@
   {"specie": "Psittacula krameri", "mutazione": "Pezzato Recessivo", "model": "AR"},
   {"specie": "Psittacula krameri", "mutazione": "Viola", "model": "ID"},
   {"specie": "Psittacula krameri", "mutazione": "Grigio", "model": "AD"},
-  {"specie": "Cardellino", "mutazione": "Giallo", "model": "AD"}
+  {"specie": "Cardellino", "mutazione": "Giallo", "model": "AD"},
+  {"specie": "Pyrrhura molinae", "mutazione": "Cannella", "model": "SLR"},
+  {"specie": "Pyrrhura molinae", "mutazione": "Opalino", "model": "SLR"},
+  {"specie": "Pyrrhura molinae", "mutazione": "Turchese", "model": "AR"},
+  {"specie": "Pyrrhura molinae", "mutazione": "Diluito", "model": "AR"},
+  {"specie": "Pyrrhura molinae", "mutazione": "Misty", "model": "ID"},
+  {"specie": "Pyrrhura molinae", "mutazione": "Ino NSL", "model": "AR"},
+  {"specie": "Pyrrhura molinae", "mutazione": "Viola", "model": "AD"},
+  {"specie": "Forpus coelestis", "mutazione": "Ino", "model": "AR"},
+  {"specie": "Agapornis lilianae", "mutazione": "Blu", "model": "AR"},
+  {"specie": "Agapornis lilianae", "mutazione": "Edged Dominante", "model": "ID"},
+  {"specie": "Agapornis nigrigenis", "mutazione": "Fattore Scuro", "model": "ID"},
+  {"specie": "Agapornis nigrigenis", "mutazione": "Viola", "model": "ID"},
+  {"specie": "Agapornis nigrigenis", "mutazione": "Edged Dominante", "model": "ID"},
+  {"specie": "Agapornis nigrigenis", "mutazione": "Slaty", "model": "AD"},
+  {"specie": "Agapornis nigrigenis", "mutazione": "Pezzato Dominante", "model": "AD"},
+  {"specie": "Agapornis taranta", "mutazione": "Fattore Scuro", "model": "ID"},
+  {"specie": "Agapornis taranta", "mutazione": "Misty", "model": "ID"}
 ]
