@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.23"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.24"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2977,7 +2977,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.23";
+const OB_APP_VERSION="34.18.24";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3052,7 +3052,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version": "34.18.23", "title": "OrniAlleva Sviluppo — Genetica dei parrocchetti", "notes": ["24 associazioni aggiuntive per Neophema, parrocchetto di Bourke e Psittacula.", "Calcolo con genotipi espliciti e fonte specifica per specie e carattere."], "published_at": null};
+const OB_CURRENT_RELEASE={"version": "34.18.24", "title": "OrniAlleva Sviluppo — Genetica Psittacula", "notes": ["20 associazioni documentate in tre specie di parrocchetti.", "Previsioni sul singolo carattere con genotipi parentali espliciti."], "published_at": null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11697,6 +11697,26 @@ const V239_COMPLEX_RULES = [
   {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; modello allelico con genotipi espliciti; altri fattori esclusi.",engine:"AMBITO_LIMITATO"},
 ];
 const V21_GENETIC_RULES = [
+  {"species": "Psittacula cyanocephala", "mutation": "Blu", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-cyanocephala.htm (Blue)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula cyanocephala", "mutation": "Ino NSL", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-cyanocephala.htm (Rec. Lutino)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula cyanocephala", "mutation": "Cannella", "inheritance": "SLR", "source": "https://www.psittacula-world.com/EN/Mutations/P-cyanocephala.htm (Cinnamon Green)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula cyanocephala", "mutation": "Diluito", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-cyanocephala.htm (Dilute)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula eupatria", "mutation": "Blu", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (Blue)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula eupatria", "mutation": "Grigio Dominante", "inheritance": "AD", "source": "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (Dom. Greygreen)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula eupatria", "mutation": "Grigio Recessivo", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (Rec. Greygreen)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula eupatria", "mutation": "Ino Sesso-Legato", "inheritance": "SLR", "source": "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (SL Lutino)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula krameri", "mutation": "Blu", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Blue)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula krameri", "mutation": "Cannella", "inheritance": "SLR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Cinnamon)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula krameri", "mutation": "Edged Recessivo", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Rec. Edged)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula krameri", "mutation": "Diluito", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Dilute)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula krameri", "mutation": "Opalino", "inheritance": "SLR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Opaline)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula krameri", "mutation": "Misty", "inheritance": "ID", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Misty)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula krameri", "mutation": "Bronze Fallow", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Bronze Fallow)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula krameri", "mutation": "Fallow Testa Chiara", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Clearhead Fallow)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula krameri", "mutation": "Cleartail", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Cleartail)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula krameri", "mutation": "Pezzato Recessivo", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Rec. Pied)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula krameri", "mutation": "Viola", "inheritance": "ID", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Violet Green)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula krameri", "mutation": "Grigio", "inheritance": "AD", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Greygreen)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Neophema splendida", "mutation": "Faded", "inheritance": "AR", "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf (pp. 9–12)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Neophema splendida", "mutation": "Petto Arancio", "inheritance": "AR", "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf (pp. 9–12)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Neophema splendida", "mutation": "Pale Fallow", "inheritance": "AR", "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf (pp. 9–12)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
