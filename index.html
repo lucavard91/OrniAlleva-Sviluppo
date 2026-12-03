@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.26"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.27"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2977,7 +2977,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.26";
+const OB_APP_VERSION="34.18.27";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3052,7 +3052,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version": "34.18.26", "title": "OrniAlleva Sviluppo — Genetica Pyrrhura e Agapornis", "notes": ["17 associazioni aggiuntive per Pyrrhura, Forpus e Agapornis.", "Genotipi espliciti, differenze tra sessi e limiti degli incroci verificati."], "published_at": null};
+const OB_CURRENT_RELEASE={"version": "34.18.27", "title": "OrniAlleva Sviluppo — Genetica Agapornis", "notes": ["10 ulteriori associazioni documentate e testate per gli Agapornis.", "Corretta la dominanza incompleta dei fattori Euwing ed Edged interessati."], "published_at": null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11697,6 +11697,16 @@ const V239_COMPLEX_RULES = [
   {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; modello allelico con genotipi espliciti; altri fattori esclusi.",engine:"AMBITO_LIMITATO"},
 ];
 const V21_GENETIC_RULES = [
+  {"species": "Agapornis fischeri", "mutation": "Diluito", "inheritance": "AR", "source": "https://www.nbvv.nl/wp-content/uploads/agapornis-lilianae-2019-2024.pdf (pp. 4–7, tabella per specie)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
+  {"species": "Agapornis fischeri", "mutation": "Misty", "inheritance": "ID", "source": "https://www.nbvv.nl/wp-content/uploads/agapornis-lilianae-2019-2024.pdf (pp. 4–7, tabella per specie)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
+  {"species": "Agapornis fischeri", "mutation": "Slaty", "inheritance": "AD", "source": "https://www.nbvv.nl/wp-content/uploads/agapornis-lilianae-2019-2024.pdf (pp. 4–7, tabella per specie)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
+  {"species": "Agapornis fischeri", "mutation": "Euwing", "inheritance": "ID", "source": "https://www.nbvv.nl/wp-content/uploads/agapornis-lilianae-2019-2024.pdf (pp. 4–7, tabella per specie)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
+  {"species": "Agapornis fischeri", "mutation": "Edged Dominante", "inheritance": "ID", "source": "https://www.nbvv.nl/wp-content/uploads/agapornis-lilianae-2019-2024.pdf (pp. 4–7, tabella per specie)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
+  {"species": "Agapornis nigrigenis", "mutation": "Euwing", "inheritance": "ID", "source": "https://www.nbvv.nl/wp-content/uploads/agapornis-lilianae-2019-2024.pdf (pp. 4–7, tabella per specie)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
+  {"species": "Agapornis lilianae", "mutation": "Ewing", "inheritance": "ID", "source": "https://www.nbvv.nl/wp-content/uploads/agapornis-lilianae-2019-2024.pdf (pp. 4–7, tabella per specie)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
+  {"species": "Agapornis personatus", "mutation": "Bronze Fallow", "inheritance": "AR", "source": "https://www.nbvv.nl/wp-content/uploads/agapornis-lilianae-2019-2024.pdf (pp. 4–7, tabella per specie)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
+  {"species": "Agapornis personatus", "mutation": "Diluito", "inheritance": "AR", "source": "https://www.nbvv.nl/wp-content/uploads/agapornis-lilianae-2019-2024.pdf (pp. 4–7, tabella per specie)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
+  {"species": "Agapornis personatus", "mutation": "Misty", "inheritance": "ID", "source": "https://www.nbvv.nl/wp-content/uploads/agapornis-lilianae-2019-2024.pdf (pp. 4–7, tabella per specie)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
   {"species": "Pyrrhura molinae", "mutation": "Cannella", "inheritance": "SLR", "source": "https://www.nbvv.nl/wp-content/uploads/herkenning-omschrijving-pyrrhura-2019-2024.pdf (p. 9)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
   {"species": "Pyrrhura molinae", "mutation": "Opalino", "inheritance": "SLR", "source": "https://www.nbvv.nl/wp-content/uploads/herkenning-omschrijving-pyrrhura-2019-2024.pdf (p. 9)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},
   {"species": "Pyrrhura molinae", "mutation": "Turchese", "inheritance": "AR", "source": "https://www.nbvv.nl/wp-content/uploads/herkenning-omschrijving-pyrrhura-2019-2024.pdf (p. 9)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Gli altri alleli dello stesso locus richiedono un modello specifico."},

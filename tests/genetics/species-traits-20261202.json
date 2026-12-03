@@ -194,5 +194,15 @@
   {"specie": "Agapornis nigrigenis", "mutazione": "Slaty", "model": "AD"},
   {"specie": "Agapornis nigrigenis", "mutazione": "Pezzato Dominante", "model": "AD"},
   {"specie": "Agapornis taranta", "mutazione": "Fattore Scuro", "model": "ID"},
-  {"specie": "Agapornis taranta", "mutazione": "Misty", "model": "ID"}
+  {"specie": "Agapornis taranta", "mutazione": "Misty", "model": "ID"},
+  {"specie": "Agapornis fischeri", "mutazione": "Diluito", "model": "AR"},
+  {"specie": "Agapornis fischeri", "mutazione": "Misty", "model": "ID"},
+  {"specie": "Agapornis fischeri", "mutazione": "Slaty", "model": "AD"},
+  {"specie": "Agapornis fischeri", "mutazione": "Euwing", "model": "ID"},
+  {"specie": "Agapornis fischeri", "mutazione": "Edged Dominante", "model": "ID"},
+  {"specie": "Agapornis nigrigenis", "mutazione": "Euwing", "model": "ID"},
+  {"specie": "Agapornis lilianae", "mutazione": "Ewing", "model": "ID"},
+  {"specie": "Agapornis personatus", "mutazione": "Bronze Fallow", "model": "AR"},
+  {"specie": "Agapornis personatus", "mutazione": "Diluito", "model": "AR"},
+  {"specie": "Agapornis personatus", "mutazione": "Misty", "model": "ID"}
 ]
