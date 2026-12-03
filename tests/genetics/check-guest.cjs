@@ -1,0 +1,23 @@
+const fs=require('node:fs');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const root=path.resolve(__dirname,'../..');
+const memory=new Map();
+const c={window:{},crypto:require('node:crypto').webcrypto,localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}};
+vm.createContext(c);
+for(const f of ['guest-local.js','guest-catalog.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),c);
+(async()=>{
+const client=c.window.obGuestLocal.enter().client;
+const q=()=>client.from('ob_global_genetic_safety_v1');
+const expected=JSON.parse(fs.readFileSync(path.join(root,'database/audits/20261203_runtime_permissions.json')));
+assert.deepEqual(JSON.parse(JSON.stringify((await q().select('*').eq('previsione_autorizzata',true).limit(1000)).data)),expected);
+assert.equal((await q().select('*').eq('specie','Pyrrhura molinae').eq('mutazione','Cannella')).data.length,1);
+assert.equal((await q().select('*').eq('mutazione','Regola inesistente')).data.length,0);
+for(const action of ['insert','update','delete'])assert((await q()[action]({specie:'x'})).error);
+assert.equal((await client.from('soggetti').insert({nome:'prova'}).select()).data.length,1);
+assert.equal((await client.from('soggetti').select()).data.length,1);
+c.window.OB_GUEST_CATALOG_STATIC.geneticPermissions=[];
+assert.equal((await q().select()).data.length,0);
+console.log('PASS guest: snapshot, filters, read-only catalogue, editable demo subjects, missing snapshot fails closed');
+})().catch(e=>{console.error(e);process.exitCode=1;});

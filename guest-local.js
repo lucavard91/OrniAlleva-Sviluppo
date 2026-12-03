@@ -71,7 +71,9 @@ function query(table){
  function execute(){
   if(!state||state.expiresAt<=Date.now())return {data:null,error:{message:"Prova ospite scaduta"},count:0};
   try{
-   const rows=state.tables[name]||[];
+   const genetics=name==="ob_global_genetic_safety_v1";
+   if(genetics && action!=="select")return {data:null,error:{message:"Il catalogo genetico della prova è di sola lettura"},count:0};
+   const rows=genetics ? (window.OB_GUEST_CATALOG_STATIC?.geneticPermissions||[]) : (state.tables[name]||[]);
    const matched=rows.map((r,i)=>({r,i})).filter(z=>ok(z.r));
    let result=[],total=matched.length;
    if(action==="select"){
