@@ -204,5 +204,20 @@
   {"specie": "Agapornis lilianae", "mutazione": "Ewing", "model": "ID"},
   {"specie": "Agapornis personatus", "mutazione": "Bronze Fallow", "model": "AR"},
   {"specie": "Agapornis personatus", "mutazione": "Diluito", "model": "AR"},
-  {"specie": "Agapornis personatus", "mutazione": "Misty", "model": "ID"}
+  {"specie": "Agapornis personatus", "mutazione": "Misty", "model": "ID"},
+  {"specie": "Bolborhynchus lineola", "mutazione": "Ino SL", "model": "SLR"},
+  {"specie": "Bolborhynchus lineola", "mutazione": "Pale", "model": "SLR"},
+  {"specie": "Bolborhynchus lineola", "mutazione": "Pallid", "model": "SLR"},
+  {"specie": "Bolborhynchus lineola", "mutazione": "Pezzato Dominante", "model": "ID"},
+  {"specie": "Bolborhynchus lineola", "mutazione": "Turchese", "model": "AR"},
+  {"specie": "Kakariki fronte rossa", "mutazione": "Fallow", "model": "AR"},
+  {"specie": "Kakariki fronte rossa", "mutazione": "Fallow Pallido", "model": "AR"},
+  {"specie": "Kakariki fronte rossa", "mutazione": "Gezoomd", "model": "ID"},
+  {"specie": "Kakariki fronte rossa", "mutazione": "Turchese", "model": "AR"},
+  {"specie": "Kakariki fronte rossa", "mutazione": "Aqua", "model": "AR"},
+  {"specie": "Parrocchetto di Barraband", "mutazione": "Cannella", "model": "SLR"},
+  {"specie": "Parrocchetto Regina", "mutazione": "Pastello", "model": "AR"},
+  {"specie": "Parrocchetto Principessa", "mutazione": "Blu", "model": "AR"},
+  {"specie": "Parrocchetto Principessa", "mutazione": "Ino", "model": "AR"},
+  {"specie": "Parrocchetto di Barnard", "mutazione": "Blu", "model": "AR"}
 ]
