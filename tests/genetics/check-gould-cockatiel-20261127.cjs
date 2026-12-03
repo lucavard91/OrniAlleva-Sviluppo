@@ -92,6 +92,14 @@ async function run(rule,male,female,expected,species=rule.species,mutation=rule.
     for(const m of male)for(const f of female){
       const probabilities=rule.inheritance==='SLR'?slrProb[index++]:arProb[['AA','Aa','aa'].indexOf(m)*3+['AA','Aa','aa'].indexOf(f)];
       const descriptions=rule.breed==='Gloster Fancy'?['Maschi e femmine|Omozigote letale|AA|—','Maschi e femmine|Corona|Aa|—','Maschi e femmine|Consort|aa|—']:rule.inheritance==='SLR'?slrLabels:labels[rule.inheritance];
+      if(rule.species==="Cardellino"&&rule.mutation==="Giallo"){
+        const supported=(m==="Aa"&&f==="aa")||(m==="aa"&&f==="Aa");
+        if(!supported){
+          assert.equal(context.v21Autosomal(m,f,"AD",rule),null);
+          await run(rule,m,f,null);
+          continue;
+        }
+      }
       const expected=descriptions.flatMap((row,i)=>probabilities[i]?[row+'|'+probabilities[i]*100+'%']:[]);
       await run(rule,m,f,expected,rule.species==='Canarino domestico'?'Canarino':rule.species);
     }

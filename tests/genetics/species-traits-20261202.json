@@ -176,5 +176,6 @@
   {"specie": "Psittacula krameri", "mutazione": "Cleartail", "model": "AR"},
   {"specie": "Psittacula krameri", "mutazione": "Pezzato Recessivo", "model": "AR"},
   {"specie": "Psittacula krameri", "mutazione": "Viola", "model": "ID"},
-  {"specie": "Psittacula krameri", "mutazione": "Grigio", "model": "AD"}
+  {"specie": "Psittacula krameri", "mutazione": "Grigio", "model": "AD"},
+  {"specie": "Cardellino", "mutazione": "Giallo", "model": "AD"}
 ]

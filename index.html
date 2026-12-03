@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.24"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.25"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2977,7 +2977,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.24";
+const OB_APP_VERSION="34.18.25";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3052,7 +3052,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version": "34.18.24", "title": "OrniAlleva Sviluppo — Genetica Psittacula", "notes": ["20 associazioni documentate in tre specie di parrocchetti.", "Previsioni sul singolo carattere con genotipi parentali espliciti."], "published_at": null};
+const OB_CURRENT_RELEASE={"version": "34.18.25", "title": "OrniAlleva Sviluppo — Cardellino Giallo", "notes": ["Calcolo del fattore Giallo tra riproduttore eterozigote e riproduttore privo del fattore, in entrambi i versi."], "published_at": null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11697,6 +11697,10 @@ const V239_COMPLEX_RULES = [
   {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; modello allelico con genotipi espliciti; altri fattori esclusi.",engine:"AMBITO_LIMITATO"},
 ];
 const V21_GENETIC_RULES = [
+  {species:"Cardellino", mutation:"Giallo", inheritance:"AD", requiresExplicitGenotypes:true,
+   supportedCrosses:[["Aa","aa"],["aa","Aa"]], status:"VERIFICATA_AMBITO_LIMITATO",
+   source:"Italia Ornitologica, aprile 2012 — https://www.foi.it/download.html?e=pdf&n=01_Art_Aprile_2012",
+   note:"Incrocio documentato: Giallo eterozigote certo × soggetto privo del fattore, in entrambi i versi. Percentuali al concepimento."},
   {"species": "Psittacula cyanocephala", "mutation": "Blu", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-cyanocephala.htm (Blue)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula cyanocephala", "mutation": "Ino NSL", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-cyanocephala.htm (Rec. Lutino)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula cyanocephala", "mutation": "Cannella", "inheritance": "SLR", "source": "https://www.psittacula-world.com/EN/Mutations/P-cyanocephala.htm (Cinnamon Green)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
@@ -12126,6 +12130,11 @@ function v21Options(inh, sex, rule){
     }
     return result;
   }
+  if(rule?.supportedCrosses){
+    const index=sex==="M"?0:1;
+    const allowed=new Set(rule.supportedCrosses.map(pair=>pair[index]));
+    return v21Options(inh,sex).filter(option=>option.v==="?"||allowed.has(option.v));
+  }
   if(inh==="ADL") return [u,{v:"aa",t:"Privo del fattore dominante (certo)"},{v:"Aa",t:(rule?.dominantPhenotype||"Bianco dominante")+" (eterozigote certo)"}];
   if(inh==="ID") return [u,{v:"aa",t:"Privo del fattore (certo)"},{v:"Aa",t:"Singolo fattore (certo)"},{v:"AA",t:"Doppio fattore (certo)"}];
   if(inh==="AR") return [u,{v:"AA",t:"Non mutato / non portatore (certo)"},{v:"Aa",t:"Portatore"},{v:"aa",t:"Mutato"}];
@@ -12143,6 +12152,7 @@ function v21GametesAutosomal(g){
 function v21Autosomal(m,f,inh,rule){
   if(!["AR","AD","ADL","ID"].includes(inh)||!["AA","Aa","aa"].includes(m)||!["AA","Aa","aa"].includes(f))return null;
   if(inh==="ADL"&&(m==="AA"||f==="AA"))return null;
+  if(rule?.supportedCrosses&&!rule.supportedCrosses.some(([male,female])=>m===male&&f===female))return null;
   const gm=v21GametesAutosomal(m), gf=v21GametesAutosomal(f), z={};
   for(const [a,pa] of Object.entries(gm))for(const [b,pb] of Object.entries(gf)){
     const geno=[a,b].sort((x,y)=>x==="A"?-1:1).join("");
@@ -12321,12 +12331,8 @@ document.addEventListener("DOMContentLoaded",()=>{
       const m=document.getElementById("v21GenMaschio")?.value,f=document.getElementById("v21GenFemmina")?.value;
       const knownParent=(value,sex)=>value!=="?"&&v21Options(r.inheritance,sex,r).some(option=>option.v===value);
       if(!knownParent(m,"M")||!knownParent(f,"F")){deny("Calcolo bloccato: genotipo dei riproduttori non determinato.");return;}
-      if(r.validatedCross&&(m!==r.validatedCross[0]||f!==r.validatedCross[1])){
-        deny("Per il Bianco recessivo è validato l’incrocio tra due soggetti mutati. Questo incrocio richiede una verifica separata.");
-        return;
-      }
       const rows=r.inheritance==="ZAL"?v21CardellinoAlleles(m,f):r.inheritance==="ZBA"?v21LinkedBrunoAgata(m,f):r.inheritance==="SLR"?v21SexLinked(m,f):v21Autosomal(m,f,r.inheritance,r);
-      if(!rows){deny("Calcolo bloccato: il doppio eterozigote Bruno/Agata richiede fase e tasso di ricombinazione validati. Nessuna percentuale viene supposta.");return;}
+      if(!rows){deny(r.supportedCrosses?r.note:"Calcolo bloccato: il doppio eterozigote Bruno/Agata richiede fase e tasso di ricombinazione validati. Nessuna percentuale viene supposta.");return;}
       v21RenderCalc(rows,r);
       if(box){box.setAttribute("tabindex","-1");box.scrollIntoView({behavior:"smooth",block:"start"});box.focus({preventScroll:true});}
       if(window.v248OpDone)v248OpDone("Calcolo completato");

@@ -8,10 +8,10 @@ self.addEventListener("install", event => {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 15000);
       try {
-        const fresh = await fetch("./?ob_recovery=34.18.24", {cache:"no-store", signal:controller.signal});
+        const fresh = await fetch("./?ob_recovery=34.18.25", {cache:"no-store", signal:controller.signal});
         if (!fresh.ok) throw new Error("Recovery HTTP " + fresh.status);
         const html = await fresh.clone().text();
-        if (!html.includes('name="ornibreed-version" content="V34.18.24"')) throw new Error("Recovery release not ready");
+        if (!html.includes('name="ornibreed-version" content="V34.18.25"')) throw new Error("Recovery release not ready");
         await cache.addAll(OB_STATIC.slice(1).map(url => new Request(url, {cache:"reload"})));
         await cache.put("./", fresh);
       } finally {
