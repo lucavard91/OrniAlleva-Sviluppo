@@ -1,0 +1,40 @@
+{
+  "release": "34.18.31",
+  "batch_count": 51,
+  "previously_partial": 25,
+  "previously_verified_but_disabled": 26,
+  "before": {
+    "active": 700,
+    "enabled": 306,
+    "remaining": 394
+  },
+  "expected_after_import": {
+    "active": 700,
+    "enabled": 357,
+    "remaining": 343
+  },
+  "tests": {
+    "parsed_scripts": 37,
+    "mapped_associations": 357,
+    "simple_rules": 353,
+    "positive_crosses": 2831,
+    "negative_guards": 2492,
+    "batch_positive_crosses": 426,
+    "batch_negative_guards": 357,
+    "isabella_positive": 34,
+    "isabella_negative": 19,
+    "guest": "PASS",
+    "sql_dry_run": "51 authorized, rolled back"
+  },
+  "scope": "Single selected trait, explicit parental genotypes, other alleles and combined mutations excluded. No photo carrier inference. Standard links are candidates only.",
+  "sources_sha256": {
+    "tortora.pdf": "1f53abea8a1c971c4f4af35de72fc042c192f9700d106f808efcf248d8a67698",
+    "rosella.pdf": "f6a2ad9be4437a88338b44605563fc7d9d1e8cb19ab983ccc7aeb08ede6b8043",
+    "budgie.pdf": "3593238402470412c0260c4d8c529cf64c4d17f0160053ae5b24c95632bf1f3a",
+    "forpus.pdf": "49de874f2608f503c1b81fea52e2e134135d91adea8705b5b9605426762c650c",
+    "pulchella.pdf": "19cbad4180f49832f25d63b08210d0b680f9f3d3cc01661bf1b0ad67eebf5180",
+    "psephotus.pdf": "1cc0bca28ea936d89a4a8dc8b745fba31afeb6e8774dbd90ca7a63f9c82cf6a1",
+    "splendida.pdf": "a1457a4f1c254aa969e5179373d6cf9968a096ac9bbfa12e1368fd2767eaf0e4",
+    "bourke.pdf": "88e02e70842712a7800ebbf844f0311ac3f1de692352c87a1dcab8d7222b6e5c"
+  }
+}
