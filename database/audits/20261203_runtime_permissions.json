@@ -816,6 +816,11 @@
   },
   {
     "specie": "Forpus coelestis",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Forpus coelestis",
     "mutazione": "Cannella",
     "previsione_autorizzata": true
   },
@@ -827,6 +832,11 @@
   {
     "specie": "Forpus coelestis",
     "mutazione": "Faded",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Fattore Scuro",
     "previsione_autorizzata": true
   },
   {
@@ -857,6 +867,11 @@
   {
     "specie": "Forpus coelestis",
     "mutazione": "Pezzato Recessivo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Turchese",
     "previsione_autorizzata": true
   },
   {
@@ -936,7 +951,17 @@
   },
   {
     "specie": "Neophema chrysostoma",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema chrysostoma",
     "mutazione": "Misty",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Blu",
     "previsione_autorizzata": true
   },
   {
@@ -966,6 +991,11 @@
   },
   {
     "specie": "Neophema pulchella",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema pulchella",
     "mutazione": "Melanistico",
     "previsione_autorizzata": true
   },
@@ -981,12 +1011,37 @@
   },
   {
     "specie": "Neophema pulchella",
+    "mutazione": "Turchese",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema pulchella",
     "mutazione": "Viola",
     "previsione_autorizzata": true
   },
   {
     "specie": "Neophema splendida",
+    "mutazione": "Aqua",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Bronze Fallow",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema splendida",
     "mutazione": "Cannella",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Edged Dominante",
     "previsione_autorizzata": true
   },
   {
@@ -997,6 +1052,11 @@
   {
     "specie": "Neophema splendida",
     "mutazione": "Grigio",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Ino",
     "previsione_autorizzata": true
   },
   {
@@ -1021,12 +1081,37 @@
   },
   {
     "specie": "Neophema splendida",
+    "mutazione": "Pezzato Dominante",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Platinum",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Turchese",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema splendida",
     "mutazione": "Viola",
     "previsione_autorizzata": true
   },
   {
     "specie": "Neopsephotus bourkii",
+    "mutazione": "Bronze Fallow",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neopsephotus bourkii",
     "mutazione": "Cannella",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Ino",
     "previsione_autorizzata": true
   },
   {
@@ -1096,7 +1181,22 @@
   },
   {
     "specie": "Ondulato di colore",
+    "mutazione": "Ala Chiara",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Ala Grigia",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
     "mutazione": "Ala Nera",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Aqua",
     "previsione_autorizzata": true
   },
   {
@@ -1106,7 +1206,27 @@
   },
   {
     "specie": "Ondulato di colore",
+    "mutazione": "Bronze Fallow",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Brownwing",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
     "mutazione": "Cannella",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Cinnamon",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Diluito",
     "previsione_autorizzata": true
   },
   {
@@ -1121,7 +1241,42 @@
   },
   {
     "specie": "Ondulato di colore",
+    "mutazione": "Faded",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Fattore Scuro",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Grigio",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Grigio Australiano Recessivo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Ino Autosomico",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
     "mutazione": "Opalino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Pezzato Australiano",
     "previsione_autorizzata": true
   },
   {
@@ -1132,6 +1287,26 @@
   {
     "specie": "Ondulato di colore",
     "mutazione": "Pezzato Recessivo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Saddleback",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Spangle",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Turchese",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Viola",
     "previsione_autorizzata": true
   },
   {
@@ -1172,6 +1347,51 @@
   {
     "specie": "Parrocchetto Regina",
     "mutazione": "Pastello",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto dal groppone rosso",
+    "mutazione": "Aqua",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto dal groppone rosso",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto dal groppone rosso",
+    "mutazione": "Cinnamon",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto dal groppone rosso",
+    "mutazione": "Grigio Dominante",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto dal groppone rosso",
+    "mutazione": "Ino Sesso-Legato",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto dal groppone rosso",
+    "mutazione": "Opalino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto dal groppone rosso",
+    "mutazione": "Pallid",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto dal groppone rosso",
+    "mutazione": "Pezzato Dominante",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto dal groppone rosso",
+    "mutazione": "Pezzato Recessivo",
     "previsione_autorizzata": true
   },
   {
@@ -1396,6 +1616,16 @@
   },
   {
     "specie": "Rosella cremisi",
+    "mutazione": "Aqua",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Rosella cremisi",
     "mutazione": "Cannella",
     "previsione_autorizzata": true
   },
@@ -1426,6 +1656,11 @@
   },
   {
     "specie": "Rosella occidentale",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Rosella occidentale",
     "mutazione": "Cannella",
     "previsione_autorizzata": true
   },
@@ -1442,6 +1677,11 @@
   {
     "specie": "Rosella occidentale",
     "mutazione": "Pastello",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Rosella occidentale",
+    "mutazione": "Turchese",
     "previsione_autorizzata": true
   },
   {
@@ -1507,6 +1747,21 @@
   {
     "specie": "Tortora dal collare africana",
     "mutazione": "Testa Bianca – Eumelanica",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Tortora diamantina",
+    "mutazione": "Bruno",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Tortora diamantina",
+    "mutazione": "Groppone Bianco",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Tortora diamantina",
+    "mutazione": "Pezzato",
     "previsione_autorizzata": true
   },
   {
