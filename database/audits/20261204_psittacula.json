@@ -1,0 +1,26 @@
+[
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Viola",
+    "model": "ID",
+    "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Edelparkieten-deel-I-2003-2024.pdf",
+    "section": "p. 12"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Ino",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Edelparkieten-deel-I-2003-2024.pdf",
+    "section": "p. 12"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Pallid",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Edelparkieten-deel-I-2003-2024.pdf",
+    "section": "p. 12"
+  }
+]
