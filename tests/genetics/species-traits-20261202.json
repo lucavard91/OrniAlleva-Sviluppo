@@ -1,225 +1,1232 @@
 [
-  {"specie": "Agapornis personatus", "mutazione": "Pezzato Dominante", "model": "AD"},
-  {"specie": "Agapornis personatus", "mutazione": "Viola", "model": "ID"},
-  {"specie": "Agapornis personatus", "mutazione": "Opalino", "model": "SLR"},
-  {"specie": "Agapornis personatus", "mutazione": "Fattore Scuro", "model": "ID"},
-  {"specie": "Agapornis personatus", "mutazione": "Pezzato Recessivo", "model": "AR"},
-  {"specie": "Agapornis lilianae", "mutazione": "Ino", "model": "AR"},
-  {"specie": "Agapornis lilianae", "mutazione": "Pastello", "model": "AR"},
-  {"specie": "Agapornis roseicollis", "mutazione": "Fattore Scuro", "model": "ID"},
-  {"specie": "Agapornis roseicollis", "mutazione": "Pezzato Dominante", "model": "AD"},
-  {"specie": "Agapornis roseicollis", "mutazione": "Bronze Fallow", "model": "AR"},
-  {"specie": "Agapornis roseicollis", "mutazione": "Viola", "model": "ID"},
-  {"specie": "Agapornis roseicollis", "mutazione": "Misty", "model": "ID"},
-  {"specie": "Agapornis fischeri", "mutazione": "Pale Fallow", "model": "AR"},
-  {"specie": "Agapornis fischeri", "mutazione": "Pezzato Recessivo", "model": "AR"},
-  {"specie": "Agapornis fischeri", "mutazione": "Opalino", "model": "SLR"},
-  {"specie": "Agapornis fischeri", "mutazione": "Fattore Scuro", "model": "ID"},
-  {"specie": "Agapornis fischeri", "mutazione": "Bronze Fallow", "model": "AR"},
-  {"specie": "Agapornis fischeri", "mutazione": "Pezzato Dominante", "model": "AD"},
-  {"specie": "Agapornis fischeri", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Agapornis fischeri", "mutazione": "Viola", "model": "ID"},
-  {"specie": "Carpodaco messicano", "mutazione": "Feomelanico", "model": "AR"},
-  {"specie": "Carpodaco messicano", "mutazione": "Grigio", "model": "AR"},
-  {"specie": "Carpodaco messicano", "mutazione": "Opale", "model": "AR"},
-  {"specie": "Carpodaco messicano", "mutazione": "Torba", "model": "AR"},
-  {"specie": "Lucherino testa nera", "mutazione": "Topazio", "model": "AR"},
-  {"specie": "Lucherino testa nera", "mutazione": "Diluito", "model": "ID"},
-  {"specie": "Diamante bavetta", "mutazione": "Grigio", "model": "AR"},
-  {"specie": "Diamante bavetta", "mutazione": "Phaeo", "model": "AR"},
-  {"specie": "Diamante bavetta", "mutazione": "Topazio", "model": "AR"},
-  {"specie": "Diamante bavetta", "mutazione": "Bruno", "model": "SLR"},
-  {"specie": "Diamante bavetta", "mutazione": "Ino", "model": "SLR"},
-  {"specie": "Diamante Codalunga", "mutazione": "Grigio", "model": "AR"},
-  {"specie": "Diamante Codalunga", "mutazione": "Feo", "model": "AR"},
-  {"specie": "Diamante Codalunga", "mutazione": "Topazio", "model": "AR"},
-  {"specie": "Diamante Codalunga", "mutazione": "Bruno", "model": "SLR"},
-  {"specie": "Diamante Codalunga", "mutazione": "Ino", "model": "SLR"},
-  {"specie": "Diamante di Kittlitz", "mutazione": "Avorio", "model": "SLR"},
-  {"specie": "Diamante di Kittlitz", "mutazione": "Bruno", "model": "SLR"},
-  {"specie": "Diamante di Kittlitz", "mutazione": "Ino", "model": "SLR"},
-  {"specie": "Diamante di Kittlitz", "mutazione": "Lipocromo Giallo (Occhi Neri)", "model": "AR"},
-  {"specie": "Diamante di Kittlitz", "mutazione": "Pezzato", "model": "AD"},
-  {"specie": "Diamante di Peale", "mutazione": "Avorio", "model": "SLR"},
-  {"specie": "Diamante di Tanimbar", "mutazione": "Avorio", "model": "SLR"},
-  {"specie": "Diamante Pappagallo", "mutazione": "Avorio", "model": "SLR"},
-  {"specie": "Diamante Pappagallo", "mutazione": "Ino", "model": "SLR"},
-  {"specie": "Diamante Pappagallo", "mutazione": "Giallo", "model": "AR"},
-  {"specie": "Diamante Pappagallo", "mutazione": "Opale", "model": "AR"},
-  {"specie": "Diamante Pappagallo", "mutazione": "Pezzato", "model": "AD"},
-  {"specie": "Diamante Quadricolore", "mutazione": "Giallo", "model": "AR"},
-  {"specie": "Amadina testa rossa", "mutazione": "Bruno", "model": "SLR"},
-  {"specie": "Amadina testa rossa", "mutazione": "Albino", "model": "AR"},
-  {"specie": "Amadina testa rossa", "mutazione": "Grigio", "model": "AR"},
-  {"specie": "Amadina testa rossa", "mutazione": "Testa Gialla", "model": "AR"},
-  {"specie": "Passero del Giappone", "mutazione": "Grigio", "model": "AR"},
-  {"specie": "Passero del Giappone", "mutazione": "Pastello", "model": "AR"},
-  {"specie": "Passero del Giappone", "mutazione": "Bianco", "model": "AR"},
-  {"specie": "Diamante Mandarino", "mutazione": "Charcoal", "model": "AR"},
-  {"specie": "Ondulato di colore", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Ondulato di colore", "mutazione": "Opalino", "model": "SLR"},
-  {"specie": "Tortora dal collare africana", "mutazione": "Feo", "model": "ID"},
-  {"specie": "Tortora dal collare africana", "mutazione": "Picchiettato", "model": "ID"},
-  {"specie": "Tortora dal collare africana", "mutazione": "Testa Bianca – Eumelanica", "model": "AR"},
-  {"specie": "Tortora dal collare africana", "mutazione": "Albino", "model": "AR"},
-  {"specie": "Tortora dal collare africana", "mutazione": "Onice", "model": "AR"},
-  {"specie": "Canarino", "mutazione": "Ciuffo (Gloster Fancy)", "model": "ADL"},
-  {"specie": "Verdone", "mutazione": "Agata", "model": "SLR"},
-  {"specie": "Agapornis lilianae", "mutazione": "Bronze Fallow", "model": "AR"},
-  {"specie": "Agapornis lilianae", "mutazione": "Pale Fallow", "model": "AR"},
-  {"specie": "Agapornis lilianae", "mutazione": "Dun Fallow", "model": "AR"},
-  {"specie": "Agapornis lilianae", "mutazione": "Diluito", "model": "AR"},
-  {"specie": "Agapornis lilianae", "mutazione": "Pezzato Recessivo", "model": "AR"},
-  {"specie": "Agapornis lilianae", "mutazione": "Opalino", "model": "SLR"},
-  {"specie": "Agapornis lilianae", "mutazione": "Misty", "model": "ID"},
-  {"specie": "Agapornis nigrigenis", "mutazione": "Diluito", "model": "AR"},
-  {"specie": "Agapornis nigrigenis", "mutazione": "Pezzato Recessivo", "model": "AR"},
-  {"specie": "Agapornis nigrigenis", "mutazione": "Opalino", "model": "SLR"},
-  {"specie": "Agapornis nigrigenis", "mutazione": "Misty", "model": "ID"},
-  {"specie": "Agapornis taranta", "mutazione": "Giallo", "model": "AR"},
-  {"specie": "Agapornis taranta", "mutazione": "Blu", "model": "AR"},
-  {"specie": "Agapornis taranta", "mutazione": "Pallid", "model": "SLR"},
-  {"specie": "Agapornis taranta", "mutazione": "Grigio", "model": "AD"},
-  {"specie": "Ondulato di colore", "mutazione": "Ala Nera", "model": "AR"},
-  {"specie": "Ondulato di colore", "mutazione": "Faccia Nera", "model": "AR"},
-  {"specie": "Ondulato di colore", "mutazione": "Pezzato Recessivo", "model": "AR"},
-  {"specie": "Ondulato di colore", "mutazione": "Easley Clearbody", "model": "AD"},
-  {"specie": "Ondulato di colore", "mutazione": "Pezzato Dominante", "model": "AD"},
-  {"specie": "Ondulato di colore", "mutazione": "Ardesia", "model": "SLR"},
-  {"specie": "Diamante Mandarino", "mutazione": "Pezzato", "model": "AR"},
-  {"specie": "Diamante Mandarino", "mutazione": "Petto Nero", "model": "AR"},
-  {"specie": "Diamante Mandarino", "mutazione": "Guancia Nera", "model": "AR"},
-  {"specie": "Diamante Mandarino", "mutazione": "Petto Arancio", "model": "AR"},
-  {"specie": "Diamante Mandarino", "mutazione": "Pinguino", "model": "AR"},
-  {"specie": "Diamante Mandarino", "mutazione": "Bianco", "model": "AR"},
-  {"specie": "Diamante Mandarino", "mutazione": "Argento Recessivo", "model": "AR"},
-  {"specie": "Diamante Mandarino", "mutazione": "Becco Giallo", "model": "AR"},
-  {"specie": "Forpus coelestis", "mutazione": "Grigio", "model": "AR"},
-  {"specie": "Forpus coelestis", "mutazione": "Dun Fallow", "model": "AR"},
-  {"specie": "Forpus coelestis", "mutazione": "Marbled", "model": "AR"},
-  {"specie": "Forpus coelestis", "mutazione": "Yellam", "model": "AR"},
-  {"specie": "Forpus coelestis", "mutazione": "Faded", "model": "AR"},
-  {"specie": "Forpus coelestis", "mutazione": "Pezzato Recessivo", "model": "AR"},
-  {"specie": "Forpus coelestis", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Forpus coelestis", "mutazione": "Pezzato Dominante", "model": "AD"},
-  {"specie": "Forpus coelestis", "mutazione": "Misty", "model": "ID"},
-  {"specie": "Rosella comune", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Rosella comune", "mutazione": "Lutino", "model": "SLR"},
-  {"specie": "Rosella comune", "mutazione": "Opalino", "model": "SLR"},
-  {"specie": "Rosella comune", "mutazione": "Blu", "model": "AR"},
-  {"specie": "Rosella comune", "mutazione": "Pastello", "model": "AR"},
-  {"specie": "Rosella cremisi", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Rosella cremisi", "mutazione": "Ino", "model": "SLR"},
-  {"specie": "Rosella cremisi", "mutazione": "Pastello", "model": "AR"},
-  {"specie": "Rosella gialla", "mutazione": "Ino Sesso-Legato", "model": "SLR"},
-  {"specie": "Rosella gialla", "mutazione": "Pezzato Dominante", "model": "AD"},
-  {"specie": "Rosella di Adelaide", "mutazione": "Ino Sesso-Legato", "model": "SLR"},
-  {"specie": "Rosella verde", "mutazione": "Cinnamon", "model": "SLR"},
-  {"specie": "Rosella verde", "mutazione": "Ino Sesso-Legato", "model": "SLR"},
-  {"specie": "Rosella verde", "mutazione": "Pezzato Dominante", "model": "AD"},
-  {"specie": "Rosella occidentale", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Rosella occidentale", "mutazione": "Ino", "model": "SLR"},
-  {"specie": "Rosella occidentale", "mutazione": "Opalino", "model": "SLR"},
-  {"specie": "Rosella occidentale", "mutazione": "Pastello", "model": "AR"},
-  {"specie": "Rosella testa pallida", "mutazione": "Cinnamon", "model": "SLR"},
-  {"specie": "Rosella testa pallida", "mutazione": "Ino Sesso-Legato", "model": "SLR"},
-  {"specie": "Rosella testa pallida", "mutazione": "Opalino", "model": "SLR"},
-  {"specie": "Rosella testa pallida", "mutazione": "Pastello", "model": "AR"},
-  {"specie": "Rosella testa pallida", "mutazione": "Pezzato Dominante", "model": "AD"},
-  {"specie": "Bolborhynchus lineola", "mutazione": "Pezzato Recessivo", "model": "AR"},
-  {"specie": "Bolborhynchus lineola", "mutazione": "Misty", "model": "ID"},
-  {"specie": "Bolborhynchus lineola", "mutazione": "Viola", "model": "ID"},
-  {"specie": "Bolborhynchus lineola", "mutazione": "Fattore Scuro", "model": "ID"},
-  {"specie": "Kakariki fronte rossa", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Kakariki fronte rossa", "mutazione": "Pezzato Dominante", "model": "AD"},
-  {"specie": "Kakariki fronte rossa", "mutazione": "Pezzato Recessivo", "model": "AR"},
-  {"specie": "Neophema splendida", "mutazione": "Faded", "model": "AR"},
-  {"specie": "Neophema splendida", "mutazione": "Petto Arancio", "model": "AR"},
-  {"specie": "Neophema splendida", "mutazione": "Pale Fallow", "model": "AR"},
-  {"specie": "Neophema splendida", "mutazione": "Grigio", "model": "AD"},
-  {"specie": "Neophema splendida", "mutazione": "Misty", "model": "ID"},
-  {"specie": "Neophema splendida", "mutazione": "Viola", "model": "ID"},
-  {"specie": "Neophema splendida", "mutazione": "Opalino", "model": "SLR"},
-  {"specie": "Neophema splendida", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Neophema pulchella", "mutazione": "Diluito", "model": "AR"},
-  {"specie": "Neophema pulchella", "mutazione": "Melanistico", "model": "AR"},
-  {"specie": "Neophema pulchella", "mutazione": "Faded", "model": "AR"},
-  {"specie": "Neophema pulchella", "mutazione": "Fattore Grigio", "model": "AD"},
-  {"specie": "Neophema pulchella", "mutazione": "Misty", "model": "ID"},
-  {"specie": "Neophema pulchella", "mutazione": "Viola", "model": "ID"},
-  {"specie": "Neophema pulchella", "mutazione": "Fattore Scuro", "model": "ID"},
-  {"specie": "Neophema pulchella", "mutazione": "Opalino", "model": "SLR"},
-  {"specie": "Neophema pulchella", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Neophema chrysostoma", "mutazione": "Misty", "model": "ID"},
-  {"specie": "Neopsephotus bourkii", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Neopsephotus bourkii", "mutazione": "Opalino", "model": "SLR"},
-  {"specie": "Neopsephotus bourkii", "mutazione": "Violet", "model": "ID"},
-  {"specie": "Neopsephotus bourkii", "mutazione": "Pale Fallow", "model": "AR"},
-  {"specie": "Psittacula krameri", "mutazione": "Fattore Scuro", "model": "ID"},
-  {"specie": "Psittacula cyanocephala", "mutazione": "Grigio", "model": "AD"},
-  {"specie": "Psittacula cyanocephala", "mutazione": "Blu", "model": "AR"},
-  {"specie": "Psittacula cyanocephala", "mutazione": "Ino NSL", "model": "AR"},
-  {"specie": "Psittacula cyanocephala", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Psittacula cyanocephala", "mutazione": "Diluito", "model": "AR"},
-  {"specie": "Psittacula eupatria", "mutazione": "Blu", "model": "AR"},
-  {"specie": "Psittacula eupatria", "mutazione": "Grigio Dominante", "model": "AD"},
-  {"specie": "Psittacula eupatria", "mutazione": "Grigio Recessivo", "model": "AR"},
-  {"specie": "Psittacula eupatria", "mutazione": "Ino Sesso-Legato", "model": "SLR"},
-  {"specie": "Psittacula krameri", "mutazione": "Blu", "model": "AR"},
-  {"specie": "Psittacula krameri", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Psittacula krameri", "mutazione": "Edged Recessivo", "model": "AR"},
-  {"specie": "Psittacula krameri", "mutazione": "Diluito", "model": "AR"},
-  {"specie": "Psittacula krameri", "mutazione": "Opalino", "model": "SLR"},
-  {"specie": "Psittacula krameri", "mutazione": "Misty", "model": "ID"},
-  {"specie": "Psittacula krameri", "mutazione": "Bronze Fallow", "model": "AR"},
-  {"specie": "Psittacula krameri", "mutazione": "Fallow Testa Chiara", "model": "AR"},
-  {"specie": "Psittacula krameri", "mutazione": "Cleartail", "model": "AR"},
-  {"specie": "Psittacula krameri", "mutazione": "Pezzato Recessivo", "model": "AR"},
-  {"specie": "Psittacula krameri", "mutazione": "Viola", "model": "ID"},
-  {"specie": "Psittacula krameri", "mutazione": "Grigio", "model": "AD"},
-  {"specie": "Cardellino", "mutazione": "Giallo", "model": "AD"},
-  {"specie": "Pyrrhura molinae", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Pyrrhura molinae", "mutazione": "Opalino", "model": "SLR"},
-  {"specie": "Pyrrhura molinae", "mutazione": "Turchese", "model": "AR"},
-  {"specie": "Pyrrhura molinae", "mutazione": "Diluito", "model": "AR"},
-  {"specie": "Pyrrhura molinae", "mutazione": "Misty", "model": "ID"},
-  {"specie": "Pyrrhura molinae", "mutazione": "Ino NSL", "model": "AR"},
-  {"specie": "Pyrrhura molinae", "mutazione": "Viola", "model": "AD"},
-  {"specie": "Forpus coelestis", "mutazione": "Ino", "model": "AR"},
-  {"specie": "Agapornis lilianae", "mutazione": "Blu", "model": "AR"},
-  {"specie": "Agapornis lilianae", "mutazione": "Edged Dominante", "model": "ID"},
-  {"specie": "Agapornis nigrigenis", "mutazione": "Fattore Scuro", "model": "ID"},
-  {"specie": "Agapornis nigrigenis", "mutazione": "Viola", "model": "ID"},
-  {"specie": "Agapornis nigrigenis", "mutazione": "Edged Dominante", "model": "ID"},
-  {"specie": "Agapornis nigrigenis", "mutazione": "Slaty", "model": "AD"},
-  {"specie": "Agapornis nigrigenis", "mutazione": "Pezzato Dominante", "model": "AD"},
-  {"specie": "Agapornis taranta", "mutazione": "Fattore Scuro", "model": "ID"},
-  {"specie": "Agapornis taranta", "mutazione": "Misty", "model": "ID"},
-  {"specie": "Agapornis fischeri", "mutazione": "Diluito", "model": "AR"},
-  {"specie": "Agapornis fischeri", "mutazione": "Misty", "model": "ID"},
-  {"specie": "Agapornis fischeri", "mutazione": "Slaty", "model": "AD"},
-  {"specie": "Agapornis fischeri", "mutazione": "Euwing", "model": "ID"},
-  {"specie": "Agapornis fischeri", "mutazione": "Edged Dominante", "model": "ID"},
-  {"specie": "Agapornis nigrigenis", "mutazione": "Euwing", "model": "ID"},
-  {"specie": "Agapornis lilianae", "mutazione": "Ewing", "model": "ID"},
-  {"specie": "Agapornis personatus", "mutazione": "Bronze Fallow", "model": "AR"},
-  {"specie": "Agapornis personatus", "mutazione": "Diluito", "model": "AR"},
-  {"specie": "Agapornis personatus", "mutazione": "Misty", "model": "ID"},
-  {"specie": "Bolborhynchus lineola", "mutazione": "Ino SL", "model": "SLR"},
-  {"specie": "Bolborhynchus lineola", "mutazione": "Pale", "model": "SLR"},
-  {"specie": "Bolborhynchus lineola", "mutazione": "Pallid", "model": "SLR"},
-  {"specie": "Bolborhynchus lineola", "mutazione": "Pezzato Dominante", "model": "ID"},
-  {"specie": "Bolborhynchus lineola", "mutazione": "Turchese", "model": "AR"},
-  {"specie": "Kakariki fronte rossa", "mutazione": "Fallow", "model": "AR"},
-  {"specie": "Kakariki fronte rossa", "mutazione": "Fallow Pallido", "model": "AR"},
-  {"specie": "Kakariki fronte rossa", "mutazione": "Gezoomd", "model": "ID"},
-  {"specie": "Kakariki fronte rossa", "mutazione": "Turchese", "model": "AR"},
-  {"specie": "Kakariki fronte rossa", "mutazione": "Aqua", "model": "AR"},
-  {"specie": "Parrocchetto di Barraband", "mutazione": "Cannella", "model": "SLR"},
-  {"specie": "Parrocchetto Regina", "mutazione": "Pastello", "model": "AR"},
-  {"specie": "Parrocchetto Principessa", "mutazione": "Blu", "model": "AR"},
-  {"specie": "Parrocchetto Principessa", "mutazione": "Ino", "model": "AR"},
-  {"specie": "Parrocchetto di Barnard", "mutazione": "Blu", "model": "AR"},
-  {"specie": "Psittacula krameri", "mutazione": "Ino", "model": "SLR"},
-  {"specie": "Psittacula krameri", "mutazione": "Pallid", "model": "SLR"}
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Pezzato Dominante",
+    "model": "AD"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Viola",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Opalino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Fattore Scuro",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Pezzato Recessivo",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Ino",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Pastello",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Fattore Scuro",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Pezzato Dominante",
+    "model": "AD"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Bronze Fallow",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Viola",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Misty",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Pale Fallow",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Pezzato Recessivo",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Opalino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Fattore Scuro",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Bronze Fallow",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Pezzato Dominante",
+    "model": "AD"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Viola",
+    "model": "ID"
+  },
+  {
+    "specie": "Carpodaco messicano",
+    "mutazione": "Feomelanico",
+    "model": "AR"
+  },
+  {
+    "specie": "Carpodaco messicano",
+    "mutazione": "Grigio",
+    "model": "AR"
+  },
+  {
+    "specie": "Carpodaco messicano",
+    "mutazione": "Opale",
+    "model": "AR"
+  },
+  {
+    "specie": "Carpodaco messicano",
+    "mutazione": "Torba",
+    "model": "AR"
+  },
+  {
+    "specie": "Lucherino testa nera",
+    "mutazione": "Topazio",
+    "model": "AR"
+  },
+  {
+    "specie": "Lucherino testa nera",
+    "mutazione": "Diluito",
+    "model": "ID"
+  },
+  {
+    "specie": "Diamante bavetta",
+    "mutazione": "Grigio",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante bavetta",
+    "mutazione": "Phaeo",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante bavetta",
+    "mutazione": "Topazio",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante bavetta",
+    "mutazione": "Bruno",
+    "model": "SLR"
+  },
+  {
+    "specie": "Diamante bavetta",
+    "mutazione": "Ino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Diamante Codalunga",
+    "mutazione": "Grigio",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante Codalunga",
+    "mutazione": "Feo",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante Codalunga",
+    "mutazione": "Topazio",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante Codalunga",
+    "mutazione": "Bruno",
+    "model": "SLR"
+  },
+  {
+    "specie": "Diamante Codalunga",
+    "mutazione": "Ino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Diamante di Kittlitz",
+    "mutazione": "Avorio",
+    "model": "SLR"
+  },
+  {
+    "specie": "Diamante di Kittlitz",
+    "mutazione": "Bruno",
+    "model": "SLR"
+  },
+  {
+    "specie": "Diamante di Kittlitz",
+    "mutazione": "Ino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Diamante di Kittlitz",
+    "mutazione": "Lipocromo Giallo (Occhi Neri)",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante di Kittlitz",
+    "mutazione": "Pezzato",
+    "model": "AD"
+  },
+  {
+    "specie": "Diamante di Peale",
+    "mutazione": "Avorio",
+    "model": "SLR"
+  },
+  {
+    "specie": "Diamante di Tanimbar",
+    "mutazione": "Avorio",
+    "model": "SLR"
+  },
+  {
+    "specie": "Diamante Pappagallo",
+    "mutazione": "Avorio",
+    "model": "SLR"
+  },
+  {
+    "specie": "Diamante Pappagallo",
+    "mutazione": "Ino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Diamante Pappagallo",
+    "mutazione": "Giallo",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante Pappagallo",
+    "mutazione": "Opale",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante Pappagallo",
+    "mutazione": "Pezzato",
+    "model": "AD"
+  },
+  {
+    "specie": "Diamante Quadricolore",
+    "mutazione": "Giallo",
+    "model": "AR"
+  },
+  {
+    "specie": "Amadina testa rossa",
+    "mutazione": "Bruno",
+    "model": "SLR"
+  },
+  {
+    "specie": "Amadina testa rossa",
+    "mutazione": "Albino",
+    "model": "AR"
+  },
+  {
+    "specie": "Amadina testa rossa",
+    "mutazione": "Grigio",
+    "model": "AR"
+  },
+  {
+    "specie": "Amadina testa rossa",
+    "mutazione": "Testa Gialla",
+    "model": "AR"
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Grigio",
+    "model": "AR"
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Pastello",
+    "model": "AR"
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Bianco",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Charcoal",
+    "model": "AR"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Opalino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Tortora dal collare africana",
+    "mutazione": "Feo",
+    "model": "ID"
+  },
+  {
+    "specie": "Tortora dal collare africana",
+    "mutazione": "Picchiettato",
+    "model": "ID"
+  },
+  {
+    "specie": "Tortora dal collare africana",
+    "mutazione": "Testa Bianca – Eumelanica",
+    "model": "AR"
+  },
+  {
+    "specie": "Tortora dal collare africana",
+    "mutazione": "Albino",
+    "model": "AR"
+  },
+  {
+    "specie": "Tortora dal collare africana",
+    "mutazione": "Onice",
+    "model": "AR"
+  },
+  {
+    "specie": "Canarino",
+    "mutazione": "Ciuffo (Gloster Fancy)",
+    "model": "ADL"
+  },
+  {
+    "specie": "Verdone",
+    "mutazione": "Agata",
+    "model": "SLR"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Bronze Fallow",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Pale Fallow",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Dun Fallow",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Diluito",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Pezzato Recessivo",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Opalino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Misty",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Diluito",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Pezzato Recessivo",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Opalino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Misty",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis taranta",
+    "mutazione": "Giallo",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis taranta",
+    "mutazione": "Blu",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis taranta",
+    "mutazione": "Pallid",
+    "model": "SLR"
+  },
+  {
+    "specie": "Agapornis taranta",
+    "mutazione": "Grigio",
+    "model": "AD"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Ala Nera",
+    "model": "AR"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Faccia Nera",
+    "model": "AR"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Pezzato Recessivo",
+    "model": "AR"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Easley Clearbody",
+    "model": "AD"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Pezzato Dominante",
+    "model": "AD"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Ardesia",
+    "model": "SLR"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Pezzato",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Petto Nero",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Guancia Nera",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Petto Arancio",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Pinguino",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Bianco",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Argento Recessivo",
+    "model": "AR"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Becco Giallo",
+    "model": "AR"
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Grigio",
+    "model": "AR"
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Dun Fallow",
+    "model": "AR"
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Marbled",
+    "model": "AR"
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Yellam",
+    "model": "AR"
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Faded",
+    "model": "AR"
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Pezzato Recessivo",
+    "model": "AR"
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Pezzato Dominante",
+    "model": "AD"
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Misty",
+    "model": "ID"
+  },
+  {
+    "specie": "Rosella comune",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella comune",
+    "mutazione": "Lutino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella comune",
+    "mutazione": "Opalino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella comune",
+    "mutazione": "Blu",
+    "model": "AR"
+  },
+  {
+    "specie": "Rosella comune",
+    "mutazione": "Pastello",
+    "model": "AR"
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Ino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Pastello",
+    "model": "AR"
+  },
+  {
+    "specie": "Rosella gialla",
+    "mutazione": "Ino Sesso-Legato",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella gialla",
+    "mutazione": "Pezzato Dominante",
+    "model": "AD"
+  },
+  {
+    "specie": "Rosella di Adelaide",
+    "mutazione": "Ino Sesso-Legato",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella verde",
+    "mutazione": "Cinnamon",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella verde",
+    "mutazione": "Ino Sesso-Legato",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella verde",
+    "mutazione": "Pezzato Dominante",
+    "model": "AD"
+  },
+  {
+    "specie": "Rosella occidentale",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella occidentale",
+    "mutazione": "Ino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella occidentale",
+    "mutazione": "Opalino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella occidentale",
+    "mutazione": "Pastello",
+    "model": "AR"
+  },
+  {
+    "specie": "Rosella testa pallida",
+    "mutazione": "Cinnamon",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella testa pallida",
+    "mutazione": "Ino Sesso-Legato",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella testa pallida",
+    "mutazione": "Opalino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Rosella testa pallida",
+    "mutazione": "Pastello",
+    "model": "AR"
+  },
+  {
+    "specie": "Rosella testa pallida",
+    "mutazione": "Pezzato Dominante",
+    "model": "AD"
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Pezzato Recessivo",
+    "model": "AR"
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Misty",
+    "model": "ID"
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Viola",
+    "model": "ID"
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Fattore Scuro",
+    "model": "ID"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Pezzato Dominante",
+    "model": "AD"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Pezzato Recessivo",
+    "model": "AR"
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Faded",
+    "model": "AR"
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Petto Arancio",
+    "model": "AR"
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Pale Fallow",
+    "model": "AR"
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Grigio",
+    "model": "AD"
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Misty",
+    "model": "ID"
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Viola",
+    "model": "ID"
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Opalino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Diluito",
+    "model": "AR"
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Melanistico",
+    "model": "AR"
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Faded",
+    "model": "AR"
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Fattore Grigio",
+    "model": "AD"
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Misty",
+    "model": "ID"
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Viola",
+    "model": "ID"
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Fattore Scuro",
+    "model": "ID"
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Opalino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Neophema chrysostoma",
+    "mutazione": "Misty",
+    "model": "ID"
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Opalino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Violet",
+    "model": "ID"
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Pale Fallow",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Fattore Scuro",
+    "model": "ID"
+  },
+  {
+    "specie": "Psittacula cyanocephala",
+    "mutazione": "Grigio",
+    "model": "AD"
+  },
+  {
+    "specie": "Psittacula cyanocephala",
+    "mutazione": "Blu",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula cyanocephala",
+    "mutazione": "Ino NSL",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula cyanocephala",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Psittacula cyanocephala",
+    "mutazione": "Diluito",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Blu",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Grigio Dominante",
+    "model": "AD"
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Grigio Recessivo",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Ino Sesso-Legato",
+    "model": "SLR"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Blu",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Edged Recessivo",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Diluito",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Opalino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Misty",
+    "model": "ID"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Bronze Fallow",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Fallow Testa Chiara",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Cleartail",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Pezzato Recessivo",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Viola",
+    "model": "ID"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Grigio",
+    "model": "AD"
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Giallo",
+    "model": "AD"
+  },
+  {
+    "specie": "Pyrrhura molinae",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Pyrrhura molinae",
+    "mutazione": "Opalino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Pyrrhura molinae",
+    "mutazione": "Turchese",
+    "model": "AR"
+  },
+  {
+    "specie": "Pyrrhura molinae",
+    "mutazione": "Diluito",
+    "model": "AR"
+  },
+  {
+    "specie": "Pyrrhura molinae",
+    "mutazione": "Misty",
+    "model": "ID"
+  },
+  {
+    "specie": "Pyrrhura molinae",
+    "mutazione": "Ino NSL",
+    "model": "AR"
+  },
+  {
+    "specie": "Pyrrhura molinae",
+    "mutazione": "Viola",
+    "model": "AD"
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Ino",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Blu",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Edged Dominante",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Fattore Scuro",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Viola",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Edged Dominante",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Slaty",
+    "model": "AD"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Pezzato Dominante",
+    "model": "AD"
+  },
+  {
+    "specie": "Agapornis taranta",
+    "mutazione": "Fattore Scuro",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis taranta",
+    "mutazione": "Misty",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Diluito",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Misty",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Slaty",
+    "model": "AD"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Euwing",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Edged Dominante",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Euwing",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Ewing",
+    "model": "ID"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Bronze Fallow",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Diluito",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Misty",
+    "model": "ID"
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Ino SL",
+    "model": "SLR"
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Pale",
+    "model": "SLR"
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Pallid",
+    "model": "SLR"
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Pezzato Dominante",
+    "model": "ID"
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Turchese",
+    "model": "AR"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Fallow",
+    "model": "AR"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Fallow Pallido",
+    "model": "AR"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Gezoomd",
+    "model": "ID"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Turchese",
+    "model": "AR"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Aqua",
+    "model": "AR"
+  },
+  {
+    "specie": "Parrocchetto di Barraband",
+    "mutazione": "Cannella",
+    "model": "SLR"
+  },
+  {
+    "specie": "Parrocchetto Regina",
+    "mutazione": "Pastello",
+    "model": "AR"
+  },
+  {
+    "specie": "Parrocchetto Principessa",
+    "mutazione": "Blu",
+    "model": "AR"
+  },
+  {
+    "specie": "Parrocchetto Principessa",
+    "mutazione": "Ino",
+    "model": "AR"
+  },
+  {
+    "specie": "Parrocchetto di Barnard",
+    "mutazione": "Blu",
+    "model": "AR"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Ino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Pallid",
+    "model": "SLR"
+  },
+  {
+    "specie": "Lucherino europeo",
+    "mutazione": "Agata",
+    "model": "SLR"
+  },
+  {
+    "specie": "Cardinalino del Venezuela",
+    "mutazione": "Agata",
+    "model": "SLR"
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Ino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Perla",
+    "model": "SLR"
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Moka",
+    "model": "AR"
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Rosso",
+    "model": "AR"
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Ciuffato",
+    "model": "ADL"
+  },
+  {
+    "specie": "Padda",
+    "mutazione": "Opale",
+    "model": "AR"
+  },
+  {
+    "specie": "Padda",
+    "mutazione": "Topazio",
+    "model": "AR"
+  },
+  {
+    "specie": "Padda",
+    "mutazione": "Pastello",
+    "model": "SLR"
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Bruno",
+    "model": "SLR"
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Agata",
+    "model": "SLR"
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Ino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Grigio",
+    "model": "AR"
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Opale",
+    "model": "AR"
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Ventre Scuro",
+    "model": "AR"
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Bruno",
+    "model": "SLR"
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Ino",
+    "model": "SLR"
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Grigio",
+    "model": "AR"
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Opale",
+    "model": "AR"
+  },
+  {
+    "specie": "Amadina fasciata",
+    "mutazione": "Bruno",
+    "model": "SLR"
+  },
+  {
+    "specie": "Amadina fasciata",
+    "mutazione": "Gola Gialla",
+    "model": "AR"
+  },
+  {
+    "specie": "Amadina fasciata",
+    "mutazione": "Ino",
+    "model": "AR"
+  }
 ]

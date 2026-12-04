@@ -300,6 +300,21 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Amadina fasciata",
+    "mutazione": "Bruno",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Amadina fasciata",
+    "mutazione": "Gola Gialla",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Amadina fasciata",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Amadina testa rossa",
     "mutazione": "Albino",
     "previsione_autorizzata": true
@@ -317,6 +332,56 @@
   {
     "specie": "Amadina testa rossa",
     "mutazione": "Testa Gialla",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Agata",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Bruno",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Grigio",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Opale",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Ventre Scuro",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Bruno",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Grigio",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Opale",
     "previsione_autorizzata": true
   },
   {
@@ -516,6 +581,11 @@
   },
   {
     "specie": "Cardinalino del Venezuela",
+    "mutazione": "Agata",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Cardinalino del Venezuela",
     "mutazione": "Bruno",
     "previsione_autorizzata": true
   },
@@ -560,31 +630,6 @@
     "previsione_autorizzata": true
   },
   {
-    "specie": "Diamante bavetta",
-    "mutazione": "Bruno",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante bavetta",
-    "mutazione": "Grigio",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante bavetta",
-    "mutazione": "Ino",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante bavetta",
-    "mutazione": "Phaeo",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante bavetta",
-    "mutazione": "Topazio",
-    "previsione_autorizzata": true
-  },
-  {
     "specie": "Diamante Codalunga",
     "mutazione": "Bruno",
     "previsione_autorizzata": true
@@ -607,66 +652,6 @@
   {
     "specie": "Diamante Codalunga",
     "mutazione": "Topazio",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante di Gould",
-    "mutazione": "Avorio",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante di Gould",
-    "mutazione": "Blu",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante di Gould",
-    "mutazione": "Cannella",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante di Gould",
-    "mutazione": "Lutino",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante di Gould",
-    "mutazione": "Petto Bianco",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante di Kittlitz",
-    "mutazione": "Avorio",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante di Kittlitz",
-    "mutazione": "Bruno",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante di Kittlitz",
-    "mutazione": "Ino",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante di Kittlitz",
-    "mutazione": "Lipocromo Giallo (Occhi Neri)",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante di Kittlitz",
-    "mutazione": "Pezzato",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante di Peale",
-    "mutazione": "Avorio",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Diamante di Tanimbar",
-    "mutazione": "Avorio",
     "previsione_autorizzata": true
   },
   {
@@ -742,6 +727,91 @@
   {
     "specie": "Diamante Quadricolore",
     "mutazione": "Giallo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante bavetta",
+    "mutazione": "Bruno",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante bavetta",
+    "mutazione": "Grigio",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante bavetta",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante bavetta",
+    "mutazione": "Phaeo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante bavetta",
+    "mutazione": "Topazio",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Avorio",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Cannella",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Lutino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Petto Bianco",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Kittlitz",
+    "mutazione": "Avorio",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Kittlitz",
+    "mutazione": "Bruno",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Kittlitz",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Kittlitz",
+    "mutazione": "Lipocromo Giallo (Occhi Neri)",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Kittlitz",
+    "mutazione": "Pezzato",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Peale",
+    "mutazione": "Avorio",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Tanimbar",
+    "mutazione": "Avorio",
     "previsione_autorizzata": true
   },
   {
@@ -832,6 +902,11 @@
   {
     "specie": "Kakariki fronte rossa",
     "mutazione": "Turchese",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Lucherino europeo",
+    "mutazione": "Agata",
     "previsione_autorizzata": true
   },
   {
@@ -1070,13 +1145,18 @@
     "previsione_autorizzata": true
   },
   {
-    "specie": "Parrocchetto di Barnard",
-    "mutazione": "Blu",
+    "specie": "Padda",
+    "mutazione": "Opale",
     "previsione_autorizzata": true
   },
   {
-    "specie": "Parrocchetto di Barraband",
-    "mutazione": "Cannella",
+    "specie": "Padda",
+    "mutazione": "Pastello",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Padda",
+    "mutazione": "Topazio",
     "previsione_autorizzata": true
   },
   {
@@ -1095,8 +1175,23 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Parrocchetto di Barnard",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto di Barraband",
+    "mutazione": "Cannella",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Passero del Giappone",
     "mutazione": "Bianco",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Ciuffato",
     "previsione_autorizzata": true
   },
   {
@@ -1106,7 +1201,27 @@
   },
   {
     "specie": "Passero del Giappone",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Moka",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Passero del Giappone",
     "mutazione": "Pastello",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Perla",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Rosso",
     "previsione_autorizzata": true
   },
   {
@@ -1196,12 +1311,27 @@
   },
   {
     "specie": "Psittacula krameri",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Psittacula krameri",
     "mutazione": "Opalino",
     "previsione_autorizzata": true
   },
   {
     "specie": "Psittacula krameri",
+    "mutazione": "Pallid",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Psittacula krameri",
     "mutazione": "Pezzato Recessivo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Viola",
     "previsione_autorizzata": true
   },
   {
@@ -1397,21 +1527,6 @@
   {
     "specie": "Verdone",
     "mutazione": "Pastello",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Psittacula krameri",
-    "mutazione": "Viola",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Psittacula krameri",
-    "mutazione": "Ino",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Psittacula krameri",
-    "mutazione": "Pallid",
     "previsione_autorizzata": true
   }
 ]
