@@ -326,12 +326,37 @@
   },
   {
     "specie": "Bolborhynchus lineola",
+    "mutazione": "Ino SL",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Bolborhynchus lineola",
     "mutazione": "Misty",
     "previsione_autorizzata": true
   },
   {
     "specie": "Bolborhynchus lineola",
+    "mutazione": "Pale",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Pallid",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Pezzato Dominante",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Bolborhynchus lineola",
     "mutazione": "Pezzato Recessivo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Turchese",
     "previsione_autorizzata": true
   },
   {
@@ -771,7 +796,27 @@
   },
   {
     "specie": "Kakariki fronte rossa",
+    "mutazione": "Aqua",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Kakariki fronte rossa",
     "mutazione": "Cannella",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Fallow",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Fallow Pallido",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Gezoomd",
     "previsione_autorizzata": true
   },
   {
@@ -782,6 +827,11 @@
   {
     "specie": "Kakariki fronte rossa",
     "mutazione": "Pezzato Recessivo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Turchese",
     "previsione_autorizzata": true
   },
   {
@@ -1016,6 +1066,31 @@
   },
   {
     "specie": "Organetto",
+    "mutazione": "Pastello",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto di Barnard",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto di Barraband",
+    "mutazione": "Cannella",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto Principessa",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto Principessa",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto Regina",
     "mutazione": "Pastello",
     "previsione_autorizzata": true
   },
@@ -1325,78 +1400,18 @@
     "previsione_autorizzata": true
   },
   {
-    "specie": "Bolborhynchus lineola",
-    "mutazione": "Ino SL",
+    "specie": "Psittacula krameri",
+    "mutazione": "Viola",
     "previsione_autorizzata": true
   },
   {
-    "specie": "Bolborhynchus lineola",
-    "mutazione": "Pale",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Bolborhynchus lineola",
-    "mutazione": "Pallid",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Bolborhynchus lineola",
-    "mutazione": "Pezzato Dominante",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Bolborhynchus lineola",
-    "mutazione": "Turchese",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Kakariki fronte rossa",
-    "mutazione": "Fallow",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Kakariki fronte rossa",
-    "mutazione": "Fallow Pallido",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Kakariki fronte rossa",
-    "mutazione": "Gezoomd",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Kakariki fronte rossa",
-    "mutazione": "Turchese",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Kakariki fronte rossa",
-    "mutazione": "Aqua",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Parrocchetto di Barraband",
-    "mutazione": "Cannella",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Parrocchetto Regina",
-    "mutazione": "Pastello",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Parrocchetto Principessa",
-    "mutazione": "Blu",
-    "previsione_autorizzata": true
-  },
-  {
-    "specie": "Parrocchetto Principessa",
+    "specie": "Psittacula krameri",
     "mutazione": "Ino",
     "previsione_autorizzata": true
   },
   {
-    "specie": "Parrocchetto di Barnard",
-    "mutazione": "Blu",
+    "specie": "Psittacula krameri",
+    "mutazione": "Pallid",
     "previsione_autorizzata": true
   }
 ]

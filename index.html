@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.28"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.29"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2968,8 +2968,8 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 
 </div>
 </div>
-<script src="./guest-local.js?v=20261203-genetics"></script>
-<script src="./guest-catalog.js?v=20261203-genetics"></script>
+<script src="./guest-local.js?v=20261204-genetics"></script>
+<script src="./guest-catalog.js?v=20261204-genetics"></script>
 <script>
 "use strict";
 // OrniAlleva — struttura consolidata v1.0
@@ -2977,7 +2977,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.28";
+const OB_APP_VERSION="34.18.29";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3052,7 +3052,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version": "34.18.28", "title": "OrniAlleva Sviluppo — Genetica verificata e prova ospite", "notes": ["15 associazioni documentate NBvV aggiunte al calcolatore.", "Ripristinato il calcolo nella prova locale con un catalogo genetico verificato e datato."], "published_at": null};
+const OB_CURRENT_RELEASE={"version": "34.18.29", "title": "OrniAlleva Sviluppo — Genetica Psittacula", "notes": ["Viola, Ino e Pallid del parrocchetto dal collare verificati per il singolo carattere.", "Unificati i nomi Ino e Ino Sesso-Legato del parrocchetto alessandrino."], "published_at": null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11735,7 +11735,7 @@ const V21_GENETIC_RULES = [
   {"species": "Psittacula eupatria", "mutation": "Blu", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (Blue)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula eupatria", "mutation": "Grigio Dominante", "inheritance": "AD", "source": "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (Dom. Greygreen)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula eupatria", "mutation": "Grigio Recessivo", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (Rec. Greygreen)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
-  {"species": "Psittacula eupatria", "mutation": "Ino Sesso-Legato", "inheritance": "SLR", "source": "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (SL Lutino)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula eupatria", "mutation": "Ino Sesso-Legato", "inheritance": "SLR", "source": "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm (SL Lutino)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento.", "aliases": ["Ino", "SL Ino"]},
   {"species": "Psittacula krameri", "mutation": "Blu", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Blue)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula krameri", "mutation": "Cannella", "inheritance": "SLR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Cinnamon)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula krameri", "mutation": "Edged Recessivo", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Rec. Edged)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
@@ -11746,7 +11746,7 @@ const V21_GENETIC_RULES = [
   {"species": "Psittacula krameri", "mutation": "Fallow Testa Chiara", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Clearhead Fallow)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula krameri", "mutation": "Cleartail", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Cleartail)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula krameri", "mutation": "Pezzato Recessivo", "inheritance": "AR", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Rec. Pied)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
-  {"species": "Psittacula krameri", "mutation": "Viola", "inheritance": "ID", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Violet Green)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
+  {"species": "Psittacula krameri", "mutation": "Viola", "inheritance": "ID", "source": "https://www.nbvv.nl/wp-content/uploads/Edelparkieten-deel-I-2003-2024.pdf (p. 12), corroborato da Psittacula-world: Violet Green", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Psittacula krameri", "mutation": "Grigio", "inheritance": "AD", "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm (Greygreen)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Neophema splendida", "mutation": "Faded", "inheritance": "AR", "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf (pp. 9–12)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
   {"species": "Neophema splendida", "mutation": "Petto Arancio", "inheritance": "AR", "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf (pp. 9–12)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento."},
@@ -11991,6 +11991,8 @@ const V21_GENETIC_RULES = [
   {"species": "Parrocchetto Principessa", "mutation": "Blu", "inheritance": "AR", "source": "NBvV — https://www.nbvv.nl/wp-content/uploads/Overige-Australische-Parkieten-2010-2023.pdf (p. 15)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
   {"species": "Parrocchetto Principessa", "mutation": "Ino", "inheritance": "AR", "source": "NBvV — https://www.nbvv.nl/wp-content/uploads/Overige-Australische-Parkieten-2010-2023.pdf (p. 15)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
   {"species": "Parrocchetto di Barnard", "mutation": "Blu", "inheritance": "AR", "source": "NBvV — https://www.nbvv.nl/wp-content/uploads/Overige-Australische-Parkieten-2010-2023.pdf (p. 21)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species": "Psittacula krameri", "mutation": "Ino", "inheritance": "SLR", "source": "https://www.nbvv.nl/wp-content/uploads/Edelparkieten-deel-I-2003-2024.pdf (p. 12)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Esclusi altri alleli dello stesso locus, compreso PallidIno, e combinazioni con altre mutazioni."},
+  {"species": "Psittacula krameri", "mutation": "Pallid", "inheritance": "SLR", "source": "https://www.nbvv.nl/wp-content/uploads/Edelparkieten-deel-I-2003-2024.pdf (p. 12)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Esclusi altri alleli dello stesso locus, compreso PallidIno, e combinazioni con altre mutazioni."},
 ];
 // V23.1 — gestione prudente di più caratteri portati nello stesso soggetto.
 // Mantiene compatibilità con la colonna text esistente: nessuna migrazione SQL.
@@ -12021,7 +12023,8 @@ function v232StatusLabel(status){
     VERIFICATA:"✅ Verificata",
     VERIFICATA_CON_VERSIONE:"✅ Verificata · versione controllata",
     VERIFICATA_DA_FONTE_ARCHIVIO:"🗂️ Verificata da fonte archivio",
-    VERIFICATA_CON_RELAZIONE_ALLELICA:"⚠️ Verificata · relazione allelica da gestire separatamente"
+    VERIFICATA_CON_RELAZIONE_ALLELICA:"⚠️ Verificata · relazione allelica da gestire separatamente",
+    VERIFICATA_AMBITO_LIMITATO:"✅ Verificata per il singolo carattere"
   };
   return map[status]||status||"—";
 }
@@ -12040,17 +12043,23 @@ function v2310EngineSupport(rule){
   if(["AR","AD","ADL","ID","SLR"].includes(String(rule?.inheritance||""))) return {code:"FULL_SIMPLE",label:"Supportata"};
   return {code:"BLOCKED",label:"Non calcolabile"};
 }
-function v238RenderCoverage(){
+async function v238RenderCoverage(){
   const box=document.getElementById("v238CoverageBox");
   const sum=document.getElementById("v238CoverageSummary");
   if(!box)return;
+  let permissions;
+  try{permissions=await v21AuthorizedRules();}catch(e){
+    if(sum)sum.textContent="Copertura genetica non disponibile: autorizzazioni non caricate.";
+    box.innerHTML="";return;
+  }
+  const authorized=V21_GENETIC_RULES.filter(r=>v21RuleAuthorized(r,permissions));
   const groups={};
-  V21_GENETIC_RULES.forEach(r=>{
+  authorized.forEach(r=>{
     const sp=String(r.species||"—");
     (groups[sp]||(groups[sp]=[])).push(r);
   });
   const species=Object.keys(groups).sort((a,b)=>a.localeCompare(b,"it"));
-  if(sum)sum.innerHTML="<b>"+species.length+"</b> specie · <b>"+V21_GENETIC_RULES.length+"</b> regole verificate attualmente disponibili";
+  if(sum)sum.innerHTML="<b>"+species.length+"</b> specie · <b>"+authorized.length+"</b> regole abilitate al calcolo, nei rispettivi ambiti verificati";
   box.innerHTML='<table class="v18-table"><thead><tr><th>Specie</th><th>Regole disponibili</th><th>Mutazioni / caratteri</th></tr></thead><tbody>'+
     species.map(sp=>{
       const rr=groups[sp].slice().sort((a,b)=>String(a.mutation).localeCompare(String(b.mutation),"it"));
@@ -12058,17 +12067,23 @@ function v238RenderCoverage(){
         rr.map(r=>esc(v222OrnithoName(r.mutation))+' <span class="small">('+esc(r.inheritance)+' · '+esc(v2310EngineSupport(r).label)+')</span>').join(" · ")+'</td></tr>';
     }).join("")+'</tbody></table>';
 }
-function v232RenderRegistry(){
+async function v232RenderRegistry(){
   const box=document.getElementById("v232RegistryTable");
   if(!box)return;
   const q=String(document.getElementById("v232RegistrySearch")?.value||"").trim().toLowerCase();
   const inh=String(document.getElementById("v232RegistryInheritance")?.value||"");
-  const rows=V21_GENETIC_RULES
+  const summary=document.getElementById("v232RegistrySummary");
+  let permissions;
+  try{permissions=await v21AuthorizedRules();}catch(e){
+    if(summary)summary.textContent="Registro non disponibile: autorizzazioni non caricate.";
+    box.innerHTML="";return;
+  }
+  const authorized=V21_GENETIC_RULES.filter(r=>v21RuleAuthorized(r,permissions));
+  const rows=authorized
     .filter(r=>!inh||r.inheritance===inh)
     .filter(r=>!q||[r.species,r.mutation,r.inheritance,r.source,r.status,r.note].some(v=>String(v||"").toLowerCase().includes(q)))
     .sort((a,b)=>String(a.species).localeCompare(String(b.species),"it")||String(a.mutation).localeCompare(String(b.mutation),"it"));
-  const summary=document.getElementById("v232RegistrySummary");
-  if(summary)summary.innerHTML="<b>"+rows.length+"</b> regole mostrate su <b>"+V21_GENETIC_RULES.length+"</b> verificate nel motore.";
+  if(summary)summary.innerHTML="<b>"+rows.length+"</b> regole mostrate su <b>"+authorized.length+"</b> abilitate al calcolo, nei rispettivi ambiti verificati.";
   if(!rows.length){
     box.innerHTML='<div class="empty">Nessuna regola genetica corrisponde al filtro.</div>';
     return;

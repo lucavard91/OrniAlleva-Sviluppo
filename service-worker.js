@@ -1,5 +1,5 @@
 const OB_CACHE = "ornialleva-development-update-gate-v341817";
-const OB_STATIC = ["./", "./vendor/supabase.js", "./vendor/html2pdf.bundle.min.js", "./vendor/html2canvas.min.js", "./guest-local.js?v=20261203-genetics", "./guest-catalog.js?v=20261203-genetics", "./OrniAlleva_Banner_Interno.png?v=20261101", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon-32.png", "./favicon-16.png", "./ob_asset_051_3aefa10cbb.jpg", "./ornibreed_home_banner_v2.png"];
+const OB_STATIC = ["./", "./vendor/supabase.js", "./vendor/html2pdf.bundle.min.js", "./vendor/html2canvas.min.js", "./guest-local.js?v=20261204-genetics", "./guest-catalog.js?v=20261204-genetics", "./OrniAlleva_Banner_Interno.png?v=20261101", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon-32.png", "./favicon-16.png", "./ob_asset_051_3aefa10cbb.jpg", "./ornibreed_home_banner_v2.png"];
 self.addEventListener("install", event => {
   // One-time recovery for installations blocked before they can approve an update.
   event.waitUntil((async () => {
@@ -8,10 +8,10 @@ self.addEventListener("install", event => {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 15000);
       try {
-        const fresh = await fetch("./?ob_recovery=34.18.28", {cache:"no-store", signal:controller.signal});
+        const fresh = await fetch("./?ob_recovery=34.18.29", {cache:"no-store", signal:controller.signal});
         if (!fresh.ok) throw new Error("Recovery HTTP " + fresh.status);
         const html = await fresh.clone().text();
-        if (!html.includes('name="ornibreed-version" content="V34.18.28"')) throw new Error("Recovery release not ready");
+        if (!html.includes('name="ornibreed-version" content="V34.18.29"')) throw new Error("Recovery release not ready");
         await cache.addAll(OB_STATIC.slice(1).map(url => new Request(url, {cache:"reload"})));
         await cache.put("./", fresh);
       } finally {

@@ -219,5 +219,7 @@
   {"specie": "Parrocchetto Regina", "mutazione": "Pastello", "model": "AR"},
   {"specie": "Parrocchetto Principessa", "mutazione": "Blu", "model": "AR"},
   {"specie": "Parrocchetto Principessa", "mutazione": "Ino", "model": "AR"},
-  {"specie": "Parrocchetto di Barnard", "mutazione": "Blu", "model": "AR"}
+  {"specie": "Parrocchetto di Barnard", "mutazione": "Blu", "model": "AR"},
+  {"specie": "Psittacula krameri", "mutazione": "Ino", "model": "SLR"},
+  {"specie": "Psittacula krameri", "mutazione": "Pallid", "model": "SLR"}
 ]
