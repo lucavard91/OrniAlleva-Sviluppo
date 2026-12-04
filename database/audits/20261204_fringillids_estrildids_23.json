@@ -1,0 +1,217 @@
+[
+  {
+    "specie": "Lucherino europeo",
+    "mutazione": "Agata",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.vogelbund.de/mutationen-der-erlen-und-kapuzenzeisige/",
+    "section": "Pastell (Ex-Achat); 2026",
+    "aliases": [
+      "Pastello",
+      "Pastel",
+      "Agate"
+    ]
+  },
+  {
+    "specie": "Cardinalino del Venezuela",
+    "mutazione": "Agata",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.vogelbund.de/mutationen-der-erlen-und-kapuzenzeisige/",
+    "section": "Pastell (Ex-Achat); 2026",
+    "aliases": [
+      "Pastello",
+      "Pastel",
+      "Agate"
+    ]
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Ino",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Japanse-meeuwen-2012-2026.pdf",
+    "section": "p. 8",
+    "aliases": []
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Perla",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Japanse-meeuwen-2012-2026.pdf",
+    "section": "p. 8",
+    "aliases": []
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Moka",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Japanse-meeuwen-2012-2026.pdf",
+    "section": "p. 7",
+    "aliases": []
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Rosso",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Japanse-meeuwen-2012-2026.pdf",
+    "section": "p. 7",
+    "aliases": []
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Ciuffato",
+    "model": "ADL",
+    "mode": "AUTOSOMAL_DOMINANT",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Japanse-meeuwen-2012-2026.pdf",
+    "section": "p. 8",
+    "aliases": []
+  },
+  {
+    "specie": "Padda",
+    "mutazione": "Opale",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 4, matrice Rijstvogel",
+    "aliases": []
+  },
+  {
+    "specie": "Padda",
+    "mutazione": "Topazio",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 4, matrice Rijstvogel",
+    "aliases": []
+  },
+  {
+    "specie": "Padda",
+    "mutazione": "Pastello",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 3, matrice Rijstvogels",
+    "aliases": []
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Bruno",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 3, matrice Zilverbekje",
+    "aliases": []
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Agata",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 3, matrice Zilverbekje",
+    "aliases": []
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Ino",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 3, matrice Zilverbekje",
+    "aliases": []
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Grigio",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 4, matrice Zilverbekje",
+    "aliases": []
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Opale",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 4, matrice Zilverbekje",
+    "aliases": []
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Ventre Scuro",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 4, matrice Zilverbekje",
+    "aliases": []
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Bruno",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 3, matrice Loodbekje",
+    "aliases": []
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Ino",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 3, matrice Loodbekje",
+    "aliases": []
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Grigio",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 4, matrice Loodbekje",
+    "aliases": []
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Opale",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 4, matrice Loodbekje",
+    "aliases": []
+  },
+  {
+    "specie": "Amadina fasciata",
+    "mutazione": "Bruno",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 3, matrice Bandvink",
+    "aliases": []
+  },
+  {
+    "specie": "Amadina fasciata",
+    "mutazione": "Gola Gialla",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 4, matrice Bandvink e nota 2",
+    "aliases": []
+  },
+  {
+    "specie": "Amadina fasciata",
+    "mutazione": "Ino",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 4, matrice Bandvink e nota 2",
+    "aliases": []
+  }
+]

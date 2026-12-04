@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.29"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.30"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2968,8 +2968,8 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 
 </div>
 </div>
-<script src="./guest-local.js?v=20261204-genetics"></script>
-<script src="./guest-catalog.js?v=20261204-genetics"></script>
+<script src="./guest-local.js?v=20261204-genetics30"></script>
+<script src="./guest-catalog.js?v=20261204-genetics30"></script>
 <script>
 "use strict";
 // OrniAlleva — struttura consolidata v1.0
@@ -2977,7 +2977,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.29";
+const OB_APP_VERSION="34.18.30";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3052,7 +3052,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version": "34.18.29", "title": "OrniAlleva Sviluppo — Genetica Psittacula", "notes": ["Viola, Ino e Pallid del parrocchetto dal collare verificati per il singolo carattere.", "Unificati i nomi Ino e Ino Sesso-Legato del parrocchetto alessandrino."], "published_at": null};
+const OB_CURRENT_RELEASE={"version":"34.18.30","title":"OrniAlleva Sviluppo — Genetica fringillidi ed estrildidi","notes":["23 associazioni documentate aggiunte al calcolatore.","Corretta la visualizzazione dei portatori nei risultati semplificati.","Ciuffato del Passero del Giappone: gestita la letalità in omozigosi."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11993,6 +11993,29 @@ const V21_GENETIC_RULES = [
   {"species": "Parrocchetto di Barnard", "mutation": "Blu", "inheritance": "AR", "source": "NBvV — https://www.nbvv.nl/wp-content/uploads/Overige-Australische-Parkieten-2010-2023.pdf (p. 21)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
   {"species": "Psittacula krameri", "mutation": "Ino", "inheritance": "SLR", "source": "https://www.nbvv.nl/wp-content/uploads/Edelparkieten-deel-I-2003-2024.pdf (p. 12)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Esclusi altri alleli dello stesso locus, compreso PallidIno, e combinazioni con altre mutazioni."},
   {"species": "Psittacula krameri", "mutation": "Pallid", "inheritance": "SLR", "source": "https://www.nbvv.nl/wp-content/uploads/Edelparkieten-deel-I-2003-2024.pdf (p. 12)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Esclusi altri alleli dello stesso locus, compreso PallidIno, e combinazioni con altre mutazioni."},
+  {"species":"Lucherino europeo","mutation":"Agata","inheritance":"SLR","source":"https://www.vogelbund.de/mutationen-der-erlen-und-kapuzenzeisige/ (Pastell (Ex-Achat); 2026)","aliases":["Pastello","Pastel","Agate"],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Cardinalino del Venezuela","mutation":"Agata","inheritance":"SLR","source":"https://www.vogelbund.de/mutationen-der-erlen-und-kapuzenzeisige/ (Pastell (Ex-Achat); 2026)","aliases":["Pastello","Pastel","Agate"],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Passero del Giappone","mutation":"Ino","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Japanse-meeuwen-2012-2026.pdf (p. 8)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Passero del Giappone","mutation":"Perla","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Japanse-meeuwen-2012-2026.pdf (p. 8)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Passero del Giappone","mutation":"Moka","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Japanse-meeuwen-2012-2026.pdf (p. 7)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Passero del Giappone","mutation":"Rosso","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Japanse-meeuwen-2012-2026.pdf (p. 7)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Passero del Giappone","mutation":"Ciuffato","inheritance":"ADL","source":"https://www.nbvv.nl/wp-content/uploads/Japanse-meeuwen-2012-2026.pdf (p. 8)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo genotipi certi. Ciuffato × Ciuffato: 25% omozigoti letali al concepimento; gli omozigoti non sono genitori viventi.","dominantPhenotype":"Ciuffato","normalPhenotype":"Testa liscia"},
+  {"species":"Padda","mutation":"Opale","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 4, matrice Rijstvogel)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Padda","mutation":"Topazio","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 4, matrice Rijstvogel)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Padda","mutation":"Pastello","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 3, matrice Rijstvogels)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Becco d'argento","mutation":"Bruno","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 3, matrice Zilverbekje)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Becco d'argento","mutation":"Agata","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 3, matrice Zilverbekje)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Becco d'argento","mutation":"Ino","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 3, matrice Zilverbekje)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Becco d'argento","mutation":"Grigio","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 4, matrice Zilverbekje)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Becco d'argento","mutation":"Opale","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 4, matrice Zilverbekje)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Becco d'argento","mutation":"Ventre Scuro","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 4, matrice Zilverbekje)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Becco di piombo","mutation":"Bruno","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 3, matrice Loodbekje)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Becco di piombo","mutation":"Ino","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 3, matrice Loodbekje)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Becco di piombo","mutation":"Grigio","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 4, matrice Loodbekje)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Becco di piombo","mutation":"Opale","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 4, matrice Loodbekje)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Amadina fasciata","mutation":"Bruno","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 3, matrice Bandvink)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Amadina fasciata","mutation":"Gola Gialla","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 4, matrice Bandvink e nota 2)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Amadina fasciata","mutation":"Ino","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (p. 4, matrice Bandvink e nota 2)","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
 ];
 // V23.1 — gestione prudente di più caratteri portati nello stesso soggetto.
 // Mantiene compatibilità con la colonna text esistente: nessuna migrazione SQL.
@@ -12972,6 +12995,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   // Risultato genetico leggibile: spiegazione principale semplice, dettagli tecnici apribili.
   window.v21RenderCalc=function(rows,rule){
     const box=document.getElementById("v21GenRisultato");if(!box)return;const total=rows.reduce((a,r)=>a+r.p,0)||1;const mut=v222OrnithoName(rule.mutation);
+    const isCarrier=r=>r.carrier==="Portatore"||r.carrier==="Sì";
     function pct(n){return v21Pct(n/total);}
     function simpleLabel(r){
       if(rule.inheritance==="ADL")return r.phenotype.toUpperCase();
@@ -12980,14 +13004,14 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(rule.inheritance==="ZBA")return (r.sex+" — "+r.phenotype+(r.carrier!=="No"?" / portatore "+r.carrier:"")).toUpperCase();
       if(rule.inheritance==="AR"){
         if(r.phenotype==="Mutato")return mut.toUpperCase();
-        if(r.carrier==="Sì")return (t("carrier")+" "+mut).toUpperCase();
+        if(isCarrier(r))return (t("carrier")+" "+mut).toUpperCase();
         return (t("normal")+" "+mut+" / "+t("notCarry")).toUpperCase();
       }
       if(rule.inheritance==="AD"){
         if(r.genotype==="AA"&&rule.mutation==="Bianco dominante")return t("critical");
         return r.phenotype==="Mutato"?mut.toUpperCase():(t("normal")+" "+mut).toUpperCase();
       }
-      if(r.sex==="Maschio"&&r.carrier==="Sì")return (t("males")+" — "+t("carriers")+" "+mut).toUpperCase();
+      if(r.sex==="Maschio"&&isCarrier(r))return (t("males")+" — "+t("carriers")+" "+mut).toUpperCase();
       if(r.sex==="Maschio"&&r.phenotype==="Mutato")return (t("males")+" — "+mut).toUpperCase();
       if(r.sex==="Femmina"&&r.phenotype==="Mutata")return (t("females")+" — "+mut).toUpperCase();
       return ((r.sex==="Maschio"?t("males"):r.sex==="Femmina"?t("females"):r.sex)+" — "+t("normal")+" "+mut).toUpperCase();
@@ -12997,13 +13021,13 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(rule.inheritance==="ID")return "Genotipo "+r.genotype+": "+r.phenotype.toLowerCase()+" per "+mut+". Nessuna previsione di altri fattori.";
       if(rule.inheritance==="ZAL")return "Genotipo "+r.genotype+(r.carrier!=="No"?"; secondo allele: "+r.carrier:"")+". Solo il locus selezionato.";
       if(rule.inheritance==="ZBA")return "Genotipo "+r.genotype+". "+(r.carrier!=="No"?"Portatore di "+r.carrier+".":"Nessun fattore recessivo nascosto tra Bruno e Agata.");
-      if(rule.inheritance==="AR"){if(r.phenotype==="Mutato")return t("manifest");if(r.carrier==="Sì")return t("hidden");return t("notCarry");}
+      if(rule.inheritance==="AR"){if(r.phenotype==="Mutato")return t("manifest");if(isCarrier(r))return t("hidden");return t("notCarry");}
       if(rule.inheritance==="AD"){if(r.genotype==="AA"&&rule.mutation==="Bianco dominante")return t("criticalDesc");return r.phenotype==="Mutato"?t("manifest"):t("notCarry");}
-      if(r.carrier==="Sì")return t("hidden");return /Mutat/.test(r.phenotype)?t("manifest"):t("notCarry");
+      if(isCarrier(r))return t("hidden");return /Mutat/.test(r.phenotype)?t("manifest"):t("notCarry");
     }
     const snapshot=window.__obGuestMode?'<p class="small">Prova locale: regole verificate al '+esc(window.OB_GUEST_CATALOG_STATIC?.geneticSnapshotDate||'data non disponibile')+'.</p>':'';
     const simple=rows.map(r=>'<div class="v248-result-row"><b>'+pct(r.p)+' — '+esc(simpleLabel(r))+'</b><div class="small">'+esc(desc(r))+'</div></div>').join("");
-    const tech=rows.map(r=>'<tr><td>'+esc(v221gt(r.sex))+'</td><td>'+esc(v221gt(r.phenotype))+'</td><td>'+esc(r.genotype)+'</td><td>'+esc(v221gt(r.carrier==="Sì"?"Portatore":r.carrier==="No"?"No":r.carrier))+'</td><td><b>'+pct(r.p)+'</b></td></tr>').join("");
+    const tech=rows.map(r=>'<tr><td>'+esc(v221gt(r.sex))+'</td><td>'+esc(v221gt(r.phenotype))+'</td><td>'+esc(r.genotype)+'</td><td>'+esc(v221gt(isCarrier(r)?"Portatore":r.carrier==="No"?"No":r.carrier))+'</td><td><b>'+pct(r.p)+'</b></td></tr>').join("");
     let warn="";if(rule.mutation==="Bianco dominante"&&rows.some(r=>r.genotype==="AA"&&r.p>0)){warn='<div class="card" style="margin-top:10px"><b>⚠️ '+esc(t("critical")+": "+t("criticalDesc"))+'</b></div>';}
     box.innerHTML='<h4>'+esc(t("simple"))+' — '+esc(mut.toUpperCase())+'</h4><div class="v248-simple-result">'+simple+'</div>'+warn+'<p class="small">'+esc(t("probNote"))+'</p>'+snapshot+'<details class="v248-tech"><summary><b>'+esc(t("technical"))+'</b></summary><div class="v18-table-wrap"><table class="v18-table"><thead><tr><th>'+esc(v221gt("Sesso"))+'</th><th>'+esc(v221gt("Fenotipo"))+'</th><th>'+esc(v221gt("Genotipo"))+'</th><th>'+esc(v221gt("Portatore"))+'</th><th>'+esc(v221gt("Probabilità"))+'</th></tr></thead><tbody>'+tech+'</tbody></table></div><p class="small"><b>'+esc(v221gt("Regola"))+':</b> '+esc(v232InheritanceLabel(rule.inheritance))+' · <b>'+esc(v221gt("Fonte"))+':</b> '+esc(rule.source)+' · <b>'+esc(v221gt("Stato"))+':</b> '+esc(rule.status)+'</p></details>';
   };

@@ -64,6 +64,14 @@ async function run(rule,male,female,expected,species=rule.species,mutation=rule.
   const actual=[...box.innerHTML.matchAll(/<tr><td>([^<]*)<\/td><td>([^<]*)<\/td><td>([^<]*)<\/td><td>([^<]*)<\/td><td><b>([^<]*)<\/b><\/td><\/tr>/g)].map(row=>row.slice(1).join('|')).sort();
   assert.deepEqual(actual,expected.slice().sort(),JSON.stringify({species,mutation,male,female,text:box.textContent}));
   if(rule.inheritance==='ID'){for(const label of ['Singolo fattore','Doppio fattore'])if(actual.some(row=>row.includes(label)))assert(box.innerHTML.includes(label.toUpperCase()+' — '+rule.mutation.toUpperCase()));}
+  if(['AR','SLR'].includes(rule.inheritance)){
+    const simple=box.innerHTML.split('<details')[0];
+    const carriers=actual.some(row=>row.includes('|Portatore|'));
+    if(carriers){
+      assert(simple.includes((rule.inheritance==='AR'?'CARRIER ':'CARRIERS ')+rule.mutation.toUpperCase()));
+      assert(simple.includes('hidden'));
+    }else assert(!simple.includes('hidden'));
+  }
   records.push({species,mutation,male,female,expected:actual});
 }
 (async()=>{
@@ -91,7 +99,7 @@ async function run(rule,male,female,expected,species=rule.species,mutation=rule.
     let index=0;
     for(const m of male)for(const f of female){
       const probabilities=rule.inheritance==='SLR'?slrProb[index++]:arProb[['AA','Aa','aa'].indexOf(m)*3+['AA','Aa','aa'].indexOf(f)];
-      const descriptions=rule.breed==='Gloster Fancy'?['Maschi e femmine|Omozigote letale|AA|—','Maschi e femmine|Corona|Aa|—','Maschi e femmine|Consort|aa|—']:rule.inheritance==='SLR'?slrLabels:labels[rule.inheritance];
+      const descriptions=rule.species==='Passero del Giappone'&&rule.mutation==='Ciuffato'?['Maschi e femmine|Omozigote letale|AA|—','Maschi e femmine|Ciuffato|Aa|—','Maschi e femmine|Testa liscia|aa|—']:rule.breed==='Gloster Fancy'?['Maschi e femmine|Omozigote letale|AA|—','Maschi e femmine|Corona|Aa|—','Maschi e femmine|Consort|aa|—']:rule.inheritance==='SLR'?slrLabels:labels[rule.inheritance];
       if((rule.species==="Cardellino"&&rule.mutation==="Giallo")||(rule.species==="Pyrrhura molinae"&&rule.mutation==="Viola")){
         const supported=(m==="Aa"&&f==="aa")||(m==="aa"&&f==="Aa");
         if(!supported){
