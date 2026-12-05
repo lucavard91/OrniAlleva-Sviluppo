@@ -42,5 +42,22 @@
     "sql_dry_run": "50 authorized, 20 unresolved remained disabled; transaction rolled back"
   },
   "scope": "One selected trait relative to the wild allele, explicit parental genotypes, conception probabilities. Other alleles and combined mutations excluded. Standard links are candidates only.",
-  "import_state": "PREPARED_NOT_IMPORTED"
+  "import_state": "IMPORTED_AND_VERIFIED",
+  "actual_after_import": {
+    "active": 700,
+    "enabled": 407,
+    "remaining": 293,
+    "batch_authorized": 50,
+    "batch_verified_with_source": 50,
+    "batch_consistent_rules": 50,
+    "reviewed_unresolved": 20
+  },
+  "publication": {
+    "commit": "a3101c521e984b6b4d519cecfa0401352867a804",
+    "pages_workflow_run": 47546451349,
+    "pages_deployment": "success",
+    "live_html_matches_local": true,
+    "live_guest_matches_local": true,
+    "live_permissions_match_snapshot": true
+  }
 }

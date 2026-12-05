@@ -1,8 +1,8 @@
 # OrniAlleva Sviluppo — blocco 50, 5 dicembre 2026
 
-Versione 34.18.32. Stato: preparato e testato; importazione definitiva da registrare.
+Versione 34.18.32. Stato: **importato e verificato nel database di Sviluppo**.
 
-Punto di partenza verificato: 700 associazioni attive, 357 abilitate, 343 residue. Questo blocco comprende 50 nuove associazioni e la revisione separata di 20 voci non abilitate. Esito previsto: 407 abilitate e 293 residue.
+Punto di partenza verificato: 700 associazioni attive, 357 abilitate, 343 residue. Questo blocco comprende 50 nuove associazioni e la revisione separata di 20 voci non abilitate. Esito effettivo: **407 abilitate e 293 residue**.
 
 ## Ambito e verifica
 
@@ -99,3 +99,9 @@ Non sono sottratte alle residue e non aumentano le associazioni abilitate. I can
 Fonti e motivazioni puntuali sono anche nei file JSON del blocco. La transazione conserva i metadati precedenti delle 50 associazioni e aggiorna solo annotazioni di revisione per le altre 20.
 
 Clienti non è oggetto di modifiche.
+
+## Ricevuta finale
+
+Importazione verificata il 5 dicembre 2026: 50/50 associazioni autorizzate, 50/50 con mutazione, regola e fonte VERIFIED; 50/50 con ereditarietà, dominanza e legame al sesso coerenti. Le 20 voci riesaminate restano disabilitate e comprese nelle 293 residue.
+
+Pubblicazione completata: [commit a3101c5](https://github.com/lucavard91/OrniAlleva-Sviluppo/commit/a3101c521e984b6b4d519cecfa0401352867a804), workflow Pages 47546451349 riuscito. HTML e catalogo Ospite pubblicati corrispondono esattamente ai file verificati. Le 407 autorizzazioni lette dal database coincidono con lo snapshot del catalogo.
