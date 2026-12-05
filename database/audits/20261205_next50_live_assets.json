@@ -1,0 +1,12 @@
+[
+  {
+    "file": "index.html",
+    "sha256": "4049aa9e8b0cfb84bd90af22a8816952a5aace9bbfde18de65a380980056fdda",
+    "matches": true
+  },
+  {
+    "file": "guest-catalog.js",
+    "sha256": "49e814250dbd40897c82ca8e679b59f5a4882a90cc2dedc4b7b5027e217b196b",
+    "matches": true
+  }
+]
