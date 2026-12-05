@@ -1,12 +1,22 @@
 [
   {
     "specie": "Agapornis fischeri",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis fischeri",
     "mutazione": "Bronze Fallow",
     "previsione_autorizzata": true
   },
   {
     "specie": "Agapornis fischeri",
     "mutazione": "Cannella",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "DEC",
     "previsione_autorizzata": true
   },
   {
@@ -31,6 +41,11 @@
   },
   {
     "specie": "Agapornis fischeri",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis fischeri",
     "mutazione": "Misty",
     "previsione_autorizzata": true
   },
@@ -41,7 +56,17 @@
   },
   {
     "specie": "Agapornis fischeri",
+    "mutazione": "Pale",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis fischeri",
     "mutazione": "Pale Fallow",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Pastello",
     "previsione_autorizzata": true
   },
   {
@@ -61,6 +86,11 @@
   },
   {
     "specie": "Agapornis fischeri",
+    "mutazione": "Turchese",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis fischeri",
     "mutazione": "Viola",
     "previsione_autorizzata": true
   },
@@ -72,6 +102,11 @@
   {
     "specie": "Agapornis lilianae",
     "mutazione": "Bronze Fallow",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "DEC",
     "previsione_autorizzata": true
   },
   {
@@ -125,6 +160,21 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Turchese",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "DEC",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Agapornis nigrigenis",
     "mutazione": "Diluito",
     "previsione_autorizzata": true
@@ -146,12 +196,22 @@
   },
   {
     "specie": "Agapornis nigrigenis",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis nigrigenis",
     "mutazione": "Misty",
     "previsione_autorizzata": true
   },
   {
     "specie": "Agapornis nigrigenis",
     "mutazione": "Opalino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Pastello",
     "previsione_autorizzata": true
   },
   {
@@ -171,7 +231,17 @@
   },
   {
     "specie": "Agapornis nigrigenis",
+    "mutazione": "Turchese",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis nigrigenis",
     "mutazione": "Viola",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Blu",
     "previsione_autorizzata": true
   },
   {
@@ -181,12 +251,32 @@
   },
   {
     "specie": "Agapornis personatus",
+    "mutazione": "DEC",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis personatus",
     "mutazione": "Diluito",
     "previsione_autorizzata": true
   },
   {
     "specie": "Agapornis personatus",
+    "mutazione": "Edged",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Euwing",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis personatus",
     "mutazione": "Fattore Scuro",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Ino",
     "previsione_autorizzata": true
   },
   {
@@ -201,6 +291,11 @@
   },
   {
     "specie": "Agapornis personatus",
+    "mutazione": "Pastello",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis personatus",
     "mutazione": "Pezzato Dominante",
     "previsione_autorizzata": true
   },
@@ -211,7 +306,17 @@
   },
   {
     "specie": "Agapornis personatus",
+    "mutazione": "Turchese",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis personatus",
     "mutazione": "Viola",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Aqua",
     "previsione_autorizzata": true
   },
   {
@@ -231,6 +336,11 @@
   },
   {
     "specie": "Agapornis roseicollis",
+    "mutazione": "Faccia Pallida",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis roseicollis",
     "mutazione": "Fattore Scuro",
     "previsione_autorizzata": true
   },
@@ -241,7 +351,17 @@
   },
   {
     "specie": "Agapornis roseicollis",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis roseicollis",
     "mutazione": "Marbled",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Maschera Arancio",
     "previsione_autorizzata": true
   },
   {
@@ -256,12 +376,32 @@
   },
   {
     "specie": "Agapornis roseicollis",
+    "mutazione": "Pale",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Pale Fallow",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Pallid",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis roseicollis",
     "mutazione": "Pezzato Dominante",
     "previsione_autorizzata": true
   },
   {
     "specie": "Agapornis roseicollis",
     "mutazione": "Pezzato Recessivo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Turchese",
     "previsione_autorizzata": true
   },
   {
@@ -312,6 +452,11 @@
   {
     "specie": "Amadina fasciata",
     "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Amadina fasciata",
+    "mutazione": "Opale",
     "previsione_autorizzata": true
   },
   {
@@ -630,6 +775,11 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Ciuffolotto",
+    "mutazione": "Topazio",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Diamante Codalunga",
     "mutazione": "Bruno",
     "previsione_autorizzata": true
@@ -671,12 +821,32 @@
   },
   {
     "specie": "Diamante Mandarino",
+    "mutazione": "Bruno",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Mandarino",
     "mutazione": "Charcoal",
     "previsione_autorizzata": true
   },
   {
     "specie": "Diamante Mandarino",
+    "mutazione": "Dorso Chiaro",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Mandarino",
     "mutazione": "Guancia Nera",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Mascherato",
     "previsione_autorizzata": true
   },
   {
@@ -697,6 +867,11 @@
   {
     "specie": "Diamante Mandarino",
     "mutazione": "Pinguino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Topazio",
     "previsione_autorizzata": true
   },
   {
@@ -1196,12 +1371,22 @@
   },
   {
     "specie": "Ondulato di colore",
+    "mutazione": "Antracite",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
     "mutazione": "Aqua",
     "previsione_autorizzata": true
   },
   {
     "specie": "Ondulato di colore",
     "mutazione": "Ardesia",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Blu",
     "previsione_autorizzata": true
   },
   {
@@ -1271,7 +1456,17 @@
   },
   {
     "specie": "Ondulato di colore",
+    "mutazione": "Misty",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
     "mutazione": "Opalino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Pallid",
     "previsione_autorizzata": true
   },
   {
@@ -1321,6 +1516,16 @@
   },
   {
     "specie": "Padda",
+    "mutazione": "Bianco",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Padda",
+    "mutazione": "Mascherato",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Padda",
     "mutazione": "Opale",
     "previsione_autorizzata": true
   },
@@ -1335,6 +1540,11 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Parrocchetto Port Lincoln",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Parrocchetto Principessa",
     "mutazione": "Blu",
     "previsione_autorizzata": true
@@ -1342,6 +1552,11 @@
   {
     "specie": "Parrocchetto Principessa",
     "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto Regina",
+    "mutazione": "Blu",
     "previsione_autorizzata": true
   },
   {
@@ -1402,6 +1617,41 @@
   {
     "specie": "Parrocchetto di Barraband",
     "mutazione": "Cannella",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto di Barraband",
+    "mutazione": "Pastello",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto monaco",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto monaco",
+    "mutazione": "Ino Sesso-Legato",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto monaco",
+    "mutazione": "Opalino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto monaco",
+    "mutazione": "Pallid",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto veloce",
+    "mutazione": "Faded",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto ventotto",
+    "mutazione": "Blu",
     "previsione_autorizzata": true
   },
   {

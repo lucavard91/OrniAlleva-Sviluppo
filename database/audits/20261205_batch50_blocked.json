@@ -1,0 +1,162 @@
+[
+  {
+    "specie": "Amadina fasciata",
+    "mutazione": "Grigio",
+    "classification": "SOURCE_INSUFFICIENT",
+    "reason": "La fonte segnala esplicitamente come incerta la presenza della mutazione (nota 3).",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "p. 4, nota 3"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Blu",
+    "classification": "SOURCE_INSUFFICIENT",
+    "reason": "Lo standard descrive verifiche sperimentali; non basta per autorizzare il nome generico Blu.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "p. 9"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Pale",
+    "classification": "SOURCE_INSUFFICIENT",
+    "reason": "Manca conferma specifica della presenza e trasmissione per lilianae nella matrice consultata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Lilianae-2019-2024-1.pdf",
+    "section": "PDF pp. 5, 8"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Cannella",
+    "classification": "SOURCE_CONFLICT",
+    "reason": "Le fonti consultate non concordano sulla presenza di una recessiva sesso-legata con questo nome.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "pp. 7-8"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Aqua",
+    "classification": "SOURCE_INSUFFICIENT",
+    "reason": "Il nome esatto non è confermato dalla tabella genetica specifica consultata; vietato sostituirlo con una mutazione simile.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "tabella ereditarietà"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Dun Fallow",
+    "classification": "SOURCE_INSUFFICIENT",
+    "reason": "Il nome esatto non è confermato dalla tabella genetica specifica consultata; vietato sostituirlo con una mutazione simile.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "tabella ereditarietà"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Dun Fallow",
+    "classification": "SOURCE_INSUFFICIENT",
+    "reason": "Il nome esatto non è confermato dalla tabella genetica specifica consultata; vietato sostituirlo con una mutazione simile.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "tabella ereditarietà"
+  },
+  {
+    "specie": "Canarino",
+    "mutazione": "Mogano",
+    "classification": "SOURCE_INSUFFICIENT",
+    "reason": "La descrizione fenotipica non basta a stabilire una regola mendeliana unica per il calcolatore.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/standaardeisen_kleurkanaries_2025.pdf",
+    "section": "standard consultato"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Ala Grigia Dominante Sesso-Legata",
+    "classification": "ENGINE_REQUIRED",
+    "reason": "La dominanza legata al sesso richiede un motore e genotipi dedicati.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "p. 7"
+  },
+  {
+    "specie": "Canarino",
+    "mutazione": "Ala Grigia",
+    "classification": "SCOPE_REVIEW_REQUIRED",
+    "reason": "Va riconciliata la definizione del fattore rispetto a Pastello e al fondo melanico prima di abilitare il nome generico.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "p. 11"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Chiaro a Occhi Scuri",
+    "classification": "DUPLICATE_CANDIDATE",
+    "reason": "Da riconciliare con DEC; non conteggiato come nuova associazione abilitata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "nomenclatura e tabella del fattore"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Ino Autosomico",
+    "classification": "DUPLICATE_CANDIDATE",
+    "reason": "Da riconciliare con Ino; non conteggiato come nuova associazione abilitata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "nomenclatura e tabella del fattore"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Chiaro a Occhi Scuri",
+    "classification": "DUPLICATE_CANDIDATE",
+    "reason": "Da riconciliare con DEC; non conteggiato come nuova associazione abilitata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "nomenclatura e tabella del fattore"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Ino Autosomico",
+    "classification": "DUPLICATE_CANDIDATE",
+    "reason": "Da riconciliare con Ino; non conteggiato come nuova associazione abilitata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "nomenclatura e tabella del fattore"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Ewing",
+    "classification": "DUPLICATE_CANDIDATE",
+    "reason": "Da riconciliare con Euwing; non conteggiato come nuova associazione abilitata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "nomenclatura e tabella del fattore"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Texas Clearbody",
+    "classification": "DUPLICATE_CANDIDATE",
+    "reason": "Da riconciliare con Pallid; non conteggiato come nuova associazione abilitata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "nomenclatura e tabella del fattore"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Ino Sesso-Legato",
+    "classification": "DUPLICATE_CANDIDATE",
+    "reason": "Da riconciliare con Ino; non conteggiato come nuova associazione abilitata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "nomenclatura e tabella del fattore"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Violet",
+    "classification": "DUPLICATE_CANDIDATE",
+    "reason": "Da riconciliare con Viola; non conteggiato come nuova associazione abilitata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "nomenclatura e tabella del fattore"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Grigio Dominante",
+    "classification": "DUPLICATE_CANDIDATE",
+    "reason": "Da riconciliare con Grigio; non conteggiato come nuova associazione abilitata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "nomenclatura e tabella del fattore"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Petto Bianco",
+    "classification": "DUPLICATE_CANDIDATE",
+    "reason": "Da riconciliare con Pinguino; non conteggiato come nuova associazione abilitata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Zebravinken-deel-2-2014-2025.pdf",
+    "section": "nomenclatura e tabella del fattore"
+  }
+]

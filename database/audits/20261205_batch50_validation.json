@@ -1,0 +1,46 @@
+{
+  "release": "34.18.32",
+  "review_date": "2026-12-05",
+  "project_id": "pystaqeovjgbfmraaxnl",
+  "batch_count": 50,
+  "additional_unresolved_reviewed": 20,
+  "before": {
+    "active": 700,
+    "enabled": 357,
+    "remaining": 343
+  },
+  "expected_after_import": {
+    "active": 700,
+    "enabled": 407,
+    "remaining": 293
+  },
+  "models": {
+    "AR": 32,
+    "SLR": 13,
+    "ID": 5
+  },
+  "tests": {
+    "batch": {
+      "parsedScripts": 37,
+      "associations": 50,
+      "positiveCases": 411,
+      "negativeCases": 350,
+      "status": "PASS"
+    },
+    "catalog_mapped": 407,
+    "guest": "PASS",
+    "core_engines": {
+      "positive": 38,
+      "negative": 58,
+      "status": "PASS"
+    },
+    "isabella": {
+      "positive": 34,
+      "negative": 19,
+      "status": "PASS"
+    },
+    "sql_dry_run": "50 authorized, 20 unresolved remained disabled; transaction rolled back"
+  },
+  "scope": "One selected trait relative to the wild allele, explicit parental genotypes, conception probabilities. Other alleles and combined mutations excluded. Standard links are candidates only.",
+  "import_state": "PREPARED_NOT_IMPORTED"
+}

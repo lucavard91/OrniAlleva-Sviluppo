@@ -1,0 +1,505 @@
+[
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Blu",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "PDF p. 6, species-specific recessive table",
+    "aliases": [],
+    "mutation_id": "94812a3e-e39c-4ff4-b6a2-9f0da4880713"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Turchese",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "PDF p. 6, species-specific recessive table",
+    "aliases": [],
+    "mutation_id": "8360dcfa-8dc0-4234-b669-c0a4224626fa"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Ino",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "PDF p. 6, species-specific recessive table",
+    "aliases": [],
+    "mutation_id": "0a725191-140c-4fd4-ad5c-2a5b58d549d5"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "DEC",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "PDF p. 6, species-specific recessive table",
+    "aliases": [],
+    "mutation_id": "ff45586f-23a0-4523-8189-f230d633a335"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Pastello",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "PDF p. 6, species-specific recessive table",
+    "aliases": [],
+    "mutation_id": "ed66c6d8-f2e9-4946-9ddf-09245f49b160"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Pale",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "PDF p. 8, sex-linked recessive table",
+    "aliases": [],
+    "mutation_id": "000d4fca-9638-4cd2-a32f-545dabf6114b"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Blu",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "PDF p. 6, species-specific recessive table",
+    "aliases": [],
+    "mutation_id": "9358eddb-7652-4710-9f25-7b7f4b6cbdf1"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Turchese",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "PDF p. 6, species-specific recessive table",
+    "aliases": [],
+    "mutation_id": "e80dee5f-da80-49c4-a1b1-2aba0244c2a0"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Ino",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "PDF p. 6, species-specific recessive table",
+    "aliases": [],
+    "mutation_id": "2d7b1233-1e86-46ca-9377-4518c3738624"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "DEC",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "PDF p. 6, species-specific recessive table",
+    "aliases": [],
+    "mutation_id": "56eef786-fd1a-4635-b0ff-55caf33055f9"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Pastello",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "PDF p. 6, species-specific recessive table",
+    "aliases": [],
+    "mutation_id": "79e93025-f204-4308-b13b-1b91ee652651"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Blu",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "PDF p. 7, recessive table",
+    "aliases": [],
+    "mutation_id": "ef55a78f-b329-4bef-8d5c-a2d0817c5be1"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Turchese",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "PDF p. 7, recessive table",
+    "aliases": [],
+    "mutation_id": "c6170aab-daa8-405b-9c5b-b3426ab8a28b"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Ino",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "PDF p. 7, recessive table",
+    "aliases": [],
+    "mutation_id": "f28c6d02-cbcb-40a2-b652-45beb7a6a0d5"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "DEC",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "PDF p. 7, recessive table",
+    "aliases": [],
+    "mutation_id": "e3aec394-3abc-4fcf-9b47-fd812b1b9d5a"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Pastello",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "PDF p. 7, recessive table",
+    "aliases": [],
+    "mutation_id": "18c12045-1750-4de7-bc69-49756777db3e"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Edged",
+    "model": "ID",
+    "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "PDF p. 8, incomplete dominance and single/double factor",
+    "aliases": [],
+    "mutation_id": "e061327c-4446-4437-a887-2fab28fcde30"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Euwing",
+    "model": "ID",
+    "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "PDF p. 8, incomplete dominance and single/double factor",
+    "aliases": [],
+    "mutation_id": "9fad8935-da3b-4e5d-abb9-40ac717c66c6"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "DEC",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Lilianae-2019-2024-1.pdf",
+    "section": "PDF pp. 5, 8 (printed pp. 4, 7), recessive table and species occurrence",
+    "aliases": [],
+    "mutation_id": "f855d7c0-3d40-4122-8e8a-ad25c8e29a9b"
+  },
+  {
+    "specie": "Agapornis lilianae",
+    "mutazione": "Turchese",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Lilianae-2019-2024-1.pdf",
+    "section": "PDF p. 8 species occurrence; turquoise recessive relative to wild type, NBvV Nigrigenis p. 6",
+    "aliases": [],
+    "mutation_id": "c643bc57-2404-4b13-be03-3925c345c58e",
+    "supporting_sources": [
+      "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf"
+    ]
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Ino",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF p. 8, sex-linked table and wild/pale/pallid/ino allelic order; wild versus selected allele only",
+    "aliases": [],
+    "mutation_id": "6a01ab67-6d66-4240-bfb4-935049835506"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Pallid",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF p. 8, sex-linked table and wild/pale/pallid/ino allelic order; wild versus selected allele only",
+    "aliases": [],
+    "mutation_id": "f554df28-8e59-4f03-af18-52c8bbb2ea0a"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Pale",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF p. 8, sex-linked table and wild/pale/pallid/ino allelic order; wild versus selected allele only",
+    "aliases": [],
+    "mutation_id": "34593a94-fc79-4f71-9ca9-ed6f1ac011d2"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Aqua",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF p. 9, autosomal recessive table; other blue-locus alleles excluded",
+    "aliases": [],
+    "mutation_id": "cd79b6af-8ab0-419d-9319-b1e6ea74ce55"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Turchese",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF p. 9, autosomal recessive table; other blue-locus alleles excluded",
+    "aliases": [],
+    "mutation_id": "d62d9373-bb71-4190-b667-98e946a1302c"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Maschera Arancio",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF p. 9, autosomal recessive table; other blue-locus alleles excluded",
+    "aliases": [],
+    "mutation_id": "702f017e-16e1-480b-ab6c-57bca7203a3b"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Pale Fallow",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF p. 9, autosomal recessive table; other blue-locus alleles excluded",
+    "aliases": [],
+    "mutation_id": "ca04784a-7a82-43d5-a685-bd3a83c36f83"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Faccia Pallida",
+    "model": "ID",
+    "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF p. 10, pale headed explicitly incompletely dominant",
+    "aliases": [],
+    "mutation_id": "0e78d182-adad-49f7-832e-3d4aea2323b6"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Bruno",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Zebravinken-deel-1-2014-2025.pdf",
+    "section": "PDF pp. 8-9, sex-linked formulas and dominance relative to wild type; no heteroallelic crosses",
+    "aliases": [],
+    "mutation_id": "46251a8d-6e35-46b5-97b2-289010ad628a"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Dorso Chiaro",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Zebravinken-deel-1-2014-2025.pdf",
+    "section": "PDF pp. 8-9, sex-linked formulas and dominance relative to wild type; no heteroallelic crosses",
+    "aliases": [],
+    "mutation_id": "326df108-7f6f-4982-ab04-6711889b657c"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Mascherato",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Zebravinken-deel-1-2014-2025.pdf",
+    "section": "PDF pp. 8-9, sex-linked formulas and dominance relative to wild type; no heteroallelic crosses",
+    "aliases": [],
+    "mutation_id": "2b1f722e-0a43-4606-811c-fa9909000c7b"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Ino",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Zebravinken-deel-1-2014-2025.pdf",
+    "section": "PDF pp. 8-9, sex-linked formulas and dominance relative to wild type; no heteroallelic crosses",
+    "aliases": [],
+    "mutation_id": "e72ec48a-e8f9-49e2-9f17-95dfdd0adcc8"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Topazio",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Zebravinken-deel-2-2014-2025.pdf",
+    "section": "PDF p. 5, Topaas: autosomal recessive",
+    "aliases": [],
+    "mutation_id": "97fae5a6-ee01-48ae-9ab8-2ab4bb00722a"
+  },
+  {
+    "specie": "Padda",
+    "mutazione": "Mascherato",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rijstvogels-2023-2025.pdf",
+    "section": "PDF p. 8, Agaat: Italian masked name and sex-linked recessive inheritance",
+    "aliases": [],
+    "mutation_id": "2e9225c4-cdc0-4bcf-86c9-2bca1c9d8c45"
+  },
+  {
+    "specie": "Padda",
+    "mutazione": "Bianco",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "PDF p. 4, Rijstvogel / Wit and breeding survey note 6; pied background excluded",
+    "aliases": [],
+    "mutation_id": "3d34bfc5-dc0e-4e3f-b368-ac7c0ece1e3c"
+  },
+  {
+    "specie": "Parrocchetto Port Lincoln",
+    "mutazione": "Blu",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Australische-Parkieten-2010-2023.pdf",
+    "section": "PDF p. 28, explicit species-specific blue inheritance",
+    "aliases": [],
+    "mutation_id": "ff3e5646-2186-4164-b41d-ea223b90ad15"
+  },
+  {
+    "specie": "Parrocchetto ventotto",
+    "mutazione": "Blu",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Australische-Parkieten-2010-2023.pdf",
+    "section": "PDF p. 32, explicit species-specific blue inheritance",
+    "aliases": [],
+    "mutation_id": "8c2e8fac-ec9c-473a-a530-5319c8418e4f"
+  },
+  {
+    "specie": "Parrocchetto Regina",
+    "mutazione": "Blu",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Australische-Parkieten-2010-2023.pdf",
+    "section": "PDF p. 15, explicit species-specific blue inheritance",
+    "aliases": [],
+    "mutation_id": "26a11d3f-6fab-471c-b73c-3c0d354e4b15"
+  },
+  {
+    "specie": "Parrocchetto di Barraband",
+    "mutazione": "Pastello",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Australische-Parkieten-2010-2023.pdf",
+    "section": "PDF p. 53, explicit pastel inheritance",
+    "aliases": [],
+    "mutation_id": "d590cf5a-70ca-4e2c-9310-d374919c198b"
+  },
+  {
+    "specie": "Parrocchetto monaco",
+    "mutazione": "Blu",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.quakerparakeets.net/genetic-basics-1",
+    "section": "Breeder genetic basics, Recessive; crosses with wild allele only",
+    "aliases": [],
+    "mutation_id": "e9b5e807-aa00-43f1-84e5-909e735c46ee"
+  },
+  {
+    "specie": "Parrocchetto monaco",
+    "mutazione": "Ino Sesso-Legato",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.quakerparakeets.net/genetic-basics-1",
+    "section": "Breeder genetic basics, Sex-linked and reciprocal crosses; excludes NSL ino",
+    "aliases": [],
+    "mutation_id": "e2e91742-128f-4ed0-90b3-ab8031415c27"
+  },
+  {
+    "specie": "Parrocchetto monaco",
+    "mutazione": "Opalino",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.quakerparakeets.net/genetic-basics-1",
+    "section": "Breeder genetic basics, Sex-linked and reciprocal crosses; excludes NSL ino",
+    "aliases": [],
+    "mutation_id": "17f96f59-841b-4e61-9fea-59e85b1de7bb"
+  },
+  {
+    "specie": "Parrocchetto monaco",
+    "mutazione": "Pallid",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.quakerparakeets.net/genetic-basics-1",
+    "section": "Breeder genetic basics, Sex-linked and reciprocal crosses; excludes NSL ino",
+    "aliases": [],
+    "mutation_id": "0e405d07-2140-42cc-805f-1411270265a0"
+  },
+  {
+    "specie": "Parrocchetto veloce",
+    "mutazione": "Faded",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.vogelproblemen.nl/Swiftparkiet.htm",
+    "section": "Adri van Kooten, NBvV judge, Mutaties: Faded autosomal recessive",
+    "aliases": [],
+    "mutation_id": "0f7b623e-df52-405c-8476-371d85e2f3b6"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Blu",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.ornitho-mutations.bestofbreeds.com/gen1.pdf",
+    "section": "PDF p. 1, blue alleles recessive; one selected blue allele versus wild, no blue1/blue2 mixing",
+    "aliases": [],
+    "mutation_id": "da2c2b0b-1d08-4bbe-a714-4bff1ccd36fd"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Pallid",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.ornitho-mutations.bestofbreeds.com/gen1.pdf",
+    "section": "PDF p. 2, sex-linked clearbody/Pallid; excludes other ino-locus alleles",
+    "aliases": [],
+    "mutation_id": "16b918fb-40c9-428a-97bd-da269973cf8f"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Antracite",
+    "model": "ID",
+    "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "PDF p. 194, Anthracite explicitly incompletely dominant",
+    "aliases": [],
+    "mutation_id": "63aa76ee-f70d-43b1-80d3-71c305cd4295"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Misty",
+    "model": "ID",
+    "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "source": "https://www2.kbofonline.be/website_media/Standaardeisen/Parkieten/2021_STANDAARD_Kleurgrasparkieten1.pdf",
+    "section": "PDF p. 138, Misty explicitly autosomal incomplete dominant, single/double factor",
+    "aliases": [],
+    "mutation_id": "40c4b371-c472-4110-931a-ff73d131842d"
+  },
+  {
+    "specie": "Amadina fasciata",
+    "mutazione": "Opale",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "PDF p. 4, Bandvink row, autosomal recessive matrix",
+    "aliases": [],
+    "mutation_id": "28630ed2-205b-41cb-8a75-2cd079c1fbe1"
+  },
+  {
+    "specie": "Ciuffolotto",
+    "mutazione": "Topazio",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 5, 15, Goudvink Topaas recessive; other alleles excluded",
+    "aliases": [],
+    "mutation_id": "c05cb78f-5896-4b8a-8b19-84033f072bf8"
+  }
+]
