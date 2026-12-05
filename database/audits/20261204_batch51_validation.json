@@ -36,5 +36,25 @@
     "psephotus.pdf": "1cc0bca28ea936d89a4a8dc8b745fba31afeb6e8774dbd90ca7a63f9c82cf6a1",
     "splendida.pdf": "a1457a4f1c254aa969e5179373d6cf9968a096ac9bbfa12e1368fd2767eaf0e4",
     "bourke.pdf": "88e02e70842712a7800ebbf844f0311ac3f1de692352c87a1dcab8d7222b6e5c"
+  },
+  "actual_after_import": {
+    "verified_on": "2026-12-05",
+    "project_id": "pystaqeovjgbfmraaxnl",
+    "active": 700,
+    "enabled": 357,
+    "remaining": 343,
+    "batch_authorized": 51,
+    "batch_verified_with_source": 51,
+    "batch_consistent_rules": 51
+  },
+  "resumption_checks": {
+    "script": "node tests/genetics/check-batch51.cjs",
+    "positive_crosses": 426,
+    "negative_guards": 357,
+    "live_permissions_match_snapshot": true,
+    "catalog_associations": 357,
+    "guest": "PASS",
+    "application_commit": "c12d4bcb031fdaad90cb85e2d7fc288d527163b1",
+    "pages_deployment": "success"
   }
 }
