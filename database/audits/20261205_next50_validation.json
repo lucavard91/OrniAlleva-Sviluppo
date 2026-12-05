@@ -1,0 +1,75 @@
+{
+  "release": "34.18.33",
+  "reviewed": 50,
+  "new_validated": 20,
+  "blocked_reviewed": 30,
+  "before": {
+    "active": 700,
+    "enabled": 407,
+    "remaining": 293
+  },
+  "expected_after": {
+    "active": 700,
+    "enabled": 427,
+    "remaining": 273
+  },
+  "tests": {
+    "batch": {
+      "parsedScripts": 37,
+      "associations": 20,
+      "positiveCases": 156,
+      "negativeCases": 140,
+      "status": "PASS"
+    },
+    "catalog_mapped": 427,
+    "blocked_permission_checks": 30,
+    "guest": "PASS",
+    "core_engines": "38 positive / 58 negative PASS",
+    "isabella": "34 positive / 19 negative PASS",
+    "sql_dry_run": "20 enabled and 30 blocked in transaction; rolled back"
+  },
+  "deployment": "PENDING",
+  "database_import": "PENDING",
+  "sources": [
+    {
+      "url": "https://www.nbvv.nl/wp-content/uploads/Australische-prachtvinken-mutatie-standaard-2012.doc",
+      "sha256": "808581b985b4741bb1fa62fb81611f203359ae8969806c5fa6e7cff4959535bb"
+    },
+    {
+      "url": "https://www.nbvv.nl/wp-content/uploads/Edelparkieten-deel-2-2003-2026.pdf",
+      "sha256": "a3ed6bf9b78e9bb1f5c7a5f147e86d664658847d139bfadcd843da93cf41a6a4"
+    },
+    {
+      "url": "https://www.nbvv.nl/wp-content/uploads/Erythrura-soorten-2017-2023.pdf",
+      "sha256": "38393d2aecfe1fbd4c8a488d00214df4d3df64291a1670f5cbdfba0013267e9d"
+    },
+    {
+      "url": "https://www.nbvv.nl/wp-content/uploads/Gouldamadine-2017-2025.pdf",
+      "sha256": "5bc3ac33b01bfa4639f3c1e2feb812258c5dfa40209a6fb08da9c1d35c26b72a"
+    },
+    {
+      "url": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+      "sha256": "99027aea4c3b691af032d3c119a1a385ab7419e6538bf789a660fe8e15b0b3de"
+    },
+    {
+      "url": "https://www.nbvv.nl/wp-content/uploads/Lachduiven-2006-2025.pdf",
+      "sha256": "e9ac21fd76c0213b9947c66038660392e493c16f5edafd1e3858edebd1ccce1f"
+    },
+    {
+      "url": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+      "sha256": "cfe34fdcc205816db749dba22b0a28a3823d08abd885c25d7c7a0660ac7706e6"
+    },
+    {
+      "url": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+      "sha256": "f6a2ad9be4437a88338b44605563fc7d9d1e8cb19ab983ccc7aeb08ede6b8043"
+    },
+    {
+      "url": "https://www.psittacula-world.com/EN/Mutations/P-krameri-Misty.htm",
+      "sha256": null
+    },
+    {
+      "url": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm",
+      "sha256": null
+    }
+  ]
+}

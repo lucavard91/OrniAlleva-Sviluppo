@@ -55,18 +55,24 @@ for(const id of ['v238CoverageBox','v238CoverageSummary','v232RegistryTable','v2
 vm.runInContext(slice('function v2310EngineSupport','document.addEventListener("DOMContentLoaded",()=>{'),context);
 context.v232StatusLabel=x=>x;
 (async()=>{
+ const blocked=JSON.parse(fs.readFileSync('database/audits/20261205_batch_next30_blocked.json'));
+ for(const row of blocked){
+  assert(!permissions.some(p=>p.specie===row.specie&&p.mutazione===row.mutazione),'Blocked association leaked into permissions: '+JSON.stringify(row));
+  const rule=context.v21FindRule(row.specie,row.mutazione);
+  if(rule)assert(!context.v21RuleAuthorized(rule,permissions),'Blocked association resolves to authorized rule: '+JSON.stringify(row));
+ }
  for(const permitted of [permissions,[],permissions.filter(x=>x.specie==='Psittacula krameri'&&['Viola','Ino','Pallid'].includes(x.mutazione))]){
   context.permissions=permitted;
   await context.v238RenderCoverage();await context.v232RenderRegistry();
   const count=context.rules.filter(r=>context.v21RuleAuthorized(r,permitted)).length;
   assert(elements.v238CoverageSummary.innerHTML.includes('<b>'+count+'</b> regole abilitate'));
   assert(elements.v232RegistrySummary.innerHTML.includes('<b>'+count+'</b> abilitate'));
-  assert(![...elements.v238CoverageBox.innerHTML.matchAll(/<tr>(.*?)<\/tr>/g)].some(r=>r[1].includes('Psittacula krameri')&&r[1].includes('Misty')));
-  assert(![...elements.v232RegistryTable.innerHTML.matchAll(/<tr>(.*?)<\/tr>/g)].some(r=>r[1].includes('Psittacula krameri')&&r[1].includes('Misty')));
+  assert.equal([...elements.v238CoverageBox.innerHTML.matchAll(/<tr>(.*?)<\/tr>/g)].some(r=>r[1].includes('Psittacula krameri')&&r[1].includes('Misty')), permitted.some(r=>r.specie==='Psittacula krameri'&&r.mutazione==='Misty'));
+  assert.equal([...elements.v232RegistryTable.innerHTML.matchAll(/<tr>(.*?)<\/tr>/g)].some(r=>r[1].includes('Psittacula krameri')&&r[1].includes('Misty')), permitted.some(r=>r.specie==='Psittacula krameri'&&r.mutazione==='Misty'));
  }
  context.databaseError=new Error('offline');
  await context.v238RenderCoverage();await context.v232RenderRegistry();
  for(const id of ['v238CoverageBox','v232RegistryTable'])assert.equal(elements[id].innerHTML,'');
  for(const id of ['v238CoverageSummary','v232RegistrySummary'])assert(elements[id].textContent.includes('non disponibile'));
- console.log(JSON.stringify({mappedAssociations:found.length,catalogPermissionStates:4,canonicalAliases:2}));
+ console.log(JSON.stringify({mappedAssociations:found.length,catalogPermissionStates:4,canonicalAliases:2,blockedAssociations:blocked.length}));
 })().catch(e=>{console.error(e);process.exitCode=1;});

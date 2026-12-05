@@ -1,0 +1,222 @@
+[
+  {
+    "specie": "Diamante di Tanimbar",
+    "mutazione": "Pastello",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Erythrura-soorten-2017-2023.pdf",
+    "section": "PDF pp. 8–9, species-specific recessive matrix and notes",
+    "aliases": [],
+    "mutation_id": "305e08fe-b8b8-4ce3-ad32-6249447b5bcd",
+    "note": ""
+  },
+  {
+    "specie": "Diamante di Tanimbar",
+    "mutazione": "Pezzato",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Erythrura-soorten-2017-2023.pdf",
+    "section": "PDF pp. 8–9, species-specific recessive matrix and notes",
+    "aliases": [],
+    "mutation_id": "e828440e-df5e-4829-bf7c-d020dd2f0981",
+    "note": "La quantità e la distribuzione della pezzatura non sono prevedibili dal solo genotipo."
+  },
+  {
+    "specie": "Diamante Quadricolore",
+    "mutazione": "Blu",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Erythrura-soorten-2017-2023.pdf",
+    "section": "PDF pp. 8–9, species-specific recessive matrix and notes",
+    "aliases": [],
+    "mutation_id": "a8c32946-ea74-4f90-b26d-e3d2ef7945da",
+    "note": ""
+  },
+  {
+    "specie": "Diamante Quadricolore",
+    "mutazione": "Pezzato",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Erythrura-soorten-2017-2023.pdf",
+    "section": "PDF pp. 8–9, species-specific recessive matrix and notes",
+    "aliases": [],
+    "mutation_id": "4fb2064a-ad2c-485c-9adb-4baef60699e7",
+    "note": "La quantità e la distribuzione della pezzatura non sono prevedibili dal solo genotipo."
+  },
+  {
+    "specie": "Tortora dal collare africana",
+    "mutazione": "Agata",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Lachduiven-2006-2025.pdf",
+    "section": "PDF p. 8, inheritance relative to wild type; Agata/Ino allelic crosses excluded",
+    "aliases": [],
+    "mutation_id": "231fa8e4-98f5-4624-beac-db3342bf7f12",
+    "note": ""
+  },
+  {
+    "specie": "Tortora dal collare africana",
+    "mutazione": "Ino",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Lachduiven-2006-2025.pdf",
+    "section": "PDF p. 8, inheritance relative to wild type; Agata/Ino allelic crosses excluded",
+    "aliases": [],
+    "mutation_id": "ef426bbd-5ccb-4408-91ab-7461ea7ab985",
+    "note": ""
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Blu",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Edelparkieten-deel-2-2003-2026.pdf",
+    "section": "PDF p. 32, Grote Alexander blue autosomal recessive",
+    "aliases": [],
+    "mutation_id": "154825c7-ed92-46a7-9a41-d830a2b70064",
+    "note": ""
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Turchese",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm",
+    "section": "Turquoise, recessive to wild allele; blue and other parblue alleles excluded",
+    "aliases": [],
+    "mutation_id": "cdb9f27e-f450-4881-b8c5-256f7c841127",
+    "note": ""
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Misty",
+    "model": "ID",
+    "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri-Misty.htm",
+    "section": "Misty inheritance: incomplete dominant",
+    "aliases": [],
+    "mutation_id": "c32e776a-89ad-4590-a4c9-1913203bf84d",
+    "note": ""
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Pezzato Dominante",
+    "model": "AD",
+    "mode": "AUTOSOMAL_DOMINANT",
+    "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri.htm",
+    "section": "Dom. Pied section; only genetically established dominant pied",
+    "aliases": [],
+    "mutation_id": "4c4c05fc-b9fd-4a4c-959f-5f8e227df111",
+    "note": "Escluse pezzature non ereditarie e altre forme di pezzato. Estensione delle macchie non prevedibile."
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Petto Lilla",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gouldamadine-2017-2025.pdf",
+    "section": "PDF p. 12, lilac breast recessive to wild purple breast; white-breast allele excluded",
+    "aliases": [],
+    "mutation_id": "f059cf9e-8e76-43ed-ba74-0a6ea52d0982",
+    "note": ""
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Pallid",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "PDF p. 10, Pallid explicitly present in Splendid and Bourke; other ino-locus alleles excluded",
+    "aliases": [],
+    "mutation_id": "90ab6d4a-3822-4041-adae-c2731ff8bcbb",
+    "note": ""
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Pallid",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "PDF p. 10, Pallid explicitly present in Splendid and Bourke; other ino-locus alleles excluded",
+    "aliases": [],
+    "mutation_id": "570c661c-be64-4454-a654-975dcd12c7de",
+    "note": ""
+  },
+  {
+    "specie": "Neophema elegans",
+    "mutazione": "Ino",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "PDF p. 12, NSL ino explicitly present in Elegant; other alleles excluded",
+    "aliases": [],
+    "mutation_id": "b874366e-aedc-4b68-87cd-220a790c88f8",
+    "note": "Solo la forma Ino autosomica recessiva (NSL), non la forma legata al sesso."
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Fallow Bronzo",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "PDF pp. 6 and 27, Pennant recessive Fallow, named bronzefallow in phenotype standard",
+    "aliases": [],
+    "mutation_id": "1e8ac7b6-8faa-4933-96d3-fc5b58294177",
+    "note": ""
+  },
+  {
+    "specie": "Rosella verde",
+    "mutazione": "Pastello",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "PDF p. 6, Geelbuik Pastel/Dilute recessive, experimental breeding footnote",
+    "aliases": [],
+    "mutation_id": "80953c30-df33-43e4-9332-f4836f41b31e",
+    "note": "Forma descritta dalla fonte come ancora sperimentale; calcolo mendeliano con genotipi certi, senza certificazione dello standard."
+  },
+  {
+    "specie": "Diamante di Bichenow",
+    "mutazione": "Bruno",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Australische-prachtvinken-mutatie-standaard-2012.doc",
+    "section": "Section Mutaties bij de Australische Prachtvinken: species-specific sex-linked recessive table (Bischenow/Ceresamadine/Diamantvink)",
+    "aliases": [],
+    "mutation_id": "306f516e-6400-42db-97e1-bce0d19b3df9",
+    "note": ""
+  },
+  {
+    "specie": "Diamante modesto",
+    "mutazione": "Bruno",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Australische-prachtvinken-mutatie-standaard-2012.doc",
+    "section": "Section Mutaties bij de Australische Prachtvinken: species-specific sex-linked recessive table (Bischenow/Ceresamadine/Diamantvink)",
+    "aliases": [],
+    "mutation_id": "410f15ef-6992-4d15-80d8-8d7e14fccdd3",
+    "note": ""
+  },
+  {
+    "specie": "Diamante modesto",
+    "mutazione": "Agata",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Australische-prachtvinken-mutatie-standaard-2012.doc",
+    "section": "Section Mutaties bij de Australische Prachtvinken: species-specific sex-linked recessive table (Bischenow/Ceresamadine/Diamantvink)",
+    "aliases": [],
+    "mutation_id": "3fa58e63-72aa-4666-b628-42dc2d2e151d",
+    "note": ""
+  },
+  {
+    "specie": "Diamante guttato",
+    "mutazione": "Bruno",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Australische-prachtvinken-mutatie-standaard-2012.doc",
+    "section": "Section Mutaties bij de Australische Prachtvinken: species-specific sex-linked recessive table (Bischenow/Ceresamadine/Diamantvink)",
+    "aliases": [],
+    "mutation_id": "83c54b3c-4c81-43af-a085-456673875436",
+    "note": ""
+  }
+]

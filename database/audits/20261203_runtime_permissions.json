@@ -901,7 +901,17 @@
   },
   {
     "specie": "Diamante Quadricolore",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Quadricolore",
     "mutazione": "Giallo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Quadricolore",
+    "mutazione": "Pezzato",
     "previsione_autorizzata": true
   },
   {
@@ -930,6 +940,11 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Diamante di Bichenow",
+    "mutazione": "Bruno",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Diamante di Gould",
     "mutazione": "Avorio",
     "previsione_autorizzata": true
@@ -952,6 +967,11 @@
   {
     "specie": "Diamante di Gould",
     "mutazione": "Petto Bianco",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Petto Lilla",
     "previsione_autorizzata": true
   },
   {
@@ -987,6 +1007,31 @@
   {
     "specie": "Diamante di Tanimbar",
     "mutazione": "Avorio",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Tanimbar",
+    "mutazione": "Pastello",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Tanimbar",
+    "mutazione": "Pezzato",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante guttato",
+    "mutazione": "Bruno",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante modesto",
+    "mutazione": "Agata",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante modesto",
+    "mutazione": "Bruno",
     "previsione_autorizzata": true
   },
   {
@@ -1135,6 +1180,11 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Neophema elegans",
+    "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Neophema pulchella",
     "mutazione": "Blu",
     "previsione_autorizzata": true
@@ -1251,6 +1301,11 @@
   },
   {
     "specie": "Neophema splendida",
+    "mutazione": "Pallid",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema splendida",
     "mutazione": "Petto Arancio",
     "previsione_autorizzata": true
   },
@@ -1297,6 +1352,11 @@
   {
     "specie": "Neopsephotus bourkii",
     "mutazione": "Pale Fallow",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Pallid",
     "previsione_autorizzata": true
   },
   {
@@ -1721,6 +1781,11 @@
   },
   {
     "specie": "Psittacula eupatria",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Psittacula eupatria",
     "mutazione": "Grigio Dominante",
     "previsione_autorizzata": true
   },
@@ -1786,6 +1851,11 @@
   },
   {
     "specie": "Psittacula krameri",
+    "mutazione": "Misty",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Psittacula krameri",
     "mutazione": "Opalino",
     "previsione_autorizzata": true
   },
@@ -1796,7 +1866,17 @@
   },
   {
     "specie": "Psittacula krameri",
+    "mutazione": "Pezzato Dominante",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Psittacula krameri",
     "mutazione": "Pezzato Recessivo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Turchese",
     "previsione_autorizzata": true
   },
   {
@@ -1877,6 +1957,11 @@
   {
     "specie": "Rosella cremisi",
     "mutazione": "Cannella",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Fallow Bronzo",
     "previsione_autorizzata": true
   },
   {
@@ -1971,7 +2056,17 @@
   },
   {
     "specie": "Rosella verde",
+    "mutazione": "Pastello",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Rosella verde",
     "mutazione": "Pezzato Dominante",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Tortora dal collare africana",
+    "mutazione": "Agata",
     "previsione_autorizzata": true
   },
   {
@@ -1982,6 +2077,11 @@
   {
     "specie": "Tortora dal collare africana",
     "mutazione": "Feo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Tortora dal collare africana",
+    "mutazione": "Ino",
     "previsione_autorizzata": true
   },
   {
