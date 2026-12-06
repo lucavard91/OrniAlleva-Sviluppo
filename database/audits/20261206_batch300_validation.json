@@ -1,0 +1,47 @@
+{
+  "release": "34.18.37",
+  "reviewed": 100,
+  "new_rules": 11,
+  "duplicates": 2,
+  "blocked": 87,
+  "before": {
+    "active": 688,
+    "enabled": 458,
+    "remaining": 230
+  },
+  "expected_after": {
+    "active": 686,
+    "enabled": 469,
+    "remaining": 217
+  },
+  "tests": {
+    "simple": {
+      "parsedScripts": 37,
+      "associations": 9,
+      "positiveCases": 63,
+      "negativeCases": 69,
+      "status": "PASS"
+    },
+    "aliases": {
+      "parsedScripts": 37,
+      "associations": 2,
+      "positiveCases": 15,
+      "negativeCases": 14,
+      "status": "PASS"
+    },
+    "isabella": "34 positive / 24 negative for each of Cardellino and Verdone; canary regression 34/19",
+    "regression": {
+      "parsedScripts": 37,
+      "associations": 463,
+      "positiveCases": 3698,
+      "negativeCases": 3299,
+      "status": "PASS"
+    },
+    "guest": "PASS",
+    "catalog_associations": 469,
+    "blocked_checks": 267,
+    "sql_dry_run": "PASS; rolled back"
+  },
+  "import_status": "AWAITING_DEPLOYMENT",
+  "scope": "Genotypes explicit; single trait vs wild or two-locus Bruno/Agata excluding double-heterozygote males; no claim of complete cross coverage"
+}

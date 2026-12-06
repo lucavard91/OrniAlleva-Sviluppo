@@ -55,7 +55,8 @@ for(const id of ['v238CoverageBox','v238CoverageSummary','v232RegistryTable','v2
 vm.runInContext(slice('function v2310EngineSupport','document.addEventListener("DOMContentLoaded",()=>{'),context);
 context.v232StatusLabel=x=>x;
 (async()=>{
- const blocked=[...JSON.parse(fs.readFileSync('database/audits/20261205_batch_next30_blocked.json')),...JSON.parse(fs.readFileSync('database/audits/20261206_batch100_blocked.json')),...JSON.parse(fs.readFileSync('database/audits/20261206_batch200_blocked.json'))];
+ const resolved=new Set([...JSON.parse(fs.readFileSync('database/audits/20261206_batch300_new.json')).map(x=>x.mutation_id),...JSON.parse(fs.readFileSync('database/audits/20261206_batch300_duplicates.json')).map(x=>x.oldId)]);
+ const blocked=[...JSON.parse(fs.readFileSync('database/audits/20261205_batch_next30_blocked.json')),...JSON.parse(fs.readFileSync('database/audits/20261206_batch100_blocked.json')),...JSON.parse(fs.readFileSync('database/audits/20261206_batch200_blocked.json')),...JSON.parse(fs.readFileSync('database/audits/20261206_batch300_blocked.json'))].filter(x=>!resolved.has(x.mutation_id));
  for(const row of blocked){
   assert(!permissions.some(p=>p.specie===row.specie&&p.mutazione===row.mutazione),'Blocked association leaked into permissions: '+JSON.stringify(row));
   const rule=context.v21FindRule(row.specie,row.mutazione);

@@ -1,0 +1,379 @@
+{
+  "parsedScripts": 37,
+  "positiveCases": 34,
+  "negativeCases": 24,
+  "records": [
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "BA/BA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/BA|No|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "BA/BA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "BA/BA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Agata|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "BA/BA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Agata|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "BA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "BA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Bruno|bA/bA|No|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "BA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Agata|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Agata|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "BA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Agata|25%",
+        "Maschio|Bruno|bA/ba|Agata|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "BA/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Agata|Ba/W|No|25%",
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Agata|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "BA/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Agata|Ba/W|No|25%",
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Agata|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "BA/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Agata|Ba/W|No|25%",
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Maschio|Agata|Ba/Ba|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Agata|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "BA/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Agata|Ba/W|No|25%",
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Maschio|Agata|Ba/ba|Bruno|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Agata|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "bA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "bA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/bA|No|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "bA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Agata|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "bA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/ba|Agata|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "bA/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Isabella|ba/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Agata|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "bA/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Isabella|ba/W|No|25%",
+        "Maschio|Bruno|bA/bA|No|25%",
+        "Maschio|Bruno|bA/ba|Agata|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "bA/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Isabella|ba/W|No|25%",
+        "Maschio|Agata|Ba/ba|Bruno|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Agata|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "bA/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Isabella|ba/W|No|25%",
+        "Maschio|Bruno|bA/ba|Agata|25%",
+        "Maschio|Isabella|ba/ba|No|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "Ba/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Agata|Ba/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Agata|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "Ba/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Agata|Ba/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Agata|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "Ba/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Agata|Ba/W|No|50%",
+        "Maschio|Agata|Ba/Ba|No|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "Ba/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Agata|Ba/W|No|50%",
+        "Maschio|Agata|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "Ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Agata|Ba/W|No|25%",
+        "Femmina|Isabella|ba/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Agata|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Agata|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "Ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Agata|Ba/W|No|25%",
+        "Femmina|Isabella|ba/W|No|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Agata|25%",
+        "Maschio|Bruno|bA/ba|Agata|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "Ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Agata|Ba/W|No|25%",
+        "Femmina|Isabella|ba/W|No|25%",
+        "Maschio|Agata|Ba/Ba|No|25%",
+        "Maschio|Agata|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "Ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Agata|Ba/W|No|25%",
+        "Femmina|Isabella|ba/W|No|25%",
+        "Maschio|Agata|Ba/ba|Bruno|25%",
+        "Maschio|Isabella|ba/ba|No|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Isabella|ba/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Agata|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Isabella|ba/W|No|50%",
+        "Maschio|Bruno|bA/ba|Agata|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Isabella|ba/W|No|50%",
+        "Maschio|Agata|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Isabella|ba/W|No|50%",
+        "Maschio|Isabella|ba/ba|No|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabel",
+      "male": "ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Isabella|ba/W|No|50%",
+        "Maschio|Isabella|ba/ba|No|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Isabella",
+      "male": "ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Isabella|ba/W|No|50%",
+        "Maschio|Isabella|ba/ba|No|50%"
+      ]
+    }
+  ]
+}

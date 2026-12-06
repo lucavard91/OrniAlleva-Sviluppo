@@ -1,0 +1,190 @@
+[
+  {
+    "specie": "Ara gialloblu",
+    "mutazione": "Lutino (NSL Ino)",
+    "mutation_id": "ab619610-9ddf-451a-a29b-0b5683849f11",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.awiparrots.com/assets/en/1_2021-bc23ff4319dcfb8f5e1ef62476a3dd4f4666dd2a4c1626e97c58cf36cde7975a.pdf",
+    "section": "AWI March 2021 pp.52–54, Rašek/Danrattana",
+    "note": "Solo la linea NSL Ino nota rispetto all’ancestrale; escluse combinazioni fra varianti NSL Ino diverse.",
+    "aliases": [
+      "Ino autosomico"
+    ]
+  },
+  {
+    "specie": "Cacatua rosato",
+    "mutazione": "Blu",
+    "mutation_id": "cb82e775-6c15-4080-bb1a-3e9c2ca2e267",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://doi.org/10.1038/s42003-025-07537-7",
+    "section": "Ghosh Roy et al. 2025, Galah PKS variants and blue phenotype",
+    "note": "Solo Blu documentato in Eolophus roseicapilla; genotipi certi della stessa variante.",
+    "aliases": [
+      "Blue"
+    ]
+  },
+  {
+    "specie": "Conuro ventre marrone",
+    "mutazione": "Fallow",
+    "mutation_id": "d4290272-2713-4186-9c74-17ebedee8605",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.pyrrhuras.net/en/blog/maroon-bellied-conure/the-fallow-a-wonderful-mutation-of-the-pyrrhura-frontalis",
+    "section": "Breeding history: mutant females × wild males, then split × split; NBvV Pyrrhura 2019–2024 pp.9,44–46",
+    "note": "Solo la linea Fallow documentata di Pyrrhura frontalis. Non determina se sia Pale, Bronze o un allele di Ino; non prevede sopravvivenza.",
+    "aliases": [
+      "Fallow frontalis"
+    ],
+    "supporting_sources": [
+      "https://www.nbvv.nl/wp-content/uploads/Herkenning-omschrijving-Pyrrhura-2019-2024-1.pdf"
+    ]
+  },
+  {
+    "specie": "Ecletto",
+    "mutazione": "Blu",
+    "mutation_id": "abdad85e-72cc-44f6-a150-43d0089f90e4",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.neornilab.be/blog/blue-mutation-in-the-eclectus-parrot",
+    "section": "Autosomal recessive inheritance and five breeding examples",
+    "note": "Solo Blu della stessa variante; escluse Aqua e combinazioni Blue1/Blue2.",
+    "aliases": [
+      "Blue"
+    ],
+    "supporting_sources": [
+      "https://doi.org/10.1038/s42003-025-07537-7"
+    ]
+  },
+  {
+    "specie": "Lori arcobaleno",
+    "mutazione": "Lutino (SL Ino)",
+    "mutation_id": "bc41621e-e5d6-4f1f-95fe-8d433a08f723",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.asnsw.org.au/_articles/RainbowLorikeet.htm",
+    "section": "Glenn Matheson, The Lutino Rainbow Lorikeet",
+    "note": "Solo la linea SL Ino documentata, derivata da introgressione dal Lori petto squamato. Non certifica purezza della specie; esclusi lutino acquisito e pezzature non ereditarie.",
+    "aliases": [
+      "SL Ino"
+    ]
+  },
+  {
+    "specie": "Lori petto squamato",
+    "mutazione": "Lutino (SL Ino)",
+    "mutation_id": "e643bc4b-5cb5-471b-a76d-bc6f474a5b91",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://asnsw.org.au/_articles/scaly-breasted-lorikeet.htm",
+    "section": "Glenn Matheson, Lutino section",
+    "note": "Solo Lutino SL Ino di Trichoglossus chlorolepidotus.",
+    "aliases": [
+      "SL Ino"
+    ]
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Pallid",
+    "mutation_id": "7543a964-82df-4988-96a6-9b00f8cff1e6",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Turquoisine-parkiet-2015-2025.pdf",
+    "section": "p.10 Pale (old name Pallid), sex-linked recessive table; p.11 allelic series",
+    "note": "Pallid è il nome storico di Pale nello standard. Solo confronto con ancestrale; esclusi incroci con Ino, Platinum o altri alleli.",
+    "aliases": [
+      "Pale"
+    ]
+  },
+  {
+    "specie": "Tortora dal collare africana",
+    "mutazione": "Diluito",
+    "mutation_id": "8e0ea7b4-e128-43f0-b4d7-0d257ee9b4b4",
+    "model": "ID",
+    "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "source": "https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini",
+    "section": "FOI TORTORA-DAL-COLLARE_-Africana-mutata_2025.pdf p.13, archive libfile_94c5d3c2cc2081919cc49b54e9a0377f",
+    "note": "Solo Diluito/Frosty a singolo fattore × ancestrale, reciproco e ancestrale × ancestrale. Esclusi SF × SF e omozigoti: vitalità non definitivamente accertata.",
+    "aliases": [
+      "Frosty"
+    ],
+    "supportedCrosses": [
+      [
+        "Aa",
+        "aa"
+      ],
+      [
+        "aa",
+        "Aa"
+      ],
+      [
+        "aa",
+        "aa"
+      ]
+    ]
+  },
+  {
+    "specie": "Verdone",
+    "mutazione": "Mascherato",
+    "mutation_id": "590b705f-c432-4052-842b-180d10ced6b1",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://forumornitologico.forumattivo.it/t5624-un-saluto-da-stefano-berluti",
+    "section": "Stefano Berluti, 12 December 2013, Aminet (ex Mascherato); FOI Verdone.pdf p.6",
+    "note": "Solo Mascherato/Aminet rispetto all’ancestrale; esclusi incroci con Agata, Lutino e Satiné.",
+    "aliases": [
+      "Aminet"
+    ],
+    "excludedParentTraits": [
+      "agata",
+      "lutino",
+      "satine",
+      "satiné",
+      "isabella"
+    ]
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Isabella",
+    "mutation_id": "a7258991-2ea5-47b0-a00b-ec5ef131b17d",
+    "model": "ZBA",
+    "mode": "SEX_LINKED_COMBINATION",
+    "source": "https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini",
+    "section": "FOI Cardellino_scheda.pdf p.1; archive libfile_94c5d3c2cc2081919cc49b54e9a0377f",
+    "note": "Bruno + Agata con genotipi espliciti. Maschi doppi eterozigoti esclusi: nessun tasso di ricombinazione presunto. Esclusi altri alleli e mutazioni.",
+    "aliases": [
+      "Isabella",
+      "Isabel"
+    ],
+    "excludedParentTraits": [
+      "mascherato",
+      "aminet",
+      "lutino",
+      "satine",
+      "satiné"
+    ],
+    "wildPhenotype": "Ancestrale"
+  },
+  {
+    "specie": "Verdone",
+    "mutazione": "Isabella",
+    "mutation_id": "fb9538f6-4bfd-4a32-ae1d-3862e02d9a73",
+    "model": "ZBA",
+    "mode": "SEX_LINKED_COMBINATION",
+    "source": "https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini",
+    "section": "FOI Verdone.pdf pp.10–11; archive libfile_94c5d3c2cc2081919cc49b54e9a0377f",
+    "note": "Bruno + Agata con genotipi espliciti. Maschi doppi eterozigoti esclusi: nessun tasso di ricombinazione presunto. Esclusi altri alleli e mutazioni.",
+    "aliases": [
+      "Isabella",
+      "Isabel"
+    ],
+    "excludedParentTraits": [
+      "mascherato",
+      "aminet",
+      "lutino",
+      "satine",
+      "satiné"
+    ],
+    "wildPhenotype": "Ancestrale"
+  }
+]

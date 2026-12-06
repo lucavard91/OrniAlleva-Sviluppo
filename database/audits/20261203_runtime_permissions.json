@@ -485,6 +485,11 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Ara gialloblu",
+    "mutazione": "Lutino (NSL Ino)",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Becco d'argento",
     "mutazione": "Agata",
     "previsione_autorizzata": true
@@ -582,6 +587,11 @@
   {
     "specie": "Bolborhynchus lineola",
     "mutazione": "Viola",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Cacatua rosato",
+    "mutazione": "Blu",
     "previsione_autorizzata": true
   },
   {
@@ -711,6 +721,11 @@
   },
   {
     "specie": "Cardellino",
+    "mutazione": "Isabella",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Cardellino",
     "mutazione": "Lutino",
     "previsione_autorizzata": true
   },
@@ -787,6 +802,11 @@
   {
     "specie": "Ciuffolotto",
     "mutazione": "Topazio",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Conuro ventre marrone",
+    "mutazione": "Fallow",
     "previsione_autorizzata": true
   },
   {
@@ -1135,6 +1155,11 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Ecletto",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Forpus coelestis",
     "mutazione": "Blu",
     "previsione_autorizzata": true
@@ -1240,6 +1265,16 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Lori arcobaleno",
+    "mutazione": "Lutino (SL Ino)",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Lori petto squamato",
+    "mutazione": "Lutino (SL Ino)",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Lucherino europeo",
     "mutazione": "Agata",
     "previsione_autorizzata": true
@@ -1337,6 +1372,11 @@
   {
     "specie": "Neophema pulchella",
     "mutazione": "Opalino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Pallid",
     "previsione_autorizzata": true
   },
   {
@@ -2226,6 +2266,11 @@
   },
   {
     "specie": "Tortora dal collare africana",
+    "mutazione": "Diluito",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Tortora dal collare africana",
     "mutazione": "Feo",
     "previsione_autorizzata": true
   },
@@ -2281,7 +2326,17 @@
   },
   {
     "specie": "Verdone",
+    "mutazione": "Isabella",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Verdone",
     "mutazione": "Lutino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Verdone",
+    "mutazione": "Mascherato",
     "previsione_autorizzata": true
   },
   {

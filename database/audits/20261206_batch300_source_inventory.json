@@ -1,0 +1,172 @@
+{
+  "foi_documents": [
+    {
+      "file": "TORTORA-DAL-COLLARE_-Africana-mutata_2025.pdf",
+      "sha256": "474e9f2756d338764f41c23bdc630b18ba621199ff4f64d0e90bae083748d956",
+      "archive_library_id": "libfile_94c5d3c2cc2081919cc49b54e9a0377f"
+    },
+    {
+      "file": "Verdone.pdf",
+      "sha256": "b62c29127aaecc52590b2b7e38fcdd4bd32316b1574fb43d4352dc77b90b071c",
+      "archive_library_id": "libfile_94c5d3c2cc2081919cc49b54e9a0377f"
+    },
+    {
+      "file": "Lucherino_scheda.pdf",
+      "sha256": "03b71a13b0b43539d5f828cd664f6bafb1f82ee1ed5084a3ce227a9a98f8aaf3",
+      "archive_library_id": "libfile_94c5d3c2cc2081919cc49b54e9a0377f"
+    },
+    {
+      "file": "Amadina-Testa-Rossa_Standard_2023.pdf",
+      "sha256": "148cc9a51bb68aa9774ad9e14a0725bc6d5b896087f7607cc7331e6c2096f19f",
+      "archive_library_id": "libfile_94c5d3c2cc2081919cc49b54e9a0377f"
+    },
+    {
+      "file": "Ciuffolotto_scheda.pdf",
+      "sha256": "7eced744722874bc5bb9551bb644fd7cdb64cee70096822d34f3697b61ee5b5f",
+      "archive_library_id": "libfile_94c5d3c2cc2081919cc49b54e9a0377f"
+    },
+    {
+      "file": "FANELLO_2025.pdf",
+      "sha256": "fbfd4015e821809b37bd772ad5066b1cf13d981fce3d1082a64ac14bed4a5a3c",
+      "archive_library_id": "libfile_94c5d3c2cc2081919cc49b54e9a0377f"
+    },
+    {
+      "file": "Cardellino_scheda.pdf",
+      "sha256": "f93e2d936f2ada096b7d908f7c30060bdc14b444e5dc7f725cca09cb3f75d674",
+      "archive_library_id": "libfile_94c5d3c2cc2081919cc49b54e9a0377f"
+    },
+    {
+      "file": "Cardellino_i_tre_tipi_base.pdf",
+      "sha256": "a9c46f6f65bd67b8026a39645f69f30ced812e7d71ac4a8a54d624a44b23ba18",
+      "archive_library_id": "libfile_94c5d3c2cc2081919cc49b54e9a0377f"
+    },
+    {
+      "file": "Cardellino_disegni_mutazioni.pdf",
+      "sha256": "66595f1619bf70853b40574fe61f680a10a869a10ade063d41c97f1b2c54417e",
+      "archive_library_id": "libfile_94c5d3c2cc2081919cc49b54e9a0377f"
+    },
+    {
+      "file": "Criteri_Di_Giudizio_Colore_2024.pdf",
+      "sha256": "b5ae09d7b58f9051cb43b8f71d4b4a36c8678e06d4f65977f3714dc3ef21e0b4",
+      "archive_library_id": "libfile_94c5d3c2cc2081919cc49b54e9a0377f"
+    }
+  ],
+  "lab_checks": [
+    {
+      "url": "https://dnalab.co.il/en/parrot-carrier-color-test/",
+      "status": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "url": "https://dnalab.co.il/en/product/black-headed-caique-pionites-melanocephalus/",
+      "status": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/alisterus-scapularis-australian-king-parrot",
+      "file": "research-next/lab300/alisterus-scapularis-australian-king-parrot.txt",
+      "sha256": "abffa31bb41b0b20d9a47c8010d52c62cdd142308feee34da30186fd30059911",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/amazona-aestiva-blue-fronted-amazon",
+      "file": "research-next/lab300/amazona-aestiva-blue-fronted-amazon.txt",
+      "sha256": "5167753338fd48edd9c713fd3dd7ffd3e8e0715df3e28f6dce471233056bb576",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/amazona-amazonica-orange-winged-amazon",
+      "file": "research-next/lab300/amazona-amazonica-orange-winged-amazon.txt",
+      "sha256": "0f04d9e942601a464976bec25b21b8bc8f9d7d2d74fd274e2cdfbd37de879cb7",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/amazona-auropalliata-yellow-naped-amazon",
+      "file": "research-next/lab300/amazona-auropalliata-yellow-naped-amazon.txt",
+      "sha256": "69ac2d407605cbd939d5fbfffd874695dbfa8d48f33af4c8c4fcba189e380e8a",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/amazona-autumnalis-red-lored-amazon",
+      "file": "research-next/lab300/amazona-autumnalis-red-lored-amazon.txt",
+      "sha256": "5eb9acf4d609acd052d754fafc2c23afe0132ca07bb71a034875fcbd66454bbb",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/amazona-ochrocephala-yellow-crowned-amazon",
+      "file": "research-next/lab300/amazona-ochrocephala-yellow-crowned-amazon.txt",
+      "sha256": "4cb2128e8bc4b6d0fc86a7e655fc77608c4e76a5da737923ece2ba38e48d5ef0",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/ara-ararauna-blue-and-yellow-macaw",
+      "file": "research-next/lab300/ara-ararauna-blue-and-yellow-macaw.txt",
+      "sha256": "187495412cf187f983fcd94f9f3c6870b04bcecd492e922f915343b1440aec94",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/aratinga-auricapillus-golden-capped-conure",
+      "file": "research-next/lab300/aratinga-auricapillus-golden-capped-conure.txt",
+      "sha256": "f98f5945941a0cb0957296500206022ca0e454393f7e24c0bd470b42411d1f19",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/aratinga-nenday-nanday-conure",
+      "file": "research-next/lab300/aratinga-nenday-nanday-conure.txt",
+      "sha256": "e4fd8cd0dc81481558fdad1fbb0796af970a63e6133fc7a2f74f84b84d395644",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/carpodacus-sibiricus-long-tailed-rosefinch",
+      "file": "research-next/lab300/carpodacus-sibiricus-long-tailed-rosefinch.txt",
+      "sha256": "f231f5168e5ccbce32c8b89ddc6728a9f059f049c1e7690f53dd23526b447cb9",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/eclectus-roratus-eclectus-parrot",
+      "file": "research-next/lab300/eclectus-roratus-eclectus-parrot.txt",
+      "sha256": "27005794a5c3675a06d2be9503097e26cd9f0431f11c7b2977732687653599bb",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/eolophus-roseicapilla-galah",
+      "file": "research-next/lab300/eolophus-roseicapilla-galah.txt",
+      "sha256": "643596a37a107f0e2aac586c5d21839102bac4fda1b799c8b741d72baae0d053",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/linaria-cannabina-common-linnet",
+      "file": "research-next/lab300/linaria-cannabina-common-linnet.txt",
+      "sha256": "331466c9f4e72366f68653492633f050ee3b1ef0465aa38c706a1de9ba70da68",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/psittacula-alexandri-red-breasted-parakeet",
+      "file": "research-next/lab300/psittacula-alexandri-red-breasted-parakeet.txt",
+      "sha256": "421f7004fe90245b000c57e7621bef6a9f349ab542b27a73b60a0ee5497afd43",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/psittacus-erithacus-grey-parrot",
+      "file": "research-next/lab300/psittacus-erithacus-grey-parrot.txt",
+      "sha256": "fc99f014c801fb5050cb6acaf70b897f3e86ddee6a3286cf335f3115132036a7",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/pyrrhula-pyrrhula-eurasian-bullfinch",
+      "file": "research-next/lab300/pyrrhula-pyrrhula-eurasian-bullfinch.txt",
+      "sha256": "b703e3ae7b6a731a98ff918c79258e5af279feda3ff5a1be16bf8fa33ae88366",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/trichoglossus-chlorolepidotus-scaly-breasted-lorikeet",
+      "file": "research-next/lab300/trichoglossus-chlorolepidotus-scaly-breasted-lorikeet.txt",
+      "sha256": "4dfe71eb19323c47077dd9a838ba04c29bb93d86b2f8835166dc1c42f98247cf",
+      "status": "OK"
+    },
+    {
+      "url": "https://www.neornilab.be/analyses/trichoglossus-moluccanus-rainbow-lorikeet",
+      "file": "research-next/lab300/trichoglossus-moluccanus-rainbow-lorikeet.txt",
+      "sha256": "0138a628dbf4b1cde33e8e63ff21513b9cf1006330e5fd714316678aa8eca595",
+      "status": "OK"
+    }
+  ]
+}

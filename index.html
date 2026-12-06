@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.36"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.37"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2969,8 +2969,8 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 
 </div>
 </div>
-<script src="./guest-local.js?v=20261206-genetics36"></script>
-<script src="./guest-catalog.js?v=20261206-genetics36"></script>
+<script src="./guest-local.js?v=20261206-genetics37"></script>
+<script src="./guest-catalog.js?v=20261206-genetics37"></script>
 <script>
 "use strict";
 // OrniAlleva — struttura consolidata v1.0
@@ -2978,7 +2978,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.36";
+const OB_APP_VERSION="34.18.37";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3053,7 +3053,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.36","title":"OrniAlleva Sviluppo — secondo blocco di 100 associazioni","notes":["25 regole abilitate nel proprio ambito di calcolo e 3 doppioni riconciliati.","Dominanza incompleta legata al sesso: Pastello del Gould e Grigio Ala del Parrocchetto barrato.","72 voci ancora sospese con motivazione; limiti dei risultati visibili nel calcolatore."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.37","title":"OrniAlleva Sviluppo — terzo blocco di 100 associazioni","notes":["11 regole abilitate nel proprio ambito di calcolo e 2 doppioni unificati.","Isabella di Cardellino e Verdone: genotipi certi e maschi doppi eterozigoti esclusi.","87 voci restano sospese con motivazione documentata."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11698,6 +11698,17 @@ const V239_COMPLEX_RULES = [
   {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; modello allelico con genotipi espliciti; altri fattori esclusi.",engine:"AMBITO_LIMITATO"},
 ];
 const V21_GENETIC_RULES = [
+  {"species":"Verdone","mutation":"Isabella","inheritance":"ZBA","aliases":["Isabella","Isabel"],"source":"https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini (FOI Verdone.pdf pp.10–11; archive libfile_94c5d3c2cc2081919cc49b54e9a0377f)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Bruno + Agata con genotipi espliciti. Maschi doppi eterozigoti esclusi: nessun tasso di ricombinazione presunto. Esclusi altri alleli e mutazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["mascherato","aminet","lutino","satine","satiné"],"wildPhenotype":"Ancestrale"},
+  {"species":"Cardellino","mutation":"Isabella","inheritance":"ZBA","aliases":["Isabella","Isabel"],"source":"https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini (FOI Cardellino_scheda.pdf p.1; archive libfile_94c5d3c2cc2081919cc49b54e9a0377f)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Bruno + Agata con genotipi espliciti. Maschi doppi eterozigoti esclusi: nessun tasso di ricombinazione presunto. Esclusi altri alleli e mutazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["mascherato","aminet","lutino","satine","satiné"],"wildPhenotype":"Ancestrale"},
+  {"species":"Verdone","mutation":"Mascherato","inheritance":"SLR","aliases":["Aminet"],"source":"https://forumornitologico.forumattivo.it/t5624-un-saluto-da-stefano-berluti (Stefano Berluti, 12 December 2013, Aminet (ex Mascherato); FOI Verdone.pdf p.6)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Mascherato/Aminet rispetto all’ancestrale; esclusi incroci con Agata, Lutino e Satiné. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["agata","lutino","satine","satiné","isabella"]},
+  {"species":"Tortora dal collare africana","mutation":"Diluito","inheritance":"ID","aliases":["Frosty"],"source":"https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini (FOI TORTORA-DAL-COLLARE_-Africana-mutata_2025.pdf p.13, archive libfile_94c5d3c2cc2081919cc49b54e9a0377f)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Diluito/Frosty a singolo fattore × ancestrale, reciproco e ancestrale × ancestrale. Esclusi SF × SF e omozigoti: vitalità non definitivamente accertata. Percentuali teoriche con genotipi certi; altri fattori esclusi.","supportedCrosses":[["Aa","aa"],["aa","Aa"],["aa","aa"]]},
+  {"species":"Neophema pulchella","mutation":"Pallid","inheritance":"SLR","aliases":["Pale"],"source":"https://www.nbvv.nl/wp-content/uploads/Turquoisine-parkiet-2015-2025.pdf (p.10 Pale (old name Pallid), sex-linked recessive table; p.11 allelic series)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Pallid è il nome storico di Pale nello standard. Solo confronto con ancestrale; esclusi incroci con Ino, Platinum o altri alleli. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Lori petto squamato","mutation":"Lutino (SL Ino)","inheritance":"SLR","aliases":["SL Ino"],"source":"https://asnsw.org.au/_articles/scaly-breasted-lorikeet.htm (Glenn Matheson, Lutino section)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Lutino SL Ino di Trichoglossus chlorolepidotus. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Lori arcobaleno","mutation":"Lutino (SL Ino)","inheritance":"SLR","aliases":["SL Ino"],"source":"https://www.asnsw.org.au/_articles/RainbowLorikeet.htm (Glenn Matheson, The Lutino Rainbow Lorikeet)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo la linea SL Ino documentata, derivata da introgressione dal Lori petto squamato. Non certifica purezza della specie; esclusi lutino acquisito e pezzature non ereditarie. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Ecletto","mutation":"Blu","inheritance":"AR","aliases":["Blue"],"source":"https://www.neornilab.be/blog/blue-mutation-in-the-eclectus-parrot (Autosomal recessive inheritance and five breeding examples)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Blu della stessa variante; escluse Aqua e combinazioni Blue1/Blue2. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Conuro ventre marrone","mutation":"Fallow","inheritance":"AR","aliases":["Fallow frontalis"],"source":"https://www.pyrrhuras.net/en/blog/maroon-bellied-conure/the-fallow-a-wonderful-mutation-of-the-pyrrhura-frontalis (Breeding history: mutant females × wild males, then split × split; NBvV Pyrrhura 2019–2024 pp.9,44–46)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo la linea Fallow documentata di Pyrrhura frontalis. Non determina se sia Pale, Bronze o un allele di Ino; non prevede sopravvivenza. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Cacatua rosato","mutation":"Blu","inheritance":"AR","aliases":["Blue"],"source":"https://doi.org/10.1038/s42003-025-07537-7 (Ghosh Roy et al. 2025, Galah PKS variants and blue phenotype)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Blu documentato in Eolophus roseicapilla; genotipi certi della stessa variante. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Ara gialloblu","mutation":"Lutino (NSL Ino)","inheritance":"AR","aliases":["Ino autosomico"],"source":"https://www.awiparrots.com/assets/en/1_2021-bc23ff4319dcfb8f5e1ef62476a3dd4f4666dd2a4c1626e97c58cf36cde7975a.pdf (AWI March 2021 pp.52–54, Rašek/Danrattana)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo la linea NSL Ino nota rispetto all’ancestrale; escluse combinazioni fra varianti NSL Ino diverse. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
   {"species":"Parrocchetto Regina","mutation":"Ino Sesso-Legato","inheritance":"SLR","aliases":["SL Ino"],"source":"https://www.ifauna.cz/okrasne-ptactvo/clanky/r/detail/7366/8161-papousek-horsky-kourovy-polytelis-anthopeplus (Mutace: Lutino sex-linked recessive and five example crosses)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato rispetto all’allele ancestrale con genotipi parentali certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni. Solo SL Ino di Polytelis anthopeplus."},
   {"species":"Parrocchetto Regina","mutation":"Edged Dominante","inheritance":"ID","aliases":["Dominant Edged"],"source":"https://www.ifauna.cz/okrasne-ptactvo/clanky/r/detail/7366/8161-papousek-horsky-kourovy-polytelis-anthopeplus (Mutace: edged autosomal incomplete dominant, SF and DF)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato rispetto all’allele ancestrale con genotipi parentali certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni. Solo Edged di Polytelis anthopeplus; genotipi certi."},
   {"species":"Parrocchetto monaco","mutation":"Turchese","inheritance":"AR","aliases":["Turquoise"],"source":"https://www.quakerparakeets.net/genetic-basics-1 (Breeder: green masks blue-series variant; co-dominance between blue-series alleles)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato rispetto all’allele ancestrale con genotipi parentali certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni. Solo allele selezionato contro ancestrale verde. Gli incroci tra Aqua, Turchese e Blu richiedono il modello multiallelico e sono esclusi."},
@@ -12004,7 +12015,6 @@ const V21_GENETIC_RULES = [
   {"species": "Agapornis roseicollis", "mutation": "Viola", "inheritance": "ID", "source": "AGASSCOM — https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-1-agapornis-roseicollis/", "status": "VERIFICATA_AMBITO_LIMITATO", "requiresExplicitGenotypes": true, "note": "Solo il fattore selezionato con genotipi certi. Percentuali al concepimento."},
   {species:"Verdone", mutation:"Agata", inheritance:"SLR", requiresExplicitGenotypes:true, excludedParentTraits:["lutino","satiné","mascherato","isabella"], status:"VERIFICATA_AMBITO_LIMITATO", source:"FOI, Standard del Verdone p. 5. Ornitología Práctica 95, Ágata, Acoplamientos.", note:"Agata e ancestrale con genotipi certi. Gli altri alleli e le combinazioni richiedono un modello distinto."},
   {"species":"Verdone","mutation":"Diluito","inheritance":"ID","status":"VERIFICATA","source":"FOI — Standard del Verdone, sezione Verdone Diluito; CTN EFI 15/12/2018","note":"Dominanza incompleta autosomica. Genotipi certi: aa privo, Aa singolo fattore, AA doppio fattore. Il singolo fattore può essere fenotipicamente indistinguibile dal Pastello: vietata l'inferenza da foto o colore. Nessun calcolo di combinazioni.","requiresExplicitGenotypes":true,"excludedParentTraits":["pastello"]},
-  {"species":"Cardellino","mutation":"Isabella","inheritance":"ZBA","status":"VERIFICATA_AMBITO_LIMITATO","source":"FOI — Scheda standard Cardellino, pagina 1","note":"Solo Bruno e Agata con genotipi espliciti e fase nota. Doppi eterozigoti maschili esclusi perché il tasso di ricombinazione non è validato. Non rappresenta Mascherato, Lutino o altri alleli.","requiresExplicitGenotypes":true,"excludedParentTraits":["mascherato","lutino","satine","satiné"]},
   {species:"Cardellino",mutation:"Mascherato",inheritance:"ZAL",status:"VERIFICATA_AMBITO_LIMITATO",source:"FOI CTN EFI 09/06/2018, https://www.foi.it/verbale-ctn-efi-n-1-2018",note:"Serie allelica Agata / Mascherato / Lutino con ancestrale. Solo genotipi espliciti del singolo locus; nessuna previsione di tonalità o altri fattori.",requiresExplicitGenotypes:true},
   {"species":"Cardellino","inheritance":"ZAL","status":"VERIFICATA_AMBITO_LIMITATO","source":"FOI CTN EFI 09/06/2018, https://www.foi.it/verbale-ctn-efi-n-1-2018","note":"Serie allelica Agata / Mascherato / Lutino con ancestrale. Solo genotipi espliciti del singolo locus; nessuna previsione di tonalità o altri fattori.","requiresExplicitGenotypes":true,"mutation":"Lutino","aliases":["Lutino (Ino)"]},
 {"species": "Diamante di Gould", "mutation": "Avorio", "aliases": [], "inheritance": "SLR", "status": "VERIFICATA_AMBITO_LIMITATO", "source": "NBvV — Gouldamadine 2017–2025, pp. 12, 15, 18", "note": "Solo il fattore selezionato e il suo allele ancestrale, con genotipi esplicitamente noti. Altri alleli dello stesso locus e combinazioni esclusi.", "requiresExplicitGenotypes": true},
@@ -12023,7 +12033,7 @@ const V21_GENETIC_RULES = [
 {"species": "Nymphicus hollandicus", "mutation": "Pezzato", "aliases": ["Pezzato Recessivo", "Recessive Pied"], "inheritance": "AR", "status": "VERIFICATA_AMBITO_LIMITATO", "source": "NBvV — Valkparkiet 2016–2025, p. 8", "note": "Solo il fattore selezionato e il suo allele ancestrale, con genotipi esplicitamente noti. Altri alleli dello stesso locus e combinazioni esclusi.", "requiresExplicitGenotypes": true},
 {"species": "Nymphicus hollandicus", "mutation": "Platinum", "aliases": [], "inheritance": "SLR", "status": "VERIFICATA_AMBITO_LIMITATO", "source": "NBvV — Valkparkiet 2016–2025, p. 8", "note": "Solo il fattore selezionato e il suo allele ancestrale, con genotipi esplicitamente noti. Altri alleli dello stesso locus e combinazioni esclusi.", "requiresExplicitGenotypes": true},
 {"species": "Organetto", "mutation": "Bruno", "inheritance": "SLR", "status": "VERIFICATA", "source": "NBvV — Europese Cultuurvogels mutatiedeel 2012–2020, pagina 4", "note": "Solo il fattore selezionato con genotipi certi. Nessuna previsione delle combinazioni o deduzione dei portatori da foto."},
-{"species": "Organetto", "mutation": "Pastello", "inheritance": "SLR", "status": "VERIFICATA", "source": "NBvV — Europese Cultuurvogels mutatiedeel 2012–2020, pagina 4", "note": "Solo il fattore selezionato con genotipi certi. Nessuna previsione delle combinazioni o deduzione dei portatori da foto."},
+  {"species":"Organetto","mutation":"Pastello","inheritance":"SLR","status":"VERIFICATA","source":"NBvV — Europese Cultuurvogels mutatiedeel 2012–2020, pagina 4","note":"Solo il fattore selezionato con genotipi certi. Nessuna previsione delle combinazioni o deduzione dei portatori da foto.","aliases":["Pastello Nero-Bruno","Pastello Nero Bruno","Pastel Black-Brown"]},
 {"species": "Verdone", "mutation": "Bruno", "inheritance": "SLR", "status": "VERIFICATA", "source": "NBvV — Europese Cultuurvogels mutatiedeel 2012–2020, pagina 4", "note": "Solo il fattore selezionato con genotipi certi. Nessuna previsione delle combinazioni o deduzione dei portatori da foto."},
 {"species": "Verdone", "mutation": "Pastello", "inheritance": "SLR", "status": "VERIFICATA", "source": "NBvV — Europese Cultuurvogels mutatiedeel 2012–2020, pagina 4", "note": "Solo il fattore selezionato con genotipi certi. Nessuna previsione delle combinazioni o deduzione dei portatori da foto."},
 {"species": "Cardinalino del Venezuela", "mutation": "Bruno", "inheritance": "SLR", "status": "VERIFICATA", "source": "FOI — Scheda Cardinalino del Venezuela; DKB — Mutationen der Erlen- und Kapuzenzeisige, 2026", "note": "Solo il fattore selezionato con genotipi certi. Diluito distingue singolo e doppio fattore. Nomenclatura Agata/Isabella non trasferita a questo modello."},
@@ -12082,7 +12092,7 @@ const V21_GENETIC_RULES = [
   {"species": "Bolborhynchus lineola", "mutation": "Turchese", "inheritance": "AR", "source": "NBvV — https://www.nbvv.nl/wp-content/uploads/Catharina-parkiet-2015-2025.pdf (pp. 10–12)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
   {"species": "Kakariki fronte rossa", "mutation": "Fallow", "inheritance": "AR", "source": "NBvV — https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf (pp. 9–10)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
   {"species": "Kakariki fronte rossa", "mutation": "Fallow Pallido", "inheritance": "AR", "source": "NBvV — https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf (p. 10)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
-  {"species": "Kakariki fronte rossa", "mutation": "Gezoomd", "inheritance": "ID", "source": "NBvV — https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf (pp. 9–10)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
+  {"species":"Kakariki fronte rossa","mutation":"Gezoomd","inheritance":"ID","source":"NBvV — https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf (pp. 9–10)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni.","aliases":["Edged Dominante","Dominant Edged"]},
   {"species": "Kakariki fronte rossa", "mutation": "Turchese", "inheritance": "AR", "source": "NBvV — https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf (p. 11)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
   {"species": "Kakariki fronte rossa", "mutation": "Aqua", "inheritance": "AR", "source": "NBvV — https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf (p. 11)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
   {"species": "Parrocchetto di Barraband", "mutation": "Cannella", "inheritance": "SLR", "source": "NBvV — https://www.nbvv.nl/wp-content/uploads/Overige-Australische-Parkieten-2010-2023.pdf (p. 7)", "requiresExplicitGenotypes": true, "status": "VERIFICATA_AMBITO_LIMITATO", "note": "Solo il carattere selezionato con genotipi certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus e combinazioni con altre mutazioni."},
@@ -12352,7 +12362,7 @@ function v21Options(inh, sex, rule){
   if(inh==="ZAL")return v21CardellinoOptions(sex);
   const u={v:"?",t:"Stato genetico non determinabile"};
   if(inh==="ZBA"){
-    const h=[["BA","Nero"],["bA","Bruno"],["Ba","Agata"],["ba","Isabella"]];
+    const h=[["BA",rule?.wildPhenotype||"Nero"],["bA","Bruno"],["Ba","Agata"],["ba","Isabella"]];
     if(sex==="F")return [u,...h.map(([v,t])=>({v:v+"/W",t:t+" — genotipo certo "+v+"/W"}))];
     const result=[u];
     for(let i=0;i<h.length;i++)for(let j=i;j<h.length;j++){
@@ -12433,7 +12443,7 @@ function v21SexLinked(m,f,inh="SLR"){
   return Object.entries(rows).map(([k,p])=>{const [sex,genotype,phenotype,carrier]=k.split("|");return {sex,genotype,phenotype,carrier,p};});
 }
 // B/b: Bruno; A/a: Agata. Internal notation, not molecular allele names.
-function v21LinkedBrunoAgata(m,f){
+function v21LinkedBrunoAgata(m,f,rule){
   const valid=["BA","bA","Ba","ba"];
   const mh=String(m).split("/"),fh=String(f).split("/");
   if(mh.length!==2||!mh.every(h=>valid.includes(h))||fh.length!==2||!valid.includes(fh[0])||fh[1]!=="W")return null;
@@ -12449,7 +12459,7 @@ function v21LinkedBrunoAgata(m,f){
       if(a[0]!==b[0])carriers.push("Bruno");
       if(a[1]!==b[1])carriers.push("Agata");
     }
-    const row={sex:female?"Femmina":"Maschio",genotype:female?a+"/W":[a,b].sort().join("/"),phenotype:brown?(agate?"Isabella":"Bruno"):(agate?"Agata":"Nero"),carrier:carriers.length?carriers.join(" + "):"No"};
+    const row={sex:female?"Femmina":"Maschio",genotype:female?a+"/W":[a,b].sort().join("/"),phenotype:brown?(agate?"Isabella":"Bruno"):(agate?"Agata":rule?.wildPhenotype||"Nero"),carrier:carriers.length?carriers.join(" + "):"No"};
     const key=JSON.stringify(row);
     if(!rows.has(key))rows.set(key,{...row,p:0});
     rows.get(key).p+=.25;
@@ -12572,7 +12582,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       const m=document.getElementById("v21GenMaschio")?.value,f=document.getElementById("v21GenFemmina")?.value;
       const knownParent=(value,sex)=>value!=="?"&&v21Options(r.inheritance,sex,r).some(option=>option.v===value);
       if(!knownParent(m,"M")||!knownParent(f,"F")){deny("Calcolo bloccato: genotipo dei riproduttori non determinato.");return;}
-      const rows=r.inheritance==="ZAL"?v21CardellinoAlleles(m,f):r.inheritance==="ZBA"?v21LinkedBrunoAgata(m,f):["SLR","SLID"].includes(r.inheritance)?v21SexLinked(m,f,r.inheritance):v21Autosomal(m,f,r.inheritance,r);
+      const rows=r.inheritance==="ZAL"?v21CardellinoAlleles(m,f):r.inheritance==="ZBA"?v21LinkedBrunoAgata(m,f,r):["SLR","SLID"].includes(r.inheritance)?v21SexLinked(m,f,r.inheritance):v21Autosomal(m,f,r.inheritance,r);
       if(!rows){deny(r.supportedCrosses?r.note:"Calcolo bloccato: il doppio eterozigote Bruno/Agata richiede fase e tasso di ricombinazione validati. Nessuna percentuale viene supposta.");return;}
       v21RenderCalc(rows,r);
       if(box){box.setAttribute("tabindex","-1");box.scrollIntoView({behavior:"smooth",block:"start"});box.focus({preventScroll:true});}
@@ -12711,7 +12721,7 @@ function v22ResolveParent(ref,sex){
 function v22RowsFor(rule,mg,fg){
   if(mg==="?"||fg==="?")return null;
   if(!v21Options(rule.inheritance,"M",rule).some(o=>o.v===mg)||!v21Options(rule.inheritance,"F",rule).some(o=>o.v===fg))return null;
-  return rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg):["SLR","SLID"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
+  return rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,rule):["SLR","SLID"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
 }
 function v235SelectedSubject(which){
   const id=document.getElementById(which==="M"?"v22GenMaschioSoggetto":"v22GenFemminaSoggetto")?.value;

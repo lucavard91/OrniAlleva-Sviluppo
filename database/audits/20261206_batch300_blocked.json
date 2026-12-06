@@ -1,0 +1,785 @@
+[
+  {
+    "specie": "Amadina fasciata",
+    "mutazione": "Grigio",
+    "mutation_id": "b7d8edd0-4af3-479f-a05e-7fb409e3dd14",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Grigio sperimentale; lo standard lascia aperta la natura della mutazione. Nessuna segregazione monogenica validata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Afrikaanse-Prachtvinken-en-Crithagra-soorten-2019-2026.pdf",
+    "section": "pp.5,9"
+  },
+  {
+    "specie": "Amadina testa rossa",
+    "mutazione": "Pastello",
+    "mutation_id": "eb74d80e-8fd8-46b4-b882-72a6727bbd84",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Lo standard elenca altre mutazioni ma non documenta ereditarietà di Pastello nella specie.",
+    "source": "https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini",
+    "section": "Amadina-Testa-Rossa_Standard_2023.pdf p.4"
+  },
+  {
+    "specie": "Amazzone ali arancioni",
+    "mutazione": "Blu",
+    "mutation_id": "e86c67db-85a9-4f36-a9cf-1e64c4db65cc",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Blu.",
+    "source": "https://www.neornilab.be/analyses/amazona-amazonica-orange-winged-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Amazzone ali arancioni",
+    "mutazione": "Lutino (NSL Ino)",
+    "mutation_id": "8a73583f-4998-46f4-81e5-fdedee1a36e4",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Lutino (NSL Ino).",
+    "source": "https://www.neornilab.be/analyses/amazona-amazonica-orange-winged-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Amazzone corona gialla",
+    "mutazione": "Blu",
+    "mutation_id": "7b490125-8e5c-4e13-890f-763ebd70eeae",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Blu.",
+    "source": "https://www.neornilab.be/analyses/amazona-ochrocephala-yellow-crowned-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Lutino (NSL Ino)",
+    "mutation_id": "688bda5b-ae4f-48f4-bdeb-0b76073de7bc",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Lutino (NSL Ino).",
+    "source": "https://www.neornilab.be/analyses/amazona-aestiva-blue-fronted-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Lutino (SL Ino)",
+    "mutation_id": "4441698e-6d20-4b3c-b9e7-703922ae2760",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Lutino (SL Ino).",
+    "source": "https://www.neornilab.be/analyses/amazona-aestiva-blue-fronted-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Opalino",
+    "mutation_id": "d265f4d5-e1c0-40e7-88be-ad6617ce2116",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Opalino.",
+    "source": "https://www.neornilab.be/analyses/amazona-aestiva-blue-fronted-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Parblue Acquamarina",
+    "mutation_id": "4bb7d3cc-f476-422d-a8f8-376520eb3d22",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Parblue Acquamarina.",
+    "source": "https://www.neornilab.be/analyses/amazona-aestiva-blue-fronted-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Parblue Italiano",
+    "mutation_id": "f0169856-63e9-43e4-9999-3776563e78f5",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Parblue Italiano.",
+    "source": "https://www.neornilab.be/analyses/amazona-aestiva-blue-fronted-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Amazzone fronte rossa",
+    "mutazione": "Lutino (SL Ino)",
+    "mutation_id": "c71833c6-f983-47c0-877a-ba680e9047e1",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Lutino (SL Ino).",
+    "source": "https://www.neornilab.be/analyses/amazona-autumnalis-red-lored-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Amazzone fronte rossa",
+    "mutazione": "Perlato (SL Ino2)",
+    "mutation_id": "09eca5dc-0228-4bd8-86f0-b1cdf7057cf9",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Perlato (SL Ino2).",
+    "source": "https://www.neornilab.be/analyses/amazona-autumnalis-red-lored-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Amazzone nuca gialla",
+    "mutazione": "Blu",
+    "mutation_id": "09960bfb-b940-423b-b709-1d8118ac14a4",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Blu.",
+    "source": "https://www.neornilab.be/analyses/amazona-auropalliata-yellow-naped-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Amazzone nuca gialla",
+    "mutazione": "Cinnamon-like",
+    "mutation_id": "6a7f365e-3c52-4487-8e29-713f82eaf2e3",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Cinnamon-like.",
+    "source": "https://www.neornilab.be/analyses/amazona-auropalliata-yellow-naped-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Amazzone nuca gialla",
+    "mutazione": "Lutino (NSL Ino)",
+    "mutation_id": "d4ef3d8f-b705-4e2e-b5c7-366339ff7e13",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Lutino (NSL Ino).",
+    "source": "https://www.neornilab.be/analyses/amazona-auropalliata-yellow-naped-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Ara gialloblu",
+    "mutazione": "Blu",
+    "mutation_id": "e2388a90-2043-4abb-ab12-af2f563af946",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Blu.",
+    "source": "https://www.neornilab.be/analyses/ara-ararauna-blue-and-yellow-macaw",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Ara gialloblu",
+    "mutazione": "Opalino",
+    "mutation_id": "f3fa564b-581c-4f4b-b71e-c96d8d085e57",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Opalino.",
+    "source": "https://www.neornilab.be/analyses/ara-ararauna-blue-and-yellow-macaw",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Pastello",
+    "mutation_id": "814df123-83b7-4fe7-ba9a-e6f70cbeaf6e",
+    "classification": "INHERITANCE_IDENTITY_CONFLICT",
+    "reason": "Pastello compare nelle matrici sia SLR sia AR; identificare la linea.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "PDF pp. 3–4, species tables"
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Pastello",
+    "mutation_id": "a1469c08-c80e-43a7-b001-9c8bd210af12",
+    "classification": "INHERITANCE_IDENTITY_CONFLICT",
+    "reason": "Pastello compare nelle matrici sia SLR sia AR; identificare la linea.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "PDF pp. 3–4, species tables"
+  },
+  {
+    "specie": "Cacatua rosato",
+    "mutazione": "Cinnamon",
+    "mutation_id": "4039bbc8-23c3-4942-8bfd-069d296f8342",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Cinnamon.",
+    "source": "https://www.neornilab.be/analyses/eolophus-roseicapilla-galah",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Cacatua rosato",
+    "mutazione": "Lutino",
+    "mutation_id": "04d1983a-c16a-4dfb-814b-efafa683daa6",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Lutino.",
+    "source": "https://www.neornilab.be/analyses/eolophus-roseicapilla-galah",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Cacatua rosato",
+    "mutazione": "Marmorizzato",
+    "mutation_id": "378ad3b3-6626-4297-b77b-0f5f0299bb34",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Marmorizzato.",
+    "source": "https://www.neornilab.be/analyses/eolophus-roseicapilla-galah",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Caique testa nera",
+    "mutazione": "Parblue",
+    "mutation_id": "597a213f-4ea8-4820-b60d-abac49546797",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Parblue richiede identità della variante e rapporti allelici. Il riferimento del laboratorio non è stato accessibile; nessuna nuova regola validata.",
+    "source": "https://dnalab.co.il/en/product/black-headed-caique-pionites-melanocephalus/",
+    "section": "Access failed HTTP502; unresolved"
+  },
+  {
+    "specie": "Canarino",
+    "mutazione": "Ala Grigia",
+    "mutation_id": "d63140c1-d788-4416-9a5c-c40bfb72b1e5",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Ala Grigia è un effetto di selezione e modificatori su Pastello; non si può attribuire la stessa percentuale al fenotipo Ala Grigia.",
+    "source": "https://www.foi.it/standard-canrini-di-colore",
+    "section": "Criteri_Di_Giudizio_Colore_2024.pdf p.14"
+  },
+  {
+    "specie": "Canarino",
+    "mutazione": "Mogano",
+    "mutation_id": "8e364653-ff3a-4aee-a87f-5c59aac1f76d",
+    "classification": "MULTIFACTORIAL_UNRESOLVED",
+    "reason": "Mogano richiede dati di segregazione; nessuna regola mendeliana singola validata.",
+    "source": "https://doi.org/10.1111/age.13331",
+    "section": "Existing molecular review; polygenic/selection effects unresolved"
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Alabastro",
+    "mutation_id": "33dff765-806e-4f19-9e79-f3f81e3214d8",
+    "classification": "IDENTITY_OR_EVIDENCE_INCOMPLETE",
+    "reason": "La fonte consultata non permette di associare senza ambiguità questa denominazione a una regola completa e distinta. Serve conferma specifica della variante; nessuna autorizzazione al calcolo.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Damasco",
+    "mutation_id": "134b6d90-6df9-4743-81e3-645681bc57a3",
+    "classification": "IDENTITY_OR_EVIDENCE_INCOMPLETE",
+    "reason": "La fonte consultata non permette di associare senza ambiguità questa denominazione a una regola completa e distinta. Serve conferma specifica della variante; nessuna autorizzazione al calcolo.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Nero",
+    "mutation_id": "4dff71dc-24bd-478f-b6cf-f5f79bc86e87",
+    "classification": "IDENTITY_OR_EVIDENCE_INCOMPLETE",
+    "reason": "La fonte consultata non permette di associare senza ambiguità questa denominazione a una regola completa e distinta. Serve conferma specifica della variante; nessuna autorizzazione al calcolo.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Perlato",
+    "mutation_id": "705db635-bd06-47f7-8d74-f615252bc1ae",
+    "classification": "IDENTITY_OR_EVIDENCE_INCOMPLETE",
+    "reason": "La fonte consultata non permette di associare senza ambiguità questa denominazione a una regola completa e distinta. Serve conferma specifica della variante; nessuna autorizzazione al calcolo.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Pezzato",
+    "mutation_id": "6b6db9bc-4e3a-4899-a2d9-dafa3a18f37f",
+    "classification": "AMBIGUOUS_VARIANT",
+    "reason": "Il fenotipo pezzato non identifica necessariamente un unico fattore; la fonte distingue effetti e forme dominanti, serve la variante parentale.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Satiné",
+    "mutation_id": "91d15c19-3467-4fda-a01f-5ce25ae1fc88",
+    "classification": "ALLELE_IDENTITY_REQUIRED",
+    "reason": "Occorre concordare Satinet/SL ino/Aminet con i nomi già presenti e le relazioni alleliche; evitare un locus duplicato o una sostituzione implicita.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "specie": "Cardinalino del Venezuela",
+    "mutazione": "Isabella",
+    "mutation_id": "7bd537c5-cc52-4dbb-9ea1-0b54aa7f976c",
+    "classification": "COMBINATION_OR_IDENTITY_REQUIRED",
+    "reason": "Occorre distinguere combinazione, fase e ricombinazione oppure documentare il locus Satinet.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Uitheemse-sijsen-en-Groenlingen-2008-2025.pdf",
+    "section": "Species mutation tables and sex-linked combinations"
+  },
+  {
+    "specie": "Carpodaco codalunga",
+    "mutazione": "Bruno",
+    "mutation_id": "2be91681-63b4-4c42-9440-6129eeacd0eb",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Bruno.",
+    "source": "https://www.neornilab.be/analyses/carpodacus-sibiricus-long-tailed-rosefinch",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Ciuffolotto",
+    "mutazione": "Pastello Bruno",
+    "mutation_id": "1d8e9d66-9057-4724-b9f0-389fcb69bca4",
+    "classification": "COMBINATION_OR_IDENTITY_REQUIRED",
+    "reason": "Occorre distinguere combinazione, fase e ricombinazione oppure documentare il locus Satinet.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "Species mutation tables and sex-linked combinations"
+  },
+  {
+    "specie": "Ciuffolotto",
+    "mutazione": "Satinet",
+    "mutation_id": "b94ff603-8bc1-4b40-b226-bf6275b9067d",
+    "classification": "COMBINATION_OR_IDENTITY_REQUIRED",
+    "reason": "Occorre distinguere combinazione, fase e ricombinazione oppure documentare il locus Satinet.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "Species mutation tables and sex-linked combinations"
+  },
+  {
+    "specie": "Conuro Nanday",
+    "mutazione": "Blu",
+    "mutation_id": "ee362157-b92a-4a0c-9921-035c787f7ccb",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Blu.",
+    "source": "https://www.neornilab.be/analyses/aratinga-nenday-nanday-conure",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Conuro Nanday",
+    "mutazione": "Lutino (NSL Ino)",
+    "mutation_id": "0a24d3b4-fa89-4447-9d2a-5884e879d9d7",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Lutino (NSL Ino).",
+    "source": "https://www.neornilab.be/analyses/aratinga-nenday-nanday-conure",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Conuro testa dorata",
+    "mutazione": "Lutino (NSL Ino)",
+    "mutation_id": "842b9ce2-7af8-46ec-8d19-e27f762d19f7",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Lutino (NSL Ino).",
+    "source": "https://www.neornilab.be/analyses/aratinga-auricapillus-golden-capped-conure",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Conuro ventre marrone",
+    "mutazione": "Misty",
+    "mutation_id": "3c8b2fb8-9fe3-49f7-ac8e-22d36da8aea4",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Misty e fattore scuro hanno descrizioni discordanti. Servono identità della linea e segregazioni documentate.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Herkenning-omschrijving-Pyrrhura-2019-2024-1.pdf",
+    "section": "Frontalis, mutation descriptions"
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Verde Mare",
+    "mutation_id": "f35b41ec-47a8-483c-acaa-f80e65f387ca",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Verde Mare richiede identificazione rispetto a Blu e alleli parblue; nessuna segregazione specifica sufficiente nel riferimento consultato.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gouldamadine-2017-2025.pdf",
+    "section": "Mutation descriptions and names"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Eumo",
+    "mutation_id": "441cacc1-e1e9-426d-9f2c-ec1648396083",
+    "classification": "IDENTITY_OR_VIABILITY_UNRESOLVED",
+    "reason": "NBvV 2025 rimuove Eumo; distinguere Charcoal e ceppi europei.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Zebravinken-deel-2-2014-2025.pdf",
+    "section": "PDF pp. 4–6 and official mutation index"
+  },
+  {
+    "specie": "Ecletto",
+    "mutazione": "Aqua",
+    "mutation_id": "4e193a75-bbff-4453-96c9-70df2d07cfbb",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Aqua.",
+    "source": "https://www.neornilab.be/analyses/eclectus-roratus-eclectus-parrot",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Fanello",
+    "mutazione": "Agata",
+    "mutation_id": "cb9acfef-4fe1-4275-8c95-c1f5c203cf68",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Agata è presente nel catalogo DNA; lo standard FOI rinvia la descrizione delle mutazioni in attesa di dati genetici.",
+    "source": "https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini",
+    "section": "FANELLO_2025.pdf p.2"
+  },
+  {
+    "specie": "Kakariki di Forbes",
+    "mutazione": "Blu 1",
+    "mutation_id": "ce8320fa-ba5c-41ee-8f2b-0c584f0c8038",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Le fonti sui Kakariki a fronte gialla non separano la linea di C. forbesi da C. auriceps e possibili introgressioni; nessuna estensione automatica della regola.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.30–31"
+  },
+  {
+    "specie": "Kakariki di Forbes",
+    "mutazione": "Blu 2",
+    "mutation_id": "e6bef3e4-d463-4d7b-b35d-a365ffa4b774",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Le fonti sui Kakariki a fronte gialla non separano la linea di C. forbesi da C. auriceps e possibili introgressioni; nessuna estensione automatica della regola.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.30–31"
+  },
+  {
+    "specie": "Kakariki di Forbes",
+    "mutazione": "Chiaro a Occhi Scuri",
+    "mutation_id": "ab517deb-8fcf-4c42-bb6b-d2aa3c5fb992",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Le fonti sui Kakariki a fronte gialla non separano la linea di C. forbesi da C. auriceps e possibili introgressioni; nessuna estensione automatica della regola.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.30–31"
+  },
+  {
+    "specie": "Kakariki di Forbes",
+    "mutazione": "Cinnamon",
+    "mutation_id": "7f94dc79-328a-4a29-a7db-9a6df8d32519",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Le fonti sui Kakariki a fronte gialla non separano la linea di C. forbesi da C. auriceps e possibili introgressioni; nessuna estensione automatica della regola.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.30–31"
+  },
+  {
+    "specie": "Kakariki di Forbes",
+    "mutazione": "Edged Dominante",
+    "mutation_id": "ae173406-5c11-4a4e-93c6-11281ebe7912",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Le fonti sui Kakariki a fronte gialla non separano la linea di C. forbesi da C. auriceps e possibili introgressioni; nessuna estensione automatica della regola.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.30–31"
+  },
+  {
+    "specie": "Kakariki di Forbes",
+    "mutazione": "Fallow Pallido",
+    "mutation_id": "75e7fc34-09fd-4293-9fbc-650dbee06417",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Le fonti sui Kakariki a fronte gialla non separano la linea di C. forbesi da C. auriceps e possibili introgressioni; nessuna estensione automatica della regola.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.30–31"
+  },
+  {
+    "specie": "Kakariki di Forbes",
+    "mutazione": "Ino Autosomico",
+    "mutation_id": "21a5ce30-8757-4534-ace6-83289012f51c",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Le fonti sui Kakariki a fronte gialla non separano la linea di C. forbesi da C. auriceps e possibili introgressioni; nessuna estensione automatica della regola.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.30–31"
+  },
+  {
+    "specie": "Kakariki di Forbes",
+    "mutazione": "Ino Sesso-Legato",
+    "mutation_id": "45b2c318-9fb8-464d-8b03-fefcb45cc03b",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Le fonti sui Kakariki a fronte gialla non separano la linea di C. forbesi da C. auriceps e possibili introgressioni; nessuna estensione automatica della regola.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.30–31"
+  },
+  {
+    "specie": "Kakariki di Forbes",
+    "mutazione": "Pezzato Recessivo",
+    "mutation_id": "9f504605-b13a-4aaf-bd86-26a8870565b3",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Le fonti sui Kakariki a fronte gialla non separano la linea di C. forbesi da C. auriceps e possibili introgressioni; nessuna estensione automatica della regola.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.30–31"
+  },
+  {
+    "specie": "Kakariki di Forbes",
+    "mutazione": "Spangle",
+    "mutation_id": "bf771cf4-86eb-48f6-8d09-a7347cfcaa78",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Le fonti sui Kakariki a fronte gialla non separano la linea di C. forbesi da C. auriceps e possibili introgressioni; nessuna estensione automatica della regola.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.30–31"
+  },
+  {
+    "specie": "Kakariki di Forbes",
+    "mutazione": "Turchese",
+    "mutation_id": "89bbef52-4eb7-4c7e-95ff-c32c623f34db",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Le fonti sui Kakariki a fronte gialla non separano la linea di C. forbesi da C. auriceps e possibili introgressioni; nessuna estensione automatica della regola.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.30–31"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Chiaro a Occhi Scuri",
+    "mutation_id": "82702eac-5397-4786-873a-5adac274dae9",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "DEC è una combinazione di pezzato dominante e recessivo; non è una singola mutazione recessiva.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.9–10"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Ino Autosomico",
+    "mutation_id": "4db3251c-c7b7-449a-8c9a-fc6cd34562b3",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il Lutino storico è descritto come combinazione Cinnamon + Fallow; le sezioni Ino non identificano inequivocabilmente questa linea.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.9–10"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Ino Sesso-Legato",
+    "mutation_id": "98664f41-dbc4-4764-b93e-a4e58d08d9a1",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Le descrizioni Lutino/SL Ino nello standard non permettono di assegnare questa voce a una linea distinta verificata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.9–10"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Mottle",
+    "mutation_id": "7b1d01fe-d036-4778-8e55-89f27715ae39",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Mottle è descritto come multifattoriale; manca un modello deterministico validato.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "mutation descriptions"
+  },
+  {
+    "specie": "Lori arcobaleno",
+    "mutazione": "Blu",
+    "mutation_id": "3f16f836-3a33-4c8a-9676-972553187da3",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Blu.",
+    "source": "https://www.neornilab.be/analyses/trichoglossus-moluccanus-rainbow-lorikeet",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Lori arcobaleno",
+    "mutazione": "Parblue",
+    "mutation_id": "b59dc7cf-6fe5-4b71-ba02-b3db892b0f99",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Parblue.",
+    "source": "https://www.neornilab.be/analyses/trichoglossus-moluccanus-rainbow-lorikeet",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Lucherino europeo",
+    "mutazione": "Isabella",
+    "mutation_id": "85d62a39-95de-4f3e-8be5-f3234c4bee53",
+    "classification": "COMBINATION_OR_IDENTITY_REQUIRED",
+    "reason": "Occorre distinguere combinazione, fase e ricombinazione oppure documentare il locus Satinet.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "Species mutation tables and sex-linked combinations"
+  },
+  {
+    "specie": "Neophema elegans",
+    "mutazione": "Blu",
+    "mutation_id": "d7d4a5c3-98bc-4b10-94d9-835c6c9e282e",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "La sezione generale non dimostra ereditarietà e identità di questa voce nella specie. Fallow richiede distinzione Pale/Bronze; non trasferire regole da altre Neophema.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "p.18 and generic mutation descriptions"
+  },
+  {
+    "specie": "Neophema elegans",
+    "mutazione": "Cannella",
+    "mutation_id": "697daeac-d7a7-4ef8-8922-de302e79aee0",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "La sezione generale non dimostra ereditarietà e identità di questa voce nella specie. Fallow richiede distinzione Pale/Bronze; non trasferire regole da altre Neophema.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "p.18 and generic mutation descriptions"
+  },
+  {
+    "specie": "Neophema elegans",
+    "mutazione": "Fallow",
+    "mutation_id": "0fa046fd-cd34-4c18-b8df-f41126a318d1",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "La sezione generale non dimostra ereditarietà e identità di questa voce nella specie. Fallow richiede distinzione Pale/Bronze; non trasferire regole da altre Neophema.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "p.18 and generic mutation descriptions"
+  },
+  {
+    "specie": "Neophema elegans",
+    "mutazione": "Opalino",
+    "mutation_id": "59a5cba1-6b9b-48bf-bdd2-9d9b9ddffa27",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "La sezione generale non dimostra ereditarietà e identità di questa voce nella specie. Fallow richiede distinzione Pale/Bronze; non trasferire regole da altre Neophema.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "p.18 and generic mutation descriptions"
+  },
+  {
+    "specie": "Neophema elegans",
+    "mutazione": "Pallid",
+    "mutation_id": "f0314071-3d6f-4d41-9885-af209136df9b",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "La sezione generale non dimostra ereditarietà e identità di questa voce nella specie. Fallow richiede distinzione Pale/Bronze; non trasferire regole da altre Neophema.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "p.18 and generic mutation descriptions"
+  },
+  {
+    "specie": "Neophema elegans",
+    "mutazione": "Turchese",
+    "mutation_id": "24d95f17-5fd4-416b-bfbb-5df440fe4614",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "La sezione generale non dimostra ereditarietà e identità di questa voce nella specie. Fallow richiede distinzione Pale/Bronze; non trasferire regole da altre Neophema.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "p.18 and generic mutation descriptions"
+  },
+  {
+    "specie": "Neophema elegans",
+    "mutazione": "Viola",
+    "mutation_id": "35981d61-79a5-40db-9744-36d7c6fa0a1e",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "La sezione generale non dimostra ereditarietà e identità di questa voce nella specie. Fallow richiede distinzione Pale/Bronze; non trasferire regole da altre Neophema.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "p.18 and generic mutation descriptions"
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Petto Arancio",
+    "mutation_id": "b7878fc0-e381-4d63-93fc-df552e27ed10",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Petto Arancio non è identificato come singolo carattere mendeliano in N. pulchella; non trasferire il nome da N. splendida.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Turquoisine-parkiet-2015-2025.pdf",
+    "section": "pp.10–12; selection factors"
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Fattore Scuro",
+    "mutation_id": "ed595e02-a3f1-4433-aed9-dba475cc0696",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Lo standard precisa che il fattore scuro non è ancora comparso nella specie; gli esemplari apparentemente scuri sono discussi come Viola.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Spendidparkiet-2015-2023.pdf",
+    "section": "pp.25,29"
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Edged Dilute",
+    "mutation_id": "ecd61a6e-5ec9-4c64-9ebe-759f77434cce",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Separare Fallow specifici e denominazioni; tabella generale non prova presenza nella specie.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Bourkeparkiet-2015-2025.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature"
+  },
+  {
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Argento Bordato",
+    "mutation_id": "2a1f418d-393c-49cf-9df6-60695f18f7bc",
+    "classification": "SYNONYM_REVIEW_REQUIRED",
+    "reason": "Potenziale sinonimo di Dominant Edged/Argento Dominante, ma va escluso Edged dilute recessivo prima della fusione.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Valkparkiet-2016-2025.pdf",
+    "section": "PDF pp. 8–12"
+  },
+  {
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Creamface",
+    "mutation_id": "bb0fa8cd-b32d-4f95-85b7-f07c78843b16",
+    "classification": "SOURCE_RECONCILIATION_REQUIRED",
+    "reason": "Distinguere Creamface da Paleface e confermare la serie allelica del Whiteface; la fonte supplementare contiene terminologia cromosomica incoerente.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Valkparkiet-2016-2025.pdf",
+    "section": "PDF pp. 8–12"
+  },
+  {
+    "specie": "Organetto",
+    "mutazione": "Pastello Bruno",
+    "mutation_id": "d954c041-1934-407d-956b-df641274b256",
+    "classification": "COMBINATION_REQUIRED",
+    "reason": "La denominazione comprende fattori combinati. Le regole dei singoli caratteri non autorizzano un incrocio combinato senza fase e gestione del linkage.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "specie": "Organetto",
+    "mutazione": "Perlato",
+    "mutation_id": "9d4e30ec-0910-4d78-9005-3c0d1b379b4c",
+    "classification": "IDENTITY_OR_EVIDENCE_INCOMPLETE",
+    "reason": "La fonte consultata non permette di associare senza ambiguità questa denominazione a una regola completa e distinta. Serve conferma specifica della variante; nessuna autorizzazione al calcolo.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "specie": "Pappagallo cenerino",
+    "mutazione": "Cinnamon",
+    "mutation_id": "687a228f-5a9b-4bbd-9913-e1af6949a4cb",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Cinnamon.",
+    "source": "https://www.neornilab.be/analyses/psittacus-erithacus-grey-parrot",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Parrocchetto petto rosso",
+    "mutazione": "Aqua",
+    "mutation_id": "6393bbad-7f5c-485a-8c03-f558610cdde2",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Aqua.",
+    "source": "https://www.neornilab.be/analyses/psittacula-alexandri-red-breasted-parakeet",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Parrocchetto petto rosso",
+    "mutazione": "Blu",
+    "mutation_id": "5b2e076d-a8a5-4a16-b567-eeb5c90665aa",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Blu.",
+    "source": "https://www.neornilab.be/analyses/psittacula-alexandri-red-breasted-parakeet",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Parrocchetto petto rosso",
+    "mutazione": "Lutino (NSL Ino)",
+    "mutation_id": "3c5a84c9-9989-4686-924f-85d93ae85c1f",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Lutino (NSL Ino).",
+    "source": "https://www.neornilab.be/analyses/psittacula-alexandri-red-breasted-parakeet",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Parrocchetto reale australiano",
+    "mutazione": "Blu",
+    "mutation_id": "9cc0cb67-3328-42e8-b1f1-24daa9746efd",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Blu.",
+    "source": "https://www.neornilab.be/analyses/alisterus-scapularis-australian-king-parrot",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Parrocchetto reale australiano",
+    "mutazione": "Cinnamon",
+    "mutation_id": "331e1e99-bb57-420f-89c7-bc82ba9ace4c",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Cinnamon.",
+    "source": "https://www.neornilab.be/analyses/alisterus-scapularis-australian-king-parrot",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Pyrrhura molinae",
+    "mutazione": "Fattore Scuro",
+    "mutation_id": "387ea879-0a51-4417-837a-04e58bfbc4e6",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "La linea inizialmente chiamata Dark è stata corretta in Violet dall’allevatore; manca corrispondenza certa con questa voce.",
+    "source": "https://www.pyrrhuras.net/en/blog/green-cheecked-conure/new-violet-mutation-in-the-green-cheeked-conure",
+    "section": "Original breeder reclassification"
+  },
+  {
+    "specie": "Rosella comune",
+    "mutazione": "Diluito",
+    "mutation_id": "9ed2a191-eb06-4093-a84a-adb7223adf7e",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Diluito non è unificabile con Pastello: lo standard distingue selezione e possibile seconda mutazione senza chiarire la corrispondenza.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "p.6 mutation table and footnotes"
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Diluito",
+    "mutation_id": "28cc8586-a62b-4049-910a-485aaad52a99",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Diluito non è unificabile con Pastello: lo standard distingue selezione e possibile seconda mutazione senza chiarire la corrispondenza.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "p.6 mutation table and footnotes"
+  },
+  {
+    "specie": "Rosella occidentale",
+    "mutazione": "Diluito",
+    "mutation_id": "dae07753-10e5-4956-8c07-e4aa7d89fa5d",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Diluito non è unificabile con Pastello: lo standard distingue selezione e possibile seconda mutazione senza chiarire la corrispondenza.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "p.6 mutation table and footnotes"
+  },
+  {
+    "specie": "Verdone",
+    "mutazione": "Ambra",
+    "mutation_id": "6f512607-a180-48db-a352-a9657dfd5fde",
+    "classification": "IDENTITY_OR_EVIDENCE_INCOMPLETE",
+    "reason": "La fonte consultata non permette di associare senza ambiguità questa denominazione a una regola completa e distinta. Serve conferma specifica della variante; nessuna autorizzazione al calcolo.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "specie": "Verdone",
+    "mutazione": "Satiné",
+    "mutation_id": "1a3a2af4-e309-4e32-a387-63f67d082328",
+    "classification": "COMBINATION_REQUIRED",
+    "reason": "FOI definisce Satiné come combinazione Bruno + Lutino. Non equivale al singolo fattore Satinet NBvV; serve un modello con due loci legati al sesso e fase.",
+    "source": "https://www.foi.it/download.html?e=pdf&n=Verdone",
+    "section": "PDF pp. 11–12, Satiné = Bruno + Lutino"
+  }
+]

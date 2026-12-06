@@ -1,0 +1,30 @@
+[
+  {
+    "specie": "Kakariki fronte rossa",
+    "oldName": "Edged Dominante",
+    "newName": "Gezoomd",
+    "oldId": "ae9f0de6-c46a-484b-ba6d-66d22999e9a6",
+    "id": "a33b61da-ec6c-42c2-ac7c-4b35ca30d4b0",
+    "model": "ID",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.9–10: dominant gezoomd (edged dilute)",
+    "aliases": [
+      "Dominant Edged"
+    ]
+  },
+  {
+    "specie": "Organetto",
+    "oldName": "Pastello Nero-Bruno",
+    "newName": "Pastello",
+    "oldId": "433202f6-8963-4590-bae1-ed07a22f8b60",
+    "id": "68fa7e47-b531-4666-aec8-3fa5a2f1d643",
+    "model": "SLR",
+    "source": "https://www.calabriaportal.com/specie-allevate-24ar/organetto-cabaret-pastello.html",
+    "section": "Original breeder Francesco Stuppello: Pastello Nero Bruno commonly called Pastello",
+    "aliases": [
+      "Pastello Nero-Bruno",
+      "Pastello Nero Bruno",
+      "Pastel Black-Brown"
+    ]
+  }
+]
