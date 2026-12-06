@@ -1,0 +1,650 @@
+[
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Pastello",
+    "mutation_id": "814df123-83b7-4fe7-ba9a-e6f70cbeaf6e",
+    "classification": "INHERITANCE_IDENTITY_CONFLICT",
+    "reason": "Pastello compare nelle matrici sia SLR sia AR; identificare la linea.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "PDF pp. 3–4, species tables"
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Pastello",
+    "mutation_id": "a1469c08-c80e-43a7-b001-9c8bd210af12",
+    "classification": "INHERITANCE_IDENTITY_CONFLICT",
+    "reason": "Pastello compare nelle matrici sia SLR sia AR; identificare la linea.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "PDF pp. 3–4, species tables"
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Cannella",
+    "mutation_id": "d0b8907f-220e-4bf0-98dc-da28ace46270",
+    "classification": "NAME_AMBIGUITY",
+    "reason": "Cannella non identificata: il testo distingue Grigio Ala dal Cinnamon recessivo.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Catharina-parkiet-2015-2025.pdf",
+    "section": "PDF p. 7"
+  },
+  {
+    "specie": "Canarino",
+    "mutazione": "Mogano",
+    "mutation_id": "8e364653-ff3a-4aee-a87f-5c59aac1f76d",
+    "classification": "MULTIFACTORIAL_UNRESOLVED",
+    "reason": "Mogano richiede dati di segregazione; nessuna regola mendeliana singola validata.",
+    "source": "https://doi.org/10.1111/age.13331",
+    "section": "Existing molecular review; polygenic/selection effects unresolved"
+  },
+  {
+    "specie": "Cardinalino del Venezuela",
+    "mutazione": "Isabella",
+    "mutation_id": "7bd537c5-cc52-4dbb-9ea1-0b54aa7f976c",
+    "classification": "COMBINATION_OR_IDENTITY_REQUIRED",
+    "reason": "Occorre distinguere combinazione, fase e ricombinazione oppure documentare il locus Satinet.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Uitheemse-sijsen-en-Groenlingen-2008-2025.pdf",
+    "section": "Species mutation tables and sex-linked combinations"
+  },
+  {
+    "specie": "Ciuffolotto",
+    "mutazione": "Pastello Bruno",
+    "mutation_id": "1d8e9d66-9057-4724-b9f0-389fcb69bca4",
+    "classification": "COMBINATION_OR_IDENTITY_REQUIRED",
+    "reason": "Occorre distinguere combinazione, fase e ricombinazione oppure documentare il locus Satinet.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "Species mutation tables and sex-linked combinations"
+  },
+  {
+    "specie": "Ciuffolotto",
+    "mutazione": "Satinet",
+    "mutation_id": "b94ff603-8bc1-4b40-b226-bf6275b9067d",
+    "classification": "COMBINATION_OR_IDENTITY_REQUIRED",
+    "reason": "Occorre distinguere combinazione, fase e ricombinazione oppure documentare il locus Satinet.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "Species mutation tables and sex-linked combinations"
+  },
+  {
+    "specie": "Diamante di Coloria",
+    "mutazione": "Avorio",
+    "mutation_id": "a62a03cd-2071-407b-9917-e37d92ff457b",
+    "classification": "SPECIES_EVIDENCE_INSUFFICIENT",
+    "reason": "Documentazione descrittiva senza segregazione sufficiente; Avorio/verde mare non automaticamente equivalenti.",
+    "source": "https://allevamentoeneaciccarelli.com/altri-estrildidi-2/genere-erythrura/diamante-coloria/",
+    "section": "Le mutazioni; compare NBvV Erythrura pp. 7–8"
+  },
+  {
+    "specie": "Diamante di Coloria",
+    "mutazione": "Lutino",
+    "mutation_id": "315fc96e-9bbe-4bae-b5bb-88fb0a335bc8",
+    "classification": "SPECIES_EVIDENCE_INSUFFICIENT",
+    "reason": "Documentazione descrittiva senza segregazione sufficiente; Avorio/verde mare non automaticamente equivalenti.",
+    "source": "https://allevamentoeneaciccarelli.com/altri-estrildidi-2/genere-erythrura/diamante-coloria/",
+    "section": "Le mutazioni; compare NBvV Erythrura pp. 7–8"
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Bruno",
+    "mutation_id": "6abea7e3-0dbe-4a8b-b494-ea3066ab3d3e",
+    "classification": "NAME_OR_ALLELE_UNRESOLVED",
+    "reason": "Bruno/Cinnamon e Bruno DH non riconciliati: nessun nuovo locus assunto.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gouldamadine-2017-2025.pdf",
+    "section": "PDF pp. 18–21, named mutations"
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Dorso Giallo",
+    "mutation_id": "ebda9ad0-72cc-475d-8df5-cc26fc23d2fd",
+    "classification": "NAME_OR_ALLELE_UNRESOLVED",
+    "reason": "Nome fenotipico compatibile con più genotipi; non è una regola distinta.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gouldamadine-2017-2025.pdf",
+    "section": "PDF pp. 18–21, named mutations"
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Fallow",
+    "mutation_id": "9f1ddfa5-15e2-4b3b-80d5-45db6dc30eda",
+    "classification": "NAME_OR_ALLELE_UNRESOLVED",
+    "reason": "Fonte non definisce identità e segregazione del Fallow generico.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gouldamadine-2017-2025.pdf",
+    "section": "PDF pp. 18–21, named mutations"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Argento Dominante",
+    "mutation_id": "cdf720ac-200b-45ba-8d01-1a922353f1d3",
+    "classification": "IDENTITY_OR_VIABILITY_UNRESOLVED",
+    "reason": "Sinonimia con Diluito e vitalità omozigote da riconciliare.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Zebravinken-deel-2-2014-2025.pdf",
+    "section": "PDF pp. 4–6 and official mutation index"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Crema Dominante",
+    "mutation_id": "86314bc6-5f62-40c7-a4bd-53bad889c13a",
+    "classification": "IDENTITY_OR_VIABILITY_UNRESOLVED",
+    "reason": "Coinvolge la base Bruno e il fattore diluente: non regola singola.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Zebravinken-deel-2-2014-2025.pdf",
+    "section": "PDF pp. 4–6 and official mutation index"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Eumo",
+    "mutation_id": "441cacc1-e1e9-426d-9f2c-ec1648396083",
+    "classification": "IDENTITY_OR_VIABILITY_UNRESOLVED",
+    "reason": "NBvV 2025 rimuove Eumo; distinguere Charcoal e ceppi europei.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Zebravinken-deel-2-2014-2025.pdf",
+    "section": "PDF pp. 4–6 and official mutation index"
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Grizzle",
+    "mutation_id": "c09db573-05c3-4e85-88fe-06a2cc5a7b47",
+    "classification": "IDENTITY_OR_VIABILITY_UNRESOLVED",
+    "reason": "Mancano segregazioni primarie sufficienti della variante australiana.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Zebravinken-deel-2-2014-2025.pdf",
+    "section": "PDF pp. 4–6 and official mutation index"
+  },
+  {
+    "specie": "Diamante Quadricolore",
+    "mutazione": "Avorio",
+    "mutation_id": "e4d4e9ba-4e05-489c-9c32-4316d249f26b",
+    "classification": "SPECIES_EVIDENCE_INSUFFICIENT",
+    "reason": "Documentazione descrittiva senza segregazione sufficiente; Avorio/verde mare non automaticamente equivalenti.",
+    "source": "https://allevamentoeneaciccarelli.com/altri-estrildidi-2/genere-erythrura/diamante-quadricolore/",
+    "section": "Le mutazioni; compare NBvV Erythrura pp. 7–8"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Blu 1",
+    "mutation_id": "c26c2b76-a2ef-40cd-9d84-9a43deff1c4b",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Il catalogo generico non identifica Blu 1/Blu 2 o Spangle della linea.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "Species mutation descriptions; blue-series names"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Blu 2",
+    "mutation_id": "ea3c2b34-3309-4b37-bca7-0a4506311ca4",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Il catalogo generico non identifica Blu 1/Blu 2 o Spangle della linea.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "Species mutation descriptions; blue-series names"
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Spangle",
+    "mutation_id": "730a089b-6de5-4191-8ab2-d53b8768c6f0",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Il catalogo generico non identifica Blu 1/Blu 2 o Spangle della linea.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "Species mutation descriptions; blue-series names"
+  },
+  {
+    "specie": "Lucherino europeo",
+    "mutazione": "Isabella",
+    "mutation_id": "85d62a39-95de-4f3e-8be5-f3234c4bee53",
+    "classification": "COMBINATION_OR_IDENTITY_REQUIRED",
+    "reason": "Occorre distinguere combinazione, fase e ricombinazione oppure documentare il locus Satinet.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "Species mutation tables and sex-linked combinations"
+  },
+  {
+    "specie": "Neophema petrophila",
+    "mutazione": "Cannella",
+    "mutation_id": "e6929a36-dff7-43e2-bc8a-cabdf8e36a1b",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Separare Fallow specifici e denominazioni; tabella generale non prova presenza nella specie.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature"
+  },
+  {
+    "specie": "Neophema petrophila",
+    "mutazione": "Fallow",
+    "mutation_id": "49bfb75d-d912-4569-9f33-1795c270b6e0",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Separare Fallow specifici e denominazioni; tabella generale non prova presenza nella specie.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature"
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Fallow",
+    "mutation_id": "814a8313-b49d-4d6e-ba6a-28e29957e2aa",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Separare Fallow specifici e denominazioni; tabella generale non prova presenza nella specie.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature"
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Mottle",
+    "mutation_id": "fd02110e-ed41-46c9-9064-58326232179e",
+    "classification": "MULTIFACTORIAL_UNRESOLVED",
+    "reason": "Mottle è multifattoriale.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature"
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Fallow",
+    "mutation_id": "7070dca7-1246-4130-986a-f0a079747496",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Separare Fallow specifici e denominazioni; tabella generale non prova presenza nella specie.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature"
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Mottle",
+    "mutation_id": "1684e7af-b38f-4d81-bf53-296a12c10f9a",
+    "classification": "MULTIFACTORIAL_UNRESOLVED",
+    "reason": "Mottle è multifattoriale.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature"
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Dun Fallow",
+    "mutation_id": "e7c65ed5-2254-450b-b10d-fdc0766665e9",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Separare Fallow specifici e denominazioni; tabella generale non prova presenza nella specie.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Bourkeparkiet-2015-2025.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature"
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Edged Dilute",
+    "mutation_id": "ecd61a6e-5ec9-4c64-9ebe-759f77434cce",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Separare Fallow specifici e denominazioni; tabella generale non prova presenza nella specie.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Bourkeparkiet-2015-2025.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature"
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Faded",
+    "mutation_id": "a9091706-79d8-48af-86c8-62b98ba6c72c",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Separare Fallow specifici e denominazioni; tabella generale non prova presenza nella specie.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Bourkeparkiet-2015-2025.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature"
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Fallow",
+    "mutation_id": "445901cc-bcfe-424f-939e-bc24c09879fb",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Separare Fallow specifici e denominazioni; tabella generale non prova presenza nella specie.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Bourkeparkiet-2015-2025.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature"
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Marbled",
+    "mutation_id": "42d7cc50-e3d4-4b8f-bdc4-fb2e2db2e726",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Separare Fallow specifici e denominazioni; tabella generale non prova presenza nella specie.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Bourkeparkiet-2015-2025.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature"
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Pezzato",
+    "mutation_id": "967c3c5c-8a10-419b-8a32-929962acd086",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Separare Fallow specifici e denominazioni; tabella generale non prova presenza nella specie.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Bourkeparkiet-2015-2025.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature"
+  },
+  {
+    "specie": "Padda",
+    "mutazione": "Ino",
+    "mutation_id": "3176cf4b-6cfa-4d0a-a43d-021de671c9f2",
+    "classification": "COMBINATION_ENGINE_REQUIRED",
+    "reason": "Ino storico identificato da incroci come combinazione Agata/mascherato + Phaeo.",
+    "source": "https://allevamentoeneaciccarelli.com/padda/ino/",
+    "section": "Breeder test crosses and nomenclature correction"
+  },
+  {
+    "specie": "Pappagallo della mulga",
+    "mutazione": "Grigio Dominante",
+    "mutation_id": "66517af0-1b94-45d7-b57e-9349ca073c2e",
+    "classification": "SPECIES_EVIDENCE_MISSING",
+    "reason": "Nessuna segregazione primaria della voce selezionata nella documentazione esaminata.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Psephotus-Psephotellus-Northiella-2014-2025.pdf",
+    "section": "Species section; a mutation name alone does not establish inheritance"
+  },
+  {
+    "specie": "Parrocchetto di Barraband",
+    "mutazione": "Grigio Dominante",
+    "mutation_id": "4eac77f0-b26b-46a2-a033-e662f5499720",
+    "classification": "SPECIES_EVIDENCE_MISSING",
+    "reason": "Nessuna segregazione primaria della voce selezionata nella documentazione esaminata.",
+    "source": "https://parakeetplaza.webnode.be/barraband/",
+    "section": "Species section; a mutation name alone does not establish inheritance"
+  },
+  {
+    "specie": "Parrocchetto di Barraband",
+    "mutazione": "Isabel",
+    "mutation_id": "88f45369-1eee-4fb5-bae1-88d5c8cca295",
+    "classification": "SPECIES_EVIDENCE_MISSING",
+    "reason": "Nessuna segregazione primaria della voce selezionata nella documentazione esaminata.",
+    "source": "https://parakeetplaza.webnode.be/barraband/",
+    "section": "Species section; a mutation name alone does not establish inheritance"
+  },
+  {
+    "specie": "Parrocchetto monaco",
+    "mutazione": "Blu 1",
+    "mutation_id": "3a755725-0d74-4bad-8217-27b31e346d95",
+    "classification": "LINE_OR_ALLELE_IDENTITY_REQUIRED",
+    "reason": "Distinguere alleli blu numerati e grigio europeo da grigio recessivo americano.",
+    "source": "https://www.quakerparakeets.net/genetic-basics-1",
+    "section": "Recessive and co-dominant line differences"
+  },
+  {
+    "specie": "Parrocchetto monaco",
+    "mutazione": "Blu 2",
+    "mutation_id": "c57449bd-9459-4816-b4d6-c316e6db0c18",
+    "classification": "LINE_OR_ALLELE_IDENTITY_REQUIRED",
+    "reason": "Distinguere alleli blu numerati e grigio europeo da grigio recessivo americano.",
+    "source": "https://www.quakerparakeets.net/genetic-basics-1",
+    "section": "Recessive and co-dominant line differences"
+  },
+  {
+    "specie": "Parrocchetto monaco",
+    "mutazione": "Grigio Dominante",
+    "mutation_id": "4940bf1a-f3db-4e47-ab03-dce9123231df",
+    "classification": "LINE_OR_ALLELE_IDENTITY_REQUIRED",
+    "reason": "Distinguere alleli blu numerati e grigio europeo da grigio recessivo americano.",
+    "source": "https://www.quakerparakeets.net/genetic-basics-1",
+    "section": "Recessive and co-dominant line differences"
+  },
+  {
+    "specie": "Parrocchetto Regina",
+    "mutazione": "Chiaro a Occhi Scuri",
+    "mutation_id": "31f98c58-8e63-4389-b6be-a02754807605",
+    "classification": "NAME_OR_ALLELE_UNRESOLVED",
+    "reason": "DEC, diluito e giallo occhi neri da distinguere; Blu/Turchese non separati dal test blue1.",
+    "source": "https://www.neornilab.be/analyses/polytelis-anthopeplus-regent-parrot",
+    "section": "Colour tests; compare NeorniLab 2026 brochure and breeder mutation descriptions"
+  },
+  {
+    "specie": "Parrocchetto Regina",
+    "mutazione": "Occhio Nero Giallo",
+    "mutation_id": "ec830fb7-6159-41cd-9cdb-da64e7bf8d1b",
+    "classification": "NAME_OR_ALLELE_UNRESOLVED",
+    "reason": "DEC, diluito e giallo occhi neri da distinguere; Blu/Turchese non separati dal test blue1.",
+    "source": "https://www.neornilab.be/analyses/polytelis-anthopeplus-regent-parrot",
+    "section": "Colour tests; compare NeorniLab 2026 brochure and breeder mutation descriptions"
+  },
+  {
+    "specie": "Parrocchetto Regina",
+    "mutazione": "Pezzato",
+    "mutation_id": "1b6e97a2-dffd-4ac7-9ae0-7df3e793a677",
+    "classification": "NAME_OR_ALLELE_UNRESOLVED",
+    "reason": "DEC, diluito e giallo occhi neri da distinguere; Blu/Turchese non separati dal test blue1.",
+    "source": "https://www.neornilab.be/analyses/polytelis-anthopeplus-regent-parrot",
+    "section": "Colour tests; compare NeorniLab 2026 brochure and breeder mutation descriptions"
+  },
+  {
+    "specie": "Parrocchetto Regina",
+    "mutazione": "Turchese",
+    "mutation_id": "4567847f-6464-4f8f-9a0d-e205d849d549",
+    "classification": "NAME_OR_ALLELE_UNRESOLVED",
+    "reason": "DEC, diluito e giallo occhi neri da distinguere; Blu/Turchese non separati dal test blue1.",
+    "source": "https://www.neornilab.be/analyses/polytelis-anthopeplus-regent-parrot",
+    "section": "Colour tests; compare NeorniLab 2026 brochure and breeder mutation descriptions"
+  },
+  {
+    "specie": "Parrocchetto veloce",
+    "mutazione": "Misty",
+    "mutation_id": "d61fc5df-954f-4fb6-8549-166738e194b8",
+    "classification": "INHERITANCE_EVIDENCE_INSUFFICIENT",
+    "reason": "Descrizione DF Misty presente; mancano segregazioni per il modello completo.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Swiftparkiet-2023-2024-1.pdf",
+    "section": "PDF pp. 2 and 11"
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Ali chiare",
+    "mutation_id": "988e1298-81cb-4e9d-958c-d97a58a721ff",
+    "classification": "SELECTION_OR_IDENTITY_UNRESOLVED",
+    "reason": "Forma selettiva del Pastello; non un locus indipendente.",
+    "source": "https://www.allevamentonevada.it/le-mutazioni-del-passero-del-giappone/",
+    "section": "Mutation descriptions; compare NBvV Japanse meeuwen"
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Fulvo",
+    "mutation_id": "ae9e1afb-c328-40d1-a57c-c4689f6e8ebc",
+    "classification": "SELECTION_OR_IDENTITY_UNRESOLVED",
+    "reason": "Fulvo non riconciliato con Moka/Rosso/Ino.",
+    "source": "https://www.allevamentonevada.it/le-mutazioni-del-passero-del-giappone/",
+    "section": "Mutation descriptions; compare NBvV Japanse meeuwen"
+  },
+  {
+    "specie": "Passero del Giappone",
+    "mutazione": "Pezzato",
+    "mutation_id": "4724fd3d-d499-48f2-b098-db0787851550",
+    "classification": "SELECTION_OR_IDENTITY_UNRESOLVED",
+    "reason": "Distinguere pezzatura selettiva e singolo fattore; modello non validato.",
+    "source": "https://www.allevamentonevada.it/le-mutazioni-del-passero-del-giappone/",
+    "section": "Mutation descriptions; compare NBvV Japanse meeuwen"
+  },
+  {
+    "specie": "Psittacula cyanocephala",
+    "mutazione": "Aqua",
+    "mutation_id": "9e9d0edb-0072-4a06-a3ac-b3fdb3f0411b",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Nome o segregazione specifica non confermati; non estendere il modello del krameri.",
+    "source": "https://psittacula-world.com/EN/Mutations/P-cyanocephala.htm",
+    "section": "Species mutation descriptions, qualifications and uncertain identities"
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Bronze Fallow",
+    "mutation_id": "7813d60a-443a-4fab-9fb6-0a349f04144b",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "La stessa fonte qualifica Bronze Fallow come probabile, non identificato.",
+    "source": "https://psittacula-world.com/EN/Mutations/P-eupatria.htm",
+    "section": "Species mutation descriptions, qualifications and uncertain identities"
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Cannella",
+    "mutation_id": "fc58ebf6-c06e-49d6-bf96-fab8729fc869",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Nome o segregazione specifica non confermati; non estendere il modello del krameri.",
+    "source": "https://psittacula-world.com/EN/Mutations/P-eupatria.htm",
+    "section": "Species mutation descriptions, qualifications and uncertain identities"
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Fattore Scuro",
+    "mutation_id": "0ff54270-3db9-4bb6-b075-1992a87218e6",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "La stessa fonte non distingue ancora Scuro da Viola.",
+    "source": "https://psittacula-world.com/EN/Mutations/P-eupatria.htm",
+    "section": "Species mutation descriptions, qualifications and uncertain identities"
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Opalino",
+    "mutation_id": "db9e460c-9a66-41b0-b706-9849c0c6d6fb",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Nome o segregazione specifica non confermati; non estendere il modello del krameri.",
+    "source": "https://psittacula-world.com/EN/Mutations/P-eupatria.htm",
+    "section": "Species mutation descriptions, qualifications and uncertain identities"
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Parblue Aqua",
+    "mutation_id": "b066d70f-b34e-41f7-ac0d-0922036ac479",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Nome o segregazione specifica non confermati; non estendere il modello del krameri.",
+    "source": "https://psittacula-world.com/EN/Mutations/P-eupatria.htm",
+    "section": "Species mutation descriptions, qualifications and uncertain identities"
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Pezzato Dominante",
+    "mutation_id": "d2c9e54c-5246-4edf-9521-21cf0e5e93dc",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Nome o segregazione specifica non confermati; non estendere il modello del krameri.",
+    "source": "https://psittacula-world.com/EN/Mutations/P-eupatria.htm",
+    "section": "Species mutation descriptions, qualifications and uncertain identities"
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Pezzato Recessivo",
+    "mutation_id": "39453183-c4e2-404e-8016-e6f288085f46",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Nome o segregazione specifica non confermati; non estendere il modello del krameri.",
+    "source": "https://psittacula-world.com/EN/Mutations/P-eupatria.htm",
+    "section": "Species mutation descriptions, qualifications and uncertain identities"
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Turchese",
+    "mutation_id": "5d0c9d63-39cd-4517-87e5-21e3e2833ffd",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Nome o segregazione specifica non confermati; non estendere il modello del krameri.",
+    "source": "https://psittacula-world.com/EN/Mutations/P-eupatria.htm",
+    "section": "Species mutation descriptions, qualifications and uncertain identities"
+  },
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Edged Dominante",
+    "mutation_id": "420050ef-4c46-4860-8e85-b83339a5e802",
+    "classification": "INHERITANCE_CONFLICT",
+    "reason": "Dominant Edged: fonti discordanti fra autosomico e legato al sesso.",
+    "source": "https://psittacula-world.com/EN/Mutations/P-krameri.htm",
+    "section": "Compare NBvV Edelparkieten part I pp. 8, 12"
+  },
+  {
+    "specie": "Rosella comune",
+    "mutazione": "Aqua",
+    "mutation_id": "4ddafa72-6557-474b-8f1c-5b291536e4ed",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Matrice della specie non conferma questa voce; non basta il modello generale del genere.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "PDF pp. 5–8, occurrence matrix and inheritance"
+  },
+  {
+    "specie": "Rosella comune",
+    "mutazione": "Fallow Bronzo",
+    "mutation_id": "32c833db-ccf6-440c-b5fa-ab339b8041cb",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Matrice della specie non conferma questa voce; non basta il modello generale del genere.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "PDF pp. 5–8, occurrence matrix and inheritance"
+  },
+  {
+    "specie": "Rosella comune",
+    "mutazione": "Turchese",
+    "mutation_id": "4facb5a8-966e-44aa-855c-a90653c00aa0",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Matrice della specie non conferma questa voce; non basta il modello generale del genere.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "PDF pp. 5–8, occurrence matrix and inheritance"
+  },
+  {
+    "specie": "Rosella comune",
+    "mutazione": "Viola",
+    "mutation_id": "9f529e91-c97f-482c-b5a4-06e0b96805ca",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Matrice della specie non conferma questa voce; non basta il modello generale del genere.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "PDF pp. 5–8, occurrence matrix and inheritance"
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Cannella-Blu",
+    "mutation_id": "c9ca2046-4842-4681-83b7-7126e6208027",
+    "classification": "COMBINATION_ENGINE_REQUIRED",
+    "reason": "Cannella–Blu coinvolge due loci; richiede genotipi separati.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "PDF pp. 5–8, occurrence matrix and inheritance"
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Ino Autosomico",
+    "mutation_id": "3b594a96-f33c-49bd-9908-ea0fe81ed2a7",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Matrice della specie non conferma questa voce; non basta il modello generale del genere.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "PDF pp. 5–8, occurrence matrix and inheritance"
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Opalino",
+    "mutation_id": "34d5384a-5786-4127-b995-878561ad6c45",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Matrice della specie non conferma questa voce; non basta il modello generale del genere.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "PDF pp. 5–8, occurrence matrix and inheritance"
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Platinum",
+    "mutation_id": "9563812c-d736-410e-ab73-963854884a2b",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Matrice della specie non conferma questa voce; non basta il modello generale del genere.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "PDF pp. 5–8, occurrence matrix and inheritance"
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Viola",
+    "mutation_id": "c3a28093-4984-426b-a835-c590487496d4",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Matrice della specie non conferma questa voce; non basta il modello generale del genere.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "PDF pp. 5–8, occurrence matrix and inheritance"
+  },
+  {
+    "specie": "Tortora dal collare africana",
+    "mutazione": "Diluito",
+    "mutation_id": "8e0ea7b4-e128-43f0-b4d7-0d257ee9b4b4",
+    "classification": "NAME_OR_VIABILITY_UNRESOLVED",
+    "reason": "Nomenclatura non riconciliata con i fattori NBvV; vitalità/dosaggio da verificare.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Lachduiven-2006-2025.pdf",
+    "section": "PDF pp. 5–8, genetic names and inheritance"
+  },
+  {
+    "specie": "Tortora diamantina",
+    "mutazione": "Coda Bianca",
+    "mutation_id": "6bc4c365-1652-4df2-b68e-028e72f62f13",
+    "classification": "NAME_OR_VIABILITY_UNRESOLVED",
+    "reason": "Nomenclatura non riconciliata con i fattori NBvV; vitalità/dosaggio da verificare.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Diamantduif-2017-2025.pdf",
+    "section": "PDF pp. 5–8, genetic names and inheritance"
+  },
+  {
+    "specie": "Tortora diamantina",
+    "mutazione": "Isabella",
+    "mutation_id": "50bc9fc5-3d1a-4a5a-9029-74ca6950799d",
+    "classification": "NAME_OR_VIABILITY_UNRESOLVED",
+    "reason": "Nomenclatura non riconciliata con i fattori NBvV; vitalità/dosaggio da verificare.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Diamantduif-2017-2025.pdf",
+    "section": "PDF pp. 5–8, genetic names and inheritance"
+  },
+  {
+    "specie": "Tortora diamantina",
+    "mutazione": "Opale",
+    "mutation_id": "172bfec4-cd06-443d-b688-1e5a7b9b84a6",
+    "classification": "NAME_OR_VIABILITY_UNRESOLVED",
+    "reason": "Nomenclatura non riconciliata con i fattori NBvV; vitalità/dosaggio da verificare.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Diamantduif-2017-2025.pdf",
+    "section": "PDF pp. 5–8, genetic names and inheritance"
+  },
+  {
+    "specie": "Tortora diamantina",
+    "mutazione": "Rosso",
+    "mutation_id": "764ba34a-e727-4e66-9bbe-60e0b4042800",
+    "classification": "NAME_OR_VIABILITY_UNRESOLVED",
+    "reason": "Nomenclatura non riconciliata con i fattori NBvV; vitalità/dosaggio da verificare.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Diamantduif-2017-2025.pdf",
+    "section": "PDF pp. 5–8, genetic names and inheritance"
+  }
+]

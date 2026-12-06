@@ -1,0 +1,43 @@
+[
+  {
+    "specie": "Diamante Mandarino",
+    "oldName": "Petto Bianco",
+    "newName": "Pinguino",
+    "oldId": "88aba0c8-f117-4696-af53-40b41412be77",
+    "id": "f885e6bc-598c-4401-af6c-3cee824117b2",
+    "model": "AR",
+    "source": "https://www.allevamentonevada.it/le-mutazioni-del-diamante-mandarino/",
+    "section": "Petto Bianco (ex Pinguino), autosomal recessive",
+    "aliases": [
+      "White Breast"
+    ]
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "oldName": "Petto Bianco Fianchi Castani",
+    "newName": "Mascherato",
+    "oldId": "7414a8e0-4b80-45e7-9a6b-b593cdbca4e8",
+    "id": "2b1f722e-0a43-4606-811c-fa9909000c7b",
+    "model": "SLR",
+    "source": "https://www.vogelbund.de/wp-content/uploads/Zebrafinken-OMJ-2024-fr.pdf",
+    "section": "PDF p. 3: Masker (CFW); previous record explicitly aliases Chestnut Flanked White",
+    "aliases": [
+      "Chestnut Flanked White",
+      "CFW"
+    ]
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "oldName": "Guancia Grigia",
+    "newName": "Guancia",
+    "oldId": "a244f238-1eff-4a08-b7d2-898805a84530",
+    "id": "4dd1d2da-b5d4-441f-929b-eb58b4f3cd7d",
+    "model": "AD",
+    "source": "https://www.vogelbund.de/wp-content/uploads/Zebrafinken-OMJ-2024-fr.pdf",
+    "section": "PDF p. 10: Cheek in grey/fawn series; same dominant factor",
+    "aliases": [
+      "Grey Cheek",
+      "Fawn Cheek"
+    ]
+  }
+]

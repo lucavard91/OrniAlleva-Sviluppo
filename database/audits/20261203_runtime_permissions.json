@@ -541,6 +541,11 @@
   },
   {
     "specie": "Bolborhynchus lineola",
+    "mutazione": "Grigio Ala",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Bolborhynchus lineola",
     "mutazione": "Ino SL",
     "previsione_autorizzata": true
   },
@@ -836,7 +841,37 @@
   },
   {
     "specie": "Diamante Mandarino",
+    "mutazione": "Ciuffato",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Diluito",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Mandarino",
     "mutazione": "Dorso Chiaro",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Faccia Nera",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Feomelanico",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Florida Fancy",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Guancia",
     "previsione_autorizzata": true
   },
   {
@@ -886,12 +921,22 @@
   },
   {
     "specie": "Diamante Pappagallo",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Pappagallo",
     "mutazione": "Giallo",
     "previsione_autorizzata": true
   },
   {
     "specie": "Diamante Pappagallo",
     "mutazione": "Ino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante Pappagallo",
+    "mutazione": "Oliva",
     "previsione_autorizzata": true
   },
   {
@@ -945,6 +990,21 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Diamante codarossa",
+    "mutazione": "Agata",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante codarossa",
+    "mutazione": "Diluito",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante codarossa",
+    "mutazione": "Maschera e Coda Gialle",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Diamante di Bichenow",
     "mutazione": "Bruno",
     "previsione_autorizzata": true
@@ -966,7 +1026,22 @@
   },
   {
     "specie": "Diamante di Gould",
+    "mutazione": "Diluizione Recessiva Australiana",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Giallo Australiano",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Gould",
     "mutazione": "Lutino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Pastello",
     "previsione_autorizzata": true
   },
   {
@@ -1010,8 +1085,18 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Diamante di Peale",
+    "mutazione": "Testa Blu",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Diamante di Tanimbar",
     "mutazione": "Avorio",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante di Tanimbar",
+    "mutazione": "Codione Giallo",
     "previsione_autorizzata": true
   },
   {
@@ -1026,7 +1111,17 @@
   },
   {
     "specie": "Diamante guttato",
+    "mutazione": "Becco e Groppone Gialli",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante guttato",
     "mutazione": "Bruno",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Diamante guttato",
+    "mutazione": "Opale",
     "previsione_autorizzata": true
   },
   {
@@ -1162,6 +1257,11 @@
   {
     "specie": "Lucherino europeo",
     "mutazione": "Diluito",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Lucherino europeo",
+    "mutazione": "Silice",
     "previsione_autorizzata": true
   },
   {
@@ -1621,6 +1721,11 @@
   },
   {
     "specie": "Padda",
+    "mutazione": "Phaeo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Padda",
     "mutazione": "Topazio",
     "previsione_autorizzata": true
   },
@@ -1642,6 +1747,16 @@
   {
     "specie": "Parrocchetto Regina",
     "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto Regina",
+    "mutazione": "Edged Dominante",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto Regina",
+    "mutazione": "Ino Sesso-Legato",
     "previsione_autorizzata": true
   },
   {
@@ -1711,6 +1826,11 @@
   },
   {
     "specie": "Parrocchetto monaco",
+    "mutazione": "Aqua",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto monaco",
     "mutazione": "Blu",
     "previsione_autorizzata": true
   },
@@ -1727,6 +1847,11 @@
   {
     "specie": "Parrocchetto monaco",
     "mutazione": "Pallid",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto monaco",
+    "mutazione": "Turchese",
     "previsione_autorizzata": true
   },
   {

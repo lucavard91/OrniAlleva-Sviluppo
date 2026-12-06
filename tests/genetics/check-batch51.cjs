@@ -63,6 +63,11 @@ async function run(rule,male,female,expected,species=rule.species,mutation=rule.
   const actual=[...box.innerHTML.matchAll(/<tr><td>([^<]*)<\/td><td>([^<]*)<\/td><td>([^<]*)<\/td><td>([^<]*)<\/td><td><b>([^<]*)<\/b><\/td><\/tr>/g)].map(row=>row.slice(1).join('|')).sort();
   assert.deepEqual(actual,expected.slice().sort(),JSON.stringify({species,mutation,male,female,text:box.textContent}));
   if(rule.inheritance==='ID'){for(const label of ['Singolo fattore','Doppio fattore'])if(actual.some(row=>row.includes(label)))assert(box.innerHTML.includes(label.toUpperCase()+' — '+rule.mutation.toUpperCase()));}
+  if(rule.inheritance==='SLID'){
+    assert(!actual.some(row=>row.includes('Portatore')));
+    for(const label of ['Singolo fattore','Doppio fattore','Mutata emizigote'])if(actual.some(row=>row.includes(label)))assert(box.innerHTML.includes(label.toUpperCase()));
+  }
+  if(rule.note)assert(box.innerHTML.includes(rule.note));
   records.push({species,mutation,male,female,expected:actual});
 }
 (async()=>{
@@ -74,14 +79,16 @@ async function run(rule,male,female,expected,species=rule.species,mutation=rule.
   labels.AD=['Maschi e femmine|Mutato|AA|—','Maschi e femmine|Mutato|Aa|—','Maschi e femmine|Non mutato|aa|—'];
   for(let n=0;n<selected.length;n++){
     const rule=selected[n],entry=batch[n];
-    const male=rule.inheritance==='SLR'?['ZZ','ZmZ','ZmZm']:['AA','Aa','aa'];
-    const female=rule.inheritance==='SLR'?['ZW','ZmW']:male;
+    const linked=['SLR','SLID'].includes(rule.inheritance);
+    const male=linked?['ZZ','ZmZ','ZmZm']:['AA','Aa','aa'];
+    const female=linked?['ZW','ZmW']:male;
     let index=0;
     for(const m of male)for(const f of female){
-      const probabilities=rule.inheritance==='SLR'?slrProb[index++]:arProb[['AA','Aa','aa'].indexOf(m)*3+['AA','Aa','aa'].indexOf(f)];
-      const descriptions=rule.inheritance==='SLR'?slrLabels:labels[rule.inheritance];
+      const probabilities=linked?slrProb[index++]:arProb[['AA','Aa','aa'].indexOf(m)*3+['AA','Aa','aa'].indexOf(f)];
+      const descriptions=rule.inheritance==='SLID'?['Maschio|Non mutato|Z/Z|—','Maschio|Singolo fattore|Zm/Z|—','Maschio|Doppio fattore|Zm/Zm|—','Femmina|Non mutata|ZW|—','Femmina|Mutata emizigote|ZmW|—']:rule.inheritance==='SLR'?slrLabels:rule.inheritance==='ADL'?['Maschi e femmine|Omozigote letale|AA|—','Maschi e femmine|'+(rule.dominantPhenotype||'Bianco dominante')+'|Aa|—','Maschi e femmine|'+(rule.normalPhenotype||'Non mutato')+'|aa|—']:labels[rule.inheritance];
       const expected=descriptions.flatMap((row,i)=>probabilities[i]?[row+'|'+probabilities[i]*100+'%']:[]);
-      await run(rule,m,f,expected,entry.specie,entry.mutazione);
+      const unsupported=(rule.inheritance==='ADL'&&(m==='AA'||f==='AA'))||(rule.supportedCrosses&&!rule.supportedCrosses.some(([a,b])=>a===m&&b===f));
+      await run(rule,m,f,unsupported?null:expected,entry.specie,entry.mutazione);
     }
     await run(rule,'?',female[0],null);
     await run(rule,male[0],'?',null);

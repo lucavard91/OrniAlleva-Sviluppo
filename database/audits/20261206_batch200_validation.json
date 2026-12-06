@@ -1,0 +1,42 @@
+{
+  "release": "34.18.36",
+  "reviewed": 100,
+  "new_rules": 25,
+  "limited_cross_rules": 3,
+  "duplicates": 3,
+  "blocked": 72,
+  "before": {
+    "active": 691,
+    "enabled": 433,
+    "remaining": 258
+  },
+  "expected_after": {
+    "active": 688,
+    "enabled": 458,
+    "remaining": 230
+  },
+  "tests": {
+    "new": {
+      "parsedScripts": 37,
+      "associations": 25,
+      "positiveCases": 190,
+      "negativeCases": 198,
+      "status": "PASS"
+    },
+    "aliases": {
+      "parsedScripts": 37,
+      "associations": 3,
+      "positiveCases": 18,
+      "negativeCases": 27,
+      "status": "PASS"
+    },
+    "catalog": 458,
+    "blocked_checks": 187,
+    "guest": "PASS",
+    "SLR_AR_ID_regression": "51 associations PASS",
+    "isabella": "34 positive / 19 negative PASS",
+    "sql_dry_run": "PASS; rolled back"
+  },
+  "import_status": "PENDING",
+  "deployment": "PENDING"
+}
