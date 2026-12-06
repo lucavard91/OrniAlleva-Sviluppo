@@ -1,5 +1,5 @@
 {
-  "release": "34.18.34",
+  "release": "34.18.35",
   "date": "2026-12-06",
   "reviewed": 100,
   "new_rules": 6,
@@ -38,5 +38,9 @@
     "sql_dry_run": "6 new, 9 duplicates, 85 blocked; 691 active / 433 enabled; rolled back"
   },
   "import_status": "PENDING",
-  "deployment": "PENDING"
+  "deployment": "PENDING",
+  "final_scope_checks": [
+    "FOI Verdone: Lutino single allele; Satine remains blocked as Bruno + Lutino",
+    "Organetto Scuro: incomplete dominance with single/double factor from OP89"
+  ]
 }

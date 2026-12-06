@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.34"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.35"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2968,8 +2968,8 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 
 </div>
 </div>
-<script src="./guest-local.js?v=20261206-genetics34"></script>
-<script src="./guest-catalog.js?v=20261206-genetics34"></script>
+<script src="./guest-local.js?v=20261206-genetics35"></script>
+<script src="./guest-catalog.js?v=20261206-genetics35"></script>
 <script>
 "use strict";
 // OrniAlleva — struttura consolidata v1.0
@@ -2977,7 +2977,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.34";
+const OB_APP_VERSION="34.18.35";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3052,7 +3052,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.34","title":"OrniAlleva Sviluppo — revisione di 100 associazioni","notes":["6 nuove regole genetiche documentate e testate.","9 doppioni riconciliati con nomi e regole già presenti; 85 voci restano sospese con motivazione.","Calcolo del singolo carattere con genotipi certi; catalogo Ospite aggiornato."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.35","title":"OrniAlleva Sviluppo — revisione di 100 associazioni","notes":["6 nuove regole genetiche documentate e testate.","9 doppioni riconciliati con nomi e regole già presenti; 85 voci restano sospese con motivazione.","Calcolo del singolo carattere con genotipi certi; catalogo Ospite aggiornato."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11698,9 +11698,9 @@ const V239_COMPLEX_RULES = [
 ];
 const V21_GENETIC_RULES = [
   {"species":"Agapornis personatus","mutation":"Pale","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf (PDF pp. 63–64, Pale species-specific description and sex-linked recessive inheritance)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato rispetto all’allele ancestrale con genotipi parentali certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni e previsione della tonalità esatta. "},
-  {"species":"Verdone","mutation":"Satiné","inheritance":"SLR","source":"https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf (PDF p. 4, Groenling Satinet SLR; other alleles at the locus excluded)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato rispetto all’allele ancestrale con genotipi parentali certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni e previsione della tonalità esatta. "},
+  {"species":"Verdone","mutation":"Lutino","inheritance":"SLR","source":"https://www.foi.it/download.html?e=pdf&n=Verdone (PDF pp. 7–8, Lutino sex-linked allele; single-trait recessive crosses in Alois van Mingeroet, OP95)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato rispetto all’allele ancestrale con genotipi parentali certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni e previsione della tonalità esatta. Lutino secondo la nomenclatura FOI; non Satiné (combinazione Bruno + Lutino). Esclusi altri alleli dello stesso locus."},
   {"species":"Organetto","mutation":"Phaeomelanico","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf (PDF p. 5, Barmsijs Phaeo autosomal recessive)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato rispetto all’allele ancestrale con genotipi parentali certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni e previsione della tonalità esatta. Denominazione Phaeo/Feomelanico; non prevede combinazioni con Bruno o altri fattori."},
-  {"species":"Organetto","mutation":"Scuro","inheritance":"AD","source":"https://www.foi.it/download.html?e=pdf&n=IO_08_e_09_2015_Art_02 (PDF p. 3, FOI CTN IEI statement: scuro autosomal dominant; NBvV p. 5 no lethal effect)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato rispetto all’allele ancestrale con genotipi parentali certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni e previsione della tonalità esatta. Il risultato distingue presenza e assenza del fattore; non predice la tonalità né la colorazione del petto."},
+  {"species":"Organetto","mutation":"Scuro","inheritance":"ID","source":"https://www.ornitologiapractica.com/op89-sizerin.html (Alois van Mingeroet, factor oscuro: single- and double-factor birds and breeding crosses; FOI scuro nomenclature)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato rispetto all’allele ancestrale con genotipi parentali certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni e previsione della tonalità esatta. Distingue singolo e doppio fattore; non predice la tonalità esatta o la colorazione del petto."},
   {"species":"Nymphicus hollandicus","mutation":"Emerald","inheritance":"AR","source":"https://www.cockatielgenetics.com/emerald/ (Emerald: autosomal recessive; breeder species account)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato rispetto all’allele ancestrale con genotipi parentali certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni e previsione della tonalità esatta. Solo Emerald americano; esclusa la variante Australian Olive e le combinazioni."},
   {"species":"Nymphicus hollandicus","mutation":"Guancia Gialla Dominante","inheritance":"AD","source":"https://www.nbvv.nl/wp-content/uploads/Valkparkiet-2016-2025.pdf (PDF pp. 8–9, 11, Yellowface autosomal dominant distinct from SL Yellowcheek)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato rispetto all’allele ancestrale con genotipi parentali certi. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni e previsione della tonalità esatta. Solo la forma autosomica dominante Yellowface; non Guancia Gialla legata al sesso."},
   {"species":"Diamante di Tanimbar","mutation":"Pastello","inheritance":"AR","source":"https://www.nbvv.nl/wp-content/uploads/Erythrura-soorten-2017-2023.pdf (PDF pp. 8–9, species-specific recessive matrix and notes)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo il carattere selezionato con genotipi parentali certi, rispetto all’allele ancestrale. Percentuali al concepimento. Esclusi altri alleli dello stesso locus, combinazioni con altre mutazioni e previsione della tonalità esatta."},

@@ -748,12 +748,12 @@
   },
   {
     "specie": "Verdone",
-    "mutazione": "Lutino",
-    "mutation_id": "dfc5fb17-6a9f-479f-8bc1-790279af1d72",
-    "classification": "ALLELE_IDENTITY_REQUIRED",
-    "reason": "Occorre concordare Satinet/SL ino/Aminet con i nomi già presenti e le relazioni alleliche; evitare un locus duplicato o una sostituzione implicita.",
-    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
-    "section": "PDF pp. 4–5"
+    "mutazione": "Satiné",
+    "mutation_id": "1a3a2af4-e309-4e32-a387-63f67d082328",
+    "classification": "COMBINATION_REQUIRED",
+    "reason": "FOI definisce Satiné come combinazione Bruno + Lutino. Non equivale al singolo fattore Satinet NBvV; serve un modello con due loci legati al sesso e fase.",
+    "source": "https://www.foi.it/download.html?e=pdf&n=Verdone",
+    "section": "PDF pp. 11–12, Satiné = Bruno + Lutino"
   },
   {
     "specie": "Verdone",

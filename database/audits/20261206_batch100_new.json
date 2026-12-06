@@ -13,15 +13,17 @@
   },
   {
     "specie": "Verdone",
-    "mutazione": "Satiné",
-    "mutation_id": "1a3a2af4-e309-4e32-a387-63f67d082328",
+    "mutazione": "Lutino",
+    "mutation_id": "dfc5fb17-6a9f-479f-8bc1-790279af1d72",
     "model": "SLR",
     "mode": "SEX_LINKED_RECESSIVE",
-    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
-    "section": "PDF p. 4, Groenling Satinet SLR; other alleles at the locus excluded",
-    "note": "",
+    "source": "https://www.foi.it/download.html?e=pdf&n=Verdone",
+    "section": "PDF pp. 7–8, Lutino sex-linked allele; single-trait recessive crosses in Alois van Mingeroet, OP95",
+    "note": "Lutino secondo la nomenclatura FOI; non Satiné (combinazione Bruno + Lutino). Esclusi altri alleli dello stesso locus.",
     "aliases": [],
-    "supporting_sources": []
+    "supporting_sources": [
+      "https://www.ornitologiapractica.com/op95-verderon-mutaciones.html"
+    ]
   },
   {
     "specie": "Organetto",
@@ -41,14 +43,14 @@
     "specie": "Organetto",
     "mutazione": "Scuro",
     "mutation_id": "95f7b072-4d8e-4229-b2ea-5c20ac65236c",
-    "model": "AD",
-    "mode": "AUTOSOMAL_DOMINANT",
-    "source": "https://www.foi.it/download.html?e=pdf&n=IO_08_e_09_2015_Art_02",
-    "section": "PDF p. 3, FOI CTN IEI statement: scuro autosomal dominant; NBvV p. 5 no lethal effect",
-    "note": "Il risultato distingue presenza e assenza del fattore; non predice la tonalità né la colorazione del petto.",
+    "model": "ID",
+    "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "source": "https://www.ornitologiapractica.com/op89-sizerin.html",
+    "section": "Alois van Mingeroet, factor oscuro: single- and double-factor birds and breeding crosses; FOI scuro nomenclature",
+    "note": "Distingue singolo e doppio fattore; non predice la tonalità esatta o la colorazione del petto.",
     "aliases": [],
     "supporting_sources": [
-      "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf"
+      "https://www.foi.it/download.html?e=pdf&n=IO_08_e_09_2015_Art_02"
     ]
   },
   {
