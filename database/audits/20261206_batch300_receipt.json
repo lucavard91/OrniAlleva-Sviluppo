@@ -1,0 +1,400 @@
+{
+  "new": [
+    {
+      "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+      "specie": "Tortora dal collare africana",
+      "enabled": true,
+      "dominance": "INCOMPLETE_DOMINANT",
+      "male_rule": {
+        "allowed": [
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Diluito",
+      "rule_mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_FACTOR_RUNTIME",
+        "supported_crosses": [
+          [
+            "Aa",
+            "aa"
+          ],
+          [
+            "aa",
+            "Aa"
+          ],
+          [
+            "aa",
+            "aa"
+          ]
+        ]
+      },
+      "rule_dominance": "INCOMPLETE_DOMINANT",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Ara gialloblu",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Lutino (NSL Ino)",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Ecletto",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Blu",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Verdone",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Mascherato",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "Z_LINKED_RECESSIVE_RUNTIME",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Lori arcobaleno",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Lutino (SL Ino)",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "Z_LINKED_RECESSIVE_RUNTIME",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Cacatua rosato",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Blu",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Conuro ventre marrone",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Fallow",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "SEX_LINKED_COMBINATION",
+      "specie": "Cardellino",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "BA/BA",
+          "BA/bA",
+          "BA/Ba",
+          "bA/bA",
+          "bA/ba",
+          "Ba/Ba",
+          "Ba/ba",
+          "ba/ba"
+        ]
+      },
+      "mutazione": "Isabella",
+      "rule_mode": "SEX_LINKED_COMBINATION",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "BA/W",
+          "bA/W",
+          "Ba/W",
+          "ba/W"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "FRINGILLID_BRUNO_AGATA_NO_DOUBLE_HET_V1",
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "SEX_LINKED_COMBINATION",
+      "specie": "Verdone",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "BA/BA",
+          "BA/bA",
+          "BA/Ba",
+          "bA/bA",
+          "bA/ba",
+          "Ba/Ba",
+          "Ba/ba",
+          "ba/ba"
+        ]
+      },
+      "mutazione": "Isabella",
+      "rule_mode": "SEX_LINKED_COMBINATION",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "BA/W",
+          "bA/W",
+          "Ba/W",
+          "ba/W"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "FRINGILLID_BRUNO_AGATA_NO_DOUBLE_HET_V1",
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Neophema pulchella",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Pallid",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "Z_LINKED_RECESSIVE_RUNTIME",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Lori petto squamato",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Lutino (SL Ino)",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "Z_LINKED_RECESSIVE_RUNTIME",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    }
+  ],
+  "counts": {
+    "active": 686,
+    "enabled": 469,
+    "remaining": 217
+  },
+  "duplicates": [
+    {
+      "id": "ae9f0de6-c46a-484b-ba6d-66d22999e9a6",
+      "status": "SUPERSEDED",
+      "canonical": "a33b61da-ec6c-42c2-ac7c-4b35ca30d4b0",
+      "alias_retained": true,
+      "canonical_enabled": true
+    },
+    {
+      "id": "433202f6-8963-4590-bae1-ed07a22f8b60",
+      "status": "SUPERSEDED",
+      "canonical": "68fa7e47-b531-4666-aec8-3fa5a2f1d643",
+      "alias_retained": true,
+      "canonical_enabled": true
+    }
+  ],
+  "blocked_enabled": 0,
+  "blocked_reviewed": 87
+}

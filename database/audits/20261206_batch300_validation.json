@@ -42,6 +42,18 @@
     "blocked_checks": 267,
     "sql_dry_run": "PASS; rolled back"
   },
-  "import_status": "AWAITING_DEPLOYMENT",
-  "scope": "Genotypes explicit; single trait vs wild or two-locus Bruno/Agata excluding double-heterozygote males; no claim of complete cross coverage"
+  "import_status": "COMMITTED_AND_VERIFIED",
+  "scope": "Genotypes explicit; single trait vs wild or two-locus Bruno/Agata excluding double-heterozygote males; no claim of complete cross coverage",
+  "actual_after": {
+    "active": 686,
+    "enabled": 469,
+    "remaining": 217
+  },
+  "deployment": {
+    "status": "SUCCESS",
+    "commit": "be757ec39b01aebf5065d7bcdae5a2a287bc4ed0",
+    "workflow_id": 47709203372,
+    "release": "34.18.37",
+    "live_assets_match": true
+  }
 }
