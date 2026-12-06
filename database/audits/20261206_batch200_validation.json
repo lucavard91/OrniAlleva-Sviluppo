@@ -37,6 +37,19 @@
     "isabella": "34 positive / 19 negative PASS",
     "sql_dry_run": "PASS; rolled back"
   },
-  "import_status": "PENDING",
-  "deployment": "PENDING"
+  "import_status": "COMMITTED_AND_VERIFIED",
+  "deployment": {
+    "status": "SUCCESS",
+    "commit": "d467fe16068023581936301c91ad10b874a4ad80",
+    "workflow_id": 47676140904,
+    "release": "34.18.36",
+    "assets_match": true
+  },
+  "after": {
+    "active": 688,
+    "enabled": 458,
+    "remaining": 230
+  },
+  "verified_at": "2026-12-06T17:06:10.506Z",
+  "database_postcheck": "PASS"
 }

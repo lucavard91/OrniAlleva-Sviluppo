@@ -1,0 +1,869 @@
+{
+  "verified_at": "2026-12-06T17:06:10.506Z",
+  "project_id": "pystaqeovjgbfmraaxnl",
+  "commit": "d467fe16068023581936301c91ad10b874a4ad80",
+  "release": "34.18.36",
+  "status": "COMMITTED_AND_VERIFIED",
+  "new": [
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Diamante di Peale",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Testa Blu",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "SEX_LINKED_DOMINANT",
+      "specie": "Diamante di Gould",
+      "enabled": true,
+      "dominance": "INCOMPLETE_DOMINANT",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Pastello",
+      "rule_mode": "SEX_LINKED_DOMINANT",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "Z_LINKED_INCOMPLETE_DOMINANT_RUNTIME",
+        "supported_crosses": null
+      },
+      "rule_dominance": "INCOMPLETE_DOMINANT",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Diamante di Gould",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Giallo Australiano",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Diamante di Gould",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Diluizione Recessiva Australiana",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_DOMINANT",
+      "specie": "Diamante Mandarino",
+      "enabled": true,
+      "dominance": "DOMINANT",
+      "male_rule": {
+        "allowed": [
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Ciuffato",
+      "rule_mode": "AUTOSOMAL_DOMINANT",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "AA": "homozygous_lethal",
+        "Aa": "Genotipo ciuffato eterozigote",
+        "aa": "Testa liscia",
+        "engine": "ADL",
+        "denominator": "conceptions"
+      },
+      "rule_dominance": "DOMINANT",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Parrocchetto monaco",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Aqua",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_DOMINANT",
+      "specie": "Diamante Mandarino",
+      "enabled": true,
+      "dominance": "DOMINANT",
+      "male_rule": {
+        "allowed": [
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Guancia",
+      "rule_mode": "AUTOSOMAL_DOMINANT",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_FACTOR_RUNTIME",
+        "supported_crosses": [
+          [
+            "Aa",
+            "aa"
+          ],
+          [
+            "aa",
+            "Aa"
+          ],
+          [
+            "aa",
+            "aa"
+          ]
+        ]
+      },
+      "rule_dominance": "DOMINANT",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+      "specie": "Parrocchetto Regina",
+      "enabled": true,
+      "dominance": "INCOMPLETE_DOMINANT",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Edged Dominante",
+      "rule_mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_FACTOR_RUNTIME",
+        "supported_crosses": null
+      },
+      "rule_dominance": "INCOMPLETE_DOMINANT",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Diamante guttato",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Becco e Groppone Gialli",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Parrocchetto monaco",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Turchese",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+      "specie": "Diamante Mandarino",
+      "enabled": true,
+      "dominance": "INCOMPLETE_DOMINANT",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Florida Fancy",
+      "rule_mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_FACTOR_RUNTIME",
+        "supported_crosses": null
+      },
+      "rule_dominance": "INCOMPLETE_DOMINANT",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Diamante Pappagallo",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Oliva",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Diamante Mandarino",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Feomelanico",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Diamante Pappagallo",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Blu",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_DOMINANT",
+      "specie": "Lucherino europeo",
+      "enabled": true,
+      "dominance": "DOMINANT",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Silice",
+      "rule_mode": "AUTOSOMAL_DOMINANT",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_FACTOR_RUNTIME",
+        "supported_crosses": null
+      },
+      "rule_dominance": "DOMINANT",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Padda",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Phaeo",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_DOMINANT",
+      "specie": "Diamante Mandarino",
+      "enabled": true,
+      "dominance": "DOMINANT",
+      "male_rule": {
+        "allowed": [
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Diluito",
+      "rule_mode": "AUTOSOMAL_DOMINANT",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_FACTOR_RUNTIME",
+        "supported_crosses": [
+          [
+            "Aa",
+            "aa"
+          ],
+          [
+            "aa",
+            "Aa"
+          ],
+          [
+            "aa",
+            "aa"
+          ]
+        ]
+      },
+      "rule_dominance": "DOMINANT",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Diamante codarossa",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Maschera e Coda Gialle",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Diamante codarossa",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Diluito",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "SEX_LINKED_DOMINANT",
+      "specie": "Bolborhynchus lineola",
+      "enabled": true,
+      "dominance": "INCOMPLETE_DOMINANT",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Grigio Ala",
+      "rule_mode": "SEX_LINKED_DOMINANT",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "Z_LINKED_INCOMPLETE_DOMINANT_RUNTIME",
+        "supported_crosses": null
+      },
+      "rule_dominance": "INCOMPLETE_DOMINANT",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Diamante codarossa",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Agata",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "Z_LINKED_RECESSIVE_RUNTIME",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Diamante guttato",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Opale",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_DOMINANT",
+      "specie": "Diamante Mandarino",
+      "enabled": true,
+      "dominance": "DOMINANT",
+      "male_rule": {
+        "allowed": [
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Faccia Nera",
+      "rule_mode": "AUTOSOMAL_DOMINANT",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_FACTOR_RUNTIME",
+        "supported_crosses": [
+          [
+            "Aa",
+            "aa"
+          ],
+          [
+            "aa",
+            "Aa"
+          ],
+          [
+            "aa",
+            "aa"
+          ]
+        ]
+      },
+      "rule_dominance": "DOMINANT",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Parrocchetto Regina",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Ino Sesso-Legato",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "Z_LINKED_RECESSIVE_RUNTIME",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Diamante di Tanimbar",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Codione Giallo",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "supported_crosses": null
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    }
+  ],
+  "counts": {
+    "active": 688,
+    "enabled": 458,
+    "remaining": 230
+  },
+  "duplicates": [
+    {
+      "id": "7414a8e0-4b80-45e7-9a6b-b593cdbca4e8",
+      "status": "SUPERSEDED",
+      "canonical": "2b1f722e-0a43-4606-811c-fa9909000c7b",
+      "alias_retained": true,
+      "canonical_enabled": true
+    },
+    {
+      "id": "a244f238-1eff-4a08-b7d2-898805a84530",
+      "status": "SUPERSEDED",
+      "canonical": "4dd1d2da-b5d4-441f-929b-eb58b4f3cd7d",
+      "alias_retained": true,
+      "canonical_enabled": true
+    },
+    {
+      "id": "88aba0c8-f117-4696-af53-40b41412be77",
+      "status": "SUPERSEDED",
+      "canonical": "f885e6bc-598c-4401-af6c-3cee824117b2",
+      "alias_retained": true,
+      "canonical_enabled": true
+    }
+  ],
+  "blocked_enabled": 0,
+  "blocked_reviewed": 72
+}
