@@ -69,7 +69,7 @@ async function run(rule,male,female,expected,species=rule.species,mutation=rule.
   const batch=JSON.parse(fs.readFileSync(process.argv[3] || 'database/audits/20261204_batch51.json'));
   const selected=batch.map(entry=>{const rule=context.v21FindRule(entry.specie,entry.mutazione);assert(rule,JSON.stringify(entry));assert.equal(rule.inheritance,entry.model);return rule;});
   assert.equal(new Set(selected).size,batch.length);
-  const permissions=batch.map(row=>({specie:row.specie,mutazione:row.mutazione,previsione_autorizzata:true}));
+  const permissions=process.argv[5]?JSON.parse(fs.readFileSync(process.argv[5])):batch.map(row=>({specie:row.specie,mutazione:row.mutazione,previsione_autorizzata:true}));
   context.permissions=permissions;
   labels.AD=['Maschi e femmine|Mutato|AA|—','Maschi e femmine|Mutato|Aa|—','Maschi e femmine|Non mutato|aa|—'];
   for(let n=0;n<selected.length;n++){

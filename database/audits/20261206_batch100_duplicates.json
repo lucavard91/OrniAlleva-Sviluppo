@@ -1,0 +1,92 @@
+[
+  {
+    "specie": "Agapornis fischeri",
+    "oldName": "Chiaro a Occhi Scuri",
+    "newName": "DEC",
+    "oldId": "848fccd2-6f24-4b4f-98f5-8dc11ff49ff8",
+    "id": "ff45586f-23a0-4523-8189-f230d633a335",
+    "model": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "PDF p. 6, DEC = dark eyed clear"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "oldName": "Ino Autosomico",
+    "newName": "Ino",
+    "oldId": "4136c840-0229-44e0-ae64-3cf9f857e68a",
+    "id": "0a725191-140c-4fd4-ad5c-2a5b58d549d5",
+    "model": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "PDF p. 6, Ino = NSL ino, recessive table"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "oldName": "Chiaro a Occhi Scuri",
+    "newName": "DEC",
+    "oldId": "ede57871-8fa9-4337-8dee-f298330d3a9b",
+    "id": "56eef786-fd1a-4635-b0ff-55caf33055f9",
+    "model": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "PDF p. 6, DEC = dark eyed clear"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "oldName": "Ino Autosomico",
+    "newName": "Ino",
+    "oldId": "0c8e6302-f22b-42b9-957f-4dee6533f11c",
+    "id": "2d7b1233-1e86-46ca-9377-4518c3738624",
+    "model": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "PDF p. 6, Ino = NSL ino, recessive table"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "oldName": "Ewing",
+    "newName": "Euwing",
+    "oldId": "7bf741d0-f674-4a27-b7b1-c5a91ef3e5a4",
+    "id": "9fad8935-da3b-4e5d-abb9-40ac717c66c6",
+    "model": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "PDF p. 8, Euwing, incomplete dominant"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "oldName": "Texas Clearbody",
+    "newName": "Pallid",
+    "oldId": "82cc0def-b467-4774-94ce-ad785bdab5d5",
+    "id": "16b918fb-40c9-428a-97bd-da269973cf8f",
+    "model": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "PDF pp. 4, 28, nomenclature equivalence"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "oldName": "Ino Sesso-Legato",
+    "newName": "Ino",
+    "oldId": "07311748-61e1-41fd-b346-26ecc3cbd63b",
+    "id": "5859461a-9085-4831-b78a-c24f0cd937e3",
+    "model": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "SL ino section; excludes NSL ino"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "oldName": "Violet",
+    "newName": "Viola",
+    "oldId": "87ffde16-16c0-418f-a1a9-ae01dbd7ff2c",
+    "id": "d375e0ae-3cb0-4a94-8722-fc621002fd63",
+    "model": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "Violet factor, translated name"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "oldName": "Grigio Dominante",
+    "newName": "Grigio",
+    "oldId": "d2376e6b-636f-4987-abe5-2a2d4837b849",
+    "id": "9e1291ab-8095-404a-8d40-c5e13be65a3e",
+    "model": "AUTOSOMAL_DOMINANT",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "Grey dominant factor; excludes Australian recessive grey"
+  }
+]

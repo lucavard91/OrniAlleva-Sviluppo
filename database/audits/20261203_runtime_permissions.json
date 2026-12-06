@@ -291,6 +291,11 @@
   },
   {
     "specie": "Agapornis personatus",
+    "mutazione": "Pale",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis personatus",
     "mutazione": "Pastello",
     "previsione_autorizzata": true
   },
@@ -1376,6 +1381,11 @@
   },
   {
     "specie": "Nymphicus hollandicus",
+    "mutazione": "Emerald",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Nymphicus hollandicus",
     "mutazione": "Faccia Bianca",
     "previsione_autorizzata": true
   },
@@ -1387,6 +1397,11 @@
   {
     "specie": "Nymphicus hollandicus",
     "mutazione": "Fallow Bronzo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Guancia Gialla Dominante",
     "previsione_autorizzata": true
   },
   {
@@ -1572,6 +1587,16 @@
   {
     "specie": "Organetto",
     "mutazione": "Pastello",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Organetto",
+    "mutazione": "Phaeomelanico",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Organetto",
+    "mutazione": "Scuro",
     "previsione_autorizzata": true
   },
   {
@@ -2132,6 +2157,11 @@
   {
     "specie": "Verdone",
     "mutazione": "Pastello",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Verdone",
+    "mutazione": "Satiné",
     "previsione_autorizzata": true
   }
 ]

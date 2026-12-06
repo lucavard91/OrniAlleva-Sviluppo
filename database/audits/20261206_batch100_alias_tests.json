@@ -1,0 +1,47 @@
+[
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Chiaro a Occhi Scuri",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Ino Autosomico",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Chiaro a Occhi Scuri",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Ino Autosomico",
+    "model": "AR"
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Ewing",
+    "model": "ID"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Texas Clearbody",
+    "model": "SLR"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Ino Sesso-Legato",
+    "model": "SLR"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Violet",
+    "model": "ID"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Grigio Dominante",
+    "model": "AD"
+  }
+]

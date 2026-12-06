@@ -1,0 +1,78 @@
+[
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Pale",
+    "mutation_id": "b5a19151-0cef-48c0-a0ec-3ddc297b04b5",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "PDF pp. 63–64, Pale species-specific description and sex-linked recessive inheritance",
+    "note": "",
+    "aliases": [],
+    "supporting_sources": []
+  },
+  {
+    "specie": "Verdone",
+    "mutazione": "Satiné",
+    "mutation_id": "1a3a2af4-e309-4e32-a387-63f67d082328",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF p. 4, Groenling Satinet SLR; other alleles at the locus excluded",
+    "note": "",
+    "aliases": [],
+    "supporting_sources": []
+  },
+  {
+    "specie": "Organetto",
+    "mutazione": "Phaeomelanico",
+    "mutation_id": "e4bcc085-ffd4-4d3a-af20-0c9f01e79cc8",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF p. 5, Barmsijs Phaeo autosomal recessive",
+    "note": "Denominazione Phaeo/Feomelanico; non prevede combinazioni con Bruno o altri fattori.",
+    "aliases": [],
+    "supporting_sources": [
+      "https://www.ornitologialodato.it/index.php/Catalogo/scheda/63"
+    ]
+  },
+  {
+    "specie": "Organetto",
+    "mutazione": "Scuro",
+    "mutation_id": "95f7b072-4d8e-4229-b2ea-5c20ac65236c",
+    "model": "AD",
+    "mode": "AUTOSOMAL_DOMINANT",
+    "source": "https://www.foi.it/download.html?e=pdf&n=IO_08_e_09_2015_Art_02",
+    "section": "PDF p. 3, FOI CTN IEI statement: scuro autosomal dominant; NBvV p. 5 no lethal effect",
+    "note": "Il risultato distingue presenza e assenza del fattore; non predice la tonalità né la colorazione del petto.",
+    "aliases": [],
+    "supporting_sources": [
+      "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf"
+    ]
+  },
+  {
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Emerald",
+    "mutation_id": "a4476c39-06d0-4e7e-8dfd-c89e128bd8a3",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.cockatielgenetics.com/emerald/",
+    "section": "Emerald: autosomal recessive; breeder species account",
+    "note": "Solo Emerald americano; esclusa la variante Australian Olive e le combinazioni.",
+    "aliases": [],
+    "supporting_sources": []
+  },
+  {
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Guancia Gialla Dominante",
+    "mutation_id": "0e05e3a7-05ec-4481-9b1e-0087f19f1f83",
+    "model": "AD",
+    "mode": "AUTOSOMAL_DOMINANT",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Valkparkiet-2016-2025.pdf",
+    "section": "PDF pp. 8–9, 11, Yellowface autosomal dominant distinct from SL Yellowcheek",
+    "note": "Solo la forma autosomica dominante Yellowface; non Guancia Gialla legata al sesso.",
+    "aliases": [],
+    "supporting_sources": []
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "release": "34.18.34",
+  "date": "2026-12-06",
+  "reviewed": 100,
+  "new_rules": 6,
+  "duplicate_rows": 9,
+  "unresolved": 85,
+  "before": {
+    "active": 700,
+    "enabled": 427,
+    "remaining": 273
+  },
+  "expected_after": {
+    "active": 691,
+    "enabled": 433,
+    "remaining": 258
+  },
+  "tests": {
+    "new": {
+      "parsedScripts": 37,
+      "associations": 6,
+      "positiveCases": 48,
+      "negativeCases": 42,
+      "status": "PASS"
+    },
+    "aliases": {
+      "parsedScripts": 37,
+      "associations": 9,
+      "positiveCases": 75,
+      "negativeCases": 63,
+      "status": "PASS"
+    },
+    "catalog_mapped": 433,
+    "blocked_checks": 115,
+    "guest": "PASS",
+    "core": "38 positive / 58 negative PASS",
+    "isabella": "34 positive / 19 negative PASS",
+    "sql_dry_run": "6 new, 9 duplicates, 85 blocked; 691 active / 433 enabled; rolled back"
+  },
+  "import_status": "PENDING",
+  "deployment": "PENDING"
+}
