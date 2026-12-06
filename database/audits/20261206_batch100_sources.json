@@ -1,0 +1,702 @@
+[
+  {
+    "group": "new",
+    "specie": "Agapornis personatus",
+    "mutazione": "Pale",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "PDF pp. 63–64, Pale species-specific description and sex-linked recessive inheritance"
+  },
+  {
+    "group": "new",
+    "specie": "Verdone",
+    "mutazione": "Lutino",
+    "source": "https://www.foi.it/download.html?e=pdf&n=Verdone",
+    "section": "PDF pp. 7–8, Lutino sex-linked allele; single-trait recessive crosses in Alois van Mingeroet, OP95",
+    "supporting_sources": [
+      "https://www.ornitologiapractica.com/op95-verderon-mutaciones.html"
+    ]
+  },
+  {
+    "group": "new",
+    "specie": "Organetto",
+    "mutazione": "Phaeomelanico",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF p. 5, Barmsijs Phaeo autosomal recessive",
+    "supporting_sources": [
+      "https://www.ornitologialodato.it/index.php/Catalogo/scheda/63"
+    ]
+  },
+  {
+    "group": "new",
+    "specie": "Organetto",
+    "mutazione": "Scuro",
+    "source": "https://www.ornitologiapractica.com/op89-sizerin.html",
+    "section": "Alois van Mingeroet, factor oscuro: single- and double-factor birds and breeding crosses; FOI scuro nomenclature",
+    "supporting_sources": [
+      "https://www.foi.it/download.html?e=pdf&n=IO_08_e_09_2015_Art_02"
+    ]
+  },
+  {
+    "group": "new",
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Emerald",
+    "source": "https://www.cockatielgenetics.com/emerald/",
+    "section": "Emerald: autosomal recessive; breeder species account"
+  },
+  {
+    "group": "new",
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Guancia Gialla Dominante",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Valkparkiet-2016-2025.pdf",
+    "section": "PDF pp. 8–9, 11, Yellowface autosomal dominant distinct from SL Yellowcheek"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis canus",
+    "mutazione": "Ino",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Canus-Pullaria-Taranta-Swindernianus-2017-2023-2.pdf",
+    "section": "PDF p. 4"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis fischeri",
+    "mutazione": "Ala Grigia",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "PDF p. 7"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis fischeri",
+    "mutazione": "Ala Grigia Dominante Sesso-Legata",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "PDF p. 7"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis fischeri",
+    "mutazione": "Antracite",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis fischeri",
+    "mutazione": "Aqua",
+    "source": "https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-3-agapornis-fischeri/",
+    "section": "Original/transgenic factors; compared with NBvV fischeri 2019–2026 pp. 6–8"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis fischeri",
+    "mutazione": "Blu 1",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis fischeri",
+    "mutazione": "Blu 2",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis fischeri",
+    "mutazione": "Ciuffato",
+    "source": "https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-3-agapornis-fischeri/",
+    "section": "Original/transgenic factors; compared with NBvV fischeri 2019–2026 pp. 6–8"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis fischeri",
+    "mutazione": "Dun Fallow",
+    "source": "https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-3-agapornis-fischeri/",
+    "section": "Original/transgenic factors; compared with NBvV fischeri 2019–2026 pp. 6–8"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis fischeri",
+    "mutazione": "Faccia Arancio",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis fischeri",
+    "mutazione": "Grigio",
+    "source": "https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-3-agapornis-fischeri/",
+    "section": "Original/transgenic factors; compared with NBvV fischeri 2019–2026 pp. 6–8"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis fischeri",
+    "mutazione": "Limone",
+    "source": "https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-3-agapornis-fischeri/",
+    "section": "Original/transgenic factors; compared with NBvV fischeri 2019–2026 pp. 6–8"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis lilianae",
+    "mutazione": "Ciuffato",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Lilianae-2019-2024-1.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis lilianae",
+    "mutazione": "Pale",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Lilianae-2019-2024-1.pdf",
+    "section": "PDF pp. 6, 8"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Blu 1",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Blu 2",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis personatus",
+    "mutazione": "Cannella",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis personatus",
+    "mutazione": "Ciuffato",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis personatus",
+    "mutazione": "Dun Fallow",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis pullarius",
+    "mutazione": "Aqua",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Canus-Pullaria-Taranta-Swindernianus-2017-2023-2.pdf",
+    "section": "PDF p. 8"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis pullarius",
+    "mutazione": "Bronze Fallow",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Canus-Pullaria-Taranta-Swindernianus-2017-2023-2.pdf",
+    "section": "PDF p. 8"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis pullarius",
+    "mutazione": "Diluito",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Canus-Pullaria-Taranta-Swindernianus-2017-2023-2.pdf",
+    "section": "PDF p. 8"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis pullarius",
+    "mutazione": "Fattore Scuro",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Canus-Pullaria-Taranta-Swindernianus-2017-2023-2.pdf",
+    "section": "PDF p. 8"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis pullarius",
+    "mutazione": "Misty",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Canus-Pullaria-Taranta-Swindernianus-2017-2023-2.pdf",
+    "section": "PDF p. 8"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis pullarius",
+    "mutazione": "Pale Fallow",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Canus-Pullaria-Taranta-Swindernianus-2017-2023-2.pdf",
+    "section": "PDF p. 8"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Blu",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF pp. 8–10"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Ciuffato",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF pp. 8–10"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Jasp",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF pp. 8–10"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Occhi Rossi",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF pp. 8–10"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Pezzato Progressivo",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF pp. 8–10"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Quartz",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF pp. 8–10"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Rubino",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF pp. 8–10"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Snowy",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF pp. 8–10"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Suffusione Rossa",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF pp. 8–10"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Violet Tipo 2",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF pp. 8–10"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis taranta",
+    "mutazione": "Becco Arancione",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Canus-Pullaria-Taranta-Swindernianus-2017-2023-2.pdf",
+    "section": "PDF p. 12"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis taranta",
+    "mutazione": "Bronze Fallow",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Canus-Pullaria-Taranta-Swindernianus-2017-2023-2.pdf",
+    "section": "PDF p. 12"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis taranta",
+    "mutazione": "Pale Fallow",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Canus-Pullaria-Taranta-Swindernianus-2017-2023-2.pdf",
+    "section": "PDF p. 12"
+  },
+  {
+    "group": "blocked",
+    "specie": "Agapornis taranta",
+    "mutazione": "Teal",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Canus-Pullaria-Taranta-Swindernianus-2017-2023-2.pdf",
+    "section": "PDF p. 12"
+  },
+  {
+    "group": "blocked",
+    "specie": "Canarino",
+    "mutazione": "Ala Grigia",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Cardellino",
+    "mutazione": "Alabastro",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Cardellino",
+    "mutazione": "Damasco",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Cardellino",
+    "mutazione": "Isabella",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Cardellino",
+    "mutazione": "Nero",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Cardellino",
+    "mutazione": "Perlato",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Cardellino",
+    "mutazione": "Pezzato",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Cardellino",
+    "mutazione": "Satiné",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Forpus coelestis",
+    "mutazione": "Fallow",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Forpus-Coelestis-2008-2024-1.pdf",
+    "section": "PDF pp. 5–6"
+  },
+  {
+    "group": "blocked",
+    "specie": "Forpus coelestis",
+    "mutazione": "Pezzato",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Forpus-Coelestis-2008-2024-1.pdf",
+    "section": "PDF pp. 5–6"
+  },
+  {
+    "group": "blocked",
+    "specie": "Forpus coelestis",
+    "mutazione": "Viola",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Forpus-Coelestis-2008-2024-1.pdf",
+    "section": "PDF pp. 5–6"
+  },
+  {
+    "group": "blocked",
+    "specie": "Forpus conspicillatus",
+    "mutazione": "Blu",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Forpus-dwergpapegaaien-overige-soorten-2008-2020.pdf",
+    "section": "PDF p. 5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Forpus conspicillatus",
+    "mutazione": "Fattore Scuro",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Forpus-dwergpapegaaien-overige-soorten-2008-2020.pdf",
+    "section": "PDF p. 5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Forpus conspicillatus",
+    "mutazione": "Ino",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Forpus-dwergpapegaaien-overige-soorten-2008-2020.pdf",
+    "section": "PDF p. 5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Forpus passerinus",
+    "mutazione": "Blu",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Forpus-dwergpapegaaien-overige-soorten-2008-2020.pdf",
+    "section": "PDF p. 33"
+  },
+  {
+    "group": "blocked",
+    "specie": "Forpus passerinus",
+    "mutazione": "Fallow",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Forpus-dwergpapegaaien-overige-soorten-2008-2020.pdf",
+    "section": "PDF p. 33"
+  },
+  {
+    "group": "blocked",
+    "specie": "Forpus passerinus",
+    "mutazione": "Fattore Scuro",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Forpus-dwergpapegaaien-overige-soorten-2008-2020.pdf",
+    "section": "PDF p. 33"
+  },
+  {
+    "group": "blocked",
+    "specie": "Forpus passerinus",
+    "mutazione": "Ino",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Forpus-dwergpapegaaien-overige-soorten-2008-2020.pdf",
+    "section": "PDF p. 33"
+  },
+  {
+    "group": "blocked",
+    "specie": "Forpus xanthopterygius",
+    "mutazione": "Blu",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Forpus-dwergpapegaaien-overige-soorten-2008-2020.pdf",
+    "section": "PDF p. 20"
+  },
+  {
+    "group": "blocked",
+    "specie": "Forpus xanthopterygius",
+    "mutazione": "Fattore Scuro",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Forpus-dwergpapegaaien-overige-soorten-2008-2020.pdf",
+    "section": "PDF p. 20"
+  },
+  {
+    "group": "blocked",
+    "specie": "Forpus xanthopterygius",
+    "mutazione": "Ino",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Forpus-dwergpapegaaien-overige-soorten-2008-2020.pdf",
+    "section": "PDF p. 20"
+  },
+  {
+    "group": "blocked",
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Argento Bordato",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Valkparkiet-2016-2025.pdf",
+    "section": "PDF pp. 8–12"
+  },
+  {
+    "group": "blocked",
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Argento Recessivo",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Valkparkiet-2016-2025.pdf",
+    "section": "PDF pp. 8–12"
+  },
+  {
+    "group": "blocked",
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Creamface",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Valkparkiet-2016-2025.pdf",
+    "section": "PDF pp. 8–12"
+  },
+  {
+    "group": "blocked",
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Fallow",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Valkparkiet-2016-2025.pdf",
+    "section": "PDF pp. 8–12"
+  },
+  {
+    "group": "blocked",
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Pezzato Progressivo",
+    "source": "https://www.cockatielgenetics.com/mottled-progressive-pied/",
+    "section": "Mottled"
+  },
+  {
+    "group": "blocked",
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Suffusione Gialla",
+    "source": "https://www.cockatielgenetics.com/yellow-suffusion-primrose/",
+    "section": "Primrose"
+  },
+  {
+    "group": "blocked",
+    "specie": "Ondulato di colore",
+    "mutazione": "Ciuffato",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Ondulato di colore",
+    "mutazione": "Clearflight Pied",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Ondulato di colore",
+    "mutazione": "Faccia Dorata",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Ondulato di colore",
+    "mutazione": "Faccia Gialla Tipo 1",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Ondulato di colore",
+    "mutazione": "Faccia Gialla Tipo 2",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Ondulato di colore",
+    "mutazione": "Fallow",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Ondulato di colore",
+    "mutazione": "Fulvo",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Ondulato di colore",
+    "mutazione": "Grigio Recessivo",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Ondulato di colore",
+    "mutazione": "Lacewing",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Ondulato di colore",
+    "mutazione": "Manto Negro",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Ondulato di colore",
+    "mutazione": "Pearly",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Ondulato di colore",
+    "mutazione": "Spangle Melanistico",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "group": "blocked",
+    "specie": "Organetto",
+    "mutazione": "Pastello Bruno",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Organetto",
+    "mutazione": "Pastello Nero-Bruno",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Organetto",
+    "mutazione": "Perlato",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Verdone",
+    "mutazione": "Ambra",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Verdone",
+    "mutazione": "Isabella",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "blocked",
+    "specie": "Verdone",
+    "mutazione": "Satiné",
+    "source": "https://www.foi.it/download.html?e=pdf&n=Verdone",
+    "section": "PDF pp. 11–12, Satiné = Bruno + Lutino"
+  },
+  {
+    "group": "blocked",
+    "specie": "Verdone",
+    "mutazione": "Mascherato",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "group": "duplicates",
+    "specie": "Agapornis fischeri",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "PDF p. 6, DEC = dark eyed clear"
+  },
+  {
+    "group": "duplicates",
+    "specie": "Agapornis fischeri",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "PDF p. 6, Ino = NSL ino, recessive table"
+  },
+  {
+    "group": "duplicates",
+    "specie": "Agapornis nigrigenis",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "PDF p. 6, DEC = dark eyed clear"
+  },
+  {
+    "group": "duplicates",
+    "specie": "Agapornis nigrigenis",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "PDF p. 6, Ino = NSL ino, recessive table"
+  },
+  {
+    "group": "duplicates",
+    "specie": "Agapornis personatus",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-personatus-2019-2026.pdf",
+    "section": "PDF p. 8, Euwing, incomplete dominant"
+  },
+  {
+    "group": "duplicates",
+    "specie": "Ondulato di colore",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "PDF pp. 4, 28, nomenclature equivalence"
+  },
+  {
+    "group": "duplicates",
+    "specie": "Ondulato di colore",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "SL ino section; excludes NSL ino"
+  },
+  {
+    "group": "duplicates",
+    "specie": "Ondulato di colore",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "Violet factor, translated name"
+  },
+  {
+    "group": "duplicates",
+    "specie": "Ondulato di colore",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "Grey dominant factor; excludes Australian recessive grey"
+  }
+]

@@ -1,0 +1,160 @@
+{
+  "new": [
+    {
+      "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+      "specie": "Organetto",
+      "enabled": true,
+      "dominance": "INCOMPLETE_DOMINANT",
+      "mutazione": "Scuro",
+      "rule_mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+      "sex_linked": false,
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "rule_dominance": "INCOMPLETE_DOMINANT",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Nymphicus hollandicus",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "mutazione": "Emerald",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_DOMINANT",
+      "specie": "Nymphicus hollandicus",
+      "enabled": true,
+      "dominance": "DOMINANT",
+      "mutazione": "Guancia Gialla Dominante",
+      "rule_mode": "AUTOSOMAL_DOMINANT",
+      "sex_linked": false,
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "rule_dominance": "DOMINANT",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Agapornis personatus",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "mutazione": "Pale",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Verdone",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "mutazione": "Lutino",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Organetto",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "mutazione": "Phaeomelanico",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    }
+  ],
+  "counts": {
+    "active": 691,
+    "enabled": 433,
+    "remaining": 258
+  },
+  "duplicates": [
+    {
+      "id": "4136c840-0229-44e0-ae64-3cf9f857e68a",
+      "status": "SUPERSEDED",
+      "canonical": "0a725191-140c-4fd4-ad5c-2a5b58d549d5",
+      "alias_retained": true,
+      "canonical_enabled": true
+    },
+    {
+      "id": "0c8e6302-f22b-42b9-957f-4dee6533f11c",
+      "status": "SUPERSEDED",
+      "canonical": "2d7b1233-1e86-46ca-9377-4518c3738624",
+      "alias_retained": true,
+      "canonical_enabled": true
+    },
+    {
+      "id": "82cc0def-b467-4774-94ce-ad785bdab5d5",
+      "status": "SUPERSEDED",
+      "canonical": "16b918fb-40c9-428a-97bd-da269973cf8f",
+      "alias_retained": true,
+      "canonical_enabled": true
+    },
+    {
+      "id": "ede57871-8fa9-4337-8dee-f298330d3a9b",
+      "status": "SUPERSEDED",
+      "canonical": "56eef786-fd1a-4635-b0ff-55caf33055f9",
+      "alias_retained": true,
+      "canonical_enabled": true
+    },
+    {
+      "id": "07311748-61e1-41fd-b346-26ecc3cbd63b",
+      "status": "SUPERSEDED",
+      "canonical": "5859461a-9085-4831-b78a-c24f0cd937e3",
+      "alias_retained": true,
+      "canonical_enabled": true
+    },
+    {
+      "id": "d2376e6b-636f-4987-abe5-2a2d4837b849",
+      "status": "SUPERSEDED",
+      "canonical": "9e1291ab-8095-404a-8d40-c5e13be65a3e",
+      "alias_retained": true,
+      "canonical_enabled": true
+    },
+    {
+      "id": "7bf741d0-f674-4a27-b7b1-c5a91ef3e5a4",
+      "status": "SUPERSEDED",
+      "canonical": "9fad8935-da3b-4e5d-abb9-40ac717c66c6",
+      "alias_retained": true,
+      "canonical_enabled": true
+    },
+    {
+      "id": "87ffde16-16c0-418f-a1a9-ae01dbd7ff2c",
+      "status": "SUPERSEDED",
+      "canonical": "d375e0ae-3cb0-4a94-8722-fc621002fd63",
+      "alias_retained": true,
+      "canonical_enabled": true
+    },
+    {
+      "id": "848fccd2-6f24-4b4f-98f5-8dc11ff49ff8",
+      "status": "SUPERSEDED",
+      "canonical": "ff45586f-23a0-4523-8189-f230d633a335",
+      "alias_retained": true,
+      "canonical_enabled": true
+    }
+  ],
+  "blocked_enabled": 0,
+  "blocked_reviewed": 85
+}

@@ -37,10 +37,20 @@
     "isabella": "34 positive / 19 negative PASS",
     "sql_dry_run": "6 new, 9 duplicates, 85 blocked; 691 active / 433 enabled; rolled back"
   },
-  "import_status": "PENDING",
-  "deployment": "PENDING",
+  "import_status": "COMMITTED_AND_VERIFIED",
+  "deployment": {
+    "commit": "53237cf3a9085a2708d1466b681d203aa94627a8",
+    "workflow": 47621566689,
+    "status": "success",
+    "live_assets_match": true
+  },
   "final_scope_checks": [
     "FOI Verdone: Lutino single allele; Satine remains blocked as Bruno + Lutino",
     "Organetto Scuro: incomplete dominance with single/double factor from OP89"
-  ]
+  ],
+  "after": {
+    "active": 691,
+    "enabled": 433,
+    "remaining": 258
+  }
 }

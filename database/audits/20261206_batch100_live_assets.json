@@ -1,0 +1,22 @@
+{
+  "release": "34.18.35",
+  "commit": "53237cf3a9085a2708d1466b681d203aa94627a8",
+  "workflow": 47621566689,
+  "assets": [
+    {
+      "file": "index.html",
+      "sha256": "423759e58f71a28e6fbee39d2639b6d4967d1782b1a32e6fba1bdcdd48e14a12",
+      "matches": true
+    },
+    {
+      "file": "guest-catalog.js",
+      "sha256": "bdf06aa4facdec439a6c0303d1660b8ae2a5b729b8e5c30b2e2bb013f08db9a5",
+      "matches": true
+    },
+    {
+      "file": "service-worker.js",
+      "sha256": "f4c441845f2c5920f7858d51d13adf383b0bd8b7d05781ca0b028b7a166ad09d",
+      "matches": true
+    }
+  ]
+}
