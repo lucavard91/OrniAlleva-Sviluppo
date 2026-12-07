@@ -1,0 +1,1097 @@
+{
+  "new": [
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Cacatua rosato",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Lutino",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea SL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "Z_LINKED_RECESSIVE_RUNTIME",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "SEX_LINKED_COMBINATION",
+      "specie": "Cardellino",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "BA/BA",
+          "BA/bA",
+          "BA/Ba",
+          "bA/bA",
+          "bA/ba",
+          "Ba/Ba",
+          "Ba/ba",
+          "ba/ba"
+        ]
+      },
+      "mutazione": "Satiné",
+      "rule_mode": "SEX_LINKED_COMBINATION",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "BA/W",
+          "bA/W",
+          "Ba/W",
+          "ba/W"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Bruno + Lutino con genotipi certi. B/b indica Bruno, A/a indica Lutino (notazione interna). Maschi doppi eterozigoti bloccati: nessun tasso di ricombinazione presunto. Altri fattori esclusi.",
+        "engine": "Z_LINKED_TWO_LOCI_NO_DOUBLE_HET_V1",
+        "locus_names": [
+          "Bruno",
+          "Lutino"
+        ],
+        "haplotype_names": {
+          "BA": "Ancestrale",
+          "Ba": "Lutino",
+          "bA": "Bruno",
+          "ba": "Satiné"
+        },
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "BLUE_LOCUS_ALLELIC",
+      "specie": "Amazzone fronte blu",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "WT/WT",
+          "WT/blue1",
+          "WT/blue2",
+          "blue1/blue1",
+          "blue1/blue2",
+          "blue2/blue2"
+        ]
+      },
+      "mutazione": "Parblue Italiano",
+      "rule_mode": "BLUE_LOCUS_ALLELIC",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "WT/WT",
+          "WT/blue1",
+          "WT/blue2",
+          "blue1/blue1",
+          "blue1/blue2",
+          "blue2/blue2"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Serie Blue Italien con blue1 e blue2 identificati. Acquamarina e altre varianti escluse.",
+        "engine": "SPECIES_AUTOSOMAL_ALLELIC_V1",
+        "alleles": [
+          "WT",
+          "blue1",
+          "blue2"
+        ],
+        "phenotypes": {
+          "WT/WT": "Ancestrale",
+          "WT/blue1": "Ancestrale",
+          "WT/blue2": "Ancestrale",
+          "blue1/blue1": "Parblue Italiano",
+          "blue1/blue2": "Parblue Italiano",
+          "blue2/blue2": "Parblue Italiano"
+        },
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Ara gialloblu",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Opalino",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea opaline1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "Z_LINKED_RECESSIVE_RUNTIME",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "SEX_LINKED_COMBINATION",
+      "specie": "Ciuffolotto",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "BA/BA",
+          "BA/bA",
+          "BA/Ba",
+          "bA/bA",
+          "bA/ba",
+          "Ba/Ba",
+          "Ba/ba",
+          "ba/ba"
+        ]
+      },
+      "mutazione": "Pastello Bruno",
+      "rule_mode": "SEX_LINKED_COMBINATION",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "BA/W",
+          "bA/W",
+          "Ba/W",
+          "ba/W"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Bruno + Pastello con genotipi certi. B/b indica Bruno, A/a indica Pastello (notazione interna). Maschi doppi eterozigoti bloccati: nessun tasso di ricombinazione presunto. Altri fattori esclusi.",
+        "engine": "Z_LINKED_TWO_LOCI_NO_DOUBLE_HET_V1",
+        "locus_names": [
+          "Bruno",
+          "Pastello"
+        ],
+        "haplotype_names": {
+          "BA": "Ancestrale",
+          "Ba": "Pastello",
+          "bA": "Bruno",
+          "ba": "Pastello Bruno"
+        },
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Nymphicus hollandicus",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Argento Recessivo",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Solo Argento recessivo con identità della linea confermata; non Argento dominante o Fallow.",
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Amazzone fronte blu",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Lutino (SL Ino)",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea SL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "Z_LINKED_RECESSIVE_RUNTIME",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Amazzone corona gialla",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Blu",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea blue1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Conuro testa dorata",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Lutino (NSL Ino)",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea NSL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_DOMINANT",
+      "specie": "Ondulato di colore",
+      "enabled": true,
+      "dominance": "DOMINANT",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Clearflight Pied",
+      "rule_mode": "AUTOSOMAL_DOMINANT",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Clearflight a singolo o doppio fattore; il modello non prevede estensione delle pezzature né combinazioni Dark Eyed Clear.",
+        "engine": "AUTOSOMAL_FACTOR_RUNTIME",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "DOMINANT",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Parrocchetto reale australiano",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Blu",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea blue1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Amazzone nuca gialla",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Blu",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea blue1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Amazzone fronte rossa",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Perlato (SL Ino2)",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea SL ino2 / Pearly identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "Z_LINKED_RECESSIVE_RUNTIME",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Conuro Nanday",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Lutino (NSL Ino)",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea NSL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "SEX_LINKED_COMBINATION",
+      "specie": "Verdone",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "BA/BA",
+          "BA/bA",
+          "BA/Ba",
+          "bA/bA",
+          "bA/ba",
+          "Ba/Ba",
+          "Ba/ba",
+          "ba/ba"
+        ]
+      },
+      "mutazione": "Satiné",
+      "rule_mode": "SEX_LINKED_COMBINATION",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "BA/W",
+          "bA/W",
+          "Ba/W",
+          "ba/W"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Bruno + Lutino con genotipi certi. B/b indica Bruno, A/a indica Lutino (notazione interna). Maschi doppi eterozigoti bloccati: nessun tasso di ricombinazione presunto. Altri fattori esclusi.",
+        "engine": "Z_LINKED_TWO_LOCI_NO_DOUBLE_HET_V1",
+        "locus_names": [
+          "Bruno",
+          "Lutino"
+        ],
+        "haplotype_names": {
+          "BA": "Ancestrale",
+          "Ba": "Lutino",
+          "bA": "Bruno",
+          "ba": "Satiné"
+        },
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "SEX_LINKED_COMBINATION",
+      "specie": "Organetto",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "BA/BA",
+          "BA/bA",
+          "BA/Ba",
+          "bA/bA",
+          "bA/ba",
+          "Ba/Ba",
+          "Ba/ba",
+          "ba/ba"
+        ]
+      },
+      "mutazione": "Pastello Bruno",
+      "rule_mode": "SEX_LINKED_COMBINATION",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "BA/W",
+          "bA/W",
+          "Ba/W",
+          "ba/W"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Bruno + Pastello con genotipi certi. B/b indica Bruno, A/a indica Pastello (notazione interna). Maschi doppi eterozigoti bloccati: nessun tasso di ricombinazione presunto. Altri fattori esclusi.",
+        "engine": "Z_LINKED_TWO_LOCI_NO_DOUBLE_HET_V1",
+        "locus_names": [
+          "Bruno",
+          "Pastello"
+        ],
+        "haplotype_names": {
+          "BA": "Ancestrale",
+          "Ba": "Pastello",
+          "bA": "Bruno",
+          "ba": "Pastello Bruno"
+        },
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Amazzone fronte blu",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Lutino (NSL Ino)",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea NSL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Amazzone fronte rossa",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Lutino (SL Ino)",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea SL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "Z_LINKED_RECESSIVE_RUNTIME",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "SEX_LINKED_RECESSIVE",
+      "specie": "Amazzone fronte blu",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "ZZ",
+          "ZmZ",
+          "ZmZm"
+        ]
+      },
+      "mutazione": "Opalino",
+      "rule_mode": "SEX_LINKED_RECESSIVE",
+      "sex_linked": true,
+      "female_rule": {
+        "allowed": [
+          "ZW",
+          "ZmW"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea opaline1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "Z_LINKED_RECESSIVE_RUNTIME",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": true
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Parrocchetto petto rosso",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Lutino (NSL Ino)",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea NSL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Neopsephotus bourkii",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Marbled",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Marbled, già Edged Dilute, autosomico recessivo nel Bourke; non equivale al fenotipo Grizzle selezionato. Solo questo fattore rispetto all’ancestrale.",
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "BLUE_LOCUS_ALLELIC",
+      "specie": "Parrocchetto petto rosso",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "WT/WT",
+          "WT/blue1",
+          "WT/blue2",
+          "WT/blue3",
+          "blue1/blue1",
+          "blue1/blue2",
+          "blue1/blue3",
+          "blue2/blue2",
+          "blue2/blue3",
+          "blue3/blue3"
+        ]
+      },
+      "mutazione": "Blu",
+      "rule_mode": "BLUE_LOCUS_ALLELIC",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "WT/WT",
+          "WT/blue1",
+          "WT/blue2",
+          "WT/blue3",
+          "blue1/blue1",
+          "blue1/blue2",
+          "blue1/blue3",
+          "blue2/blue2",
+          "blue2/blue3",
+          "blue3/blue3"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Serie Blu di Psittacula alexandri: omozigoti Blu, eterozigoti fra varianti Parblue. Identificare i due alleli; altri loci esclusi.",
+        "engine": "SPECIES_AUTOSOMAL_ALLELIC_V1",
+        "alleles": [
+          "WT",
+          "blue1",
+          "blue2",
+          "blue3"
+        ],
+        "phenotypes": {
+          "WT/WT": "Ancestrale",
+          "WT/blue1": "Ancestrale",
+          "WT/blue2": "Ancestrale",
+          "WT/blue3": "Ancestrale",
+          "blue1/blue1": "Blu",
+          "blue1/blue2": "Parblue",
+          "blue1/blue3": "Parblue",
+          "blue2/blue2": "Blu",
+          "blue2/blue3": "Parblue",
+          "blue3/blue3": "Blu"
+        },
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "BLUE_LOCUS_ALLELIC",
+      "specie": "Psittacula eupatria",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "WT/WT",
+          "WT/blue1",
+          "WT/blue2",
+          "WT/blue3",
+          "blue1/blue1",
+          "blue1/blue2",
+          "blue1/blue3",
+          "blue2/blue2",
+          "blue2/blue3"
+        ]
+      },
+      "mutazione": "Turchese",
+      "rule_mode": "BLUE_LOCUS_ALLELIC",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "WT/WT",
+          "WT/blue1",
+          "WT/blue2",
+          "WT/blue3",
+          "blue1/blue1",
+          "blue1/blue2",
+          "blue1/blue3",
+          "blue2/blue2",
+          "blue2/blue3"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Serie Blu1/Blu2/Blu3 di Psittacula eupatria. Aqua = blue2/blue3; Turchese = blue1/blue3. Incroci che possono produrre blue3/blue3 bloccati: fenotipo non confermato. Nessuna estensione ad altre specie.",
+        "engine": "SPECIES_AUTOSOMAL_ALLELIC_V1",
+        "alleles": [
+          "WT",
+          "blue1",
+          "blue2",
+          "blue3"
+        ],
+        "phenotypes": {
+          "WT/WT": "Ancestrale",
+          "WT/blue1": "Ancestrale",
+          "WT/blue2": "Ancestrale",
+          "WT/blue3": "Ancestrale",
+          "blue1/blue1": "Blu",
+          "blue1/blue2": "Blu",
+          "blue1/blue3": "Turchese",
+          "blue2/blue2": "Blu",
+          "blue2/blue3": "Aqua"
+        },
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "BLUE_LOCUS_ALLELIC",
+      "specie": "Psittacula eupatria",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "WT/WT",
+          "WT/blue1",
+          "WT/blue2",
+          "WT/blue3",
+          "blue1/blue1",
+          "blue1/blue2",
+          "blue1/blue3",
+          "blue2/blue2",
+          "blue2/blue3"
+        ]
+      },
+      "mutazione": "Parblue Aqua",
+      "rule_mode": "BLUE_LOCUS_ALLELIC",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "WT/WT",
+          "WT/blue1",
+          "WT/blue2",
+          "WT/blue3",
+          "blue1/blue1",
+          "blue1/blue2",
+          "blue1/blue3",
+          "blue2/blue2",
+          "blue2/blue3"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Serie Blu1/Blu2/Blu3 di Psittacula eupatria. Aqua = blue2/blue3; Turchese = blue1/blue3. Incroci che possono produrre blue3/blue3 bloccati: fenotipo non confermato. Nessuna estensione ad altre specie.",
+        "engine": "SPECIES_AUTOSOMAL_ALLELIC_V1",
+        "alleles": [
+          "WT",
+          "blue1",
+          "blue2",
+          "blue3"
+        ],
+        "phenotypes": {
+          "WT/WT": "Ancestrale",
+          "WT/blue1": "Ancestrale",
+          "WT/blue2": "Ancestrale",
+          "WT/blue3": "Ancestrale",
+          "blue1/blue1": "Blu",
+          "blue1/blue2": "Blu",
+          "blue1/blue3": "Turchese",
+          "blue2/blue2": "Blu",
+          "blue2/blue3": "Aqua"
+        },
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Nymphicus hollandicus",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Creamface",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Solo Creamface rispetto all’ancestrale. Esclusi Faccia bianca, Pastelface e loro eterozigoti composti.",
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    },
+    {
+      "mode": "AUTOSOMAL_RECESSIVE",
+      "specie": "Conuro Nanday",
+      "enabled": true,
+      "dominance": "RECESSIVE",
+      "male_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "mutazione": "Blu",
+      "rule_mode": "AUTOSOMAL_RECESSIVE",
+      "sex_linked": false,
+      "female_rule": {
+        "allowed": [
+          "AA",
+          "Aa",
+          "aa"
+        ]
+      },
+      "rule_status": "VERIFIED",
+      "source_status": "VERIFIED",
+      "offspring_rule": {
+        "scope": "Linea blue1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+        "engine": "AUTOSOMAL_RECESSIVE_V2",
+        "unknown_phenotypes_allowed": false,
+        "double_heterozygote_allowed": false,
+        "requires_explicit_genotypes": true
+      },
+      "rule_dominance": "RECESSIVE",
+      "mutation_status": "VERIFIED",
+      "rule_sex_linked": false
+    }
+  ],
+  "counts": {
+    "active": 685,
+    "enabled": 495,
+    "remaining": 190
+  },
+  "duplicates": [
+    {
+      "id": "ecd61a6e-5ec9-4c64-9ebe-759f77434cce",
+      "status": "SUPERSEDED",
+      "canonical": "42d7cc50-e3d4-4b8f-bdc4-fb2e2db2e726",
+      "alias_retained": true,
+      "canonical_enabled": true
+    }
+  ],
+  "blocked_enabled": 0,
+  "blocked_reviewed": 23
+}

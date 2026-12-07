@@ -1,0 +1,20 @@
+{
+  "release": {
+    "notes": [
+      "26 nuove associazioni abilitate nel proprio ambito verificato e un sinonimo unificato.",
+      "Serie Blu con genotipi espliciti; Satiné e Pastello Bruno con due fattori legati al sesso.",
+      "23 voci del blocco restano sospese per fonti o identità genetica insufficienti."
+    ],
+    "title": "OrniAlleva Sviluppo — genetica: serie alleliche e combinazioni",
+    "active": true,
+    "channel": "development",
+    "version": "34.18.38",
+    "update_url": "./",
+    "published_at": "2026-12-07T07:44:00.268798+00:00"
+  },
+  "view_options": [
+    "security_invoker=true"
+  ],
+  "permission_count": 495,
+  "local_catalog_matches_database": true
+}

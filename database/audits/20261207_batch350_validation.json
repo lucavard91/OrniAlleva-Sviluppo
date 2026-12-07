@@ -103,6 +103,17 @@
     "guest": "PASS"
   },
   "database_dry_run": "PASS, rolled back: 26 enabled, 1 synonym, 23 still blocked",
-  "deployment_status": "PENDING",
-  "scope": "Validated explicit genotypes within documented limits; enabled association does not mean all genetic combinations supported"
+  "deployment_status": "DEPLOYED_AND_IMPORTED",
+  "scope": "Validated explicit genotypes within documented limits; enabled association does not mean all genetic combinations supported",
+  "actual_after": {
+    "active": 685,
+    "enabled": 495,
+    "remaining": 190
+  },
+  "app_commit": "ab6e60869d603141c5cae4204528ee3ff8c45c99",
+  "workflow_id": 47758057276,
+  "workflow_status": "success",
+  "live_assets": "all three byte-for-byte identical",
+  "release_notice": "development 34.18.38 active",
+  "runtime_permissions": "495 database entries exactly match application/guest snapshot"
 }
