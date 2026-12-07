@@ -1,0 +1,277 @@
+[
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Ala Grigia Dominante Sesso-Legata",
+    "mutation_id": "60ad6a80-5cb5-418f-a6e6-6023eb83850b",
+    "index217": 2,
+    "model": "SLID",
+    "mode": "SEX_LINKED_DOMINANT",
+    "source": "https://www.ogvzw.org/results-feather-research-sl-dominant-greywing-agapornis-fischeri/",
+    "section": "Dirk Van den Abeele, 29 May 2019; confirmed in species matrix 17 August 2025",
+    "note": "Solo linea SL dominant greywing identificata: maschi SF/DF, femmine emizigoti. Non Dominant Edged, Dominant Yellow o generica Ala Grigia.",
+    "aliases": [
+      "SL Dominant Greywing"
+    ],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf"
+    ],
+    "excludedParentTraits": [
+      "dominant edged",
+      "dominant yellow",
+      "edged dominante"
+    ]
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Dun Fallow",
+    "mutation_id": "b066e89f-43b8-4b6b-959d-3240224c8488",
+    "index217": 8,
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-3-agapornis-fischeri/",
+    "section": "Dun fallow AR; OGVZW species matrix: original personatus, introgressed fischeri",
+    "note": "Solo Dun Fallow documentato, rispetto all’ancestrale; esclusi Bronze Fallow, Pale Fallow, Ino e combinazioni.",
+    "aliases": [
+      "Fallow Dun"
+    ],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf"
+    ],
+    "excludedParentTraits": [
+      "bronze fallow",
+      "pale fallow",
+      "ino"
+    ]
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Dun Fallow",
+    "mutation_id": "563fbf5e-66f2-465d-849b-6052805d3ac7",
+    "index217": 18,
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-3-agapornis-fischeri/",
+    "section": "Dun fallow AR; OGVZW species matrix: original personatus, introgressed fischeri",
+    "note": "Solo Dun Fallow documentato, rispetto all’ancestrale; esclusi Bronze Fallow, Pale Fallow, Ino e combinazioni.",
+    "aliases": [],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf"
+    ],
+    "excludedParentTraits": [
+      "bronze fallow",
+      "pale fallow",
+      "ino"
+    ]
+  },
+  {
+    "specie": "Agapornis taranta",
+    "mutazione": "Bronze Fallow",
+    "mutation_id": "27307dc0-2f44-4f78-aabf-07772239e07f",
+    "index217": 36,
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.abe-international.com/wp-content/uploads/2012/09/A2_DIDIER-AgapornisTaranta.html",
+    "section": "Didier Mervilde / Wilhelm Schoon, original Taranta breeding account",
+    "note": "Solo la specifica linea Bronze Fallow rispetto all’ancestrale, con portatori certi. Non incrociare fra le due linee Fallow.",
+    "aliases": [
+      "Fallow Bronzo"
+    ],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf"
+    ],
+    "excludedParentTraits": [
+      "pale fallow"
+    ]
+  },
+  {
+    "specie": "Agapornis taranta",
+    "mutazione": "Pale Fallow",
+    "mutation_id": "c621f236-e26e-4ae1-9a47-db1169423e4b",
+    "index217": 37,
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.abe-international.com/wp-content/uploads/2012/09/A2_DIDIER-AgapornisTaranta.html",
+    "section": "Didier Mervilde / Wilhelm Schoon, original Taranta breeding account",
+    "note": "Solo la specifica linea Pale Fallow rispetto all’ancestrale, con portatori certi. Non incrociare fra le due linee Fallow.",
+    "aliases": [
+      "Fallow Pallido"
+    ],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf"
+    ],
+    "excludedParentTraits": [
+      "bronze fallow"
+    ]
+  },
+  {
+    "specie": "Agapornis taranta",
+    "mutazione": "Teal",
+    "mutation_id": "68fa6537-966f-4115-b3aa-0092c4bbeb19",
+    "index217": 38,
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.ogvzw.org/15088/",
+    "section": "Teal Agapornis taranta: Eric Pauwels F1/F2 breeding; update 8 September 2020",
+    "note": "Teal del Taranta, autosomico recessivo. Esclusi fattore scuro e altri loci; nessuna equivalenza con Aqua o Sapphire di altre specie.",
+    "aliases": [],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf"
+    ],
+    "excludedParentTraits": [
+      "fattore scuro",
+      "dark factor"
+    ]
+  },
+  {
+    "specie": "Cacatua rosato",
+    "mutazione": "Cinnamon",
+    "mutation_id": "4039bbc8-23c3-4942-8bfd-069d296f8342",
+    "index217": 59,
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html",
+    "section": "Terry Martin, A Guide to Colour Mutations and Genetics in Parrots (2002), pp.61–64, species photographs and reciprocal mating table",
+    "note": "Cinnamon autentico della specie, recessivo legato al sesso. Escluse forme solo simili al Cinnamon, Fallow e combinazioni.",
+    "aliases": [
+      "Cannella"
+    ],
+    "excludedParentTraits": [
+      "fallow",
+      "cinnamon-like"
+    ]
+  },
+  {
+    "specie": "Neophema elegans",
+    "mutazione": "Cannella",
+    "mutation_id": "697daeac-d7a7-4ef8-8922-de302e79aee0",
+    "index217": 127,
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html",
+    "section": "Terry Martin, A Guide to Colour Mutations and Genetics in Parrots (2002), pp.61–64, species photographs and reciprocal mating table",
+    "note": "Cinnamon autentico della specie, recessivo legato al sesso. Escluse forme solo simili al Cinnamon, Fallow e combinazioni.",
+    "aliases": [],
+    "excludedParentTraits": [
+      "fallow",
+      "cinnamon-like"
+    ]
+  },
+  {
+    "specie": "Parrocchetto reale australiano",
+    "mutazione": "Cinnamon",
+    "mutation_id": "331e1e99-bb57-420f-89c7-bc82ba9ace4c",
+    "index217": 179,
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html",
+    "section": "Terry Martin, A Guide to Colour Mutations and Genetics in Parrots (2002), pp.61–64, species photographs and reciprocal mating table",
+    "note": "Cinnamon autentico della specie, recessivo legato al sesso. Escluse forme solo simili al Cinnamon, Fallow e combinazioni.",
+    "aliases": [
+      "Cannella"
+    ],
+    "excludedParentTraits": [
+      "fallow",
+      "cinnamon-like"
+    ]
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Damasco",
+    "mutation_id": "134b6d90-6df9-4743-81e3-645681bc57a3",
+    "index217": 66,
+    "model": "AD",
+    "mode": "AUTOSOMAL_DOMINANT",
+    "source": "https://www.clubindigeni.altervista.org/files/Il-Cardellino.pdf",
+    "section": "Carmelo Montagno / CTN EFI, genetic training: Damasco and Nero",
+    "note": "Linea ereditaria identificata. Solo soggetto eterozigote certo × ancestrale e ancestrale × ancestrale; doppi fattori e mutato × mutato esclusi. Non dedurre il genotipo dal solo colore.",
+    "aliases": [],
+    "supportedCrosses": [
+      [
+        "aa",
+        "aa"
+      ],
+      [
+        "Aa",
+        "aa"
+      ],
+      [
+        "aa",
+        "Aa"
+      ]
+    ]
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Nero",
+    "mutation_id": "4dff71dc-24bd-478f-b6cf-f5f79bc86e87",
+    "index217": 67,
+    "model": "AD",
+    "mode": "AUTOSOMAL_DOMINANT",
+    "source": "https://www.clubindigeni.altervista.org/files/Il-Cardellino.pdf",
+    "section": "Carmelo Montagno / CTN EFI, genetic training: Damasco and Nero",
+    "note": "Linea ereditaria identificata. Solo soggetto eterozigote certo × ancestrale e ancestrale × ancestrale; doppi fattori e mutato × mutato esclusi. Non dedurre il genotipo dal solo colore.",
+    "aliases": [
+      "Black"
+    ],
+    "supportedCrosses": [
+      [
+        "aa",
+        "aa"
+      ],
+      [
+        "Aa",
+        "aa"
+      ],
+      [
+        "aa",
+        "Aa"
+      ]
+    ]
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Grigio Recessivo",
+    "mutation_id": "39440e09-1855-4030-9b28-b1c747d52461",
+    "index217": 160,
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.euronet.nl/users/dwjgh/define.htm",
+    "section": "Inte Onsman, MUTAVI, 12 May 2004: English recessive grey versus Australian recessive grey",
+    "note": "Modello storico della linea inglese Recessive Grey, considerata estinta dalla fonte. Non certifica la presenza attuale della linea. Esclusi Grigio Australiano Recessivo, Grigio dominante e Ardesia.",
+    "aliases": [
+      "Recessive Grey"
+    ],
+    "supporting_sources": [
+      "https://www.al-nasser.co.uk/article13.htm"
+    ],
+    "excludedParentTraits": [
+      "australian",
+      "australiano",
+      "ardesia",
+      "slate",
+      "grigio dominante"
+    ]
+  },
+  {
+    "specie": "Parrocchetto veloce",
+    "mutazione": "Misty",
+    "mutation_id": "d61fc5df-954f-4fb6-8549-166738e194b8",
+    "index217": 184,
+    "model": "ID",
+    "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "source": "https://az-agz-farben-genetik.jimdofree.com/schwalben-faded/",
+    "section": "Dirk Van den Abeele / MUTAVI, Mutation 2: co-dominance, SF/DF and feather analysis",
+    "note": "Misty con dose documentata, distinto da Fattore Scuro e Grigio. Solo questo fattore rispetto all’ancestrale.",
+    "aliases": [
+      "Fattore Misty"
+    ],
+    "supporting_sources": [
+      "https://www.parrotsdailynews.com/breeding-and-biology-of-the-swift-parrot-part-ii/"
+    ],
+    "excludedParentTraits": [
+      "dark factor",
+      "fattore scuro",
+      "grigio"
+    ]
+  }
+]

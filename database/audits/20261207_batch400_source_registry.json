@@ -1,0 +1,78 @@
+{
+  "review_date": "2026-12-07",
+  "sources": [
+    "https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-3-agapornis-fischeri/",
+    "https://az-agz-farben-genetik.jimdofree.com/schwalben-faded/",
+    "https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html",
+    "https://www.abe-international.com/wp-content/uploads/2012/09/A2_DIDIER-AgapornisTaranta.html",
+    "https://www.al-nasser.co.uk/article12.htm",
+    "https://www.al-nasser.co.uk/article13.htm",
+    "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue3-em-cabeca-de-ameixa",
+    "https://www.clubindigeni.altervista.org/files/Il-Cardellino.pdf",
+    "https://www.euronet.nl/users/dwjgh/define.htm",
+    "https://www.foi.it/download.html?e=pdf&n=Art_01_05_2013",
+    "https://www.foi.it/verbale-ctn-efi-n-2-2018",
+    "https://www.mutavi.info/index.php?art=yellowface",
+    "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "https://www.ogvzw.org/15088/",
+    "https://www.ogvzw.org/downloads/mutationsagapornis.pdf",
+    "https://www.ogvzw.org/in-search-of-the-genetic-background-of-sapphire-agapornis-fischeri/",
+    "https://www.ogvzw.org/results-feather-research-sl-dominant-greywing-agapornis-fischeri/",
+    "https://www.ornitologialodato.it/index.php/Catalogo/scheda/206",
+    "https://www.ornitologialodato.it/index.php/Catalogo/scheda/50",
+    "https://www.parrotsdailynews.com/breeding-and-biology-of-the-swift-parrot-part-ii/",
+    "https://www.world-budgerigar.org/colourstds.htm"
+  ],
+  "local_consulted_document_hashes": [
+    {
+      "file": "mutationsagapornis.pdf",
+      "bytes": 268683,
+      "sha256": "0f0715d371877971057902ebe3f52761cbd1f449066c6858cd54da5880599a00"
+    },
+    {
+      "file": "greywing.html",
+      "bytes": 95833,
+      "sha256": "e3fb834d17a380fd32b63a55835d0e486cec48105e08ce3e840894bb0d7b4936"
+    },
+    {
+      "file": "greywing_feathers.html",
+      "bytes": 96317,
+      "sha256": "0e17ea14adc8cf354de343a340213816940de203dc2c4fc3a358f32b76cdeea9"
+    },
+    {
+      "file": "bluefaq.html",
+      "bytes": 155501,
+      "sha256": "adca63d34200911d7c6cfa03b25d9f75919f797426f1dfb6493ac3ccd8d4e541"
+    },
+    {
+      "file": "sapphire.html",
+      "bytes": 133146,
+      "sha256": "f70ee8492510fced42b6ce6fa590645c9fa0061749d62b5879bfbf7138e60526"
+    },
+    {
+      "file": "yellowface_bergman.html",
+      "bytes": 42136,
+      "sha256": "e92c0ba5a0ce0bb7a65307b4dbaf9d5d1026b84c5b67f0e2bb4e14fb1e0d77d3"
+    },
+    {
+      "file": "cardellino2025.pdf",
+      "bytes": 16659307,
+      "sha256": "57799b0c71a3c58f36cc7fab1b5183fe4aff5344d7f67286c62bbf7aa90a7390"
+    },
+    {
+      "file": "Rosella-parkieten-2016-2024-1.pdf",
+      "bytes": 1525969,
+      "sha256": "f6a2ad9be4437a88338b44605563fc7d9d1e8cb19ab983ccc7aeb08ede6b8043"
+    },
+    {
+      "file": "ampligen350/mutacao-blue3-em-cabeca-de-ameixa.txt",
+      "bytes": 15474,
+      "sha256": "df97c0a59f6c8c7d59f9498b7e31c44808541e8f9ae667206179ea49fc8b1c2e"
+    }
+  ],
+  "notes": [
+    "No copyrighted source full texts republished.",
+    "German Misty translation inconsistency resolved against the original breeder account; see report.",
+    "Historical English recessive grey remains explicitly historical."
+  ]
+}

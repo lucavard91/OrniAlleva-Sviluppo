@@ -1,0 +1,2787 @@
+{
+  "parsedScripts": 37,
+  "positiveCases": 254,
+  "negativeCases": 212,
+  "summary": [
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "positive": 25,
+      "negative": 23
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "positive": 25,
+      "negative": 23
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "positive": 25,
+      "negative": 23
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "positive": 25,
+      "negative": 23
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Dorata",
+      "positive": 9,
+      "negative": 13
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 1",
+      "positive": 9,
+      "negative": 13
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 2",
+      "positive": 9,
+      "negative": 13
+    },
+    {
+      "species": "Psittacula cyanocephala",
+      "mutation": "Aqua",
+      "positive": 9,
+      "negative": 13
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "positive": 32,
+      "negative": 24
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "positive": 32,
+      "negative": 24
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "positive": 54,
+      "negative": 20
+    }
+  ],
+  "records": [
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/WT",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/WT",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/WT",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/WT",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/WT",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu 1|blue1/blue1|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu 1|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu 2|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "WT/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu 2|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "blue1/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "blue1/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu 1|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "blue1/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "blue1/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu 1|blue1/blue1|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "blue1/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "blue2/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "blue2/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "blue2/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu 2|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "blue2/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 1",
+      "male": "blue2/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Blu 2|blue2/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/WT",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/WT",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/WT",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/WT",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/WT",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu 1|blue1/blue1|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu 1|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu 2|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "WT/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu 2|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "blue1/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "blue1/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu 1|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "blue1/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "blue1/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu 1|blue1/blue1|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "blue1/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "blue2/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "blue2/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "blue2/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu 2|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "blue2/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Blu 2",
+      "male": "blue2/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Blu 2|blue2/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/WT",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/WT",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/WT",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/WT",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/WT",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu 1|blue1/blue1|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu 1|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu 2|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "WT/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu 2|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "blue1/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "blue1/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu 1|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "blue1/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "blue1/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu 1|blue1/blue1|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "blue1/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "blue2/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "blue2/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "blue2/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu 2|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "blue2/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 1",
+      "male": "blue2/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Blu 2|blue2/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/WT",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/WT",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/WT",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/WT",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/WT",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu 1|blue1/blue1|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu 1|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu 2|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "WT/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu 2|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "blue1/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "blue1/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu 1|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "blue1/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "blue1/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu 1|blue1/blue1|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "blue1/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "blue2/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "blue2/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "blue2/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu 2|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "blue2/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Parblue (Blue1Blue2)|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis nigrigenis",
+      "mutation": "Blu 2",
+      "male": "blue2/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Blu 2|blue2/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Dorata",
+      "male": "blue1/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Faccia bianca (serie blu)|blue1/blue1|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Dorata",
+      "male": "blue1/blue1",
+      "female": "blue1/goldenface",
+      "expected": [
+        "Maschi e femmine|Faccia Dorata SF|blue1/goldenface|No|50%",
+        "Maschi e femmine|Faccia bianca (serie blu)|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Dorata",
+      "male": "blue1/blue1",
+      "female": "goldenface/goldenface",
+      "expected": [
+        "Maschi e femmine|Faccia Dorata SF|blue1/goldenface|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Dorata",
+      "male": "blue1/goldenface",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Faccia Dorata SF|blue1/goldenface|No|50%",
+        "Maschi e femmine|Faccia bianca (serie blu)|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Dorata",
+      "male": "blue1/goldenface",
+      "female": "blue1/goldenface",
+      "expected": [
+        "Maschi e femmine|Faccia Dorata DF|goldenface/goldenface|No|25%",
+        "Maschi e femmine|Faccia Dorata SF|blue1/goldenface|No|50%",
+        "Maschi e femmine|Faccia bianca (serie blu)|blue1/blue1|No|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Dorata",
+      "male": "blue1/goldenface",
+      "female": "goldenface/goldenface",
+      "expected": [
+        "Maschi e femmine|Faccia Dorata DF|goldenface/goldenface|No|50%",
+        "Maschi e femmine|Faccia Dorata SF|blue1/goldenface|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Dorata",
+      "male": "goldenface/goldenface",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Faccia Dorata SF|blue1/goldenface|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Dorata",
+      "male": "goldenface/goldenface",
+      "female": "blue1/goldenface",
+      "expected": [
+        "Maschi e femmine|Faccia Dorata DF|goldenface/goldenface|No|50%",
+        "Maschi e femmine|Faccia Dorata SF|blue1/goldenface|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Dorata",
+      "male": "goldenface/goldenface",
+      "female": "goldenface/goldenface",
+      "expected": [
+        "Maschi e femmine|Faccia Dorata DF|goldenface/goldenface|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 1",
+      "male": "blue1/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Faccia bianca (serie blu)|blue1/blue1|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 1",
+      "male": "blue1/blue1",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 1 SF|blue1/blue2|No|50%",
+        "Maschi e femmine|Faccia bianca (serie blu)|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 1",
+      "male": "blue1/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 1 SF|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 1",
+      "male": "blue1/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 1 SF|blue1/blue2|No|50%",
+        "Maschi e femmine|Faccia bianca (serie blu)|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 1",
+      "male": "blue1/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 1 SF|blue1/blue2|No|50%",
+        "Maschi e femmine|Faccia bianca (Tipo 1 DF)|blue2/blue2|No|25%",
+        "Maschi e femmine|Faccia bianca (serie blu)|blue1/blue1|No|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 1",
+      "male": "blue1/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 1 SF|blue1/blue2|No|50%",
+        "Maschi e femmine|Faccia bianca (Tipo 1 DF)|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 1",
+      "male": "blue2/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 1 SF|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 1",
+      "male": "blue2/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 1 SF|blue1/blue2|No|50%",
+        "Maschi e femmine|Faccia bianca (Tipo 1 DF)|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 1",
+      "male": "blue2/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Faccia bianca (Tipo 1 DF)|blue2/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 2",
+      "male": "blue1/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Faccia bianca (serie blu)|blue1/blue1|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 2",
+      "male": "blue1/blue1",
+      "female": "blue1/yellowface2",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 2 SF|blue1/yellowface2|No|50%",
+        "Maschi e femmine|Faccia bianca (serie blu)|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 2",
+      "male": "blue1/blue1",
+      "female": "yellowface2/yellowface2",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 2 SF|blue1/yellowface2|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 2",
+      "male": "blue1/yellowface2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 2 SF|blue1/yellowface2|No|50%",
+        "Maschi e femmine|Faccia bianca (serie blu)|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 2",
+      "male": "blue1/yellowface2",
+      "female": "blue1/yellowface2",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 2 DF|yellowface2/yellowface2|No|25%",
+        "Maschi e femmine|Faccia Gialla Tipo 2 SF|blue1/yellowface2|No|50%",
+        "Maschi e femmine|Faccia bianca (serie blu)|blue1/blue1|No|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 2",
+      "male": "blue1/yellowface2",
+      "female": "yellowface2/yellowface2",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 2 DF|yellowface2/yellowface2|No|50%",
+        "Maschi e femmine|Faccia Gialla Tipo 2 SF|blue1/yellowface2|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 2",
+      "male": "yellowface2/yellowface2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 2 SF|blue1/yellowface2|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 2",
+      "male": "yellowface2/yellowface2",
+      "female": "blue1/yellowface2",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 2 DF|yellowface2/yellowface2|No|50%",
+        "Maschi e femmine|Faccia Gialla Tipo 2 SF|blue1/yellowface2|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Faccia Gialla Tipo 2",
+      "male": "yellowface2/yellowface2",
+      "female": "yellowface2/yellowface2",
+      "expected": [
+        "Maschi e femmine|Faccia Gialla Tipo 2 DF|yellowface2/yellowface2|No|100%"
+      ]
+    },
+    {
+      "species": "Psittacula cyanocephala",
+      "mutation": "Aqua",
+      "male": "WT/WT",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|100%"
+      ]
+    },
+    {
+      "species": "Psittacula cyanocephala",
+      "mutation": "Aqua",
+      "male": "WT/WT",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula cyanocephala",
+      "mutation": "Aqua",
+      "male": "WT/WT",
+      "female": "blue3/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|100%"
+      ]
+    },
+    {
+      "species": "Psittacula cyanocephala",
+      "mutation": "Aqua",
+      "male": "WT/blue3",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula cyanocephala",
+      "mutation": "Aqua",
+      "male": "WT/blue3",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%",
+        "Maschi e femmine|Aqua|blue3/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula cyanocephala",
+      "mutation": "Aqua",
+      "male": "WT/blue3",
+      "female": "blue3/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%",
+        "Maschi e femmine|Aqua|blue3/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula cyanocephala",
+      "mutation": "Aqua",
+      "male": "blue3/blue3",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|100%"
+      ]
+    },
+    {
+      "species": "Psittacula cyanocephala",
+      "mutation": "Aqua",
+      "male": "blue3/blue3",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%",
+        "Maschi e femmine|Aqua|blue3/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula cyanocephala",
+      "mutation": "Aqua",
+      "male": "blue3/blue3",
+      "female": "blue3/blue3",
+      "expected": [
+        "Maschi e femmine|Aqua|blue3/blue3|No|100%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/BA|No|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Bruno|bA/bA|No|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%",
+        "Maschio|Pastello|Ba/Ba|No|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/bA|No|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Bruno|bA/bA|No|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%",
+        "Maschio|Pastello Bruno|ba/ba|No|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Pastello|Ba/Ba|No|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Pastello|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Pastello|Ba/Ba|No|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Pastello Bruno|ba/ba|No|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Bruno|bA/ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Pastello|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Cardinalino del Venezuela",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Pastello Bruno|ba/ba|No|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/BA|No|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Bruno|bA/bA|No|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%",
+        "Maschio|Pastello|Ba/Ba|No|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/bA|No|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Bruno|bA/bA|No|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%",
+        "Maschio|Pastello Bruno|ba/ba|No|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Pastello|Ba/Ba|No|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Pastello|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Pastello|Ba/Ba|No|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Pastello Bruno|ba/ba|No|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Bruno|bA/ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Pastello|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Lucherino europeo",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Pastello Bruno|ba/ba|No|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZZ",
+      "female": "AA;ZW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|50%",
+        "Maschio|Ancestrale|AA;Z/Z|No|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZZ",
+      "female": "AA;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|50%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZZ",
+      "female": "Aa;ZW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|25%",
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Maschio|Ancestrale|AA;Z/Z|No|25%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZZ",
+      "female": "Aa;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|25%",
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|25%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZZ",
+      "female": "aa;ZW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|50%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZZ",
+      "female": "aa;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|50%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZmZ",
+      "female": "AA;ZW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|25%",
+        "Femmina|Cannella|AA;ZmW|No|25%",
+        "Maschio|Ancestrale|AA;Z/Z|No|25%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZmZ",
+      "female": "AA;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|25%",
+        "Femmina|Cannella|AA;ZmW|No|25%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|25%",
+        "Maschio|Cannella|AA;Zm/Zm|No|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZmZ",
+      "female": "Aa;ZW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|12,5%",
+        "Femmina|Ancestrale|Aa;ZW|Blu|12,5%",
+        "Femmina|Cannella|AA;ZmW|No|12,5%",
+        "Femmina|Cannella|Aa;ZmW|Blu|12,5%",
+        "Maschio|Ancestrale|AA;Z/Z|No|12,5%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|12,5%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|12,5%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|12,5%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZmZ",
+      "female": "Aa;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|12,5%",
+        "Femmina|Ancestrale|Aa;ZW|Blu|12,5%",
+        "Femmina|Cannella|AA;ZmW|No|12,5%",
+        "Femmina|Cannella|Aa;ZmW|Blu|12,5%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|12,5%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|12,5%",
+        "Maschio|Cannella|AA;Zm/Zm|No|12,5%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|12,5%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZmZ",
+      "female": "aa;ZW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|25%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZmZ",
+      "female": "aa;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZmZm",
+      "female": "AA;ZW",
+      "expected": [
+        "Femmina|Cannella|AA;ZmW|No|50%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZmZm",
+      "female": "AA;ZmW",
+      "expected": [
+        "Femmina|Cannella|AA;ZmW|No|50%",
+        "Maschio|Cannella|AA;Zm/Zm|No|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZmZm",
+      "female": "Aa;ZW",
+      "expected": [
+        "Femmina|Cannella|AA;ZmW|No|25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|25%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZmZm",
+      "female": "Aa;ZmW",
+      "expected": [
+        "Femmina|Cannella|AA;ZmW|No|25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Cannella|AA;Zm/Zm|No|25%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZmZm",
+      "female": "aa;ZW",
+      "expected": [
+        "Femmina|Cannella|Aa;ZmW|Blu|50%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "AA;ZmZm",
+      "female": "aa;ZmW",
+      "expected": [
+        "Femmina|Cannella|Aa;ZmW|Blu|50%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZZ",
+      "female": "AA;ZW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|25%",
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Maschio|Ancestrale|AA;Z/Z|No|25%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZZ",
+      "female": "AA;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|25%",
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|25%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZZ",
+      "female": "Aa;ZW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|12,5%",
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Femmina|Blu|aa;ZW|No|12,5%",
+        "Maschio|Ancestrale|AA;Z/Z|No|12,5%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|25%",
+        "Maschio|Blu|aa;Z/Z|No|12,5%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZZ",
+      "female": "Aa;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|12,5%",
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Femmina|Blu|aa;ZW|No|12,5%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|12,5%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|12,5%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZZ",
+      "female": "aa;ZW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Femmina|Blu|aa;ZW|No|25%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|25%",
+        "Maschio|Blu|aa;Z/Z|No|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZZ",
+      "female": "aa;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Femmina|Blu|aa;ZW|No|25%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZmZ",
+      "female": "AA;ZW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|12,5%",
+        "Femmina|Ancestrale|Aa;ZW|Blu|12,5%",
+        "Femmina|Cannella|AA;ZmW|No|12,5%",
+        "Femmina|Cannella|Aa;ZmW|Blu|12,5%",
+        "Maschio|Ancestrale|AA;Z/Z|No|12,5%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|12,5%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|12,5%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|12,5%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZmZ",
+      "female": "AA;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|12,5%",
+        "Femmina|Ancestrale|Aa;ZW|Blu|12,5%",
+        "Femmina|Cannella|AA;ZmW|No|12,5%",
+        "Femmina|Cannella|Aa;ZmW|Blu|12,5%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|12,5%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|12,5%",
+        "Maschio|Cannella|AA;Zm/Zm|No|12,5%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|12,5%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZmZ",
+      "female": "Aa;ZW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|6,25%",
+        "Femmina|Ancestrale|Aa;ZW|Blu|12,5%",
+        "Femmina|Blu|aa;ZW|No|6,25%",
+        "Femmina|Cannella-Blu|aa;ZmW|No|6,25%",
+        "Femmina|Cannella|AA;ZmW|No|6,25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|12,5%",
+        "Maschio|Ancestrale|AA;Z/Z|No|6,25%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|6,25%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|12,5%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|12,5%",
+        "Maschio|Blu|aa;Z/Z|No|6,25%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|6,25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZmZ",
+      "female": "Aa;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|AA;ZW|No|6,25%",
+        "Femmina|Ancestrale|Aa;ZW|Blu|12,5%",
+        "Femmina|Blu|aa;ZW|No|6,25%",
+        "Femmina|Cannella-Blu|aa;ZmW|No|6,25%",
+        "Femmina|Cannella|AA;ZmW|No|6,25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|12,5%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|6,25%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|12,5%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|6,25%",
+        "Maschio|Cannella-Blu|aa;Zm/Zm|No|6,25%",
+        "Maschio|Cannella|AA;Zm/Zm|No|6,25%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|12,5%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZmZ",
+      "female": "aa;ZW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|12,5%",
+        "Femmina|Blu|aa;ZW|No|12,5%",
+        "Femmina|Cannella-Blu|aa;ZmW|No|12,5%",
+        "Femmina|Cannella|Aa;ZmW|Blu|12,5%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|12,5%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|12,5%",
+        "Maschio|Blu|aa;Z/Z|No|12,5%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|12,5%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZmZ",
+      "female": "aa;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|12,5%",
+        "Femmina|Blu|aa;ZW|No|12,5%",
+        "Femmina|Cannella-Blu|aa;ZmW|No|12,5%",
+        "Femmina|Cannella|Aa;ZmW|Blu|12,5%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|12,5%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|12,5%",
+        "Maschio|Cannella-Blu|aa;Zm/Zm|No|12,5%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|12,5%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZmZm",
+      "female": "AA;ZW",
+      "expected": [
+        "Femmina|Cannella|AA;ZmW|No|25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|25%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZmZm",
+      "female": "AA;ZmW",
+      "expected": [
+        "Femmina|Cannella|AA;ZmW|No|25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Cannella|AA;Zm/Zm|No|25%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZmZm",
+      "female": "Aa;ZW",
+      "expected": [
+        "Femmina|Cannella-Blu|aa;ZmW|No|12,5%",
+        "Femmina|Cannella|AA;ZmW|No|12,5%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Ancestrale|AA;Zm/Z|Cannella|12,5%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|12,5%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZmZm",
+      "female": "Aa;ZmW",
+      "expected": [
+        "Femmina|Cannella-Blu|aa;ZmW|No|12,5%",
+        "Femmina|Cannella|AA;ZmW|No|12,5%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Cannella-Blu|aa;Zm/Zm|No|12,5%",
+        "Maschio|Cannella|AA;Zm/Zm|No|12,5%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZmZm",
+      "female": "aa;ZW",
+      "expected": [
+        "Femmina|Cannella-Blu|aa;ZmW|No|25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "Aa;ZmZm",
+      "female": "aa;ZmW",
+      "expected": [
+        "Femmina|Cannella-Blu|aa;ZmW|No|25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Cannella-Blu|aa;Zm/Zm|No|25%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZZ",
+      "female": "AA;ZW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|50%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZZ",
+      "female": "AA;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|50%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZZ",
+      "female": "Aa;ZW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Femmina|Blu|aa;ZW|No|25%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|25%",
+        "Maschio|Blu|aa;Z/Z|No|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZZ",
+      "female": "Aa;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Femmina|Blu|aa;ZW|No|25%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZZ",
+      "female": "aa;ZW",
+      "expected": [
+        "Femmina|Blu|aa;ZW|No|50%",
+        "Maschio|Blu|aa;Z/Z|No|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZZ",
+      "female": "aa;ZmW",
+      "expected": [
+        "Femmina|Blu|aa;ZW|No|50%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZmZ",
+      "female": "AA;ZW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|25%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZmZ",
+      "female": "AA;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZmZ",
+      "female": "Aa;ZW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|12,5%",
+        "Femmina|Blu|aa;ZW|No|12,5%",
+        "Femmina|Cannella-Blu|aa;ZmW|No|12,5%",
+        "Femmina|Cannella|Aa;ZmW|Blu|12,5%",
+        "Maschio|Ancestrale|Aa;Z/Z|Blu|12,5%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|12,5%",
+        "Maschio|Blu|aa;Z/Z|No|12,5%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|12,5%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZmZ",
+      "female": "Aa;ZmW",
+      "expected": [
+        "Femmina|Ancestrale|Aa;ZW|Blu|12,5%",
+        "Femmina|Blu|aa;ZW|No|12,5%",
+        "Femmina|Cannella-Blu|aa;ZmW|No|12,5%",
+        "Femmina|Cannella|Aa;ZmW|Blu|12,5%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|12,5%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|12,5%",
+        "Maschio|Cannella-Blu|aa;Zm/Zm|No|12,5%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|12,5%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZmZ",
+      "female": "aa;ZW",
+      "expected": [
+        "Femmina|Blu|aa;ZW|No|25%",
+        "Femmina|Cannella-Blu|aa;ZmW|No|25%",
+        "Maschio|Blu|aa;Z/Z|No|25%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZmZ",
+      "female": "aa;ZmW",
+      "expected": [
+        "Femmina|Blu|aa;ZW|No|25%",
+        "Femmina|Cannella-Blu|aa;ZmW|No|25%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|25%",
+        "Maschio|Cannella-Blu|aa;Zm/Zm|No|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZmZm",
+      "female": "AA;ZW",
+      "expected": [
+        "Femmina|Cannella|Aa;ZmW|Blu|50%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZmZm",
+      "female": "AA;ZmW",
+      "expected": [
+        "Femmina|Cannella|Aa;ZmW|Blu|50%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZmZm",
+      "female": "Aa;ZW",
+      "expected": [
+        "Femmina|Cannella-Blu|aa;ZmW|No|25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Ancestrale|Aa;Zm/Z|Blu + Cannella|25%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZmZm",
+      "female": "Aa;ZmW",
+      "expected": [
+        "Femmina|Cannella-Blu|aa;ZmW|No|25%",
+        "Femmina|Cannella|Aa;ZmW|Blu|25%",
+        "Maschio|Cannella-Blu|aa;Zm/Zm|No|25%",
+        "Maschio|Cannella|Aa;Zm/Zm|Blu|25%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZmZm",
+      "female": "aa;ZW",
+      "expected": [
+        "Femmina|Cannella-Blu|aa;ZmW|No|50%",
+        "Maschio|Blu|aa;Zm/Z|Cannella|50%"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Cannella-Blu",
+      "male": "aa;ZmZm",
+      "female": "aa;ZmW",
+      "expected": [
+        "Femmina|Cannella-Blu|aa;ZmW|No|50%",
+        "Maschio|Cannella-Blu|aa;Zm/Zm|No|50%"
+      ]
+    }
+  ]
+}

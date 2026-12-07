@@ -48,14 +48,14 @@ context.v21RenderCalc=context.window.v21RenderCalc;
 
 const permissions=JSON.parse(fs.readFileSync(process.argv[3]||'database/audits/20261203_runtime_permissions.json'));
 const found=permissions.map(row=>{const r=context.v21FindRule(row.specie,row.mutazione);assert(r,JSON.stringify(row));return {...row,model:r.inheritance};});
-if(process.argv[4])fs.writeFileSync(process.argv[4],JSON.stringify(found.filter(r=>!['ZAL','ZBA','AAL'].includes(r.model))));
+if(process.argv[4])fs.writeFileSync(process.argv[4],JSON.stringify(found.filter(r=>!['ZAL','ZBA','AAL','ASR'].includes(r.model))));
 assert.equal(context.v21FindRule('Psittacula eupatria','Ino'),context.v21FindRule('Psittacula eupatria','Ino Sesso-Legato'));
 assert.equal(context.v21FindRule('Psittacula eupatria','SL Ino'),context.v21FindRule('Psittacula eupatria','Ino Sesso-Legato'));
 for(const id of ['v238CoverageBox','v238CoverageSummary','v232RegistryTable','v232RegistrySummary','v232RegistrySearch','v232RegistryInheritance'])elements[id]={value:'',innerHTML:'',textContent:''};
 vm.runInContext(slice('function v2310EngineSupport','document.addEventListener("DOMContentLoaded",()=>{'),context);
 context.v232StatusLabel=x=>x;
 (async()=>{
- const resolved=new Set([...JSON.parse(fs.readFileSync("database/audits/20261207_batch350_new.json")).map(x=>x.mutation_id),...JSON.parse(fs.readFileSync("database/audits/20261207_batch350_duplicates.json")).map(x=>x.oldId),...JSON.parse(fs.readFileSync('database/audits/20261206_batch300_new.json')).map(x=>x.mutation_id),...JSON.parse(fs.readFileSync('database/audits/20261206_batch300_duplicates.json')).map(x=>x.oldId)]);
+ const resolved=new Set([...JSON.parse(fs.readFileSync("database/audits/20261207_batch400_new.json")).map(x=>x.mutation_id),...JSON.parse(fs.readFileSync("database/audits/20261207_batch350_new.json")).map(x=>x.mutation_id),...JSON.parse(fs.readFileSync("database/audits/20261207_batch350_duplicates.json")).map(x=>x.oldId),...JSON.parse(fs.readFileSync('database/audits/20261206_batch300_new.json')).map(x=>x.mutation_id),...JSON.parse(fs.readFileSync('database/audits/20261206_batch300_duplicates.json')).map(x=>x.oldId)]);
  const blocked=[...JSON.parse(fs.readFileSync('database/audits/20261205_batch_next30_blocked.json')),...JSON.parse(fs.readFileSync('database/audits/20261206_batch100_blocked.json')),...JSON.parse(fs.readFileSync('database/audits/20261206_batch200_blocked.json')),...JSON.parse(fs.readFileSync('database/audits/20261206_batch300_blocked.json'))].filter(x=>!resolved.has(x.mutation_id));
  for(const row of blocked){
   assert(!permissions.some(p=>p.specie===row.specie&&p.mutazione===row.mutazione),'Blocked association leaked into permissions: '+JSON.stringify(row));

@@ -1,7 +1,22 @@
 [
   {
     "specie": "Agapornis fischeri",
+    "mutazione": "Ala Grigia Dominante Sesso-Legata",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis fischeri",
     "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Blu 1",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Blu 2",
     "previsione_autorizzata": true
   },
   {
@@ -22,6 +37,11 @@
   {
     "specie": "Agapornis fischeri",
     "mutazione": "Diluito",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Dun Fallow",
     "previsione_autorizzata": true
   },
   {
@@ -171,6 +191,16 @@
   },
   {
     "specie": "Agapornis nigrigenis",
+    "mutazione": "Blu 1",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Blu 2",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis nigrigenis",
     "mutazione": "DEC",
     "previsione_autorizzata": true
   },
@@ -257,6 +287,11 @@
   {
     "specie": "Agapornis personatus",
     "mutazione": "Diluito",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Dun Fallow",
     "previsione_autorizzata": true
   },
   {
@@ -421,6 +456,11 @@
   },
   {
     "specie": "Agapornis taranta",
+    "mutazione": "Bronze Fallow",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis taranta",
     "mutazione": "Fattore Scuro",
     "previsione_autorizzata": true
   },
@@ -441,7 +481,17 @@
   },
   {
     "specie": "Agapornis taranta",
+    "mutazione": "Pale Fallow",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis taranta",
     "mutazione": "Pallid",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Agapornis taranta",
+    "mutazione": "Teal",
     "previsione_autorizzata": true
   },
   {
@@ -641,6 +691,11 @@
   },
   {
     "specie": "Cacatua rosato",
+    "mutazione": "Cinnamon",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Cacatua rosato",
     "mutazione": "Lutino",
     "previsione_autorizzata": true
   },
@@ -761,6 +816,11 @@
   },
   {
     "specie": "Cardellino",
+    "mutazione": "Damasco",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Cardellino",
     "mutazione": "Faccia Nera",
     "previsione_autorizzata": true
   },
@@ -782,6 +842,11 @@
   {
     "specie": "Cardellino",
     "mutazione": "Mascherato",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Nero",
     "previsione_autorizzata": true
   },
   {
@@ -817,6 +882,11 @@
   {
     "specie": "Cardinalino del Venezuela",
     "mutazione": "Diluito",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Cardinalino del Venezuela",
+    "mutazione": "Pastello Bruno",
     "previsione_autorizzata": true
   },
   {
@@ -1371,6 +1441,11 @@
   },
   {
     "specie": "Lucherino europeo",
+    "mutazione": "Pastello Bruno",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Lucherino europeo",
     "mutazione": "Silice",
     "previsione_autorizzata": true
   },
@@ -1392,6 +1467,11 @@
   {
     "specie": "Neophema chrysostoma",
     "mutazione": "Misty",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neophema elegans",
+    "mutazione": "Cannella",
     "previsione_autorizzata": true
   },
   {
@@ -1731,6 +1811,21 @@
   },
   {
     "specie": "Ondulato di colore",
+    "mutazione": "Faccia Dorata",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Faccia Gialla Tipo 1",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Faccia Gialla Tipo 2",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
     "mutazione": "Faccia Nera",
     "previsione_autorizzata": true
   },
@@ -1752,6 +1847,11 @@
   {
     "specie": "Ondulato di colore",
     "mutazione": "Grigio Australiano Recessivo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Grigio Recessivo",
     "previsione_autorizzata": true
   },
   {
@@ -2010,8 +2110,18 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Parrocchetto reale australiano",
+    "mutazione": "Cinnamon",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Parrocchetto veloce",
     "mutazione": "Faded",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto veloce",
+    "mutazione": "Misty",
     "previsione_autorizzata": true
   },
   {
@@ -2057,6 +2167,11 @@
   {
     "specie": "Passero del Giappone",
     "mutazione": "Rosso",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Psittacula cyanocephala",
+    "mutazione": "Aqua",
     "previsione_autorizzata": true
   },
   {
@@ -2272,6 +2387,11 @@
   {
     "specie": "Rosella cremisi",
     "mutazione": "Cannella",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Cannella-Blu",
     "previsione_autorizzata": true
   },
   {

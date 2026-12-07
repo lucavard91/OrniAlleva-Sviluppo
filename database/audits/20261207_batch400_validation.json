@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "new_positive": 347,
+  "new_negative": 315,
+  "complex_positive": 254,
+  "complex_negative": 212,
+  "simple_positive": 93,
+  "simple_negative": 103,
+  "full_simple_associations": 494,
+  "full_simple_positive": 3935,
+  "full_simple_negative": 3528,
+  "prior_complex_positive": 408,
+  "prior_complex_negative": 142,
+  "isabella_regression": {
+    "canary": [
+      34,
+      19
+    ],
+    "goldfinch": [
+      34,
+      24
+    ],
+    "greenfinch": [
+      34,
+      24
+    ]
+  },
+  "inline_scripts": 37,
+  "catalog_permissions": 519,
+  "catalog_states": 4,
+  "guest": "PASS",
+  "sql_dry_run": "PASS_ROLLED_BACK_24_ASSOCIATIONS",
+  "manual_iphone_test": false
+}

@@ -1,0 +1,652 @@
+[
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Ala Grigia Dominante Sesso-Legata",
+    "mutation_id": "60ad6a80-5cb5-418f-a6e6-6023eb83850b",
+    "index217": 2,
+    "model": "SLID",
+    "mode": "SEX_LINKED_DOMINANT",
+    "source": "https://www.ogvzw.org/results-feather-research-sl-dominant-greywing-agapornis-fischeri/",
+    "section": "Dirk Van den Abeele, 29 May 2019; confirmed in species matrix 17 August 2025",
+    "note": "Solo linea SL dominant greywing identificata: maschi SF/DF, femmine emizigoti. Non Dominant Edged, Dominant Yellow o generica Ala Grigia.",
+    "aliases": [
+      "SL Dominant Greywing"
+    ],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf"
+    ],
+    "excludedParentTraits": [
+      "dominant edged",
+      "dominant yellow",
+      "edged dominante"
+    ]
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Dun Fallow",
+    "mutation_id": "b066e89f-43b8-4b6b-959d-3240224c8488",
+    "index217": 8,
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-3-agapornis-fischeri/",
+    "section": "Dun fallow AR; OGVZW species matrix: original personatus, introgressed fischeri",
+    "note": "Solo Dun Fallow documentato, rispetto all’ancestrale; esclusi Bronze Fallow, Pale Fallow, Ino e combinazioni.",
+    "aliases": [
+      "Fallow Dun"
+    ],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf"
+    ],
+    "excludedParentTraits": [
+      "bronze fallow",
+      "pale fallow",
+      "ino"
+    ]
+  },
+  {
+    "specie": "Agapornis personatus",
+    "mutazione": "Dun Fallow",
+    "mutation_id": "563fbf5e-66f2-465d-849b-6052805d3ac7",
+    "index217": 18,
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-3-agapornis-fischeri/",
+    "section": "Dun fallow AR; OGVZW species matrix: original personatus, introgressed fischeri",
+    "note": "Solo Dun Fallow documentato, rispetto all’ancestrale; esclusi Bronze Fallow, Pale Fallow, Ino e combinazioni.",
+    "aliases": [],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf"
+    ],
+    "excludedParentTraits": [
+      "bronze fallow",
+      "pale fallow",
+      "ino"
+    ]
+  },
+  {
+    "specie": "Agapornis taranta",
+    "mutazione": "Bronze Fallow",
+    "mutation_id": "27307dc0-2f44-4f78-aabf-07772239e07f",
+    "index217": 36,
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.abe-international.com/wp-content/uploads/2012/09/A2_DIDIER-AgapornisTaranta.html",
+    "section": "Didier Mervilde / Wilhelm Schoon, original Taranta breeding account",
+    "note": "Solo la specifica linea Bronze Fallow rispetto all’ancestrale, con portatori certi. Non incrociare fra le due linee Fallow.",
+    "aliases": [
+      "Fallow Bronzo"
+    ],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf"
+    ],
+    "excludedParentTraits": [
+      "pale fallow"
+    ]
+  },
+  {
+    "specie": "Agapornis taranta",
+    "mutazione": "Pale Fallow",
+    "mutation_id": "c621f236-e26e-4ae1-9a47-db1169423e4b",
+    "index217": 37,
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.abe-international.com/wp-content/uploads/2012/09/A2_DIDIER-AgapornisTaranta.html",
+    "section": "Didier Mervilde / Wilhelm Schoon, original Taranta breeding account",
+    "note": "Solo la specifica linea Pale Fallow rispetto all’ancestrale, con portatori certi. Non incrociare fra le due linee Fallow.",
+    "aliases": [
+      "Fallow Pallido"
+    ],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf"
+    ],
+    "excludedParentTraits": [
+      "bronze fallow"
+    ]
+  },
+  {
+    "specie": "Agapornis taranta",
+    "mutazione": "Teal",
+    "mutation_id": "68fa6537-966f-4115-b3aa-0092c4bbeb19",
+    "index217": 38,
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.ogvzw.org/15088/",
+    "section": "Teal Agapornis taranta: Eric Pauwels F1/F2 breeding; update 8 September 2020",
+    "note": "Teal del Taranta, autosomico recessivo. Esclusi fattore scuro e altri loci; nessuna equivalenza con Aqua o Sapphire di altre specie.",
+    "aliases": [],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf"
+    ],
+    "excludedParentTraits": [
+      "fattore scuro",
+      "dark factor"
+    ]
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Blu 1",
+    "mutation_id": "45086d06-523c-457a-9667-d3334082cdb3",
+    "index217": 5,
+    "model": "AAL",
+    "mode": "BLUE_LOCUS_ALLELIC",
+    "source": "https://www.ogvzw.org/in-search-of-the-genetic-background-of-sapphire-agapornis-fischeri/",
+    "section": "Blue1, Blue2, compound phenotype; OGVZW matrix confirms introgression in nigrigenis",
+    "note": "Solo alleli blue1/blue2 identificati. Genitori blue1/blue2 bloccati per non presumere un tasso di ricombinazione intragenica; possibili figli Blue1Blue2 mostrati come Parblue. Esclusi Sapphire, Aqua e altri alleli.",
+    "aliases": [
+      "Blue1"
+    ],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf",
+      "https://www.ogvzw.org/15088/"
+    ],
+    "alleles": [
+      "WT",
+      "blue1",
+      "blue2"
+    ],
+    "phenotypes": {
+      "WT/WT": "Ancestrale",
+      "WT/blue1": "Ancestrale",
+      "WT/blue2": "Ancestrale",
+      "blue1/blue1": "Blu 1",
+      "blue1/blue2": "Parblue (Blue1Blue2)",
+      "blue2/blue2": "Blu 2"
+    },
+    "blockedParentGenotypes": [
+      "blue1/blue2"
+    ],
+    "excludedParentTraits": [
+      "sapphire",
+      "aqua"
+    ]
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Blu 2",
+    "mutation_id": "c0a00372-c56d-48b5-9cc8-149f959d538c",
+    "index217": 6,
+    "model": "AAL",
+    "mode": "BLUE_LOCUS_ALLELIC",
+    "source": "https://www.ogvzw.org/in-search-of-the-genetic-background-of-sapphire-agapornis-fischeri/",
+    "section": "Blue1, Blue2, compound phenotype; OGVZW matrix confirms introgression in nigrigenis",
+    "note": "Solo alleli blue1/blue2 identificati. Genitori blue1/blue2 bloccati per non presumere un tasso di ricombinazione intragenica; possibili figli Blue1Blue2 mostrati come Parblue. Esclusi Sapphire, Aqua e altri alleli.",
+    "aliases": [
+      "Blue2"
+    ],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf",
+      "https://www.ogvzw.org/15088/"
+    ],
+    "alleles": [
+      "WT",
+      "blue1",
+      "blue2"
+    ],
+    "phenotypes": {
+      "WT/WT": "Ancestrale",
+      "WT/blue1": "Ancestrale",
+      "WT/blue2": "Ancestrale",
+      "blue1/blue1": "Blu 1",
+      "blue1/blue2": "Parblue (Blue1Blue2)",
+      "blue2/blue2": "Blu 2"
+    },
+    "blockedParentGenotypes": [
+      "blue1/blue2"
+    ],
+    "excludedParentTraits": [
+      "sapphire",
+      "aqua"
+    ]
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Blu 1",
+    "mutation_id": "93e748b7-39d3-4815-8504-05790c3257cf",
+    "index217": 14,
+    "model": "AAL",
+    "mode": "BLUE_LOCUS_ALLELIC",
+    "source": "https://www.ogvzw.org/in-search-of-the-genetic-background-of-sapphire-agapornis-fischeri/",
+    "section": "Blue1, Blue2, compound phenotype; OGVZW matrix confirms introgression in nigrigenis",
+    "note": "Solo alleli blue1/blue2 identificati. Genitori blue1/blue2 bloccati per non presumere un tasso di ricombinazione intragenica; possibili figli Blue1Blue2 mostrati come Parblue. Esclusi Sapphire, Aqua e altri alleli.",
+    "aliases": [
+      "Blue1",
+      "Blue 1"
+    ],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf",
+      "https://www.ogvzw.org/15088/"
+    ],
+    "alleles": [
+      "WT",
+      "blue1",
+      "blue2"
+    ],
+    "phenotypes": {
+      "WT/WT": "Ancestrale",
+      "WT/blue1": "Ancestrale",
+      "WT/blue2": "Ancestrale",
+      "blue1/blue1": "Blu 1",
+      "blue1/blue2": "Parblue (Blue1Blue2)",
+      "blue2/blue2": "Blu 2"
+    },
+    "blockedParentGenotypes": [
+      "blue1/blue2"
+    ],
+    "excludedParentTraits": [
+      "sapphire",
+      "aqua"
+    ]
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Blu 2",
+    "mutation_id": "a46a8b57-194f-476f-a8e1-73d268e60f69",
+    "index217": 15,
+    "model": "AAL",
+    "mode": "BLUE_LOCUS_ALLELIC",
+    "source": "https://www.ogvzw.org/in-search-of-the-genetic-background-of-sapphire-agapornis-fischeri/",
+    "section": "Blue1, Blue2, compound phenotype; OGVZW matrix confirms introgression in nigrigenis",
+    "note": "Solo alleli blue1/blue2 identificati. Genitori blue1/blue2 bloccati per non presumere un tasso di ricombinazione intragenica; possibili figli Blue1Blue2 mostrati come Parblue. Esclusi Sapphire, Aqua e altri alleli.",
+    "aliases": [
+      "Blue2",
+      "Blue 2"
+    ],
+    "supporting_sources": [
+      "https://www.ogvzw.org/downloads/mutationsagapornis.pdf",
+      "https://www.ogvzw.org/15088/"
+    ],
+    "alleles": [
+      "WT",
+      "blue1",
+      "blue2"
+    ],
+    "phenotypes": {
+      "WT/WT": "Ancestrale",
+      "WT/blue1": "Ancestrale",
+      "WT/blue2": "Ancestrale",
+      "blue1/blue1": "Blu 1",
+      "blue1/blue2": "Parblue (Blue1Blue2)",
+      "blue2/blue2": "Blu 2"
+    },
+    "blockedParentGenotypes": [
+      "blue1/blue2"
+    ],
+    "excludedParentTraits": [
+      "sapphire",
+      "aqua"
+    ]
+  },
+  {
+    "specie": "Cacatua rosato",
+    "mutazione": "Cinnamon",
+    "mutation_id": "4039bbc8-23c3-4942-8bfd-069d296f8342",
+    "index217": 59,
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html",
+    "section": "Terry Martin, A Guide to Colour Mutations and Genetics in Parrots (2002), pp.61–64, species photographs and reciprocal mating table",
+    "note": "Cinnamon autentico della specie, recessivo legato al sesso. Escluse forme solo simili al Cinnamon, Fallow e combinazioni.",
+    "aliases": [
+      "Cannella"
+    ],
+    "excludedParentTraits": [
+      "fallow",
+      "cinnamon-like"
+    ]
+  },
+  {
+    "specie": "Neophema elegans",
+    "mutazione": "Cannella",
+    "mutation_id": "697daeac-d7a7-4ef8-8922-de302e79aee0",
+    "index217": 127,
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html",
+    "section": "Terry Martin, A Guide to Colour Mutations and Genetics in Parrots (2002), pp.61–64, species photographs and reciprocal mating table",
+    "note": "Cinnamon autentico della specie, recessivo legato al sesso. Escluse forme solo simili al Cinnamon, Fallow e combinazioni.",
+    "aliases": [],
+    "excludedParentTraits": [
+      "fallow",
+      "cinnamon-like"
+    ]
+  },
+  {
+    "specie": "Parrocchetto reale australiano",
+    "mutazione": "Cinnamon",
+    "mutation_id": "331e1e99-bb57-420f-89c7-bc82ba9ace4c",
+    "index217": 179,
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html",
+    "section": "Terry Martin, A Guide to Colour Mutations and Genetics in Parrots (2002), pp.61–64, species photographs and reciprocal mating table",
+    "note": "Cinnamon autentico della specie, recessivo legato al sesso. Escluse forme solo simili al Cinnamon, Fallow e combinazioni.",
+    "aliases": [
+      "Cannella"
+    ],
+    "excludedParentTraits": [
+      "fallow",
+      "cinnamon-like"
+    ]
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Damasco",
+    "mutation_id": "134b6d90-6df9-4743-81e3-645681bc57a3",
+    "index217": 66,
+    "model": "AD",
+    "mode": "AUTOSOMAL_DOMINANT",
+    "source": "https://www.clubindigeni.altervista.org/files/Il-Cardellino.pdf",
+    "section": "Carmelo Montagno / CTN EFI, genetic training: Damasco and Nero",
+    "note": "Linea ereditaria identificata. Solo soggetto eterozigote certo × ancestrale e ancestrale × ancestrale; doppi fattori e mutato × mutato esclusi. Non dedurre il genotipo dal solo colore.",
+    "aliases": [],
+    "supportedCrosses": [
+      [
+        "aa",
+        "aa"
+      ],
+      [
+        "Aa",
+        "aa"
+      ],
+      [
+        "aa",
+        "Aa"
+      ]
+    ]
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Nero",
+    "mutation_id": "4dff71dc-24bd-478f-b6cf-f5f79bc86e87",
+    "index217": 67,
+    "model": "AD",
+    "mode": "AUTOSOMAL_DOMINANT",
+    "source": "https://www.clubindigeni.altervista.org/files/Il-Cardellino.pdf",
+    "section": "Carmelo Montagno / CTN EFI, genetic training: Damasco and Nero",
+    "note": "Linea ereditaria identificata. Solo soggetto eterozigote certo × ancestrale e ancestrale × ancestrale; doppi fattori e mutato × mutato esclusi. Non dedurre il genotipo dal solo colore.",
+    "aliases": [
+      "Black"
+    ],
+    "supportedCrosses": [
+      [
+        "aa",
+        "aa"
+      ],
+      [
+        "Aa",
+        "aa"
+      ],
+      [
+        "aa",
+        "Aa"
+      ]
+    ]
+  },
+  {
+    "specie": "Cardinalino del Venezuela",
+    "mutazione": "Pastello Bruno",
+    "mutation_id": "7bd537c5-cc52-4dbb-9ea1-0b54aa7f976c",
+    "index217": 71,
+    "model": "ZBA",
+    "mode": "SEX_LINKED_COMBINATION",
+    "source": "https://www.foi.it/verbale-ctn-efi-n-2-2018",
+    "section": "FOI CTN EFI 15 December 2018: Pastello-Bruno ex Isabella; original nomenclature reconciled",
+    "note": "Pastello-Bruno (nome precedente Isabella), combinazione di due recessivi sul cromosoma Z. B/b = Bruno, A/a = Pastello. Doppi eterozigoti maschi bloccati; nessun tasso di ricombinazione presunto. Non Bruno + Agata.",
+    "aliases": [
+      "Isabella",
+      "Pastello-Bruno",
+      "Pastello Bruno (ex Isabella)"
+    ],
+    "supporting_sources": [
+      "https://www.foi.it/download.html?e=pdf&n=Art_01_05_2013",
+      "https://www.ornitologialodato.it/index.php/Catalogo/scheda/206"
+    ],
+    "wildPhenotype": "Ancestrale",
+    "locusNames": [
+      "Bruno",
+      "Pastello"
+    ],
+    "haplotypeNames": {
+      "BA": "Ancestrale",
+      "bA": "Bruno",
+      "Ba": "Pastello",
+      "ba": "Pastello Bruno"
+    },
+    "previous_name": "Isabella",
+    "excludedParentTraits": [
+      "satiné",
+      "lutino",
+      "ino"
+    ]
+  },
+  {
+    "specie": "Lucherino europeo",
+    "mutazione": "Pastello Bruno",
+    "mutation_id": "85d62a39-95de-4f3e-8be5-f3234c4bee53",
+    "index217": 125,
+    "model": "ZBA",
+    "mode": "SEX_LINKED_COMBINATION",
+    "source": "https://www.foi.it/verbale-ctn-efi-n-2-2018",
+    "section": "FOI CTN EFI 15 December 2018: Pastello-Bruno ex Isabella; original nomenclature reconciled",
+    "note": "Pastello-Bruno (nome precedente Isabella), combinazione di due recessivi sul cromosoma Z. B/b = Bruno, A/a = Pastello. Doppi eterozigoti maschi bloccati; nessun tasso di ricombinazione presunto. Non Bruno + Agata.",
+    "aliases": [
+      "Isabella",
+      "Pastello-Bruno",
+      "Pastello Bruno (ex Isabella)"
+    ],
+    "supporting_sources": [
+      "https://www.foi.it/download.html?e=pdf&n=Art_01_05_2013",
+      "https://www.ornitologialodato.it/index.php/Catalogo/scheda/50"
+    ],
+    "wildPhenotype": "Ancestrale",
+    "locusNames": [
+      "Bruno",
+      "Pastello"
+    ],
+    "haplotypeNames": {
+      "BA": "Ancestrale",
+      "bA": "Bruno",
+      "Ba": "Pastello",
+      "ba": "Pastello Bruno"
+    },
+    "previous_name": "Isabella",
+    "excludedParentTraits": [
+      "satiné",
+      "lutino",
+      "ino"
+    ]
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Faccia Dorata",
+    "mutation_id": "d1b98f9b-7943-4928-a1a0-90abe728abc8",
+    "index217": 155,
+    "model": "AAL",
+    "mode": "BLUE_LOCUS_ALLELIC",
+    "source": "https://www.al-nasser.co.uk/article12.htm",
+    "section": "Ghalib Al-Nasser, Yellowface Blue Budgerigars, SF/DF breeding results; Bergman genetic interpretation",
+    "note": "Solo serie blu e una variante identificata per volta, con dose certa. Tipo 1 DF è a faccia bianca; non si deduce dal fenotipo. Esclusi serie verde, incroci fra tipi, altri alleli e combinazioni.",
+    "aliases": [
+      "Goldenface"
+    ],
+    "supporting_sources": [
+      "https://www.mutavi.info/index.php?art=yellowface",
+      "https://www.world-budgerigar.org/colourstds.htm"
+    ],
+    "alleles": [
+      "blue1",
+      "goldenface"
+    ],
+    "phenotypes": {
+      "blue1/blue1": "Faccia bianca (serie blu)",
+      "blue1/goldenface": "Faccia Dorata SF",
+      "goldenface/goldenface": "Faccia Dorata DF"
+    },
+    "excludedParentTraits": [
+      "verde",
+      "green",
+      "rainbow"
+    ]
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Faccia Gialla Tipo 1",
+    "mutation_id": "e67a5891-d339-44c8-9b68-29343d3c9592",
+    "index217": 156,
+    "model": "AAL",
+    "mode": "BLUE_LOCUS_ALLELIC",
+    "source": "https://www.al-nasser.co.uk/article12.htm",
+    "section": "Ghalib Al-Nasser, Yellowface Blue Budgerigars, SF/DF breeding results; Bergman genetic interpretation",
+    "note": "Solo serie blu e una variante identificata per volta, con dose certa. Tipo 1 DF è a faccia bianca; non si deduce dal fenotipo. Esclusi serie verde, incroci fra tipi, altri alleli e combinazioni.",
+    "aliases": [
+      "Yellowface Mutant 1"
+    ],
+    "supporting_sources": [
+      "https://www.mutavi.info/index.php?art=yellowface",
+      "https://www.world-budgerigar.org/colourstds.htm"
+    ],
+    "alleles": [
+      "blue1",
+      "blue2"
+    ],
+    "phenotypes": {
+      "blue1/blue1": "Faccia bianca (serie blu)",
+      "blue1/blue2": "Faccia Gialla Tipo 1 SF",
+      "blue2/blue2": "Faccia bianca (Tipo 1 DF)"
+    },
+    "excludedParentTraits": [
+      "verde",
+      "green",
+      "rainbow"
+    ]
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Faccia Gialla Tipo 2",
+    "mutation_id": "230c083e-780e-4653-84e1-9eb0c722d65e",
+    "index217": 157,
+    "model": "AAL",
+    "mode": "BLUE_LOCUS_ALLELIC",
+    "source": "https://www.al-nasser.co.uk/article12.htm",
+    "section": "Ghalib Al-Nasser, Yellowface Blue Budgerigars, SF/DF breeding results; Bergman genetic interpretation",
+    "note": "Solo serie blu e una variante identificata per volta, con dose certa. Tipo 1 DF è a faccia bianca; non si deduce dal fenotipo. Esclusi serie verde, incroci fra tipi, altri alleli e combinazioni.",
+    "aliases": [
+      "Yellowface Mutant 2"
+    ],
+    "supporting_sources": [
+      "https://www.mutavi.info/index.php?art=yellowface",
+      "https://www.world-budgerigar.org/colourstds.htm"
+    ],
+    "alleles": [
+      "blue1",
+      "yellowface2"
+    ],
+    "phenotypes": {
+      "blue1/blue1": "Faccia bianca (serie blu)",
+      "blue1/yellowface2": "Faccia Gialla Tipo 2 SF",
+      "yellowface2/yellowface2": "Faccia Gialla Tipo 2 DF"
+    },
+    "excludedParentTraits": [
+      "verde",
+      "green",
+      "rainbow"
+    ]
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Grigio Recessivo",
+    "mutation_id": "39440e09-1855-4030-9b28-b1c747d52461",
+    "index217": 160,
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.euronet.nl/users/dwjgh/define.htm",
+    "section": "Inte Onsman, MUTAVI, 12 May 2004: English recessive grey versus Australian recessive grey",
+    "note": "Modello storico della linea inglese Recessive Grey, considerata estinta dalla fonte. Non certifica la presenza attuale della linea. Esclusi Grigio Australiano Recessivo, Grigio dominante e Ardesia.",
+    "aliases": [
+      "Recessive Grey"
+    ],
+    "supporting_sources": [
+      "https://www.al-nasser.co.uk/article13.htm"
+    ],
+    "excludedParentTraits": [
+      "australian",
+      "australiano",
+      "ardesia",
+      "slate",
+      "grigio dominante"
+    ]
+  },
+  {
+    "specie": "Parrocchetto veloce",
+    "mutazione": "Misty",
+    "mutation_id": "d61fc5df-954f-4fb6-8549-166738e194b8",
+    "index217": 184,
+    "model": "ID",
+    "mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "source": "https://az-agz-farben-genetik.jimdofree.com/schwalben-faded/",
+    "section": "Dirk Van den Abeele / MUTAVI, Mutation 2: co-dominance, SF/DF and feather analysis",
+    "note": "Misty con dose documentata, distinto da Fattore Scuro e Grigio. Solo questo fattore rispetto all’ancestrale.",
+    "aliases": [
+      "Fattore Misty"
+    ],
+    "supporting_sources": [
+      "https://www.parrotsdailynews.com/breeding-and-biology-of-the-swift-parrot-part-ii/"
+    ],
+    "excludedParentTraits": [
+      "dark factor",
+      "fattore scuro",
+      "grigio"
+    ]
+  },
+  {
+    "specie": "Psittacula cyanocephala",
+    "mutazione": "Aqua",
+    "mutation_id": "9e9d0edb-0072-4a06-a3ac-b3fdb3f0411b",
+    "index217": 188,
+    "model": "AAL",
+    "mode": "BLUE_LOCUS_ALLELIC",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue3-em-cabeca-de-ameixa",
+    "section": "Species-specific blue3/Aqua genotype test; non-sex-linked inheritance and hidden carriers",
+    "note": "Solo blue3/Aqua rispetto all’allele selvatico WT, con variante identificata. Esclusi blue1, blue2, blue4 e tutti gli eterozigoti composti.",
+    "aliases": [
+      "Aquamarine"
+    ],
+    "alleles": [
+      "WT",
+      "blue3"
+    ],
+    "phenotypes": {
+      "WT/WT": "Ancestrale",
+      "WT/blue3": "Ancestrale",
+      "blue3/blue3": "Aqua"
+    },
+    "excludedParentTraits": [
+      "blue1",
+      "blue2",
+      "blue4"
+    ]
+  },
+  {
+    "specie": "Rosella cremisi",
+    "mutazione": "Cannella-Blu",
+    "mutation_id": "c9ca2046-4842-4681-83b7-7126e6208027",
+    "index217": 204,
+    "model": "ASR",
+    "mode": "AUTOSOMAL_SEX_LINKED_COMBINATION",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf",
+    "section": "Pennant / Platycercus elegans: Blue AR, Cinnamon SLR; Cinnamon Blue combination",
+    "note": "Blu autosomico recessivo + Cannella recessiva sul cromosoma Z. Genotipi separati obbligatori: AA/Aa/aa per Blu, ZZ/ZmZ/ZmZm o ZW/ZmW per Cannella. Loci su cromosomi distinti; esclusi Aqua, Turchese, Ino e altri fattori.",
+    "aliases": [],
+    "supporting_sources": [
+      "https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html"
+    ],
+    "excludedParentTraits": [
+      "aqua",
+      "turchese",
+      "turquoise",
+      "ino",
+      "pastello",
+      "fallow"
+    ]
+  }
+]
