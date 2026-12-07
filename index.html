@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.37"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.38"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2969,8 +2969,8 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 
 </div>
 </div>
-<script src="./guest-local.js?v=20261206-genetics37"></script>
-<script src="./guest-catalog.js?v=20261206-genetics37"></script>
+<script src="./guest-local.js?v=20261207-genetics38"></script>
+<script src="./guest-catalog.js?v=20261207-genetics38"></script>
 <script>
 "use strict";
 // OrniAlleva — struttura consolidata v1.0
@@ -2978,7 +2978,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.37";
+const OB_APP_VERSION="34.18.38";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3053,7 +3053,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.37","title":"OrniAlleva Sviluppo — terzo blocco di 100 associazioni","notes":["11 regole abilitate nel proprio ambito di calcolo e 2 doppioni unificati.","Isabella di Cardellino e Verdone: genotipi certi e maschi doppi eterozigoti esclusi.","87 voci restano sospese con motivazione documentata."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.38","title":"OrniAlleva Sviluppo — genetica: serie alleliche e combinazioni","notes":["26 associazioni abilitate nel proprio ambito verificato e un sinonimo unificato.","Serie Blu con genotipi espliciti; Satiné e Pastello Bruno con due fattori legati al sesso.","23 voci del blocco restano sospese per fonti o identità genetica insufficienti."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11698,6 +11698,32 @@ const V239_COMPLEX_RULES = [
   {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; modello allelico con genotipi espliciti; altri fattori esclusi.",engine:"AMBITO_LIMITATO"},
 ];
 const V21_GENETIC_RULES = [
+  {"species":"Verdone","mutation":"Satiné","inheritance":"ZBA","aliases":["Satiné","Satine"],"source":"https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini (FOI Verdone.pdf pp.11–13)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Bruno + Lutino con genotipi certi. B/b indica Bruno, A/a indica Lutino (notazione interna). Maschi doppi eterozigoti bloccati: nessun tasso di ricombinazione presunto. Altri fattori esclusi. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["agata","isabella","mascherato","aminet"],"wildPhenotype":"Ancestrale","locusNames":["Bruno","Lutino"],"haplotypeNames":{"BA":"Ancestrale","bA":"Bruno","Ba":"Lutino","ba":"Satiné"}},
+  {"species":"Organetto","mutation":"Pastello Bruno","inheritance":"ZBA","aliases":["Pastello Bruno","Brown Pastel"],"source":"https://www.calabriaportal.com/specie-allevate-24ar/organetto-cabaret-bruno-pastello.html (Francesco Stuppello, original breeder description)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Bruno + Pastello con genotipi certi. B/b indica Bruno, A/a indica Pastello (notazione interna). Maschi doppi eterozigoti bloccati: nessun tasso di ricombinazione presunto. Altri fattori esclusi. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["agata","isabella","mascherato","aminet"],"wildPhenotype":"Ancestrale","locusNames":["Bruno","Pastello"],"haplotypeNames":{"BA":"Ancestrale","bA":"Bruno","Ba":"Pastello","ba":"Pastello Bruno"}},
+  {"species":"Ciuffolotto","mutation":"Pastello Bruno","inheritance":"ZBA","aliases":["Pastello Bruno","Bruno Pastello","Brown Pastel"],"source":"https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini (FOI Ciuffolotto_scheda.pdf p.1)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Bruno + Pastello con genotipi certi. B/b indica Bruno, A/a indica Pastello (notazione interna). Maschi doppi eterozigoti bloccati: nessun tasso di ricombinazione presunto. Altri fattori esclusi. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["agata","isabella","mascherato","aminet"],"wildPhenotype":"Ancestrale","locusNames":["Bruno","Pastello"],"haplotypeNames":{"BA":"Ancestrale","bA":"Bruno","Ba":"Pastello","ba":"Pastello Bruno"}},
+  {"species":"Cardellino","mutation":"Satiné","inheritance":"ZBA","aliases":["Satiné","Satine","Satinè","Ino Bruno","Bruno Ino","Satinè / Ino Bruno"],"source":"https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini (FOI Cardellino_scheda.pdf p.1)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Bruno + Lutino con genotipi certi. B/b indica Bruno, A/a indica Lutino (notazione interna). Maschi doppi eterozigoti bloccati: nessun tasso di ricombinazione presunto. Altri fattori esclusi. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["agata","isabella","mascherato","aminet"],"wildPhenotype":"Ancestrale","locusNames":["Bruno","Lutino"],"haplotypeNames":{"BA":"Ancestrale","bA":"Bruno","Ba":"Lutino","ba":"Satiné"}},
+  {"species":"Psittacula eupatria","mutation":"Turchese","inheritance":"AAL","aliases":[],"source":"https://www.neornilab.be/blog/blue-parblue-aqua-psittacula-eupatria (NeorniLab 24 April 2026, confirmed genotypes and mating table)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Serie Blu1/Blu2/Blu3 di Psittacula eupatria. Aqua = blue2/blue3; Turchese = blue1/blue3. Incroci che possono produrre blue3/blue3 bloccati: fenotipo non confermato. Nessuna estensione ad altre specie. Percentuali teoriche con genotipi certi; altri fattori esclusi.","alleles":["WT","blue1","blue2","blue3"],"phenotypes":{"WT/WT":"Ancestrale","WT/blue1":"Ancestrale","WT/blue2":"Ancestrale","WT/blue3":"Ancestrale","blue1/blue1":"Blu","blue1/blue2":"Blu","blue1/blue3":"Turchese","blue2/blue2":"Blu","blue2/blue3":"Aqua"}},
+  {"species":"Psittacula eupatria","mutation":"Parblue Aqua","inheritance":"AAL","aliases":["Aqua","Aquablue"],"source":"https://www.neornilab.be/blog/blue-parblue-aqua-psittacula-eupatria (NeorniLab 24 April 2026, confirmed genotypes and mating table)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Serie Blu1/Blu2/Blu3 di Psittacula eupatria. Aqua = blue2/blue3; Turchese = blue1/blue3. Incroci che possono produrre blue3/blue3 bloccati: fenotipo non confermato. Nessuna estensione ad altre specie. Percentuali teoriche con genotipi certi; altri fattori esclusi.","alleles":["WT","blue1","blue2","blue3"],"phenotypes":{"WT/WT":"Ancestrale","WT/blue1":"Ancestrale","WT/blue2":"Ancestrale","WT/blue3":"Ancestrale","blue1/blue1":"Blu","blue1/blue2":"Blu","blue1/blue3":"Turchese","blue2/blue2":"Blu","blue2/blue3":"Aqua"}},
+  {"species":"Parrocchetto petto rosso","mutation":"Blu","inheritance":"AAL","aliases":["Blue"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue1-no-mustache (Three variants: homozygotes Blue; unlike variants Parblue; wild-type carriers)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Serie Blu di Psittacula alexandri: omozigoti Blu, eterozigoti fra varianti Parblue. Identificare i due alleli; altri loci esclusi. Percentuali teoriche con genotipi certi; altri fattori esclusi.","alleles":["WT","blue1","blue2","blue3"],"phenotypes":{"WT/WT":"Ancestrale","WT/blue1":"Ancestrale","WT/blue2":"Ancestrale","WT/blue3":"Ancestrale","blue1/blue1":"Blu","blue1/blue2":"Parblue","blue1/blue3":"Parblue","blue2/blue2":"Blu","blue2/blue3":"Parblue","blue3/blue3":"Blu"}},
+  {"species":"Amazzone fronte blu","mutation":"Parblue Italiano","inheritance":"AAL","aliases":["Italian Blue"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/painel-mutacao-completo-de-parblue-no-papagaio-verdadeiro (Blue Italien: blue1/blue1, blue2/blue2, blue1/blue2; carriers)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Serie Blue Italien con blue1 e blue2 identificati. Acquamarina e altre varianti escluse. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["acquamarina","aquamarine"],"alleles":["WT","blue1","blue2"],"phenotypes":{"WT/WT":"Ancestrale","WT/blue1":"Ancestrale","WT/blue2":"Ancestrale","blue1/blue1":"Parblue Italiano","blue1/blue2":"Parblue Italiano","blue2/blue2":"Parblue Italiano"}},
+  {"species":"Ondulato di colore","mutation":"Clearflight Pied","inheritance":"AD","aliases":[],"source":"https://www.al-nasser.co.uk/article9.htm (Ghalib Al-Nasser, Clearflight breeding examples 1–5)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Clearflight a singolo o doppio fattore; il modello non prevede estensione delle pezzature né combinazioni Dark Eyed Clear. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Nymphicus hollandicus","mutation":"Creamface","inheritance":"AR","aliases":[],"source":"https://www.cockatielgenetics.com/par-blue-partial-blue/ (Breeder source, Creamface inheritance paragraph)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Creamface rispetto all’ancestrale. Esclusi Faccia bianca, Pastelface e loro eterozigoti composti. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["whiteface","faccia bianca","pastelface","paleface","pastel face"]},
+  {"species":"Nymphicus hollandicus","mutation":"Argento Recessivo","inheritance":"AR","aliases":["Recessive Silver","Ashen Fallow"],"source":"https://www.acstiels.com/sex-linked-and-recessive-mutations (American Cockatiel Society, recessive Silver versus dominant Silver and Fallow)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Argento recessivo con identità della linea confermata; non Argento dominante o Fallow. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["dominant silver","argento dominante","fallow"]},
+  {"species":"Neopsephotus bourkii","mutation":"Marbled","inheritance":"AR","aliases":["Marmorizzato","Edged Dilute","Edged Diluito"],"source":"https://fliphtml5.com/qwzzh/sxnv/20130601/ (BVA Agapornis June 2013, Dirk Van den Abeele, pp.68–70)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Marbled, già Edged Dilute, autosomico recessivo nel Bourke; non equivale al fenotipo Grizzle selezionato. Solo questo fattore rispetto all’ancestrale. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Parrocchetto reale australiano","mutation":"Blu","inheritance":"AR","aliases":["Blue"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue1-para-periquito-rei-australiano (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea blue1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Parrocchetto petto rosso","mutation":"Lutino (NSL Ino)","inheritance":"AR","aliases":["NSL Ino"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-lutino-nsl-ino1-no-mustache (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea NSL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Conuro testa dorata","mutation":"Lutino (NSL Ino)","inheritance":"AR","aliases":["NSL Ino"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-lutino-para-jandaia-de-testa-vermelha (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea NSL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Conuro Nanday","mutation":"Lutino (NSL Ino)","inheritance":"AR","aliases":["NSL Ino"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-lutino-nsl-ino1-para-maracana-de-cabeca-preta (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea NSL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Conuro Nanday","mutation":"Blu","inheritance":"AR","aliases":["Blue"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue1-para-maracana-de-cabeca-preta (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea blue1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Cacatua rosato","mutation":"Lutino","inheritance":"SLR","aliases":["SL Ino","Ino"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-lutino-ino-em-cacatua-galah (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea SL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Ara gialloblu","mutation":"Opalino","inheritance":"SLR","aliases":["Opaline"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-opaline1-arara-caninde (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea opaline1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Amazzone nuca gialla","mutation":"Blu","inheritance":"AR","aliases":["Blue"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue1-para-papagaio-de-nuca-amarela (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea blue1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Amazzone fronte rossa","mutation":"Perlato (SL Ino2)","inheritance":"SLR","aliases":["Pearly","Cinnamon-like"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-sl-ino2-cinnamon-ino-em-papagaio-de-cara-vermelha (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea SL ino2 / Pearly identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Amazzone fronte rossa","mutation":"Lutino (SL Ino)","inheritance":"SLR","aliases":["Ino sesso-legato"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-sl-ino1-no-papagaio-de-cara-vermelha (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea SL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Amazzone fronte blu","mutation":"Opalino","inheritance":"SLR","aliases":["Opaline"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-opaline1-no-papagaio-verdadeiro (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea opaline1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Amazzone fronte blu","mutation":"Lutino (SL Ino)","inheritance":"SLR","aliases":["Ino sesso-legato"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-sl-ino1-no-papagaio-verdadeiro (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea SL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Amazzone fronte blu","mutation":"Lutino (NSL Ino)","inheritance":"AR","aliases":["Ino autosomico"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-nsl-ino1-no-papagaio-verdadeiro (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea NSL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
+  {"species":"Amazzone corona gialla","mutation":"Blu","inheritance":"AR","aliases":["Blue"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue1-em-papagaio-campeiro (Species-specific genotype interpretation / inheritance FAQ)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Linea blue1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi."},
   {"species":"Verdone","mutation":"Isabella","inheritance":"ZBA","aliases":["Isabella","Isabel"],"source":"https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini (FOI Verdone.pdf pp.10–11; archive libfile_94c5d3c2cc2081919cc49b54e9a0377f)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Bruno + Agata con genotipi espliciti. Maschi doppi eterozigoti esclusi: nessun tasso di ricombinazione presunto. Esclusi altri alleli e mutazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["mascherato","aminet","lutino","satine","satiné"],"wildPhenotype":"Ancestrale"},
   {"species":"Cardellino","mutation":"Isabella","inheritance":"ZBA","aliases":["Isabella","Isabel"],"source":"https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini (FOI Cardellino_scheda.pdf p.1; archive libfile_94c5d3c2cc2081919cc49b54e9a0377f)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Bruno + Agata con genotipi espliciti. Maschi doppi eterozigoti esclusi: nessun tasso di ricombinazione presunto. Esclusi altri alleli e mutazioni. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["mascherato","aminet","lutino","satine","satiné"],"wildPhenotype":"Ancestrale"},
   {"species":"Verdone","mutation":"Mascherato","inheritance":"SLR","aliases":["Aminet"],"source":"https://forumornitologico.forumattivo.it/t5624-un-saluto-da-stefano-berluti (Stefano Berluti, 12 December 2013, Aminet (ex Mascherato); FOI Verdone.pdf p.6)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo Mascherato/Aminet rispetto all’ancestrale; esclusi incroci con Agata, Lutino e Satiné. Percentuali teoriche con genotipi certi; altri fattori esclusi.","excludedParentTraits":["agata","lutino","satine","satiné","isabella"]},
@@ -12199,7 +12225,7 @@ function v231CarrierDisplay(raw){
   return arr.length?arr.map(v222OrnithoName).join(" · "):"—";
 }
 function v232InheritanceLabel(code){
-  return ({AR:"Autosomica recessiva",AD:"Autosomica dominante",ADL:"Autosomica dominante con omozigosi letale",ID:"Autosomica a dominanza incompleta",SLR:"Recessiva legata al sesso",SLID:"Dominanza incompleta legata al sesso",ZAL:"Serie allelica recessiva legata al sesso",ZBA:"Bruno + Agata, due fattori legati al sesso"})[code]||code||"—";
+  return ({AR:"Autosomica recessiva",AD:"Autosomica dominante",ADL:"Autosomica dominante con omozigosi letale",ID:"Autosomica a dominanza incompleta",SLR:"Recessiva legata al sesso",SLID:"Dominanza incompleta legata al sesso",ZAL:"Serie allelica recessiva legata al sesso",ZBA:"Due fattori recessivi legati al sesso",AAL:"Serie allelica autosomica"})[code]||code||"—";
 }
 function v232StatusLabel(status){
   const map={
@@ -12221,7 +12247,8 @@ function v239RenderComplexRules(){
 function v2310EngineSupport(rule){
   const st=String(rule?.status||"");
   if(rule?.supportedCrosses)return {code:"LIMITED",label:"Incroci limitati"};
-  if(rule?.inheritance==="ZBA")return {code:"LIMITED",label:"Bruno + Agata: ambito limitato"};
+  if(rule?.inheritance==="ZBA")return {code:"LIMITED",label:"Due fattori legati al sesso: ambito limitato"};
+  if(rule?.inheritance==="AAL")return {code:"LIMITED",label:"Serie allelica: genotipi documentati"};
   if(st.includes("AMBITO_LIMITATO"))return {code:"LIMITED",label:"Solo genotipi certi, singolo carattere"};
   if(st.includes("RELAZIONE_ALLELICA")) return {code:"SAME_TRAIT_ONLY",label:"Solo stesso carattere"};
   if(["AR","AD","ADL","ID","SLR","SLID"].includes(String(rule?.inheritance||""))) return {code:"FULL_SIMPLE",label:"Supportata"};
@@ -12360,9 +12387,10 @@ function v21CardellinoOptions(sex){
 }
 function v21Options(inh, sex, rule){
   if(inh==="ZAL")return v21CardellinoOptions(sex);
+  if(inh==="AAL")return [{v:"?",t:"Stato genetico non determinabile"},...Object.entries(rule?.phenotypes||{}).map(([v,t])=>({v,t:v+" — "+t+" (genotipo certo)"}))];
   const u={v:"?",t:"Stato genetico non determinabile"};
   if(inh==="ZBA"){
-    const h=[["BA",rule?.wildPhenotype||"Nero"],["bA","Bruno"],["Ba","Agata"],["ba","Isabella"]];
+    const h=Object.entries(rule?.haplotypeNames||{BA:rule?.wildPhenotype||"Nero",bA:"Bruno",Ba:"Agata",ba:"Isabella"});
     if(sex==="F")return [u,...h.map(([v,t])=>({v:v+"/W",t:t+" — genotipo certo "+v+"/W"}))];
     const result=[u];
     for(let i=0;i<h.length;i++)for(let j=i;j<h.length;j++){
@@ -12445,6 +12473,8 @@ function v21SexLinked(m,f,inh="SLR"){
 // B/b: Bruno; A/a: Agata. Internal notation, not molecular allele names.
 function v21LinkedBrunoAgata(m,f,rule){
   const valid=["BA","bA","Ba","ba"];
+  const names=rule?.locusNames||["Bruno","Agata"];
+  const phenotypes=rule?.haplotypeNames||{BA:rule?.wildPhenotype||"Nero",bA:"Bruno",Ba:"Agata",ba:"Isabella"};
   const mh=String(m).split("/"),fh=String(f).split("/");
   if(mh.length!==2||!mh.every(h=>valid.includes(h))||fh.length!==2||!valid.includes(fh[0])||fh[1]!=="W")return null;
   // With two heterozygous loci the gametes depend on recombination. Never assume r=0 or r=.5.
@@ -12456,13 +12486,30 @@ function v21LinkedBrunoAgata(m,f,rule){
     const agate=a[1]==="a"&&(female||b[1]==="a");
     const carriers=[];
     if(!female){
-      if(a[0]!==b[0])carriers.push("Bruno");
-      if(a[1]!==b[1])carriers.push("Agata");
+      if(a[0]!==b[0])carriers.push(names[0]);
+      if(a[1]!==b[1])carriers.push(names[1]);
     }
-    const row={sex:female?"Femmina":"Maschio",genotype:female?a+"/W":[a,b].sort().join("/"),phenotype:brown?(agate?"Isabella":"Bruno"):(agate?"Agata":rule?.wildPhenotype||"Nero"),carrier:carriers.length?carriers.join(" + "):"No"};
+    const row={sex:female?"Femmina":"Maschio",genotype:female?a+"/W":[a,b].sort().join("/"),phenotype:phenotypes[(brown?"b":"B")+(agate?"a":"A")],carrier:carriers.length?carriers.join(" + "):"No"};
     const key=JSON.stringify(row);
     if(!rows.has(key))rows.set(key,{...row,p:0});
     rows.get(key).p+=.25;
+  }
+  return [...rows.values()];
+}
+// Species-specific, single autosomal locus: two alleles per parent, never independent loci.
+function v21AutosomalAlleles(m,f,rule){
+  const alleles=rule?.alleles, phenotypes=rule?.phenotypes;
+  if(!Array.isArray(alleles)||!phenotypes)return null;
+  const key=(a,b)=>[a,b].sort((x,y)=>alleles.indexOf(x)-alleles.indexOf(y)).join("/");
+  const parse=g=>{const pair=String(g).split("/");return pair.length===2&&pair.every(a=>alleles.includes(a))&&Object.hasOwn(phenotypes,key(...pair))?pair:null;};
+  const male=parse(m),female=parse(f);if(!male||!female)return null;
+  const rows=new Map();
+  for(const a of male)for(const b of female){
+    const genotype=key(a,b);
+    // Unknown phenotype (e.g. eupatria blue3/blue3): refuse the entire cross.
+    if(!Object.hasOwn(phenotypes,genotype))return null;
+    if(!rows.has(genotype))rows.set(genotype,{sex:"Maschi e femmine",genotype,phenotype:phenotypes[genotype],carrier:a==="WT"&&b!=="WT"?b:b==="WT"&&a!=="WT"?a:"No",p:0});
+    rows.get(genotype).p+=.25;
   }
   return [...rows.values()];
 }
@@ -12582,8 +12629,8 @@ document.addEventListener("DOMContentLoaded",()=>{
       const m=document.getElementById("v21GenMaschio")?.value,f=document.getElementById("v21GenFemmina")?.value;
       const knownParent=(value,sex)=>value!=="?"&&v21Options(r.inheritance,sex,r).some(option=>option.v===value);
       if(!knownParent(m,"M")||!knownParent(f,"F")){deny("Calcolo bloccato: genotipo dei riproduttori non determinato.");return;}
-      const rows=r.inheritance==="ZAL"?v21CardellinoAlleles(m,f):r.inheritance==="ZBA"?v21LinkedBrunoAgata(m,f,r):["SLR","SLID"].includes(r.inheritance)?v21SexLinked(m,f,r.inheritance):v21Autosomal(m,f,r.inheritance,r);
-      if(!rows){deny(r.supportedCrosses?r.note:"Calcolo bloccato: il doppio eterozigote Bruno/Agata richiede fase e tasso di ricombinazione validati. Nessuna percentuale viene supposta.");return;}
+      const rows=r.inheritance==="AAL"?v21AutosomalAlleles(m,f,r):r.inheritance==="ZAL"?v21CardellinoAlleles(m,f):r.inheritance==="ZBA"?v21LinkedBrunoAgata(m,f,r):["SLR","SLID"].includes(r.inheritance)?v21SexLinked(m,f,r.inheritance):v21Autosomal(m,f,r.inheritance,r);
+      if(!rows){deny("Calcolo bloccato. "+(r.note||"Combinazione genetica non documentata."));return;}
       v21RenderCalc(rows,r);
       if(box){box.setAttribute("tabindex","-1");box.scrollIntoView({behavior:"smooth",block:"start"});box.focus({preventScroll:true});}
       if(window.v248OpDone)v248OpDone("Calcolo completato");
@@ -12605,7 +12652,7 @@ function v22SpeciesCompatible(subject, rule){
 }
 function v22KnownGenotype(subject, rule, sex){
   if(rule?.requiresExplicitGenotypes||rule?.inheritance==="SLID")return "?";
-  if(rule?.inheritance==="ZBA")return "?"; // Require explicit two-locus genotype; never derive phase from a phenotype name.
+  if(["ZBA","AAL"].includes(rule?.inheritance))return "?"; // Require explicit two-locus genotype; never derive phase from a phenotype name.
   if(!subject||!rule||!v22SpeciesCompatible(subject,rule))return "?";
   const affected=v21MutationMatches(rule,subject.mutazione);
   const origin=String(subject?.portatore_origine||"DICHIARATO").toUpperCase();
@@ -12721,7 +12768,7 @@ function v22ResolveParent(ref,sex){
 function v22RowsFor(rule,mg,fg){
   if(mg==="?"||fg==="?")return null;
   if(!v21Options(rule.inheritance,"M",rule).some(o=>o.v===mg)||!v21Options(rule.inheritance,"F",rule).some(o=>o.v===fg))return null;
-  return rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,rule):["SLR","SLID"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
+  return rule.inheritance==="AAL"?v21AutosomalAlleles(mg,fg,rule):rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,rule):["SLR","SLID"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
 }
 function v235SelectedSubject(which){
   const id=document.getElementById(which==="M"?"v22GenMaschioSoggetto":"v22GenFemminaSoggetto")?.value;
@@ -12778,8 +12825,9 @@ function v235Precheck(rule){
     const incompatible=[male,female].filter(Boolean).some(parent=>rule.excludedParentTraits.some(trait=>v22Norm([parent.mutazione,parent.portatore_di,parent.portatore,parent.portatori].filter(Boolean).join(' ')).includes(v22Norm(trait))));
     if(incompatible)return {ok:false,msg:"Il genitore ha un carattere escluso dal modello selezionato."};
   }
+  if(rule.inheritance==="AAL")return {ok:true,warn:"Serie allelica specifica della specie: genotipi certi; nessun fenotipo presunto per combinazioni non documentate."};
   if(rule.inheritance==="ZAL")return {ok:true,warn:"Serie allelica del Cardellino: genotipi espliciti, nessuna previsione di altri loci."};
-  if(rule.inheritance==="ZBA")return {ok:true,warn:"Bruno + Agata: solo genotipi espliciti e incroci indipendenti dal tasso di ricombinazione. Altri fattori esclusi."};
+  if(rule.inheritance==="ZBA")return {ok:true,warn:"Due fattori legati al sesso: solo genotipi espliciti e incroci indipendenti dal tasso di ricombinazione. Altri fattori esclusi."};
   if(String(rule.status||"").includes("RELAZIONE_ALLELICA")){
     return {ok:true,warn:"⚠️ Questa regola ha una relazione allelica nota. Il calcolo corrente considera soltanto il singolo carattere selezionato e non combina automaticamente alleli differenti."};
   }
@@ -13175,7 +13223,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(rule.inheritance==="SLID")return (r.sex+" — "+r.phenotype+" — "+mut).toUpperCase();
       if(rule.inheritance==="ID")return (r.phenotype+" — "+mut).toUpperCase();
       if(rule.inheritance==="ZAL")return (r.sex+" — "+r.phenotype).toUpperCase();
-      if(rule.inheritance==="ZBA")return (r.sex+" — "+r.phenotype+(r.carrier!=="No"?" / portatore "+r.carrier:"")).toUpperCase();
+      if(["ZBA","AAL"].includes(rule.inheritance))return (r.sex+" — "+r.phenotype+(r.carrier!=="No"?" / portatore "+r.carrier:"")).toUpperCase();
       if(rule.inheritance==="AR"){
         if(r.phenotype==="Mutato")return mut.toUpperCase();
         if(isCarrier(r))return (t("carrier")+" "+mut).toUpperCase();
@@ -13195,7 +13243,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(rule.inheritance==="SLID")return "Genotipo "+r.genotype+". Il fattore è espresso anche nel maschio eterozigote; la femmina ha un solo cromosoma Z.";
       if(rule.inheritance==="ID")return "Genotipo "+r.genotype+": "+r.phenotype.toLowerCase()+" per "+mut+". Nessuna previsione di altri fattori.";
       if(rule.inheritance==="ZAL")return "Genotipo "+r.genotype+(r.carrier!=="No"?"; secondo allele: "+r.carrier:"")+". Solo il locus selezionato.";
-      if(rule.inheritance==="ZBA")return "Genotipo "+r.genotype+". "+(r.carrier!=="No"?"Portatore di "+r.carrier+".":"Nessun fattore recessivo nascosto tra Bruno e Agata.");
+      if(["ZBA","AAL"].includes(rule.inheritance))return "Genotipo "+r.genotype+". "+(r.carrier!=="No"?"Portatore di "+r.carrier+".":"Nessun allele recessivo nascosto nel modello selezionato.");
       if(rule.inheritance==="AR"){if(r.phenotype==="Mutato")return t("manifest");if(isCarrier(r))return t("hidden");return t("notCarry");}
       if(rule.inheritance==="AD"){if(r.genotype==="AA"&&rule.mutation==="Bianco dominante")return t("criticalDesc");return r.phenotype==="Mutato"?t("manifest"):t("notCarry");}
       if(isCarrier(r))return t("hidden");return /Mutat/.test(r.phenotype)?t("manifest"):t("notCarry");

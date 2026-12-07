@@ -1,0 +1,108 @@
+{
+  "release": "34.18.38",
+  "reviewed": 50,
+  "new_rules": 26,
+  "duplicates": 1,
+  "blocked": 23,
+  "before": {
+    "active": 686,
+    "enabled": 469,
+    "remaining": 217
+  },
+  "expected_after": {
+    "active": 685,
+    "enabled": 495,
+    "remaining": 190
+  },
+  "tests": {
+    "simple": {
+      "parsedScripts": 37,
+      "associations": 18,
+      "positiveCases": 144,
+      "negativeCases": 126,
+      "status": "PASS"
+    },
+    "complex": {
+      "parsedScripts": 37,
+      "positiveCases": 408,
+      "negativeCases": 142,
+      "summary": [
+        {
+          "species": "Amazzone fronte blu",
+          "mutation": "Parblue Italiano",
+          "positive": 36,
+          "negative": 10
+        },
+        {
+          "species": "Parrocchetto petto rosso",
+          "mutation": "Blu",
+          "positive": 100,
+          "negative": 10
+        },
+        {
+          "species": "Psittacula eupatria",
+          "mutation": "Parblue Aqua",
+          "positive": 72,
+          "negative": 19
+        },
+        {
+          "species": "Psittacula eupatria",
+          "mutation": "Turchese",
+          "positive": 72,
+          "negative": 19
+        },
+        {
+          "species": "Cardellino",
+          "mutation": "Satiné",
+          "positive": 32,
+          "negative": 21
+        },
+        {
+          "species": "Ciuffolotto",
+          "mutation": "Pastello Bruno",
+          "positive": 32,
+          "negative": 21
+        },
+        {
+          "species": "Organetto",
+          "mutation": "Pastello Bruno",
+          "positive": 32,
+          "negative": 21
+        },
+        {
+          "species": "Verdone",
+          "mutation": "Satiné",
+          "positive": 32,
+          "negative": 21
+        }
+      ]
+    },
+    "aliases": {
+      "parsedScripts": 37,
+      "associations": 1,
+      "positiveCases": 9,
+      "negativeCases": 7,
+      "status": "PASS"
+    },
+    "regression": {
+      "parsedScripts": 37,
+      "associations": 481,
+      "positiveCases": 3842,
+      "negativeCases": 3425,
+      "status": "PASS"
+    },
+    "existing_isabella": {
+      "Canarino": "34 positive / 19 negative",
+      "Cardellino": "34 positive / 24 negative",
+      "Verdone": "34 positive / 24 negative"
+    },
+    "catalog": {
+      "mapped": 495,
+      "blocked_checks": 234
+    },
+    "guest": "PASS"
+  },
+  "database_dry_run": "PASS, rolled back: 26 enabled, 1 synonym, 23 still blocked",
+  "deployment_status": "PENDING",
+  "scope": "Validated explicit genotypes within documented limits; enabled association does not mean all genetic combinations supported"
+}

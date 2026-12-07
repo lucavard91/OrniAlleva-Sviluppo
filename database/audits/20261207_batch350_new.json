@@ -1,0 +1,499 @@
+[
+  {
+    "specie": "Amazzone corona gialla",
+    "mutazione": "Blu",
+    "mutation_id": "7b490125-8e5c-4e13-890f-763ebd70eeae",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue1-em-papagaio-campeiro",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea blue1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "Blue"
+    ]
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Lutino (NSL Ino)",
+    "mutation_id": "688bda5b-ae4f-48f4-bdeb-0b76073de7bc",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-nsl-ino1-no-papagaio-verdadeiro",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea NSL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "Ino autosomico"
+    ]
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Lutino (SL Ino)",
+    "mutation_id": "4441698e-6d20-4b3c-b9e7-703922ae2760",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-sl-ino1-no-papagaio-verdadeiro",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea SL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "Ino sesso-legato"
+    ]
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Opalino",
+    "mutation_id": "d265f4d5-e1c0-40e7-88be-ad6617ce2116",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-opaline1-no-papagaio-verdadeiro",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea opaline1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "Opaline"
+    ]
+  },
+  {
+    "specie": "Amazzone fronte rossa",
+    "mutazione": "Lutino (SL Ino)",
+    "mutation_id": "c71833c6-f983-47c0-877a-ba680e9047e1",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-sl-ino1-no-papagaio-de-cara-vermelha",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea SL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "Ino sesso-legato"
+    ]
+  },
+  {
+    "specie": "Amazzone fronte rossa",
+    "mutazione": "Perlato (SL Ino2)",
+    "mutation_id": "09eca5dc-0228-4bd8-86f0-b1cdf7057cf9",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-sl-ino2-cinnamon-ino-em-papagaio-de-cara-vermelha",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea SL ino2 / Pearly identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "Pearly",
+      "Cinnamon-like"
+    ]
+  },
+  {
+    "specie": "Amazzone nuca gialla",
+    "mutazione": "Blu",
+    "mutation_id": "09960bfb-b940-423b-b709-1d8118ac14a4",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue1-para-papagaio-de-nuca-amarela",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea blue1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "Blue"
+    ]
+  },
+  {
+    "specie": "Ara gialloblu",
+    "mutazione": "Opalino",
+    "mutation_id": "f3fa564b-581c-4f4b-b71e-c96d8d085e57",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-opaline1-arara-caninde",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea opaline1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "Opaline"
+    ]
+  },
+  {
+    "specie": "Cacatua rosato",
+    "mutazione": "Lutino",
+    "mutation_id": "04d1983a-c16a-4dfb-814b-efafa683daa6",
+    "model": "SLR",
+    "mode": "SEX_LINKED_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-lutino-ino-em-cacatua-galah",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea SL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "SL Ino",
+      "Ino"
+    ]
+  },
+  {
+    "specie": "Conuro Nanday",
+    "mutazione": "Blu",
+    "mutation_id": "ee362157-b92a-4a0c-9921-035c787f7ccb",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue1-para-maracana-de-cabeca-preta",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea blue1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "Blue"
+    ]
+  },
+  {
+    "specie": "Conuro Nanday",
+    "mutazione": "Lutino (NSL Ino)",
+    "mutation_id": "0a24d3b4-fa89-4447-9d2a-5884e879d9d7",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-lutino-nsl-ino1-para-maracana-de-cabeca-preta",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea NSL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "NSL Ino"
+    ]
+  },
+  {
+    "specie": "Conuro testa dorata",
+    "mutazione": "Lutino (NSL Ino)",
+    "mutation_id": "842b9ce2-7af8-46ec-8d19-e27f762d19f7",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-lutino-para-jandaia-de-testa-vermelha",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea NSL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "NSL Ino"
+    ]
+  },
+  {
+    "specie": "Parrocchetto petto rosso",
+    "mutazione": "Lutino (NSL Ino)",
+    "mutation_id": "3c5a84c9-9989-4686-924f-85d93ae85c1f",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-lutino-nsl-ino1-no-mustache",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea NSL ino1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "NSL Ino"
+    ]
+  },
+  {
+    "specie": "Parrocchetto reale australiano",
+    "mutazione": "Blu",
+    "mutation_id": "9cc0cb67-3328-42e8-b1f1-24daa9746efd",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue1-para-periquito-rei-australiano",
+    "section": "Species-specific genotype interpretation / inheritance FAQ",
+    "note": "Linea blue1 identificata, rispetto all’ancestrale. Non usare il solo colore per dedurre il genotipo; esclusi incroci con altre varianti e combinazioni.",
+    "aliases": [
+      "Blue"
+    ]
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Marbled",
+    "mutation_id": "42d7cc50-e3d4-4b8f-bdc4-fb2e2db2e726",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://fliphtml5.com/qwzzh/sxnv/20130601/",
+    "section": "BVA Agapornis June 2013, Dirk Van den Abeele, pp.68–70",
+    "note": "Marbled, già Edged Dilute, autosomico recessivo nel Bourke; non equivale al fenotipo Grizzle selezionato. Solo questo fattore rispetto all’ancestrale.",
+    "aliases": [
+      "Marmorizzato"
+    ],
+    "supporting_sources": [
+      "https://www.nbvv.nl/wp-content/uploads/Bourkeparkiet-2015-2025.pdf"
+    ]
+  },
+  {
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Argento Recessivo",
+    "mutation_id": "48cf94a8-cb2b-49c8-9f94-339edd2d3f36",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.acstiels.com/sex-linked-and-recessive-mutations",
+    "section": "American Cockatiel Society, recessive Silver versus dominant Silver and Fallow",
+    "note": "Solo Argento recessivo con identità della linea confermata; non Argento dominante o Fallow.",
+    "aliases": [
+      "Recessive Silver",
+      "Ashen Fallow"
+    ],
+    "excludedParentTraits": [
+      "dominant silver",
+      "argento dominante",
+      "fallow"
+    ]
+  },
+  {
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Creamface",
+    "mutation_id": "bb0fa8cd-b32d-4f95-85b7-f07c78843b16",
+    "model": "AR",
+    "mode": "AUTOSOMAL_RECESSIVE",
+    "source": "https://www.cockatielgenetics.com/par-blue-partial-blue/",
+    "section": "Breeder source, Creamface inheritance paragraph",
+    "note": "Solo Creamface rispetto all’ancestrale. Esclusi Faccia bianca, Pastelface e loro eterozigoti composti.",
+    "aliases": [],
+    "excludedParentTraits": [
+      "whiteface",
+      "faccia bianca",
+      "pastelface",
+      "paleface",
+      "pastel face"
+    ]
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Clearflight Pied",
+    "mutation_id": "8b9957f3-b429-478c-ac78-d1e4ac4ed6ee",
+    "model": "AD",
+    "mode": "AUTOSOMAL_DOMINANT",
+    "source": "https://www.al-nasser.co.uk/article9.htm",
+    "section": "Ghalib Al-Nasser, Clearflight breeding examples 1–5",
+    "note": "Clearflight a singolo o doppio fattore; il modello non prevede estensione delle pezzature né combinazioni Dark Eyed Clear.",
+    "aliases": []
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Parblue Italiano",
+    "mutation_id": "f0169856-63e9-43e4-9999-3776563e78f5",
+    "model": "AAL",
+    "mode": "BLUE_LOCUS_ALLELIC",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/painel-mutacao-completo-de-parblue-no-papagaio-verdadeiro",
+    "section": "Blue Italien: blue1/blue1, blue2/blue2, blue1/blue2; carriers",
+    "note": "Serie Blue Italien con blue1 e blue2 identificati. Acquamarina e altre varianti escluse.",
+    "aliases": [
+      "Italian Blue"
+    ],
+    "alleles": [
+      "WT",
+      "blue1",
+      "blue2"
+    ],
+    "phenotypes": {
+      "WT/WT": "Ancestrale",
+      "WT/blue1": "Ancestrale",
+      "WT/blue2": "Ancestrale",
+      "blue1/blue1": "Parblue Italiano",
+      "blue1/blue2": "Parblue Italiano",
+      "blue2/blue2": "Parblue Italiano"
+    },
+    "excludedParentTraits": [
+      "acquamarina",
+      "aquamarine"
+    ]
+  },
+  {
+    "specie": "Parrocchetto petto rosso",
+    "mutazione": "Blu",
+    "mutation_id": "5b2e076d-a8a5-4a16-b567-eeb5c90665aa",
+    "model": "AAL",
+    "mode": "BLUE_LOCUS_ALLELIC",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue1-no-mustache",
+    "section": "Three variants: homozygotes Blue; unlike variants Parblue; wild-type carriers",
+    "note": "Serie Blu di Psittacula alexandri: omozigoti Blu, eterozigoti fra varianti Parblue. Identificare i due alleli; altri loci esclusi.",
+    "aliases": [
+      "Blue"
+    ],
+    "alleles": [
+      "WT",
+      "blue1",
+      "blue2",
+      "blue3"
+    ],
+    "phenotypes": {
+      "WT/WT": "Ancestrale",
+      "WT/blue1": "Ancestrale",
+      "WT/blue2": "Ancestrale",
+      "WT/blue3": "Ancestrale",
+      "blue1/blue1": "Blu",
+      "blue1/blue2": "Parblue",
+      "blue1/blue3": "Parblue",
+      "blue2/blue2": "Blu",
+      "blue2/blue3": "Parblue",
+      "blue3/blue3": "Blu"
+    }
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Parblue Aqua",
+    "mutation_id": "b066d70f-b34e-41f7-ac0d-0922036ac479",
+    "model": "AAL",
+    "mode": "BLUE_LOCUS_ALLELIC",
+    "source": "https://www.neornilab.be/blog/blue-parblue-aqua-psittacula-eupatria",
+    "section": "NeorniLab 24 April 2026, confirmed genotypes and mating table",
+    "note": "Serie Blu1/Blu2/Blu3 di Psittacula eupatria. Aqua = blue2/blue3; Turchese = blue1/blue3. Incroci che possono produrre blue3/blue3 bloccati: fenotipo non confermato. Nessuna estensione ad altre specie.",
+    "aliases": [
+      "Aqua",
+      "Aquablue"
+    ],
+    "alleles": [
+      "WT",
+      "blue1",
+      "blue2",
+      "blue3"
+    ],
+    "phenotypes": {
+      "WT/WT": "Ancestrale",
+      "WT/blue1": "Ancestrale",
+      "WT/blue2": "Ancestrale",
+      "WT/blue3": "Ancestrale",
+      "blue1/blue1": "Blu",
+      "blue1/blue2": "Blu",
+      "blue1/blue3": "Turchese",
+      "blue2/blue2": "Blu",
+      "blue2/blue3": "Aqua"
+    }
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Turchese",
+    "mutation_id": "5d0c9d63-39cd-4517-87e5-21e3e2833ffd",
+    "model": "AAL",
+    "mode": "BLUE_LOCUS_ALLELIC",
+    "source": "https://www.neornilab.be/blog/blue-parblue-aqua-psittacula-eupatria",
+    "section": "NeorniLab 24 April 2026, confirmed genotypes and mating table",
+    "note": "Serie Blu1/Blu2/Blu3 di Psittacula eupatria. Aqua = blue2/blue3; Turchese = blue1/blue3. Incroci che possono produrre blue3/blue3 bloccati: fenotipo non confermato. Nessuna estensione ad altre specie.",
+    "aliases": [],
+    "alleles": [
+      "WT",
+      "blue1",
+      "blue2",
+      "blue3"
+    ],
+    "phenotypes": {
+      "WT/WT": "Ancestrale",
+      "WT/blue1": "Ancestrale",
+      "WT/blue2": "Ancestrale",
+      "WT/blue3": "Ancestrale",
+      "blue1/blue1": "Blu",
+      "blue1/blue2": "Blu",
+      "blue1/blue3": "Turchese",
+      "blue2/blue2": "Blu",
+      "blue2/blue3": "Aqua"
+    }
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Satiné",
+    "mutation_id": "91d15c19-3467-4fda-a01f-5ce25ae1fc88",
+    "model": "ZBA",
+    "mode": "SEX_LINKED_COMBINATION",
+    "source": "https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini",
+    "section": "FOI Cardellino_scheda.pdf p.1",
+    "note": "Bruno + Lutino con genotipi certi. B/b indica Bruno, A/a indica Lutino (notazione interna). Maschi doppi eterozigoti bloccati: nessun tasso di ricombinazione presunto. Altri fattori esclusi.",
+    "aliases": [
+      "Satiné",
+      "Satine",
+      "Satinè",
+      "Ino Bruno",
+      "Bruno Ino",
+      "Satinè / Ino Bruno"
+    ],
+    "wildPhenotype": "Ancestrale",
+    "locusNames": [
+      "Bruno",
+      "Lutino"
+    ],
+    "haplotypeNames": {
+      "BA": "Ancestrale",
+      "bA": "Bruno",
+      "Ba": "Lutino",
+      "ba": "Satiné"
+    },
+    "excludedParentTraits": [
+      "agata",
+      "isabella",
+      "mascherato",
+      "aminet"
+    ]
+  },
+  {
+    "specie": "Ciuffolotto",
+    "mutazione": "Pastello Bruno",
+    "mutation_id": "1d8e9d66-9057-4724-b9f0-389fcb69bca4",
+    "model": "ZBA",
+    "mode": "SEX_LINKED_COMBINATION",
+    "source": "https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini",
+    "section": "FOI Ciuffolotto_scheda.pdf p.1",
+    "note": "Bruno + Pastello con genotipi certi. B/b indica Bruno, A/a indica Pastello (notazione interna). Maschi doppi eterozigoti bloccati: nessun tasso di ricombinazione presunto. Altri fattori esclusi.",
+    "aliases": [
+      "Pastello Bruno",
+      "Bruno Pastello",
+      "Brown Pastel"
+    ],
+    "wildPhenotype": "Ancestrale",
+    "locusNames": [
+      "Bruno",
+      "Pastello"
+    ],
+    "haplotypeNames": {
+      "BA": "Ancestrale",
+      "bA": "Bruno",
+      "Ba": "Pastello",
+      "ba": "Pastello Bruno"
+    },
+    "excludedParentTraits": [
+      "agata",
+      "isabella",
+      "mascherato",
+      "aminet"
+    ]
+  },
+  {
+    "specie": "Organetto",
+    "mutazione": "Pastello Bruno",
+    "mutation_id": "d954c041-1934-407d-956b-df641274b256",
+    "model": "ZBA",
+    "mode": "SEX_LINKED_COMBINATION",
+    "source": "https://www.calabriaportal.com/specie-allevate-24ar/organetto-cabaret-bruno-pastello.html",
+    "section": "Francesco Stuppello, original breeder description",
+    "note": "Bruno + Pastello con genotipi certi. B/b indica Bruno, A/a indica Pastello (notazione interna). Maschi doppi eterozigoti bloccati: nessun tasso di ricombinazione presunto. Altri fattori esclusi.",
+    "aliases": [
+      "Pastello Bruno",
+      "Brown Pastel"
+    ],
+    "wildPhenotype": "Ancestrale",
+    "locusNames": [
+      "Bruno",
+      "Pastello"
+    ],
+    "haplotypeNames": {
+      "BA": "Ancestrale",
+      "bA": "Bruno",
+      "Ba": "Pastello",
+      "ba": "Pastello Bruno"
+    },
+    "excludedParentTraits": [
+      "agata",
+      "isabella",
+      "mascherato",
+      "aminet"
+    ]
+  },
+  {
+    "specie": "Verdone",
+    "mutazione": "Satiné",
+    "mutation_id": "1a3a2af4-e309-4e32-a387-63f67d082328",
+    "model": "ZBA",
+    "mode": "SEX_LINKED_COMBINATION",
+    "source": "https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini",
+    "section": "FOI Verdone.pdf pp.11–13",
+    "note": "Bruno + Lutino con genotipi certi. B/b indica Bruno, A/a indica Lutino (notazione interna). Maschi doppi eterozigoti bloccati: nessun tasso di ricombinazione presunto. Altri fattori esclusi.",
+    "aliases": [
+      "Satiné",
+      "Satine"
+    ],
+    "wildPhenotype": "Ancestrale",
+    "locusNames": [
+      "Bruno",
+      "Lutino"
+    ],
+    "haplotypeNames": {
+      "BA": "Ancestrale",
+      "bA": "Bruno",
+      "Ba": "Lutino",
+      "ba": "Satiné"
+    },
+    "excludedParentTraits": [
+      "agata",
+      "isabella",
+      "mascherato",
+      "aminet"
+    ]
+  }
+]

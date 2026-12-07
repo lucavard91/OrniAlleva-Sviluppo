@@ -485,8 +485,53 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Amazzone corona gialla",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Lutino (NSL Ino)",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Lutino (SL Ino)",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Opalino",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Parblue Italiano",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Amazzone fronte rossa",
+    "mutazione": "Lutino (SL Ino)",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Amazzone fronte rossa",
+    "mutazione": "Perlato (SL Ino2)",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Amazzone nuca gialla",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Ara gialloblu",
     "mutazione": "Lutino (NSL Ino)",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ara gialloblu",
+    "mutazione": "Opalino",
     "previsione_autorizzata": true
   },
   {
@@ -592,6 +637,11 @@
   {
     "specie": "Cacatua rosato",
     "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Cacatua rosato",
+    "mutazione": "Lutino",
     "previsione_autorizzata": true
   },
   {
@@ -746,6 +796,11 @@
   },
   {
     "specie": "Cardellino",
+    "mutazione": "Satiné",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Cardellino",
     "mutazione": "Testa Bianca",
     "previsione_autorizzata": true
   },
@@ -801,7 +856,27 @@
   },
   {
     "specie": "Ciuffolotto",
+    "mutazione": "Pastello Bruno",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ciuffolotto",
     "mutazione": "Topazio",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Conuro Nanday",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Conuro Nanday",
+    "mutazione": "Lutino (NSL Ino)",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Conuro testa dorata",
+    "mutazione": "Lutino (NSL Ino)",
     "previsione_autorizzata": true
   },
   {
@@ -1491,6 +1566,11 @@
   },
   {
     "specie": "Neopsephotus bourkii",
+    "mutazione": "Marbled",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Neopsephotus bourkii",
     "mutazione": "Opalino",
     "previsione_autorizzata": true
   },
@@ -1516,7 +1596,17 @@
   },
   {
     "specie": "Nymphicus hollandicus",
+    "mutazione": "Argento Recessivo",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Nymphicus hollandicus",
     "mutazione": "Cannella",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Creamface",
     "previsione_autorizzata": true
   },
   {
@@ -1626,6 +1716,11 @@
   },
   {
     "specie": "Ondulato di colore",
+    "mutazione": "Clearflight Pied",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Ondulato di colore",
     "mutazione": "Diluito",
     "previsione_autorizzata": true
   },
@@ -1727,6 +1822,11 @@
   {
     "specie": "Organetto",
     "mutazione": "Pastello",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Organetto",
+    "mutazione": "Pastello Bruno",
     "previsione_autorizzata": true
   },
   {
@@ -1895,6 +1995,21 @@
     "previsione_autorizzata": true
   },
   {
+    "specie": "Parrocchetto petto rosso",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto petto rosso",
+    "mutazione": "Lutino (NSL Ino)",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Parrocchetto reale australiano",
+    "mutazione": "Blu",
+    "previsione_autorizzata": true
+  },
+  {
     "specie": "Parrocchetto veloce",
     "mutazione": "Faded",
     "previsione_autorizzata": true
@@ -1987,6 +2102,16 @@
   {
     "specie": "Psittacula eupatria",
     "mutazione": "Ino Sesso-Legato",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Parblue Aqua",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Psittacula eupatria",
+    "mutazione": "Turchese",
     "previsione_autorizzata": true
   },
   {
@@ -2342,6 +2467,11 @@
   {
     "specie": "Verdone",
     "mutazione": "Pastello",
+    "previsione_autorizzata": true
+  },
+  {
+    "specie": "Verdone",
+    "mutazione": "Satiné",
     "previsione_autorizzata": true
   }
 ]

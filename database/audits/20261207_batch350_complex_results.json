@@ -1,0 +1,4405 @@
+{
+  "parsedScripts": 37,
+  "positiveCases": 408,
+  "negativeCases": 142,
+  "summary": [
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "positive": 36,
+      "negative": 10
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "positive": 100,
+      "negative": 10
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "positive": 72,
+      "negative": 19
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "positive": 72,
+      "negative": 19
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "positive": 32,
+      "negative": 21
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "positive": 32,
+      "negative": 21
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "positive": 32,
+      "negative": 21
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "positive": 32,
+      "negative": 21
+    }
+  ],
+  "records": [
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/WT",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|100%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/WT",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/WT",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/WT",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/WT",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/WT",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue1|No|25%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/blue1",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue1|No|25%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue Italiano|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|25%",
+        "Maschi e femmine|Parblue Italiano|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "WT/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue Italiano|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue1/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue1/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue1/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue1/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Parblue Italiano|blue1/blue1|No|100%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue1/blue1",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue Italiano|blue1/blue1|No|50%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue1/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue1/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue1/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue1|No|25%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue1/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|25%",
+        "Maschi e femmine|Parblue Italiano|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue1/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Parblue Italiano|blue1/blue1|No|50%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue1/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue Italiano|blue1/blue1|No|25%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|50%",
+        "Maschi e femmine|Parblue Italiano|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue1/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|50%",
+        "Maschi e femmine|Parblue Italiano|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue2/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue2/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue2/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue Italiano|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue2/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue2/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue Italiano|blue1/blue2|No|50%",
+        "Maschi e femmine|Parblue Italiano|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Amazzone fronte blu",
+      "mutation": "Parblue Italiano",
+      "male": "blue2/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue Italiano|blue2/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/WT",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/WT",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/WT",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/WT",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/WT",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/WT",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/WT",
+      "female": "blue3/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/WT",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/WT",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/WT",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue1",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue1",
+      "female": "blue3/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue1",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue1",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue1",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue2",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue2",
+      "female": "blue3/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue2",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue2",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue3",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue3",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue3",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue3",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%",
+        "Maschi e femmine|Blu|blue3/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue3",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue3",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue3",
+      "female": "blue3/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%",
+        "Maschi e femmine|Blu|blue3/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue3",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue3",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue3/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue3",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue3/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue1",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue1",
+      "female": "blue3/blue3",
+      "expected": [
+        "Maschi e femmine|Parblue|blue1/blue3|No|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue1",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|50%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue1",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|50%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue1",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Parblue|blue1/blue2|No|50%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue2",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Parblue|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue2/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue2",
+      "female": "blue3/blue3",
+      "expected": [
+        "Maschi e femmine|Parblue|blue2/blue3|No|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue2/blue2|No|50%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue2",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Parblue|blue1/blue2|No|50%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue2",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue2/blue2|No|50%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue3/blue3",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue3/blue3",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue3/blue3",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue3/blue3",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%",
+        "Maschi e femmine|Blu|blue3/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue3/blue3",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Parblue|blue1/blue3|No|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue3/blue3",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue|blue2/blue3|No|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue3/blue3",
+      "female": "blue3/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue3/blue3|No|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue3/blue3",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue|blue1/blue3|No|50%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue3/blue3",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue3/blue3|No|50%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue3/blue3",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue3/blue3|No|50%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue2",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|50%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue2/blue2|No|50%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue2",
+      "female": "blue3/blue3",
+      "expected": [
+        "Maschi e femmine|Parblue|blue1/blue3|No|50%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue2",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue2",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue2/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue3",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue3",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue3",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue3",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue3/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue3",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|50%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue3",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Parblue|blue1/blue2|No|50%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue3",
+      "female": "blue3/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue3/blue3|No|50%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue3",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue3",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Blu|blue3/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue3",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue3/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue3",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue3",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue3",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue3",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue3/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue3",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Parblue|blue1/blue2|No|50%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue3",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue2/blue2|No|50%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue3",
+      "female": "blue3/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue3/blue3|No|50%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue3",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue2/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue3",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue3/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue2|No|25%",
+        "Maschi e femmine|Parblue|blue1/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue2/blue3",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue2/blue2|No|25%",
+        "Maschi e femmine|Blu|blue3/blue3|No|25%",
+        "Maschi e femmine|Parblue|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/WT",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/WT",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/WT",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/WT",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/WT",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/WT",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/WT",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/WT",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/WT",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue1",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue1",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue1",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue1",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue2",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue2",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue2",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue3",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue3",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue3",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue3",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue3",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "WT/blue3",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue1",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue1",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue1",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|50%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue1",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue2|No|50%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue2",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue2|No|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue2",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue2",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue2",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue2|No|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue2/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue2",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue2",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue3",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue3",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue3",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue3",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|50%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue3",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue1/blue3",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue3",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue3",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue3",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue3",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue2|No|50%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue3",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Parblue Aqua",
+      "male": "blue2/blue3",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/WT",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/WT",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/WT",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/WT",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/WT",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/WT",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/WT",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/WT",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/WT",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue1",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue1",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue1",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue1",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue2",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue2",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue2",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue3",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue3",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue3",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue3",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue3",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "WT/blue3",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue1",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue1",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue1",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue1",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue1",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|50%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue1",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue2|No|50%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue2",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue2|No|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue2",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue2",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue2",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue2",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue2",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue2",
+      "female": "WT/blue3",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue2",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue2",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue2|No|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue2",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Blu|blue2/blue2|No|100%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue2",
+      "female": "blue1/blue3",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue2",
+      "female": "blue2/blue3",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue3",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue3",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue3",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue3",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|50%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue3",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue1/blue3",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|50%",
+        "Maschi e femmine|Blu|blue1/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue3",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|50%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue3",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue3",
+      "female": "WT/blue2",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue2|blue2|25%",
+        "Maschi e femmine|Ancestrale|WT/blue3|blue3|25%",
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue3",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue2|No|50%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|50%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue3",
+      "female": "blue1/blue2",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|25%",
+        "Maschi e femmine|Blu|blue1/blue2|No|25%",
+        "Maschi e femmine|Blu|blue2/blue2|No|25%",
+        "Maschi e femmine|Turchese|blue1/blue3|No|25%"
+      ]
+    },
+    {
+      "species": "Psittacula eupatria",
+      "mutation": "Turchese",
+      "male": "blue2/blue3",
+      "female": "blue2/blue2",
+      "expected": [
+        "Maschi e femmine|Aqua|blue2/blue3|No|50%",
+        "Maschi e femmine|Blu|blue2/blue2|No|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "BA/BA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/BA|No|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "BA/BA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "BA/BA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Lutino|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "BA/BA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Lutino|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "BA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "BA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Bruno|bA/bA|No|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "BA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Lutino|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Lutino|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "BA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Lutino|25%",
+        "Maschio|Bruno|bA/ba|Lutino|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "BA/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Lutino|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "BA/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Lutino|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "BA/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Lutino|25%",
+        "Maschio|Lutino|Ba/Ba|No|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "BA/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Lutino|25%",
+        "Maschio|Lutino|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "bA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "bA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/bA|No|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "bA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Lutino|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "bA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/ba|Lutino|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "bA/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Lutino|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "bA/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Bruno|bA/bA|No|25%",
+        "Maschio|Bruno|bA/ba|Lutino|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "bA/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Lutino|25%",
+        "Maschio|Lutino|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "bA/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Bruno|bA/ba|Lutino|25%",
+        "Maschio|Satiné|ba/ba|No|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "Ba/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Lutino|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "Ba/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Lutino|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "Ba/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|50%",
+        "Maschio|Lutino|Ba/Ba|No|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "Ba/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|50%",
+        "Maschio|Lutino|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "Ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Lutino|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Lutino|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "Ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Lutino|25%",
+        "Maschio|Bruno|bA/ba|Lutino|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "Ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Lutino|Ba/Ba|No|25%",
+        "Maschio|Lutino|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "Ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Lutino|Ba/ba|Bruno|25%",
+        "Maschio|Satiné|ba/ba|No|25%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Satiné|ba/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Lutino|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Satiné|ba/W|No|50%",
+        "Maschio|Bruno|bA/ba|Lutino|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Satiné|ba/W|No|50%",
+        "Maschio|Lutino|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Satiné",
+      "male": "ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Satiné|ba/W|No|50%",
+        "Maschio|Satiné|ba/ba|No|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/BA|No|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Bruno|bA/bA|No|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%",
+        "Maschio|Pastello|Ba/Ba|No|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/bA|No|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Bruno|bA/bA|No|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%",
+        "Maschio|Pastello Bruno|ba/ba|No|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Pastello|Ba/Ba|No|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Pastello|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Pastello|Ba/Ba|No|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Pastello Bruno|ba/ba|No|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Bruno|bA/ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Pastello|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Ciuffolotto",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Pastello Bruno|ba/ba|No|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/BA|No|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/BA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Bruno|bA/bA|No|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%",
+        "Maschio|Pastello|Ba/Ba|No|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "BA/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/bA|No|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Bruno|bA/bA|No|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "bA/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%",
+        "Maschio|Pastello Bruno|ba/ba|No|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Pastello|Ba/Ba|No|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Pastello|Ba/W|No|50%",
+        "Maschio|Pastello|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Pastello|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Pastello|25%",
+        "Maschio|Bruno|bA/ba|Pastello|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Pastello|Ba/Ba|No|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "Ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|25%",
+        "Femmina|Pastello|Ba/W|No|25%",
+        "Maschio|Pastello Bruno|ba/ba|No|25%",
+        "Maschio|Pastello|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Pastello|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Bruno|bA/ba|Pastello|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Pastello|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Organetto",
+      "mutation": "Pastello Bruno",
+      "male": "ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Pastello Bruno|ba/W|No|50%",
+        "Maschio|Pastello Bruno|ba/ba|No|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "BA/BA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/BA|No|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "BA/BA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "BA/BA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Lutino|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "BA/BA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Lutino|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "BA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "BA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Bruno|bA/bA|No|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "BA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Lutino|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Lutino|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "BA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Bruno|bA/W|No|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Lutino|25%",
+        "Maschio|Bruno|bA/ba|Lutino|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "BA/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/BA|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Lutino|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "BA/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Lutino|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "BA/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Lutino|25%",
+        "Maschio|Lutino|Ba/Ba|No|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "BA/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Ancestrale|BA/W|No|25%",
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Lutino|25%",
+        "Maschio|Lutino|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "bA/bA",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|BA/bA|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "bA/bA",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/bA|No|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "bA/bA",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Lutino|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "bA/bA",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|50%",
+        "Maschio|Bruno|bA/ba|Lutino|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "bA/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Ancestrale|BA/bA|Bruno|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Lutino|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "bA/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Bruno|bA/bA|No|25%",
+        "Maschio|Bruno|bA/ba|Lutino|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "bA/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Lutino|25%",
+        "Maschio|Lutino|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "bA/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Bruno|bA/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Bruno|bA/ba|Lutino|25%",
+        "Maschio|Satiné|ba/ba|No|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "Ba/Ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|50%",
+        "Maschio|Ancestrale|BA/Ba|Lutino|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "Ba/Ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|50%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Lutino|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "Ba/Ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|50%",
+        "Maschio|Lutino|Ba/Ba|No|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "Ba/Ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|50%",
+        "Maschio|Lutino|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "Ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Ancestrale|BA/Ba|Lutino|25%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Lutino|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "Ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Ancestrale|Ba/bA|Bruno + Lutino|25%",
+        "Maschio|Bruno|bA/ba|Lutino|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "Ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Lutino|Ba/Ba|No|25%",
+        "Maschio|Lutino|Ba/ba|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "Ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Lutino|Ba/W|No|25%",
+        "Femmina|Satiné|ba/W|No|25%",
+        "Maschio|Lutino|Ba/ba|Bruno|25%",
+        "Maschio|Satiné|ba/ba|No|25%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "ba/ba",
+      "female": "BA/W",
+      "expected": [
+        "Femmina|Satiné|ba/W|No|50%",
+        "Maschio|Ancestrale|BA/ba|Bruno + Lutino|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "ba/ba",
+      "female": "bA/W",
+      "expected": [
+        "Femmina|Satiné|ba/W|No|50%",
+        "Maschio|Bruno|bA/ba|Lutino|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "ba/ba",
+      "female": "Ba/W",
+      "expected": [
+        "Femmina|Satiné|ba/W|No|50%",
+        "Maschio|Lutino|Ba/ba|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Verdone",
+      "mutation": "Satiné",
+      "male": "ba/ba",
+      "female": "ba/W",
+      "expected": [
+        "Femmina|Satiné|ba/W|No|50%",
+        "Maschio|Satiné|ba/ba|No|50%"
+      ]
+    }
+  ]
+}

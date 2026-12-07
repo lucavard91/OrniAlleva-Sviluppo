@@ -1,0 +1,209 @@
+[
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Aqua",
+    "mutation_id": "7bf40d2a-06d0-48c9-aa2e-443d37c09afd",
+    "classification": "SOURCE_RECONCILIATION_REQUIRED",
+    "reason": "AGASSCOM riporta una voce corrispondente, ma la corrispondenza con nomenclatura, locus e dosaggio NBvV resta da risolvere; il solo nome non basta per autorizzare il modello.",
+    "source": "https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-3-agapornis-fischeri/",
+    "section": "Original/transgenic factors; compared with NBvV fischeri 2019–2026 pp. 6–8"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Blu 1",
+    "mutation_id": "45086d06-523c-457a-9667-d3334082cdb3",
+    "classification": "ALLELE_IDENTITY_REQUIRED",
+    "reason": "Il generico Blu è già presente. Per separare Blu 1 e Blu 2 servono identificazione della linea e fonti specifiche delle relazioni alleliche; non si duplicano automaticamente le regole Blu.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Blu 2",
+    "mutation_id": "c0a00372-c56d-48b5-9cc8-149f959d538c",
+    "classification": "ALLELE_IDENTITY_REQUIRED",
+    "reason": "Il generico Blu è già presente. Per separare Blu 1 e Blu 2 servono identificazione della linea e fonti specifiche delle relazioni alleliche; non si duplicano automaticamente le regole Blu.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Blu 1",
+    "mutation_id": "93e748b7-39d3-4815-8504-05790c3257cf",
+    "classification": "ALLELE_IDENTITY_REQUIRED",
+    "reason": "Il generico Blu è già presente. Per separare Blu 1 e Blu 2 servono identificazione della linea e fonti specifiche delle relazioni alleliche; non si duplicano automaticamente le regole Blu.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "specie": "Agapornis nigrigenis",
+    "mutazione": "Blu 2",
+    "mutation_id": "a46a8b57-194f-476f-a8e1-73d268e60f69",
+    "classification": "ALLELE_IDENTITY_REQUIRED",
+    "reason": "Il generico Blu è già presente. Per separare Blu 1 e Blu 2 servono identificazione della linea e fonti specifiche delle relazioni alleliche; non si duplicano automaticamente le regole Blu.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-Nigrigenis-2019-2024-1.pdf",
+    "section": "species mutation tables"
+  },
+  {
+    "specie": "Agapornis roseicollis",
+    "mutazione": "Blu",
+    "mutation_id": "48ee4953-5ed8-439d-9b4f-fe4808d40593",
+    "classification": "IDENTITY_OR_EVIDENCE_INCOMPLETE",
+    "reason": "La fonte distingue Aqua e Turchese dal vero Blu, ancora oggetto di prove nella versione consultata. Non si autorizza Blu usando la regola di un parblue.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf",
+    "section": "PDF pp. 8–10"
+  },
+  {
+    "specie": "Amazzone ali arancioni",
+    "mutazione": "Blu",
+    "mutation_id": "e86c67db-85a9-4f36-a9cf-1e64c4db65cc",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Blu.",
+    "source": "https://www.neornilab.be/analyses/amazona-amazonica-orange-winged-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Amazzone fronte blu",
+    "mutazione": "Parblue Acquamarina",
+    "mutation_id": "4bb7d3cc-f476-422d-a8f8-376520eb3d22",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Parblue Acquamarina.",
+    "source": "https://www.neornilab.be/analyses/amazona-aestiva-blue-fronted-amazon",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Ara gialloblu",
+    "mutazione": "Blu",
+    "mutation_id": "e2388a90-2043-4abb-ab12-af2f563af946",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Blu.",
+    "source": "https://www.neornilab.be/analyses/ara-ararauna-blue-and-yellow-macaw",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Pastello",
+    "mutation_id": "814df123-83b7-4fe7-ba9a-e6f70cbeaf6e",
+    "classification": "INHERITANCE_IDENTITY_CONFLICT",
+    "reason": "Pastello compare nelle matrici sia SLR sia AR; identificare la linea.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "PDF pp. 3–4, species tables"
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Pastello",
+    "mutation_id": "a1469c08-c80e-43a7-b001-9c8bd210af12",
+    "classification": "INHERITANCE_IDENTITY_CONFLICT",
+    "reason": "Pastello compare nelle matrici sia SLR sia AR; identificare la linea.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "PDF pp. 3–4, species tables"
+  },
+  {
+    "specie": "Cacatua rosato",
+    "mutazione": "Cinnamon",
+    "mutation_id": "4039bbc8-23c3-4942-8bfd-069d296f8342",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Cinnamon.",
+    "source": "https://www.neornilab.be/analyses/eolophus-roseicapilla-galah",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Cacatua rosato",
+    "mutazione": "Marmorizzato",
+    "mutation_id": "378ad3b3-6626-4297-b77b-0f5f0299bb34",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Marmorizzato.",
+    "source": "https://www.neornilab.be/analyses/eolophus-roseicapilla-galah",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Alabastro",
+    "mutation_id": "33dff765-806e-4f19-9e79-f3f81e3214d8",
+    "classification": "IDENTITY_OR_EVIDENCE_INCOMPLETE",
+    "reason": "La fonte consultata non permette di associare senza ambiguità questa denominazione a una regola completa e distinta. Serve conferma specifica della variante; nessuna autorizzazione al calcolo.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Damasco",
+    "mutation_id": "134b6d90-6df9-4743-81e3-645681bc57a3",
+    "classification": "IDENTITY_OR_EVIDENCE_INCOMPLETE",
+    "reason": "La fonte consultata non permette di associare senza ambiguità questa denominazione a una regola completa e distinta. Serve conferma specifica della variante; nessuna autorizzazione al calcolo.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "specie": "Cardellino",
+    "mutazione": "Perlato",
+    "mutation_id": "705db635-bd06-47f7-8d74-f615252bc1ae",
+    "classification": "IDENTITY_OR_EVIDENCE_INCOMPLETE",
+    "reason": "La fonte consultata non permette di associare senza ambiguità questa denominazione a una regola completa e distinta. Serve conferma specifica della variante; nessuna autorizzazione al calcolo.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "PDF pp. 4–5"
+  },
+  {
+    "specie": "Cardinalino del Venezuela",
+    "mutazione": "Isabella",
+    "mutation_id": "7bd537c5-cc52-4dbb-9ea1-0b54aa7f976c",
+    "classification": "ALLELE_IDENTITY_REQUIRED",
+    "reason": "La sperimentazione di Esuperanzi distingue Pastello da presunti Agata/Isabella; identità della linea ancora non dimostrata. Non trasferire Isabella da altre specie.",
+    "source": "https://www.foi.it/download.html?e=pdf&n=Art_01_05_2013",
+    "section": "Renzo Esuperanzi, Italia Ornitologica May 2013"
+  },
+  {
+    "specie": "Ciuffolotto",
+    "mutazione": "Satinet",
+    "mutation_id": "b94ff603-8bc1-4b40-b226-bf6275b9067d",
+    "classification": "COMBINATION_OR_IDENTITY_REQUIRED",
+    "reason": "Occorre distinguere combinazione, fase e ricombinazione oppure documentare il locus Satinet.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Europese-Cultuurvogels-mutatiedeel-2012-2020.pdf",
+    "section": "Species mutation tables and sex-linked combinations"
+  },
+  {
+    "specie": "Ecletto",
+    "mutazione": "Aqua",
+    "mutation_id": "4e193a75-bbff-4453-96c9-70df2d07cfbb",
+    "classification": "SOURCE_CONFLICT",
+    "reason": "Le pagine NeorniLab attribuiscono Aqua/Parblue a genotipi differenti (blue2, blue2/blue3, blue1/blue2). Serve riconciliazione diretta prima di calcolare.",
+    "source": "https://www.neornilab.be/analyses/eclectus-roratus-eclectus-parrot",
+    "section": "Compared with NeorniLab eupatria article and Ampligen Aqua page"
+  },
+  {
+    "specie": "Lucherino europeo",
+    "mutazione": "Isabella",
+    "mutation_id": "85d62a39-95de-4f3e-8be5-f3234c4bee53",
+    "classification": "ALLELE_IDENTITY_REQUIRED",
+    "reason": "La sperimentazione di Esuperanzi distingue Pastello da presunti Agata/Isabella; identità della linea ancora non dimostrata. Non trasferire Isabella da altre specie.",
+    "source": "https://www.foi.it/download.html?e=pdf&n=Art_01_05_2013",
+    "section": "Renzo Esuperanzi, Italia Ornitologica May 2013"
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Lacewing",
+    "mutation_id": "83320b14-d2de-40d3-aa7a-78ce56325a46",
+    "classification": "SOURCE_CONFLICT",
+    "reason": "ANBC 2025 riporta una linea Lacewing distinta e contesta Cinnamon+Ino. Identità e modello non riconciliati: nessuna combinazione presunta.",
+    "source": "https://anbc.org.au/anbc-gazette-october-2025/",
+    "section": "Original breeder account on Lacewing origin"
+  },
+  {
+    "specie": "Pappagallo cenerino",
+    "mutazione": "Cinnamon",
+    "mutation_id": "687a228f-5a9b-4bbd-9913-e1af6949a4cb",
+    "classification": "SOURCE_OR_IDENTITY_INSUFFICIENT",
+    "reason": "Il catalogo DNA distingue varianti o test in ricerca, ma non pubblica qui segregazioni, dominanza e rapporti allelici sufficienti per convalidare tutte le percentuali della voce Cinnamon.",
+    "source": "https://www.neornilab.be/analyses/psittacus-erithacus-grey-parrot",
+    "section": "Species-specific available analyses; DNA test availability is not inheritance validation"
+  },
+  {
+    "specie": "Parrocchetto petto rosso",
+    "mutazione": "Aqua",
+    "mutation_id": "6393bbad-7f5c-485a-8c03-f558610cdde2",
+    "classification": "NAME_IDENTITY_REQUIRED",
+    "reason": "La fonte definisce Parblue per eterozigoti di due varianti, ma non identifica Aqua come nome univoco. La serie Blu è ora calcolabile con genotipi espliciti; Aqua non autorizzato per semplice sinonimia.",
+    "source": "https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue1-no-mustache",
+    "section": "Blue versus Parblue"
+  }
+]
