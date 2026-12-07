@@ -1,0 +1,24 @@
+{
+  "release": {
+    "channel": "development",
+    "version": "34.18.39",
+    "title": "OrniAlleva Sviluppo — genetica: blocco di 50 completato",
+    "notes": [
+      "24 ulteriori associazioni abilitate negli ambiti verificati: 50 nuove rispetto all’inizio del blocco.",
+      "Pastello-Bruno di cardinalino e lucherino, Blu 1/2 degli Agapornis, facce gialle degli ondulati e Cannella-Blu della rosella.",
+      "Genotipi espliciti, limiti degli incroci e fonti visibili; Grigio recessivo inglese identificato come modello storico."
+    ],
+    "update_url": "./",
+    "active": true,
+    "published_at": "2026-12-07 19:11:58.514569+00"
+  },
+  "counts": {
+    "active": 685,
+    "enabled": 519,
+    "remaining": 166
+  },
+  "view_options": [
+    "security_invoker=true"
+  ],
+  "local_catalog_matches_database": true
+}

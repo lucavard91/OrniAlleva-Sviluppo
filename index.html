@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.39"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.40"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2844,7 +2844,9 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 <section id="impostazioni_reset" class="hidden ob-setting-page">
   <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_017_2f2c4643da.jpg" alt=""><span>Reset / Elimina allevamento</span></h2></div>
   <button class="secondary back" data-page="impostazioni">← Impostazioni</button>
-  <div class="card"><h3>Gestione allevamento</h3><p class="small">Le operazioni riguardano esclusivamente l’allevamento attualmente selezionato.</p><div class="ob-settings-actions"><button type="button" class="danger ob-action-reset" onclick="resetAllevamento()">Reset allevamento selezionato</button><button type="button" class="danger ob-action-remove" onclick="eliminaAllevamentoSecondario(window.__v1813ListaAllevamenti||[])">Elimina allevamento definitivamente</button></div><p class="small">L’allevamento principale resta protetto dall’eliminazione definitiva.</p></div>
+  <div class="card"><h3>Reset solo stagioni</h3><p>Elimina tutte le stagioni, coppie, covate e relativi promemoria dell’allevamento selezionato.</p><p><strong>Conserva tutti i soggetti, compresi i pulli già registrati</strong>, foto, genealogie, gabbie e dati non riproduttivi.</p><button type="button" class="secondary ob-action-reset" onclick="resetAllevamento('stagioni')">Reset solo stagioni</button></div>
+  <div class="card"><h3>Reset completo</h3><p>Elimina tutti i dati dell’allevamento selezionato, compresi soggetti, pulli, foto e contabilità. Account, profilo, abbonamento e altri allevamenti restano invariati.</p><button type="button" class="danger ob-action-reset" onclick="resetAllevamento('completo')">Reset completo allevamento</button></div>
+  <div class="card"><h3>Elimina allevamento</h3><p>Rimuove anche l’allevamento dall’elenco. L’allevamento principale resta protetto dall’eliminazione definitiva.</p><button type="button" class="danger ob-action-remove" onclick="eliminaAllevamentoSecondario(window.__v1813ListaAllevamenti||[])">Elimina allevamento definitivamente</button></div>
 </section>
 <section id="impostazioni_info" class="hidden ob-setting-page">
   <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_071_e2b7fbdddb.jpg" alt=""><span>Informazioni app</span></h2></div>
@@ -2969,8 +2971,8 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 
 </div>
 </div>
-<script src="./guest-local.js?v=20261207-genetics39"></script>
-<script src="./guest-catalog.js?v=20261207-genetics39"></script>
+<script src="./guest-local.js?v=20261207-reset40"></script>
+<script src="./guest-catalog.js?v=20261207-reset40"></script>
 <script>
 "use strict";
 // OrniAlleva — struttura consolidata v1.0
@@ -2978,7 +2980,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.39";
+const OB_APP_VERSION="34.18.40";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3053,7 +3055,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.39","title":"OrniAlleva Sviluppo — genetica: blocco di 50 completato","notes":["24 ulteriori associazioni abilitate negli ambiti verificati: 50 nuove rispetto all’inizio del blocco.","Pastello-Bruno di cardinalino e lucherino, Blu 1/2 degli Agapornis, facce gialle degli ondulati e Cannella-Blu della rosella.","Genotipi espliciti, limiti degli incroci e fonti visibili; Grigio recessivo inglese identificato come modello storico."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.40","title":"OrniAlleva Sviluppo — scelta del reset allevamento","notes":["Reset solo stagioni: conserva tutti i soggetti, compresi i pulli registrati, foto, genealogie e gabbie.","Reset completo: azzera anche contabilità, contatti e checklist dell’allevamento selezionato.","Conferme distinte e cancellazione dei dati in un’unica operazione; altri allevamenti e account conservati."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -8196,60 +8198,78 @@ window.addEventListener("focus",()=>{
 document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="visible"&&obRuoloAdminValido(profilo?.ruolo)) aggiornaNotificheAdmin();
 });
-async function resetAllevamento(){
-  const nome=allevamentoAttivo?.nome||"allevamento attivo";
-  const prima=await obConferma("⚠️ RESETTA SOLO L'ALLEVAMENTO ATTUALMENTE SELEZIONATO\n\nAllevamento: "+nome+"\n\nVerranno eliminati solo i dati di questo allevamento: soggetti, coppie, riproduzioni, genealogia, gabbie, alimentazione, salute, eventi del calendario, anellini, stagioni riproduttive e valutazioni associate.\n\nAccount, profilo, abbonamento e gli altri allevamenti resteranno intatti.\n\nVuoi continuare?");
-  if(!prima)return;
-  const parola=await obRichiediTesto("Per confermare definitivamente digita esattamente: RESET");
-  if(parola!=="RESET"){obAvviso("Reset annullato. Nessun dato è stato modificato.");return;}
+let obResetInCorso=false;
+function obScegliResetAllevamento(){
+  obPairCloseModal('obResetAllevamentoScelta');
+  const modal=document.createElement('div');modal.id='obResetAllevamentoScelta';modal.className='ob-pair-modal';
+  modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','obResetSceltaTitolo');
+  modal.innerHTML=`<div class="ob-pair-dialog"><h3 id="obResetSceltaTitolo">Cosa vuoi azzerare?</h3><p>Allevamento: <b>${esc(allevamentoAttivo?.nome||'allevamento attivo')}</b></p><div class="card"><h4>Solo stagioni e riproduzione</h4><p>Elimina tutte le stagioni, coppie, covate e relativi promemoria. Conserva tutti i soggetti, compresi i pulli già registrati, foto, genealogie e gabbie.</p><button type="button" class="secondary" data-reset-mode="stagioni">Reset solo stagioni</button></div><div class="card"><h4>Allevamento completo</h4><p>Elimina tutti i dati dell’allevamento selezionato, compresi soggetti e pulli. Conserva account, profilo e abbonamento.</p><button type="button" class="danger" data-reset-mode="completo">Reset completo</button></div><button type="button" class="secondary" data-reset-cancel>Annulla</button></div>`;
+  document.body.appendChild(modal);
+  modal.querySelector('[data-reset-cancel]').onclick=()=>modal.remove();
+  modal.querySelectorAll('[data-reset-mode]').forEach(b=>b.onclick=()=>{modal.remove();void resetAllevamento(b.dataset.resetMode);});
+  modal.onkeydown=e=>{if(e.key==='Escape')modal.remove();};
+  modal.querySelector('[data-reset-cancel]').focus();
+}
+function obPulisciDatiLocaliReset(aid,uid,modalita,risultato){
+  const completo=modalita==='completo';
+  localStorage.removeItem('ornibreed_coppie_gabbie_history_'+aid);
+  localStorage.removeItem('myagari_riproduzione_meta_'+uid+'_'+aid);
+  if(completo)localStorage.removeItem('ornibreed_soggetti_gabbie_history_'+aid);
+  const key='myagari_notifiche_'+uid+'_'+aid;
+  let ns=JSON.parse(localStorage.getItem(key)||'[]');
+  const prefissi=risultato.notifiche_calendario_eliminate||[];
+  ns=completo?[]:ns.filter(n=>n.tipo!=='riproduzione'&&!String(n.chiave||'').startsWith('riproduzione|')&&!prefissi.some(p=>String(n.chiave||'').startsWith(p)));
+  localStorage.setItem(key,JSON.stringify(ns));
+  const calKey='myagari_calendario_orari_'+uid+'_'+aid;
+  if(completo)localStorage.removeItem(calKey);
+  else{
+    const orari=JSON.parse(localStorage.getItem(calKey)||'{}');
+    (risultato.calendario_eliminato||[]).forEach(id=>delete orari[id]);
+    localStorage.setItem(calKey,JSON.stringify(orari));
+  }
+  if(String(allevamentoAttivo?.id)===aid&&String(sessionUser?.id)===uid){
+    notifichePersonali=ns;soggettiCache=[];obPairSubjectsCache=[];obPairSelected={M:null,F:null};obPairLastCheckKey='';
+    aggiornaUINotifichePersonali();
+  }
+}
+async function obPulisciFotoReset(aid,uid){
+  const folder=uid+'/'+aid;
+  // Read page zero again after each removal so more than 1000 photos are handled.
+  for(;;){
+    const {data,error}=await sb.storage.from(FOTO_BUCKET).list(folder,{limit:1000});
+    if(error)throw error;
+    if(!data?.length)return;
+    const paths=data.map(o=>folder+'/'+o.name);
+    const removed=await sb.storage.from(FOTO_BUCKET).remove(paths);
+    if(removed.error)throw removed.error;
+    if(!removed.data?.length)throw new Error('Foto non eliminate: verifica i permessi di archiviazione.');
+  }
+}
+async function resetAllevamento(modalita){
+  if(obResetInCorso)return;
+  if(modalita!=='stagioni'&&modalita!=='completo'){obScegliResetAllevamento();return;}
+  obResetInCorso=true;
   try{
-    if(!allevamentoAttivo)await caricaAllevamenti();
-    const {data:soggetti,error:se}=await sb.from("soggetti").select("id").eq("allevamento_id",allevamentoAttivo.id);
-    if(se)throw se;
-    const ids=(soggetti||[]).map(x=>x.id);
-    if(ids.length){
-      const {data:vals,error:ve}=await sb.from("foi_valutazioni").select("id").eq("allevamento_id",allevamentoAttivo.id).in("soggetto_id",ids);
-      if(ve)throw ve;
-      if(vals?.length){
-        const {error:de}=await sb.from("foi_valutazioni_dettagli").delete().in("valutazione_id",vals.map(v=>v.id));
-        if(de)throw de;
-        const {error:e1}=await sb.from("foi_valutazioni").delete().eq("allevamento_id",allevamentoAttivo.id).in("id",vals.map(v=>v.id));
-        if(e1)throw e1;
-      }
-      const {error:ae}=await sb.from("valutazioni_ai").delete().in("soggetto_id",ids);
-      if(ae && !/does not exist|relation/i.test(ae.message||""))throw ae;
-      const {error:fe}=await sb.from("soggetti_foto").delete().eq("allevamento_id",allevamentoAttivo.id).in("soggetto_id",ids);
-      if(fe)throw fe;
-    }
-    for(const tabella of ["riproduzione","coppie","gabbie","alimentazione","salute","calendario","anellini","genealogia","stagioni_riproduttive","soggetti"]){
-      const {error}=await sb.from(tabella).delete().eq("allevamento_id",allevamentoAttivo.id);
-      if(error)throw error;
-    }
-    try{
-      const u=await utenteCorrente();
-      const cartella=`${u.id}/${allevamentoAttivo.id}`;
-      const {data:objects,error:listError}=await sb.storage.from("myagari-fot").list(cartella,{limit:1000});
-      if(!listError && objects?.length){
-        const paths=objects.map(o=>`${cartella}/${o.name}`);
-        await sb.storage.from("myagari-fot").remove(paths);
-      }
-    }catch(storageError){console.warn("Pulizia foto storage non completata",storageError);}
-    try{
-      const chiavi=[
-        typeof obChiaveStoricoGabbieCoppie==="function"?obChiaveStoricoGabbieCoppie():null,
-        typeof obChiaveStoricoGabbieSoggetti==="function"?obChiaveStoricoGabbieSoggetti():null,
-        typeof chiaveMetaRiproduzione==="function"?chiaveMetaRiproduzione():null,
-        typeof chiaveNotifichePersonali==="function"?chiaveNotifichePersonali():null,
-        typeof chiaveOrariCalendarioLocali==="function"?chiaveOrariCalendarioLocali():null
-      ].filter(Boolean);
-      chiavi.forEach(k=>localStorage.removeItem(k));
-      notifichePersonali=[];
-      aggiornaUINotifichePersonali();
-    }catch(localError){console.warn("Pulizia dati locali allevamento non completata",localError);}
-    soggettiCache=[];
-    obAvviso("✅ Allevamento "+nome+" resettato. Gli altri allevamenti, l'account e l'abbonamento sono rimasti invariati.");
-    await apriPagina("home");
-  }catch(e){errore(e);}
+    if(!allevamentoAttivo?.id)await caricaAllevamenti();
+    const aid=String(allevamentoAttivo?.id||''),uid=String(sessionUser?.id||'');
+    if(!aid||!uid)throw new Error('Seleziona un allevamento e accedi prima di eseguire il reset.');
+    const nome=allevamentoAttivo.nome||'allevamento attivo',soloStagioni=modalita==='stagioni';
+    const dettaglio=soloStagioni
+      ?'Verranno eliminate tutte le stagioni (attive e archiviate), le coppie, le covate e i promemoria riproduttivi.\n\nRestano tutti i soggetti, compresi i pulli già registrati, foto, genealogie, gabbie, anellini e gli altri dati non riproduttivi.'
+      :'Verranno eliminati tutti i dati di questo allevamento: soggetti e pulli, foto, coppie, covate, stagioni, genealogie, gabbie, alimentazione, salute, calendario, anellini, valutazioni, contabilità, contatti e checklist.';
+    if(!await obConferma('Allevamento: '+nome+'\n\n'+dettaglio+'\n\nAccount, profilo, abbonamento e altri allevamenti restano invariati. L’operazione è definitiva.',soloStagioni?'Reset solo stagioni':'Reset completo'))return;
+    const parola=soloStagioni?'RESET STAGIONI':'RESET';
+    if(await obRichiediTesto('Per confermare digita esattamente: '+parola)!==parola){obAvviso('Reset annullato. Nessun dato è stato modificato.');return;}
+    if(String(allevamentoAttivo?.id)!==aid||String(sessionUser?.id)!==uid)throw new Error('L’allevamento o l’account è cambiato. Ripeti la scelta del reset.');
+    const {data,error}=await sb.rpc('ob_reset_allevamento',{p_allevamento_id:aid,p_modalita:modalita});
+    if(error)throw error;
+    if(!data||String(data.allevamento_id)!==aid||data.modalita!==modalita)throw new Error('Risposta del reset non valida. Ricarica i dati prima di riprovare.');
+    const avvisi=[];
+    try{obPulisciDatiLocaliReset(aid,uid,modalita,data);}catch(e){console.warn('Pulizia locale reset',e);avvisi.push('Ricarica l’app per aggiornare i dati locali.');}
+    if(!soloStagioni){try{await obPulisciFotoReset(aid,uid);}catch(e){console.warn('Pulizia foto reset',e);avvisi.push('I dati sono stati azzerati, ma la cancellazione dei file fotografici non è completa.');}}
+    obAvviso((soloStagioni?'Stagioni azzerate. Conservati '+data.soggetti_conservati+' soggetti, compresi i pulli, con foto e genealogie.':'Allevamento '+nome+' azzerato.')+(avvisi.length?'\n\n'+avvisi.join('\n'):''));
+    if(String(allevamentoAttivo?.id)===aid&&String(sessionUser?.id)===uid)await apriPagina('home');
+  }catch(e){errore(e);}finally{obResetInCorso=false;}
 }
 function chiudiSchedaConConferma(formId){
    const form=$(formId);

@@ -199,6 +199,39 @@ function bucket(){
   }
  };
 }
+async function resetFarm(params){
+ const aid=params?.p_allevamento_id,mode=params?.p_modalita;
+ if(!state||state.expiresAt<=Date.now())return {data:null,error:{message:'Prova ospite scaduta'}};
+ if(!['stagioni','completo'].includes(mode))return {data:null,error:{message:'Modalità reset non valida'}};
+ if(!(state.tables.allevamenti||[]).some(a=>a.id===aid&&a.user_id===state.id))return {data:null,error:{message:'Allevamento non disponibile'}};
+ const previous=state;
+ try{
+  state=JSON.parse(JSON.stringify(state));
+  const rows=t=>state.tables[t]||[],own=r=>r.allevamento_id===aid;
+  const subjects=rows('soggetti').filter(own),pairs=rows('coppie').filter(own),broods=rows('riproduzione').filter(own),seasons=rows('stagioni_riproduttive').filter(own);
+  const pairIds=new Set(pairs.map(r=>r.id)),subjectIds=new Set(subjects.map(r=>r.id));
+  const norm=s=>String(s||'').trim().toLowerCase();
+  const codes=new Set(pairs.map(r=>norm(r.codice)).filter(Boolean));
+  const calendar=rows('calendario').filter(r=>own(r)&&(mode==='completo'||norm(r.categoria)==='riproduzione'||pairIds.has(r.coppia_id)));
+  const calendarIds=new Set(calendar.map(r=>r.id)),prefixes=calendar.map(r=>'calendario|'+r.data+'|'+r.evento+'|');
+  const remove=(t,fn)=>{state.tables[t]=rows(t).filter(r=>!fn(r));};
+  remove('calendario',r=>calendarIds.has(r.id));
+  remove('checklist_settimanale',r=>own(r)&&(mode==='completo'||String(r.task_key||'').startsWith('rip|')||calendar.some(c=>String(r.task_key||'').startsWith('cal|'+c.id+'|'))));
+  remove('notifiche_stato',r=>own(r)&&(mode==='completo'||String(r.notifica_chiave||'').startsWith('riproduzione|')||prefixes.some(p=>String(r.notifica_chiave||'').startsWith(p))));
+  if(mode==='stagioni')state.tables.gabbie=rows('gabbie').map(r=>own(r)?{...r,stagione_id:null,...(codes.has(norm(r.coppia_soggetti))?{coppia_soggetti:''}:{})}:r);
+  ['riproduzione','coppie','stagioni_riproduttive'].forEach(t=>remove(t,own));
+  if(mode==='completo'){
+   const evalIds=new Set(rows('foi_valutazioni').filter(r=>own(r)||subjectIds.has(r.soggetto_id)).map(r=>r.id));
+   const cageIds=new Set(rows('gabbie').filter(own).map(r=>r.id));
+   remove('foi_valutazioni_dettagli',r=>evalIds.has(r.valutazione_id));
+   remove('gabbie_soggetti',r=>cageIds.has(r.gabbia_id)||subjectIds.has(r.soggetto_id));
+   ['valutazioni_ai','valutazioni_ia','valutazioni_mostre','ob_ai_evaluations_v2','ob_subject_allelic_states'].forEach(t=>remove(t,r=>subjectIds.has(r.soggetto_id||r.subject_id)));
+   ['foi_valutazioni','schede_giudizio','soggetti_foto','ob_subject_genotype_states','genealogia','alimentazione','salute','anellini','contabilita','contatti_allevatori','soggetti','gabbie'].forEach(t=>remove(t,r=>own(r)||subjectIds.has(r.soggetto_id||r.subject_id)));
+  }
+  save();
+  return {data:{allevamento_id:aid,modalita:mode,soggetti_conservati:mode==='stagioni'?subjects.length:0,coppie_eliminate:pairs.length,covate_eliminate:broods.length,stagioni_eliminate:seasons.length,calendario_eliminato:[...calendarIds],notifiche_calendario_eliminate:prefixes},error:null};
+ }catch(e){state=previous;return {data:null,error:{message:e.message||String(e)}};}
+}
 function makeClient(){
  const session=currentSession();
  const channel={on(){return channel;},subscribe(){return channel;},async unsubscribe(){return "ok";}};
@@ -218,7 +251,7 @@ function makeClient(){
    from:bucket,
    listBuckets:async()=>({data:[{id:"myagari-fot",name:"myagari-fot",public:false}],error:null})
   },
-  rpc:async()=>({data:null,error:{message:"Funzione server non disponibile in prova locale"}}),
+  rpc:async(name,params)=>name==='ob_reset_allevamento'?resetFarm(params):({data:null,error:{message:"Funzione server non disponibile in prova locale"}}),
   functions:{invoke:async()=>({data:null,error:{message:"Servizio non disponibile in prova locale"}})},
   channel:()=>channel,
   removeChannel:async()=>"ok"

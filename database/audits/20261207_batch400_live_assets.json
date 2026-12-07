@@ -1,0 +1,29 @@
+{
+  "verified_at": "2026-12-07T19:04:43.506285+00:00",
+  "commit": "8c5d4e2e333c1239243ec8173c6faa3f2ba3a306",
+  "workflow_id": 47897949978,
+  "release": "34.18.39",
+  "assets": [
+    {
+      "path": "index.html",
+      "url": "https://lucavard91.github.io/OrniAlleva-Sviluppo/index.html?v=20261207-genetics39",
+      "bytes": 1579250,
+      "sha256": "d9edd5b0b3575b96deddcbe4a78f8e4a3970479a173905a9c595d0963feb9e1a",
+      "matches_local": true
+    },
+    {
+      "path": "guest-catalog.js",
+      "url": "https://lucavard91.github.io/OrniAlleva-Sviluppo/guest-catalog.js?v=20261207-genetics39",
+      "bytes": 49501,
+      "sha256": "bb08ef7a0a0208d1de9ea7cad30af325366975f8b2e4db5145843d600369940e",
+      "matches_local": true
+    },
+    {
+      "path": "service-worker.js",
+      "url": "https://lucavard91.github.io/OrniAlleva-Sviluppo/service-worker.js?v=20261207-genetics39",
+      "bytes": 4446,
+      "sha256": "c83cc7450b6611fe1b669e828a7de4c30c2e5c30416da8b6c9c31bf68f29996d",
+      "matches_local": true
+    }
+  ]
+}
