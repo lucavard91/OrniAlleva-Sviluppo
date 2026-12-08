@@ -1,0 +1,164 @@
+[
+  {
+    "specie": "Psittacula krameri",
+    "mutazione": "Edged Dominante",
+    "mutation_id": "420050ef-4c46-4860-8e85-b83339a5e802",
+    "model": "SLID",
+    "mode": "SEX_LINKED_DOMINANT",
+    "source": "https://www.psittacula-world.com/EN/Mutations/P-krameri-Dom.Edged.htm",
+    "section": "Species-specific explicit lineages; NBvV 2024 pp.3–4,8,19 where applicable",
+    "note": "Solo Edged dominante legato al sesso: maschi a singolo o doppio fattore e femmine emizigoti. Esclusi Edged recessivo, Fallow e combinazioni.",
+    "engine": "Z_LINKED_DOMINANT_RUNTIME",
+    "male_allowed": [
+      "ZZ",
+      "ZmZ",
+      "ZmZm"
+    ],
+    "female_allowed": [
+      "ZW",
+      "ZmW"
+    ],
+    "excludedParentTraits": [
+      "edged recessivo",
+      "recessive edged",
+      "fallow"
+    ],
+    "positive_cases": 6,
+    "negative_cases": 13,
+    "lineages": null
+  },
+  {
+    "specie": "Padda",
+    "mutazione": "Ino",
+    "mutation_id": "3176cf4b-6cfa-4d0a-a43d-021de671c9f2",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://allevamentoeneaciccarelli.com/padda/ino/",
+    "section": "Species-specific explicit lineages; NBvV 2024 pp.3–4,8,19 where applicable",
+    "note": "Ino è un nome storico ambiguo. Calcolo disponibile solo per la linea Feomelanico Agata identificata, con genotipi certi per entrambi i fattori. Mascherato e altre linee non sono equivalenti.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "male_allowed": [
+      "feo_agata|AA;ZZ",
+      "feo_agata|AA;ZmZ",
+      "feo_agata|AA;ZmZm",
+      "feo_agata|Aa;ZZ",
+      "feo_agata|Aa;ZmZ",
+      "feo_agata|Aa;ZmZm",
+      "feo_agata|aa;ZZ",
+      "feo_agata|aa;ZmZ",
+      "feo_agata|aa;ZmZm"
+    ],
+    "female_allowed": [
+      "feo_agata|AA;ZW",
+      "feo_agata|AA;ZmW",
+      "feo_agata|Aa;ZW",
+      "feo_agata|Aa;ZmW",
+      "feo_agata|aa;ZW",
+      "feo_agata|aa;ZmW"
+    ],
+    "excludedParentTraits": [
+      "mascherato",
+      "topazio",
+      "opale",
+      "pastello"
+    ],
+    "positive_cases": 54,
+    "negative_cases": 21,
+    "lineages": [
+      {
+        "id": "feo_agata",
+        "label": "Feomelanico Agata identificato",
+        "inheritance": "ASR",
+        "autosomalTrait": "Feomelanico",
+        "sexLinkedTrait": "Agata",
+        "combinedPhenotype": "Feomelanico Agata"
+      }
+    ]
+  },
+  {
+    "specie": "Becco d'argento",
+    "mutazione": "Pastello",
+    "mutation_id": "814df123-83b7-4fe7-ba9a-e6f70cbeaf6e",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "Species-specific explicit lineages; NBvV 2024 pp.3–4,8,19 where applicable",
+    "note": "Scegliere la stessa linea documentata per entrambi i genitori, anche per gli ancestrali. Nessuna deduzione dal colore; incroci tra linee e combinazioni esclusi. La linea SL del Becco d’argento resta esclusa: indicazione incerta nella matrice della fonte.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "male_allowed": [
+      "ar|AA",
+      "ar|Aa",
+      "ar|aa"
+    ],
+    "female_allowed": [
+      "ar|AA",
+      "ar|Aa",
+      "ar|aa"
+    ],
+    "excludedParentTraits": [
+      "bruno",
+      "agata",
+      "ino",
+      "opale",
+      "grigio",
+      "topazio"
+    ],
+    "positive_cases": 9,
+    "negative_cases": 23,
+    "lineages": [
+      {
+        "id": "ar",
+        "label": "Pastello autosomico recessivo",
+        "inheritance": "AR"
+      }
+    ]
+  },
+  {
+    "specie": "Becco di piombo",
+    "mutazione": "Pastello",
+    "mutation_id": "a1469c08-c80e-43a7-b001-9c8bd210af12",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf",
+    "section": "Species-specific explicit lineages; NBvV 2024 pp.3–4,8,19 where applicable",
+    "note": "Scegliere la stessa linea documentata per entrambi i genitori, anche per gli ancestrali. Nessuna deduzione dal colore; incroci tra linee e combinazioni esclusi.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "male_allowed": [
+      "ar|AA",
+      "ar|Aa",
+      "ar|aa",
+      "sl|ZZ",
+      "sl|ZmZ",
+      "sl|ZmZm"
+    ],
+    "female_allowed": [
+      "ar|AA",
+      "ar|Aa",
+      "ar|aa",
+      "sl|ZW",
+      "sl|ZmW"
+    ],
+    "excludedParentTraits": [
+      "bruno",
+      "agata",
+      "ino",
+      "opale",
+      "grigio",
+      "topazio"
+    ],
+    "positive_cases": 15,
+    "negative_cases": 59,
+    "lineages": [
+      {
+        "id": "ar",
+        "label": "Pastello autosomico recessivo",
+        "inheritance": "AR"
+      },
+      {
+        "id": "sl",
+        "label": "Pastello recessivo legato al sesso",
+        "inheritance": "SLR"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1007 @@
+{
+  "parsedScripts": 37,
+  "positiveCases": 84,
+  "negativeCases": 116,
+  "summary": [
+    {
+      "species": "Psittacula krameri",
+      "mutation": "Edged Dominante",
+      "positive": 6,
+      "negative": 13
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "positive": 54,
+      "negative": 21
+    },
+    {
+      "species": "Becco d'argento",
+      "mutation": "Pastello",
+      "positive": 9,
+      "negative": 23
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "positive": 15,
+      "negative": 59
+    }
+  ],
+  "records": [
+    {
+      "species": "Psittacula krameri",
+      "mutation": "Edged Dominante",
+      "male": "ZZ",
+      "female": "ZW",
+      "expected": [
+        "Femmina|Non mutata|ZW|—|50%",
+        "Maschio|Non mutato|Z/Z|—|50%"
+      ]
+    },
+    {
+      "species": "Psittacula krameri",
+      "mutation": "Edged Dominante",
+      "male": "ZZ",
+      "female": "ZmW",
+      "expected": [
+        "Femmina|Non mutata|ZW|—|50%",
+        "Maschio|Singolo fattore|Zm/Z|—|50%"
+      ]
+    },
+    {
+      "species": "Psittacula krameri",
+      "mutation": "Edged Dominante",
+      "male": "ZmZ",
+      "female": "ZW",
+      "expected": [
+        "Femmina|Mutata emizigote|ZmW|—|25%",
+        "Femmina|Non mutata|ZW|—|25%",
+        "Maschio|Non mutato|Z/Z|—|25%",
+        "Maschio|Singolo fattore|Zm/Z|—|25%"
+      ]
+    },
+    {
+      "species": "Psittacula krameri",
+      "mutation": "Edged Dominante",
+      "male": "ZmZ",
+      "female": "ZmW",
+      "expected": [
+        "Femmina|Mutata emizigote|ZmW|—|25%",
+        "Femmina|Non mutata|ZW|—|25%",
+        "Maschio|Doppio fattore|Zm/Zm|—|25%",
+        "Maschio|Singolo fattore|Zm/Z|—|25%"
+      ]
+    },
+    {
+      "species": "Psittacula krameri",
+      "mutation": "Edged Dominante",
+      "male": "ZmZm",
+      "female": "ZW",
+      "expected": [
+        "Femmina|Mutata emizigote|ZmW|—|50%",
+        "Maschio|Singolo fattore|Zm/Z|—|50%"
+      ]
+    },
+    {
+      "species": "Psittacula krameri",
+      "mutation": "Edged Dominante",
+      "male": "ZmZm",
+      "female": "ZmW",
+      "expected": [
+        "Femmina|Mutata emizigote|ZmW|—|50%",
+        "Maschio|Doppio fattore|Zm/Zm|—|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZZ",
+      "female": "feo_agata|AA;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|50%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Z/Z|No|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZZ",
+      "female": "feo_agata|AA;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|50%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZZ",
+      "female": "feo_agata|Aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|25%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Z/Z|No|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZZ",
+      "female": "feo_agata|Aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|25%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZZ",
+      "female": "feo_agata|aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|50%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZZ",
+      "female": "feo_agata|aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|50%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZmZ",
+      "female": "feo_agata|AA;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|25%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Z/Z|No|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZmZ",
+      "female": "feo_agata|AA;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|25%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|25%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|AA;Zm/Zm|No|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZmZ",
+      "female": "feo_agata|Aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Z/Z|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|12,5%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZmZ",
+      "female": "feo_agata|Aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|AA;Zm/Zm|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|12,5%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZmZ",
+      "female": "feo_agata|aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZmZ",
+      "female": "feo_agata|aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZmZm",
+      "female": "feo_agata|AA;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|50%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZmZm",
+      "female": "feo_agata|AA;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|50%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|AA;Zm/Zm|No|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZmZm",
+      "female": "feo_agata|Aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|25%",
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZmZm",
+      "female": "feo_agata|Aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|25%",
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|AA;Zm/Zm|No|25%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZmZm",
+      "female": "feo_agata|aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|50%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|AA;ZmZm",
+      "female": "feo_agata|aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|50%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZZ",
+      "female": "feo_agata|AA;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|25%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Z/Z|No|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZZ",
+      "female": "feo_agata|AA;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|25%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZZ",
+      "female": "feo_agata|Aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Z/Z|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Z/Z|No|12,5%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZZ",
+      "female": "feo_agata|Aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|12,5%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZZ",
+      "female": "feo_agata|aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Z/Z|No|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZZ",
+      "female": "feo_agata|aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZmZ",
+      "female": "feo_agata|AA;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Z/Z|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|12,5%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZmZ",
+      "female": "feo_agata|AA;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|AA;Zm/Zm|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|12,5%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZmZ",
+      "female": "feo_agata|Aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|6,25%",
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|6,25%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|6,25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|6,25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Z/Z|No|6,25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|6,25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|12,5%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Z/Z|No|6,25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|6,25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZmZ",
+      "female": "feo_agata|Aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|6,25%",
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;ZW|No|6,25%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|6,25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|6,25%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|AA;Zm/Zm|No|6,25%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|6,25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|12,5%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;Zm/Zm|No|6,25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|6,25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZmZ",
+      "female": "feo_agata|aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|12,5%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Z/Z|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|12,5%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZmZ",
+      "female": "feo_agata|aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|12,5%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;Zm/Zm|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|12,5%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZmZm",
+      "female": "feo_agata|AA;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|25%",
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZmZm",
+      "female": "feo_agata|AA;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|25%",
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|AA;Zm/Zm|No|25%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZmZm",
+      "female": "feo_agata|Aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|AA;Zm/Z|Agata|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|12,5%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZmZm",
+      "female": "feo_agata|Aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|AA;ZmW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|AA;Zm/Zm|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;Zm/Zm|No|12,5%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZmZm",
+      "female": "feo_agata|aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|Aa;ZmZm",
+      "female": "feo_agata|aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|25%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;Zm/Zm|No|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZZ",
+      "female": "feo_agata|AA;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|50%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZZ",
+      "female": "feo_agata|AA;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|50%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZZ",
+      "female": "feo_agata|Aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Z/Z|No|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZZ",
+      "female": "feo_agata|Aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZZ",
+      "female": "feo_agata|aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|50%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Z/Z|No|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZZ",
+      "female": "feo_agata|aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|50%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZmZ",
+      "female": "feo_agata|AA;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZmZ",
+      "female": "feo_agata|AA;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZmZ",
+      "female": "feo_agata|Aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Z/Z|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|12,5%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Z/Z|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|12,5%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZmZ",
+      "female": "feo_agata|Aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;ZW|Feomelanico|12,5%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|12,5%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|12,5%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|12,5%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;Zm/Zm|No|12,5%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|12,5%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZmZ",
+      "female": "feo_agata|aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Z/Z|No|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZmZ",
+      "female": "feo_agata|aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;ZW|No|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;Zm/Zm|No|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZmZm",
+      "female": "feo_agata|AA;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|50%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZmZm",
+      "female": "feo_agata|AA;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|50%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZmZm",
+      "female": "feo_agata|Aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|25%",
+        "Maschio|Feomelanico Agata identificato: Ancestrale|feo_agata|Aa;Zm/Z|Feomelanico + Agata|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZmZm",
+      "female": "feo_agata|Aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Agata|feo_agata|Aa;ZmW|Feomelanico|25%",
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|25%",
+        "Maschio|Feomelanico Agata identificato: Agata|feo_agata|Aa;Zm/Zm|Feomelanico|25%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;Zm/Zm|No|25%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZmZm",
+      "female": "feo_agata|aa;ZW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|50%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico|feo_agata|aa;Zm/Z|Agata|50%"
+      ]
+    },
+    {
+      "species": "Padda",
+      "mutation": "Ino",
+      "male": "feo_agata|aa;ZmZm",
+      "female": "feo_agata|aa;ZmW",
+      "expected": [
+        "Femmina|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;ZmW|No|50%",
+        "Maschio|Feomelanico Agata identificato: Feomelanico Agata|feo_agata|aa;Zm/Zm|No|50%"
+      ]
+    },
+    {
+      "species": "Becco d'argento",
+      "mutation": "Pastello",
+      "male": "ar|AA",
+      "female": "ar|AA",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Becco d'argento",
+      "mutation": "Pastello",
+      "male": "ar|AA",
+      "female": "ar|Aa",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|AA|No|50%",
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Becco d'argento",
+      "mutation": "Pastello",
+      "male": "ar|AA",
+      "female": "ar|aa",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Becco d'argento",
+      "mutation": "Pastello",
+      "male": "ar|Aa",
+      "female": "ar|AA",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|AA|No|50%",
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Becco d'argento",
+      "mutation": "Pastello",
+      "male": "ar|Aa",
+      "female": "ar|Aa",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Mutato|ar|aa|No|25%",
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|AA|No|25%",
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Becco d'argento",
+      "mutation": "Pastello",
+      "male": "ar|Aa",
+      "female": "ar|aa",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Mutato|ar|aa|No|50%",
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Becco d'argento",
+      "mutation": "Pastello",
+      "male": "ar|aa",
+      "female": "ar|AA",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Becco d'argento",
+      "mutation": "Pastello",
+      "male": "ar|aa",
+      "female": "ar|Aa",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Mutato|ar|aa|No|50%",
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Becco d'argento",
+      "mutation": "Pastello",
+      "male": "ar|aa",
+      "female": "ar|aa",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Mutato|ar|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "ar|AA",
+      "female": "ar|AA",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "ar|AA",
+      "female": "ar|Aa",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|AA|No|50%",
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "ar|AA",
+      "female": "ar|aa",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "ar|Aa",
+      "female": "ar|AA",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|AA|No|50%",
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "ar|Aa",
+      "female": "ar|Aa",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Mutato|ar|aa|No|25%",
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|AA|No|25%",
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "ar|Aa",
+      "female": "ar|aa",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Mutato|ar|aa|No|50%",
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "ar|aa",
+      "female": "ar|AA",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "ar|aa",
+      "female": "ar|Aa",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Mutato|ar|aa|No|50%",
+        "Maschi e femmine|Pastello autosomico recessivo: Non mutato|ar|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "ar|aa",
+      "female": "ar|aa",
+      "expected": [
+        "Maschi e femmine|Pastello autosomico recessivo: Mutato|ar|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "sl|ZZ",
+      "female": "sl|ZW",
+      "expected": [
+        "Femmina|Pastello recessivo legato al sesso: Non mutata|sl|ZW|No|50%",
+        "Maschio|Pastello recessivo legato al sesso: Non mutato|sl|Z/Z|No|50%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "sl|ZZ",
+      "female": "sl|ZmW",
+      "expected": [
+        "Femmina|Pastello recessivo legato al sesso: Non mutata|sl|ZW|No|50%",
+        "Maschio|Pastello recessivo legato al sesso: Non mutato|sl|Zm/Z|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "sl|ZmZ",
+      "female": "sl|ZW",
+      "expected": [
+        "Femmina|Pastello recessivo legato al sesso: Mutata|sl|ZmW|No|25%",
+        "Femmina|Pastello recessivo legato al sesso: Non mutata|sl|ZW|No|25%",
+        "Maschio|Pastello recessivo legato al sesso: Non mutato|sl|Z/Z|No|25%",
+        "Maschio|Pastello recessivo legato al sesso: Non mutato|sl|Zm/Z|Portatore|25%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "sl|ZmZ",
+      "female": "sl|ZmW",
+      "expected": [
+        "Femmina|Pastello recessivo legato al sesso: Mutata|sl|ZmW|No|25%",
+        "Femmina|Pastello recessivo legato al sesso: Non mutata|sl|ZW|No|25%",
+        "Maschio|Pastello recessivo legato al sesso: Mutato|sl|Zm/Zm|No|25%",
+        "Maschio|Pastello recessivo legato al sesso: Non mutato|sl|Zm/Z|Portatore|25%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "sl|ZmZm",
+      "female": "sl|ZW",
+      "expected": [
+        "Femmina|Pastello recessivo legato al sesso: Mutata|sl|ZmW|No|50%",
+        "Maschio|Pastello recessivo legato al sesso: Non mutato|sl|Zm/Z|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Becco di piombo",
+      "mutation": "Pastello",
+      "male": "sl|ZmZm",
+      "female": "sl|ZmW",
+      "expected": [
+        "Femmina|Pastello recessivo legato al sesso: Mutata|sl|ZmW|No|50%",
+        "Maschio|Pastello recessivo legato al sesso: Mutato|sl|Zm/Zm|No|50%"
+      ]
+    }
+  ]
+}

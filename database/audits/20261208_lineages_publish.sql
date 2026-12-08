@@ -1,0 +1,4 @@
+begin;
+do $$begin if (select count(*) from ob_global_genetic_safety_v1 where previsione_autorizzata)<>523 then raise exception 'Unexpected permissions';end if;if not exists(select from ob_app_releases where channel='development' and version='34.18.40') then raise exception 'Release changed';end if;end$$;
+update ob_app_releases set version='34.18.41',title='OrniAlleva Sviluppo — genetica con linee identificate',notes=ARRAY['Calcolo Pastello con scelta esplicita della linea genetica nei becchi d’argento e di piombo.','Padda Ino: modello della combinazione Feomelanico Agata identificata; altre linee escluse.','Edged dominante del parrocchetto dal collare: trasmissione legata al sesso e dosaggio dei maschi.'],active=true,published_at=now() where channel='development' and version='34.18.40';
+commit;

@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.40"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.41"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2980,7 +2980,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.40";
+const OB_APP_VERSION="34.18.41";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3055,7 +3055,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.40","title":"OrniAlleva Sviluppo — scelta del reset allevamento","notes":["Reset solo stagioni: conserva tutti i soggetti, compresi i pulli registrati, foto, genealogie e gabbie.","Reset completo: azzera anche contabilità, contatti e checklist dell’allevamento selezionato.","Conferme distinte e cancellazione dei dati in un’unica operazione; altri allevamenti e account conservati."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.41","title":"OrniAlleva Sviluppo — genetica con linee identificate","notes":["Calcolo Pastello con scelta esplicita della linea genetica nei becchi d’argento e di piombo.","Padda Ino: modello della combinazione Feomelanico Agata identificata; altre linee escluse.","Edged dominante del parrocchetto dal collare: trasmissione legata al sesso e dosaggio dei maschi."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11718,6 +11718,11 @@ const V239_COMPLEX_RULES = [
   {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; modello allelico con genotipi espliciti; altri fattori esclusi.",engine:"AMBITO_LIMITATO"},
 ];
 const V21_GENETIC_RULES = [
+  {"species":"Psittacula krameri","mutation":"Edged Dominante","inheritance":"SLID","source":"https://www.psittacula-world.com/EN/Mutations/P-krameri-Dom.Edged.htm","note":"Solo Edged dominante legato al sesso: maschi a singolo o doppio fattore e femmine emizigoti. Esclusi Edged recessivo, Fallow e combinazioni.","excludedParentTraits":["edged recessivo","recessive edged","fallow"],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","aliases":[]},
+  {"species":"Padda","mutation":"Ino","inheritance":"LIN","source":"https://allevamentoeneaciccarelli.com/padda/ino/","note":"Ino è un nome storico ambiguo. Calcolo disponibile solo per la linea Feomelanico Agata identificata, con genotipi certi per entrambi i fattori. Mascherato e altre linee non sono equivalenti.","excludedParentTraits":["mascherato","topazio","opale","pastello"],"lineages":[{"id":"feo_agata","label":"Feomelanico Agata identificato","inheritance":"ASR","autosomalTrait":"Feomelanico","sexLinkedTrait":"Agata","combinedPhenotype":"Feomelanico Agata"}],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","aliases":[]},
+  {"species":"Becco d'argento","mutation":"Pastello","inheritance":"LIN","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (pp.3–4, 8, 19)","note":"Scegliere la stessa linea documentata per entrambi i genitori, anche per gli ancestrali. Nessuna deduzione dal colore; incroci tra linee e combinazioni esclusi. La linea SL del Becco d’argento resta esclusa: indicazione incerta nella matrice della fonte.","excludedParentTraits":["bruno","agata","ino","opale","grigio","topazio"],"lineages":[{"id":"ar","label":"Pastello autosomico recessivo","inheritance":"AR"}],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","aliases":[]},
+  {"species":"Becco di piombo","mutation":"Pastello","inheritance":"LIN","source":"https://www.nbvv.nl/wp-content/uploads/Gedomesticeerde-Afr-en-Azi-prachtvinken-mutatiebestand-2007-2024-1.pdf (pp.3–4, 8, 19)","note":"Scegliere la stessa linea documentata per entrambi i genitori, anche per gli ancestrali. Nessuna deduzione dal colore; incroci tra linee e combinazioni esclusi.","excludedParentTraits":["bruno","agata","ino","opale","grigio","topazio"],"lineages":[{"id":"ar","label":"Pastello autosomico recessivo","inheritance":"AR"},{"id":"sl","label":"Pastello recessivo legato al sesso","inheritance":"SLR"}],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","aliases":[]},
+
   {"species":"Rosella cremisi","mutation":"Cannella-Blu","inheritance":"ASR","aliases":[],"source":"https://www.nbvv.nl/wp-content/uploads/Rosella-parkieten-2016-2024-1.pdf (Pennant / Platycercus elegans: Blue AR, Cinnamon SLR; Cinnamon Blue combination)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Blu autosomico recessivo + Cannella recessiva sul cromosoma Z. Genotipi separati obbligatori: AA/Aa/aa per Blu, ZZ/ZmZ/ZmZm o ZW/ZmW per Cannella. Loci su cromosomi distinti; esclusi Aqua, Turchese, Ino e altri fattori. Percentuali teoriche con genotipi certi, non garanzia della singola covata.","excludedParentTraits":["aqua","turchese","turquoise","ino","pastello","fallow"]},
   {"species":"Psittacula cyanocephala","mutation":"Aqua","inheritance":"AAL","aliases":["Aquamarine"],"source":"https://www.ampligen.com.br/criadores/mutacao-de-cor-de-aves/mutacao-blue3-em-cabeca-de-ameixa (Species-specific blue3/Aqua genotype test; non-sex-linked inheritance and hidden carriers)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo blue3/Aqua rispetto all’allele selvatico WT, con variante identificata. Esclusi blue1, blue2, blue4 e tutti gli eterozigoti composti. Percentuali teoriche con genotipi certi, non garanzia della singola covata.","excludedParentTraits":["blue1","blue2","blue4"],"alleles":["WT","blue3"],"phenotypes":{"WT/WT":"Ancestrale","WT/blue3":"Ancestrale","blue3/blue3":"Aqua"}},
   {"species":"Parrocchetto veloce","mutation":"Misty","inheritance":"ID","aliases":["Fattore Misty"],"source":"https://az-agz-farben-genetik.jimdofree.com/schwalben-faded/ (Dirk Van den Abeele / MUTAVI, Mutation 2: co-dominance, SF/DF and feather analysis)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Misty con dose documentata, distinto da Fattore Scuro e Grigio. Solo questo fattore rispetto all’ancestrale. Percentuali teoriche con genotipi certi, non garanzia della singola covata.","excludedParentTraits":["dark factor","fattore scuro","grigio"]},
@@ -12269,7 +12274,7 @@ function v231CarrierDisplay(raw){
   return arr.length?arr.map(v222OrnithoName).join(" · "):"—";
 }
 function v232InheritanceLabel(code){
-  return ({AR:"Autosomica recessiva",AD:"Autosomica dominante",ADL:"Autosomica dominante con omozigosi letale",ID:"Autosomica a dominanza incompleta",SLR:"Recessiva legata al sesso",SLID:"Dominanza incompleta legata al sesso",ZAL:"Serie allelica recessiva legata al sesso",ZBA:"Due fattori recessivi legati al sesso",AAL:"Serie allelica autosomica",ASR:"Fattore autosomico + fattore legato al sesso"})[code]||code||"—";
+  return ({AR:"Autosomica recessiva",AD:"Autosomica dominante",ADL:"Autosomica dominante con omozigosi letale",ID:"Autosomica a dominanza incompleta",SLR:"Recessiva legata al sesso",SLID:"Dominanza incompleta legata al sesso",ZAL:"Serie allelica recessiva legata al sesso",ZBA:"Due fattori recessivi legati al sesso",AAL:"Serie allelica autosomica",ASR:"Fattore autosomico + fattore legato al sesso",LIN:"Linea genetica da specificare"})[code]||code||"—";
 }
 function v232StatusLabel(status){
   const map={
@@ -12292,7 +12297,8 @@ function v2310EngineSupport(rule){
   const st=String(rule?.status||"");
   if(rule?.supportedCrosses)return {code:"LIMITED",label:"Incroci limitati"};
   if(rule?.inheritance==="ZBA")return {code:"LIMITED",label:"Due fattori legati al sesso: ambito limitato"};
-  if(rule?.inheritance==="ASR")return {code:"LIMITED",label:"Blu + Cannella: genotipi separati"};
+  if(rule?.inheritance==="LIN")return {code:"LIMITED",label:"Solo linee identificate"};
+  if(rule?.inheritance==="ASR")return {code:"LIMITED",label:"Due genotipi separati"};
   if(rule?.inheritance==="AAL")return {code:"LIMITED",label:"Serie allelica: genotipi documentati"};
   if(st.includes("AMBITO_LIMITATO"))return {code:"LIMITED",label:"Solo genotipi certi, singolo carattere"};
   if(st.includes("RELAZIONE_ALLELICA")) return {code:"SAME_TRAIT_ONLY",label:"Solo stesso carattere"};
@@ -12431,7 +12437,8 @@ function v21CardellinoOptions(sex){
  return out;
 }
 function v21Options(inh, sex, rule){
-  if(inh==="ASR")return [{v:"?",t:"Stato genetico non determinabile"},...v21Options("AR",sex).filter(o=>o.v!=="?").flatMap(a=>v21Options("SLR",sex).filter(o=>o.v!=="?").map(z=>({v:a.v+";"+z.v,t:"Blu: "+a.t+" · Cannella: "+z.t+" ("+a.v+";"+z.v+")"})))];
+  if(inh==="LIN")return [{v:"?",t:"Linea o genotipo non determinati"},...(rule?.lineages||[]).filter(l=>["AR","SLR","ASR"].includes(l.inheritance)).flatMap(l=>v21Options(l.inheritance,sex,l).filter(o=>o.v!=="?").map(o=>({v:l.id+"|"+o.v,t:l.label+" — "+o.t})))];
+  if(inh==="ASR")return [{v:"?",t:"Stato genetico non determinabile"},...v21Options("AR",sex).filter(o=>o.v!=="?").flatMap(a=>v21Options("SLR",sex).filter(o=>o.v!=="?").map(z=>({v:a.v+";"+z.v,t:(rule?.autosomalTrait||"Blu")+": "+a.t+" · "+(rule?.sexLinkedTrait||"Cannella")+": "+z.t+" ("+a.v+";"+z.v+")"})))];
   if(inh==="ZAL")return v21CardellinoOptions(sex);
   if(inh==="AAL")return [{v:"?",t:"Stato genetico non determinabile"},...Object.entries(rule?.phenotypes||{}).filter(([g])=>!rule?.blockedParentGenotypes?.includes(g)).map(([v,t])=>({v,t:v+" — "+t+" (genotipo certo)"}))];
   const u={v:"?",t:"Stato genetico non determinabile"};
@@ -12559,17 +12566,28 @@ function v21AutosomalAlleles(m,f,rule){
   }
   return [...rows.values()];
 }
-// Blue is autosomal; Cinnamon lies on Z. Independent chromosome assortment.
-function v21AutosomalSexLinked(m,f){
+// The two recessive loci are on distinct chromosomes: one autosome and Z.
+function v21AutosomalSexLinked(m,f,rule){
   const male=String(m).split(";"),female=String(f).split(";");
   if(male.length!==2||female.length!==2)return null;
-  const blue=v21Autosomal(male[0],female[0],"AR"),cinnamon=v21SexLinked(male[1],female[1],"SLR");
-  if(!blue||!cinnamon)return null;
-  return blue.flatMap(a=>cinnamon.map(z=>{
-    const b=a.genotype==="aa",c=["Zm/Zm","ZmW"].includes(z.genotype);
-    const carriers=[];if(a.carrier==="Sì")carriers.push("Blu");if(z.carrier==="Sì")carriers.push("Cannella");
-    return {sex:z.sex,genotype:a.genotype+";"+z.genotype,phenotype:b?(c?"Cannella-Blu":"Blu"):(c?"Cannella":"Ancestrale"),carrier:carriers.join(" + ")||"No",p:a.p*z.p};
+  const auto=v21Autosomal(male[0],female[0],"AR"),linked=v21SexLinked(male[1],female[1],"SLR");
+  if(!auto||!linked)return null;
+  const an=rule?.autosomalTrait||"Blu",zn=rule?.sexLinkedTrait||"Cannella",both=rule?.combinedPhenotype||"Cannella-Blu";
+  return auto.flatMap(a=>linked.map(z=>{
+    const am=a.genotype==="aa",zm=["Zm/Zm","ZmW"].includes(z.genotype);
+    const carriers=[];if(a.carrier==="Sì")carriers.push(an);if(z.carrier==="Sì")carriers.push(zn);
+    return {sex:z.sex,genotype:a.genotype+";"+z.genotype,phenotype:am?(zm?both:an):(zm?zn:"Ancestrale"),carrier:carriers.join(" + ")||"No",p:a.p*z.p};
   }));
+}
+function v21LineageRows(m,f,rule){
+  const male=String(m).split("|"),female=String(f).split("|");
+  if(male.length!==2||female.length!==2||male[0]!==female[0])return null;
+  const line=rule?.lineages?.find(l=>l.id===male[0]);
+  if(!line||!["AR","SLR","ASR"].includes(line.inheritance))return null;
+  const mg=male[1],fg=female[1];
+  if(mg==="?"||fg==="?"||!v21Options(line.inheritance,"M",line).some(o=>o.v===mg)||!v21Options(line.inheritance,"F",line).some(o=>o.v===fg))return null;
+  const rows=line.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,line):line.inheritance==="SLR"?v21SexLinked(mg,fg,"SLR"):v21Autosomal(mg,fg,"AR");
+  return rows?.map(r=>({...r,genotype:line.id+"|"+r.genotype,phenotype:line.label+": "+r.phenotype}))||null;
 }
 function v21RenderCalc(rows,rule){
   const box=document.getElementById("v21GenRisultato"); if(!box)return;
@@ -12687,7 +12705,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       const m=document.getElementById("v21GenMaschio")?.value,f=document.getElementById("v21GenFemmina")?.value;
       const knownParent=(value,sex)=>value!=="?"&&v21Options(r.inheritance,sex,r).some(option=>option.v===value);
       if(!knownParent(m,"M")||!knownParent(f,"F")){deny("Calcolo bloccato: genotipo dei riproduttori non determinato.");return;}
-      const rows=r.inheritance==="ASR"?v21AutosomalSexLinked(m,f):r.inheritance==="AAL"?v21AutosomalAlleles(m,f,r):r.inheritance==="ZAL"?v21CardellinoAlleles(m,f):r.inheritance==="ZBA"?v21LinkedBrunoAgata(m,f,r):["SLR","SLID"].includes(r.inheritance)?v21SexLinked(m,f,r.inheritance):v21Autosomal(m,f,r.inheritance,r);
+      const rows=r.inheritance==="LIN"?v21LineageRows(m,f,r):r.inheritance==="ASR"?v21AutosomalSexLinked(m,f,r):r.inheritance==="AAL"?v21AutosomalAlleles(m,f,r):r.inheritance==="ZAL"?v21CardellinoAlleles(m,f):r.inheritance==="ZBA"?v21LinkedBrunoAgata(m,f,r):["SLR","SLID"].includes(r.inheritance)?v21SexLinked(m,f,r.inheritance):v21Autosomal(m,f,r.inheritance,r);
       if(!rows){deny("Calcolo bloccato. "+(r.note||"Combinazione genetica non documentata."));return;}
       v21RenderCalc(rows,r);
       if(box){box.setAttribute("tabindex","-1");box.scrollIntoView({behavior:"smooth",block:"start"});box.focus({preventScroll:true});}
@@ -12710,7 +12728,7 @@ function v22SpeciesCompatible(subject, rule){
 }
 function v22KnownGenotype(subject, rule, sex){
   if(rule?.requiresExplicitGenotypes||rule?.inheritance==="SLID")return "?";
-  if(["ZBA","AAL","ASR"].includes(rule?.inheritance))return "?"; // Require explicit two-locus genotype; never derive phase from a phenotype name.
+  if(["ZBA","AAL","ASR","LIN"].includes(rule?.inheritance))return "?"; // Require explicit two-locus genotype; never derive phase from a phenotype name.
   if(!subject||!rule||!v22SpeciesCompatible(subject,rule))return "?";
   const affected=v21MutationMatches(rule,subject.mutazione);
   const origin=String(subject?.portatore_origine||"DICHIARATO").toUpperCase();
@@ -12826,7 +12844,7 @@ function v22ResolveParent(ref,sex){
 function v22RowsFor(rule,mg,fg){
   if(mg==="?"||fg==="?")return null;
   if(!v21Options(rule.inheritance,"M",rule).some(o=>o.v===mg)||!v21Options(rule.inheritance,"F",rule).some(o=>o.v===fg))return null;
-  return rule.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg):rule.inheritance==="AAL"?v21AutosomalAlleles(mg,fg,rule):rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,rule):["SLR","SLID"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
+  return rule.inheritance==="LIN"?v21LineageRows(mg,fg,rule):rule.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,rule):rule.inheritance==="AAL"?v21AutosomalAlleles(mg,fg,rule):rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,rule):["SLR","SLID"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
 }
 function v235SelectedSubject(which){
   const id=document.getElementById(which==="M"?"v22GenMaschioSoggetto":"v22GenFemminaSoggetto")?.value;
@@ -12883,7 +12901,8 @@ function v235Precheck(rule){
     const incompatible=[male,female].filter(Boolean).some(parent=>rule.excludedParentTraits.some(trait=>v22Norm([parent.mutazione,parent.portatore_di,parent.portatore,parent.portatori].filter(Boolean).join(' ')).includes(v22Norm(trait))));
     if(incompatible)return {ok:false,msg:"Il genitore ha un carattere escluso dal modello selezionato."};
   }
-  if(rule.inheritance==="ASR")return {ok:true,warn:"Blu e Cannella: due genotipi separati obbligatori, su cromosomi distinti. Altri fattori esclusi."};
+  if(rule.inheritance==="LIN")return {ok:true,warn:rule.note};
+  if(rule.inheritance==="ASR")return {ok:true,warn:"Due genotipi separati obbligatori, su cromosomi distinti. Altri fattori esclusi."};
   if(rule.inheritance==="AAL")return {ok:true,warn:"Serie allelica specifica della specie: genotipi certi; nessun fenotipo presunto per combinazioni non documentate."};
   if(rule.inheritance==="ZAL")return {ok:true,warn:"Serie allelica del Cardellino: genotipi espliciti, nessuna previsione di altri loci."};
   if(rule.inheritance==="ZBA")return {ok:true,warn:"Due fattori legati al sesso: solo genotipi espliciti e incroci indipendenti dal tasso di ricombinazione. Altri fattori esclusi."};
@@ -13282,7 +13301,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(rule.inheritance==="SLID")return (r.sex+" — "+r.phenotype+" — "+mut).toUpperCase();
       if(rule.inheritance==="ID")return (r.phenotype+" — "+mut).toUpperCase();
       if(rule.inheritance==="ZAL")return (r.sex+" — "+r.phenotype).toUpperCase();
-      if(["ZBA","AAL","ASR"].includes(rule.inheritance))return (r.sex+" — "+r.phenotype+(r.carrier!=="No"?" / portatore "+r.carrier:"")).toUpperCase();
+      if(["ZBA","AAL","ASR","LIN"].includes(rule.inheritance))return (r.sex+" — "+r.phenotype+(r.carrier!=="No"?" / portatore "+r.carrier:"")).toUpperCase();
       if(rule.inheritance==="AR"){
         if(r.phenotype==="Mutato")return mut.toUpperCase();
         if(isCarrier(r))return (t("carrier")+" "+mut).toUpperCase();
@@ -13302,7 +13321,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(rule.inheritance==="SLID")return "Genotipo "+r.genotype+". Il fattore è espresso anche nel maschio eterozigote; la femmina ha un solo cromosoma Z.";
       if(rule.inheritance==="ID")return "Genotipo "+r.genotype+": "+r.phenotype.toLowerCase()+" per "+mut+". Nessuna previsione di altri fattori.";
       if(rule.inheritance==="ZAL")return "Genotipo "+r.genotype+(r.carrier!=="No"?"; secondo allele: "+r.carrier:"")+". Solo il locus selezionato.";
-      if(["ZBA","AAL","ASR"].includes(rule.inheritance))return "Genotipo "+r.genotype+". "+(r.carrier!=="No"?"Portatore di "+r.carrier+".":"Nessun allele recessivo nascosto nel modello selezionato.");
+      if(["ZBA","AAL","ASR","LIN"].includes(rule.inheritance))return "Genotipo "+r.genotype+". "+(r.carrier!=="No"?"Portatore di "+r.carrier+".":"Nessun allele recessivo nascosto nel modello selezionato.");
       if(rule.inheritance==="AR"){if(r.phenotype==="Mutato")return t("manifest");if(isCarrier(r))return t("hidden");return t("notCarry");}
       if(rule.inheritance==="AD"){if(r.genotype==="AA"&&rule.mutation==="Bianco dominante")return t("criticalDesc");return r.phenotype==="Mutato"?t("manifest"):t("notCarry");}
       if(isCarrier(r))return t("hidden");return /Mutat/.test(r.phenotype)?t("manifest"):t("notCarry");
