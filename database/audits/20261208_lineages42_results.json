@@ -1,0 +1,1775 @@
+{
+  "parsedScripts": 37,
+  "positiveCases": 174,
+  "negativeCases": 602,
+  "summary": [
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Ala Grigia",
+      "positive": 6,
+      "negative": 20
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Fallow",
+      "positive": 9,
+      "negative": 20
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "positive": 18,
+      "negative": 56
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Argento Bordato",
+      "positive": 9,
+      "negative": 21
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Fallow",
+      "positive": 9,
+      "negative": 22
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "positive": 18,
+      "negative": 60
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Dorso Giallo",
+      "positive": 6,
+      "negative": 23
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "positive": 27,
+      "negative": 117
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "positive": 18,
+      "negative": 62
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "positive": 27,
+      "negative": 117
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "positive": 18,
+      "negative": 62
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Eumo",
+      "positive": 9,
+      "negative": 22
+    }
+  ],
+  "records": [
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Ala Grigia",
+      "male": "sl_greywing|ZZ",
+      "female": "sl_greywing|ZW",
+      "expected": [
+        "Femmina|Ala Grigia dominante legata al sesso: Non mutata|sl_greywing|ZW|—|50%",
+        "Maschio|Ala Grigia dominante legata al sesso: Non mutato|sl_greywing|Z/Z|—|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Ala Grigia",
+      "male": "sl_greywing|ZZ",
+      "female": "sl_greywing|ZmW",
+      "expected": [
+        "Femmina|Ala Grigia dominante legata al sesso: Non mutata|sl_greywing|ZW|—|50%",
+        "Maschio|Ala Grigia dominante legata al sesso: Singolo fattore|sl_greywing|Zm/Z|—|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Ala Grigia",
+      "male": "sl_greywing|ZmZ",
+      "female": "sl_greywing|ZW",
+      "expected": [
+        "Femmina|Ala Grigia dominante legata al sesso: Mutata emizigote|sl_greywing|ZmW|—|25%",
+        "Femmina|Ala Grigia dominante legata al sesso: Non mutata|sl_greywing|ZW|—|25%",
+        "Maschio|Ala Grigia dominante legata al sesso: Non mutato|sl_greywing|Z/Z|—|25%",
+        "Maschio|Ala Grigia dominante legata al sesso: Singolo fattore|sl_greywing|Zm/Z|—|25%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Ala Grigia",
+      "male": "sl_greywing|ZmZ",
+      "female": "sl_greywing|ZmW",
+      "expected": [
+        "Femmina|Ala Grigia dominante legata al sesso: Mutata emizigote|sl_greywing|ZmW|—|25%",
+        "Femmina|Ala Grigia dominante legata al sesso: Non mutata|sl_greywing|ZW|—|25%",
+        "Maschio|Ala Grigia dominante legata al sesso: Doppio fattore|sl_greywing|Zm/Zm|—|25%",
+        "Maschio|Ala Grigia dominante legata al sesso: Singolo fattore|sl_greywing|Zm/Z|—|25%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Ala Grigia",
+      "male": "sl_greywing|ZmZm",
+      "female": "sl_greywing|ZW",
+      "expected": [
+        "Femmina|Ala Grigia dominante legata al sesso: Mutata emizigote|sl_greywing|ZmW|—|50%",
+        "Maschio|Ala Grigia dominante legata al sesso: Singolo fattore|sl_greywing|Zm/Z|—|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Ala Grigia",
+      "male": "sl_greywing|ZmZm",
+      "female": "sl_greywing|ZmW",
+      "expected": [
+        "Femmina|Ala Grigia dominante legata al sesso: Mutata emizigote|sl_greywing|ZmW|—|50%",
+        "Maschio|Ala Grigia dominante legata al sesso: Doppio fattore|sl_greywing|Zm/Zm|—|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Fallow",
+      "male": "dun|AA",
+      "female": "dun|AA",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Fallow",
+      "male": "dun|AA",
+      "female": "dun|Aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|AA|No|50%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Fallow",
+      "male": "dun|AA",
+      "female": "dun|aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Fallow",
+      "male": "dun|Aa",
+      "female": "dun|AA",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|AA|No|50%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Fallow",
+      "male": "dun|Aa",
+      "female": "dun|Aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Mutato|dun|aa|No|25%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|AA|No|25%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Fallow",
+      "male": "dun|Aa",
+      "female": "dun|aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Mutato|dun|aa|No|50%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Fallow",
+      "male": "dun|aa",
+      "female": "dun|AA",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Fallow",
+      "male": "dun|aa",
+      "female": "dun|Aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Mutato|dun|aa|No|50%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Fallow",
+      "male": "dun|aa",
+      "female": "dun|aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Mutato|dun|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "recessive|AA",
+      "female": "recessive|AA",
+      "expected": [
+        "Maschi e femmine|Pezzato recessivo: Non mutato|recessive|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "recessive|AA",
+      "female": "recessive|Aa",
+      "expected": [
+        "Maschi e femmine|Pezzato recessivo: Non mutato|recessive|AA|No|50%",
+        "Maschi e femmine|Pezzato recessivo: Non mutato|recessive|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "recessive|AA",
+      "female": "recessive|aa",
+      "expected": [
+        "Maschi e femmine|Pezzato recessivo: Non mutato|recessive|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "recessive|Aa",
+      "female": "recessive|AA",
+      "expected": [
+        "Maschi e femmine|Pezzato recessivo: Non mutato|recessive|AA|No|50%",
+        "Maschi e femmine|Pezzato recessivo: Non mutato|recessive|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "recessive|Aa",
+      "female": "recessive|Aa",
+      "expected": [
+        "Maschi e femmine|Pezzato recessivo: Mutato|recessive|aa|No|25%",
+        "Maschi e femmine|Pezzato recessivo: Non mutato|recessive|AA|No|25%",
+        "Maschi e femmine|Pezzato recessivo: Non mutato|recessive|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "recessive|Aa",
+      "female": "recessive|aa",
+      "expected": [
+        "Maschi e femmine|Pezzato recessivo: Mutato|recessive|aa|No|50%",
+        "Maschi e femmine|Pezzato recessivo: Non mutato|recessive|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "recessive|aa",
+      "female": "recessive|AA",
+      "expected": [
+        "Maschi e femmine|Pezzato recessivo: Non mutato|recessive|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "recessive|aa",
+      "female": "recessive|Aa",
+      "expected": [
+        "Maschi e femmine|Pezzato recessivo: Mutato|recessive|aa|No|50%",
+        "Maschi e femmine|Pezzato recessivo: Non mutato|recessive|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "recessive|aa",
+      "female": "recessive|aa",
+      "expected": [
+        "Maschi e femmine|Pezzato recessivo: Mutato|recessive|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "dominant|AA",
+      "female": "dominant|AA",
+      "expected": [
+        "Maschi e femmine|Pezzato dominante: Mutato|dominant|AA|—|100%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "dominant|AA",
+      "female": "dominant|Aa",
+      "expected": [
+        "Maschi e femmine|Pezzato dominante: Mutato|dominant|AA|—|50%",
+        "Maschi e femmine|Pezzato dominante: Mutato|dominant|Aa|—|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "dominant|AA",
+      "female": "dominant|aa",
+      "expected": [
+        "Maschi e femmine|Pezzato dominante: Mutato|dominant|Aa|—|100%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "dominant|Aa",
+      "female": "dominant|AA",
+      "expected": [
+        "Maschi e femmine|Pezzato dominante: Mutato|dominant|AA|—|50%",
+        "Maschi e femmine|Pezzato dominante: Mutato|dominant|Aa|—|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "dominant|Aa",
+      "female": "dominant|Aa",
+      "expected": [
+        "Maschi e femmine|Pezzato dominante: Mutato|dominant|AA|—|25%",
+        "Maschi e femmine|Pezzato dominante: Mutato|dominant|Aa|—|50%",
+        "Maschi e femmine|Pezzato dominante: Non mutato|dominant|aa|—|25%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "dominant|Aa",
+      "female": "dominant|aa",
+      "expected": [
+        "Maschi e femmine|Pezzato dominante: Mutato|dominant|Aa|—|50%",
+        "Maschi e femmine|Pezzato dominante: Non mutato|dominant|aa|—|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "dominant|aa",
+      "female": "dominant|AA",
+      "expected": [
+        "Maschi e femmine|Pezzato dominante: Mutato|dominant|Aa|—|100%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "dominant|aa",
+      "female": "dominant|Aa",
+      "expected": [
+        "Maschi e femmine|Pezzato dominante: Mutato|dominant|Aa|—|50%",
+        "Maschi e femmine|Pezzato dominante: Non mutato|dominant|aa|—|50%"
+      ]
+    },
+    {
+      "species": "Forpus coelestis",
+      "mutation": "Pezzato",
+      "male": "dominant|aa",
+      "female": "dominant|aa",
+      "expected": [
+        "Maschi e femmine|Pezzato dominante: Non mutato|dominant|aa|—|100%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Argento Bordato",
+      "male": "dominant_edged|AA",
+      "female": "dominant_edged|AA",
+      "expected": [
+        "Maschi e femmine|Dominant Edged / Argento dominante: Doppio fattore|dominant_edged|AA|—|100%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Argento Bordato",
+      "male": "dominant_edged|AA",
+      "female": "dominant_edged|Aa",
+      "expected": [
+        "Maschi e femmine|Dominant Edged / Argento dominante: Doppio fattore|dominant_edged|AA|—|50%",
+        "Maschi e femmine|Dominant Edged / Argento dominante: Singolo fattore|dominant_edged|Aa|—|50%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Argento Bordato",
+      "male": "dominant_edged|AA",
+      "female": "dominant_edged|aa",
+      "expected": [
+        "Maschi e femmine|Dominant Edged / Argento dominante: Singolo fattore|dominant_edged|Aa|—|100%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Argento Bordato",
+      "male": "dominant_edged|Aa",
+      "female": "dominant_edged|AA",
+      "expected": [
+        "Maschi e femmine|Dominant Edged / Argento dominante: Doppio fattore|dominant_edged|AA|—|50%",
+        "Maschi e femmine|Dominant Edged / Argento dominante: Singolo fattore|dominant_edged|Aa|—|50%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Argento Bordato",
+      "male": "dominant_edged|Aa",
+      "female": "dominant_edged|Aa",
+      "expected": [
+        "Maschi e femmine|Dominant Edged / Argento dominante: Doppio fattore|dominant_edged|AA|—|25%",
+        "Maschi e femmine|Dominant Edged / Argento dominante: Non mutato|dominant_edged|aa|—|25%",
+        "Maschi e femmine|Dominant Edged / Argento dominante: Singolo fattore|dominant_edged|Aa|—|50%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Argento Bordato",
+      "male": "dominant_edged|Aa",
+      "female": "dominant_edged|aa",
+      "expected": [
+        "Maschi e femmine|Dominant Edged / Argento dominante: Non mutato|dominant_edged|aa|—|50%",
+        "Maschi e femmine|Dominant Edged / Argento dominante: Singolo fattore|dominant_edged|Aa|—|50%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Argento Bordato",
+      "male": "dominant_edged|aa",
+      "female": "dominant_edged|AA",
+      "expected": [
+        "Maschi e femmine|Dominant Edged / Argento dominante: Singolo fattore|dominant_edged|Aa|—|100%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Argento Bordato",
+      "male": "dominant_edged|aa",
+      "female": "dominant_edged|Aa",
+      "expected": [
+        "Maschi e femmine|Dominant Edged / Argento dominante: Non mutato|dominant_edged|aa|—|50%",
+        "Maschi e femmine|Dominant Edged / Argento dominante: Singolo fattore|dominant_edged|Aa|—|50%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Argento Bordato",
+      "male": "dominant_edged|aa",
+      "female": "dominant_edged|aa",
+      "expected": [
+        "Maschi e femmine|Dominant Edged / Argento dominante: Non mutato|dominant_edged|aa|—|100%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|25%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|25%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Nymphicus hollandicus",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "german|AA",
+      "female": "german|AA",
+      "expected": [
+        "Maschi e femmine|Fallow tedesco / Bronze: Non mutato|german|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "german|AA",
+      "female": "german|Aa",
+      "expected": [
+        "Maschi e femmine|Fallow tedesco / Bronze: Non mutato|german|AA|No|50%",
+        "Maschi e femmine|Fallow tedesco / Bronze: Non mutato|german|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "german|AA",
+      "female": "german|aa",
+      "expected": [
+        "Maschi e femmine|Fallow tedesco / Bronze: Non mutato|german|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "german|Aa",
+      "female": "german|AA",
+      "expected": [
+        "Maschi e femmine|Fallow tedesco / Bronze: Non mutato|german|AA|No|50%",
+        "Maschi e femmine|Fallow tedesco / Bronze: Non mutato|german|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "german|Aa",
+      "female": "german|Aa",
+      "expected": [
+        "Maschi e femmine|Fallow tedesco / Bronze: Mutato|german|aa|No|25%",
+        "Maschi e femmine|Fallow tedesco / Bronze: Non mutato|german|AA|No|25%",
+        "Maschi e femmine|Fallow tedesco / Bronze: Non mutato|german|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "german|Aa",
+      "female": "german|aa",
+      "expected": [
+        "Maschi e femmine|Fallow tedesco / Bronze: Mutato|german|aa|No|50%",
+        "Maschi e femmine|Fallow tedesco / Bronze: Non mutato|german|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "german|aa",
+      "female": "german|AA",
+      "expected": [
+        "Maschi e femmine|Fallow tedesco / Bronze: Non mutato|german|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "german|aa",
+      "female": "german|Aa",
+      "expected": [
+        "Maschi e femmine|Fallow tedesco / Bronze: Mutato|german|aa|No|50%",
+        "Maschi e femmine|Fallow tedesco / Bronze: Non mutato|german|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "german|aa",
+      "female": "german|aa",
+      "expected": [
+        "Maschi e femmine|Fallow tedesco / Bronze: Mutato|german|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "english|AA",
+      "female": "english|AA",
+      "expected": [
+        "Maschi e femmine|Fallow inglese: Non mutato|english|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "english|AA",
+      "female": "english|Aa",
+      "expected": [
+        "Maschi e femmine|Fallow inglese: Non mutato|english|AA|No|50%",
+        "Maschi e femmine|Fallow inglese: Non mutato|english|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "english|AA",
+      "female": "english|aa",
+      "expected": [
+        "Maschi e femmine|Fallow inglese: Non mutato|english|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "english|Aa",
+      "female": "english|AA",
+      "expected": [
+        "Maschi e femmine|Fallow inglese: Non mutato|english|AA|No|50%",
+        "Maschi e femmine|Fallow inglese: Non mutato|english|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "english|Aa",
+      "female": "english|Aa",
+      "expected": [
+        "Maschi e femmine|Fallow inglese: Mutato|english|aa|No|25%",
+        "Maschi e femmine|Fallow inglese: Non mutato|english|AA|No|25%",
+        "Maschi e femmine|Fallow inglese: Non mutato|english|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "english|Aa",
+      "female": "english|aa",
+      "expected": [
+        "Maschi e femmine|Fallow inglese: Mutato|english|aa|No|50%",
+        "Maschi e femmine|Fallow inglese: Non mutato|english|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "english|aa",
+      "female": "english|AA",
+      "expected": [
+        "Maschi e femmine|Fallow inglese: Non mutato|english|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "english|aa",
+      "female": "english|Aa",
+      "expected": [
+        "Maschi e femmine|Fallow inglese: Mutato|english|aa|No|50%",
+        "Maschi e femmine|Fallow inglese: Non mutato|english|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fallow",
+      "male": "english|aa",
+      "female": "english|aa",
+      "expected": [
+        "Maschi e femmine|Fallow inglese: Mutato|english|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Dorso Giallo",
+      "male": "pastel|ZZ",
+      "female": "pastel|ZW",
+      "expected": [
+        "Femmina|Pastello europeo identificato: Non mutata|pastel|ZW|—|50%",
+        "Maschio|Pastello europeo identificato: Non mutato|pastel|Z/Z|—|50%"
+      ]
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Dorso Giallo",
+      "male": "pastel|ZZ",
+      "female": "pastel|ZmW",
+      "expected": [
+        "Femmina|Pastello europeo identificato: Non mutata|pastel|ZW|—|50%",
+        "Maschio|Pastello europeo identificato: Singolo fattore|pastel|Zm/Z|—|50%"
+      ]
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Dorso Giallo",
+      "male": "pastel|ZmZ",
+      "female": "pastel|ZW",
+      "expected": [
+        "Femmina|Pastello europeo identificato: Mutata emizigote|pastel|ZmW|—|25%",
+        "Femmina|Pastello europeo identificato: Non mutata|pastel|ZW|—|25%",
+        "Maschio|Pastello europeo identificato: Non mutato|pastel|Z/Z|—|25%",
+        "Maschio|Pastello europeo identificato: Singolo fattore|pastel|Zm/Z|—|25%"
+      ]
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Dorso Giallo",
+      "male": "pastel|ZmZ",
+      "female": "pastel|ZmW",
+      "expected": [
+        "Femmina|Pastello europeo identificato: Mutata emizigote|pastel|ZmW|—|25%",
+        "Femmina|Pastello europeo identificato: Non mutata|pastel|ZW|—|25%",
+        "Maschio|Pastello europeo identificato: Doppio fattore|pastel|Zm/Zm|—|25%",
+        "Maschio|Pastello europeo identificato: Singolo fattore|pastel|Zm/Z|—|25%"
+      ]
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Dorso Giallo",
+      "male": "pastel|ZmZm",
+      "female": "pastel|ZW",
+      "expected": [
+        "Femmina|Pastello europeo identificato: Mutata emizigote|pastel|ZmW|—|50%",
+        "Maschio|Pastello europeo identificato: Singolo fattore|pastel|Zm/Z|—|50%"
+      ]
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Dorso Giallo",
+      "male": "pastel|ZmZm",
+      "female": "pastel|ZmW",
+      "expected": [
+        "Femmina|Pastello europeo identificato: Mutata emizigote|pastel|ZmW|—|50%",
+        "Maschio|Pastello europeo identificato: Doppio fattore|pastel|Zm/Zm|—|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|25%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|25%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "pale|AA",
+      "female": "pale|AA",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "pale|AA",
+      "female": "pale|Aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "pale|AA",
+      "female": "pale|aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "pale|Aa",
+      "female": "pale|AA",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "pale|Aa",
+      "female": "pale|Aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|25%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|25%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "pale|Aa",
+      "female": "pale|aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "pale|aa",
+      "female": "pale|AA",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "pale|aa",
+      "female": "pale|Aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "pale|aa",
+      "female": "pale|aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "dun|AA",
+      "female": "dun|AA",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "dun|AA",
+      "female": "dun|Aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|AA|No|50%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "dun|AA",
+      "female": "dun|aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "dun|Aa",
+      "female": "dun|AA",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|AA|No|50%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "dun|Aa",
+      "female": "dun|Aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Mutato|dun|aa|No|25%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|AA|No|25%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "dun|Aa",
+      "female": "dun|aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Mutato|dun|aa|No|50%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "dun|aa",
+      "female": "dun|AA",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "dun|aa",
+      "female": "dun|Aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Mutato|dun|aa|No|50%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Fallow",
+      "male": "dun|aa",
+      "female": "dun|aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Mutato|dun|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|25%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|25%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "pale|AA",
+      "female": "pale|AA",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "pale|AA",
+      "female": "pale|Aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "pale|AA",
+      "female": "pale|aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "pale|Aa",
+      "female": "pale|AA",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "pale|Aa",
+      "female": "pale|Aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|25%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|25%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "pale|Aa",
+      "female": "pale|aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "pale|aa",
+      "female": "pale|AA",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "pale|aa",
+      "female": "pale|Aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Fallow",
+      "male": "pale|aa",
+      "female": "pale|aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|25%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|25%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "pale|AA",
+      "female": "pale|AA",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "pale|AA",
+      "female": "pale|Aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "pale|AA",
+      "female": "pale|aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "pale|Aa",
+      "female": "pale|AA",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "pale|Aa",
+      "female": "pale|Aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|25%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|25%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "pale|Aa",
+      "female": "pale|aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "pale|aa",
+      "female": "pale|AA",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "pale|aa",
+      "female": "pale|Aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "pale|aa",
+      "female": "pale|aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "dun|AA",
+      "female": "dun|AA",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "dun|AA",
+      "female": "dun|Aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|AA|No|50%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "dun|AA",
+      "female": "dun|aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "dun|Aa",
+      "female": "dun|AA",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|AA|No|50%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "dun|Aa",
+      "female": "dun|Aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Mutato|dun|aa|No|25%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|AA|No|25%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "dun|Aa",
+      "female": "dun|aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Mutato|dun|aa|No|50%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "dun|aa",
+      "female": "dun|AA",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "dun|aa",
+      "female": "dun|Aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Mutato|dun|aa|No|50%",
+        "Maschi e femmine|Dun Fallow: Non mutato|dun|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neophema splendida",
+      "mutation": "Fallow",
+      "male": "dun|aa",
+      "female": "dun|aa",
+      "expected": [
+        "Maschi e femmine|Dun Fallow: Mutato|dun|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "bronze|AA",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|25%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|AA|No|25%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "bronze|Aa",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|AA",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|Aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|50%",
+        "Maschi e femmine|Bronze Fallow: Non mutato|bronze|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "bronze|aa",
+      "female": "bronze|aa",
+      "expected": [
+        "Maschi e femmine|Bronze Fallow: Mutato|bronze|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "pale|AA",
+      "female": "pale|AA",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "pale|AA",
+      "female": "pale|Aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "pale|AA",
+      "female": "pale|aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "pale|Aa",
+      "female": "pale|AA",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "pale|Aa",
+      "female": "pale|Aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|25%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|AA|No|25%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "pale|Aa",
+      "female": "pale|aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "pale|aa",
+      "female": "pale|AA",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "pale|aa",
+      "female": "pale|Aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|50%",
+        "Maschi e femmine|Pale Fallow: Non mutato|pale|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Fallow",
+      "male": "pale|aa",
+      "female": "pale|aa",
+      "expected": [
+        "Maschi e femmine|Pale Fallow: Mutato|pale|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Eumo",
+      "male": "european|AA",
+      "female": "european|AA",
+      "expected": [
+        "Maschi e femmine|Eumo europeo identificato: Non mutato|european|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Eumo",
+      "male": "european|AA",
+      "female": "european|Aa",
+      "expected": [
+        "Maschi e femmine|Eumo europeo identificato: Non mutato|european|AA|No|50%",
+        "Maschi e femmine|Eumo europeo identificato: Non mutato|european|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Eumo",
+      "male": "european|AA",
+      "female": "european|aa",
+      "expected": [
+        "Maschi e femmine|Eumo europeo identificato: Non mutato|european|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Eumo",
+      "male": "european|Aa",
+      "female": "european|AA",
+      "expected": [
+        "Maschi e femmine|Eumo europeo identificato: Non mutato|european|AA|No|50%",
+        "Maschi e femmine|Eumo europeo identificato: Non mutato|european|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Eumo",
+      "male": "european|Aa",
+      "female": "european|Aa",
+      "expected": [
+        "Maschi e femmine|Eumo europeo identificato: Mutato|european|aa|No|25%",
+        "Maschi e femmine|Eumo europeo identificato: Non mutato|european|AA|No|25%",
+        "Maschi e femmine|Eumo europeo identificato: Non mutato|european|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Eumo",
+      "male": "european|Aa",
+      "female": "european|aa",
+      "expected": [
+        "Maschi e femmine|Eumo europeo identificato: Mutato|european|aa|No|50%",
+        "Maschi e femmine|Eumo europeo identificato: Non mutato|european|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Eumo",
+      "male": "european|aa",
+      "female": "european|AA",
+      "expected": [
+        "Maschi e femmine|Eumo europeo identificato: Non mutato|european|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Eumo",
+      "male": "european|aa",
+      "female": "european|Aa",
+      "expected": [
+        "Maschi e femmine|Eumo europeo identificato: Mutato|european|aa|No|50%",
+        "Maschi e femmine|Eumo europeo identificato: Non mutato|european|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Eumo",
+      "male": "european|aa",
+      "female": "european|aa",
+      "expected": [
+        "Maschi e femmine|Eumo europeo identificato: Mutato|european|aa|No|100%"
+      ]
+    }
+  ]
+}

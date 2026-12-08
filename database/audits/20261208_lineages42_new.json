@@ -1,0 +1,524 @@
+[
+  {
+    "specie": "Agapornis fischeri",
+    "mutazione": "Ala Grigia",
+    "mutation_id": "3aa56ae5-a077-4c66-8653-769e3b40d24c",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Agapornis-fischeri-2019-2026.pdf",
+    "section": "p.7, SL dominant greywing",
+    "note": "Solo SL dominant greywing identificato. Esclusi Edged e Dominant Yellow. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "sl_greywing",
+        "label": "Ala Grigia dominante legata al sesso",
+        "inheritance": "SLID"
+      }
+    ],
+    "male_allowed": [
+      "sl_greywing|ZZ",
+      "sl_greywing|ZmZ",
+      "sl_greywing|ZmZm"
+    ],
+    "female_allowed": [
+      "sl_greywing|ZW",
+      "sl_greywing|ZmW"
+    ],
+    "excludedParentTraits": [
+      "dominant edged",
+      "dominant yellow",
+      "edged dominante"
+    ],
+    "positive_cases": 6,
+    "negative_cases": 20
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Fallow",
+    "mutation_id": "ec981df2-b720-4341-b047-a5d34bb158d5",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/forpus-coelestis-2008-2024.pdf",
+    "section": "pp.4–5",
+    "note": "Solo Dun Fallow identificato. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "dun",
+        "label": "Dun Fallow",
+        "inheritance": "AR"
+      }
+    ],
+    "male_allowed": [
+      "dun|AA",
+      "dun|Aa",
+      "dun|aa"
+    ],
+    "female_allowed": [
+      "dun|AA",
+      "dun|Aa",
+      "dun|aa"
+    ],
+    "excludedParentTraits": [
+      "ino",
+      "bronze fallow",
+      "pale fallow"
+    ],
+    "positive_cases": 9,
+    "negative_cases": 20
+  },
+  {
+    "specie": "Forpus coelestis",
+    "mutazione": "Pezzato",
+    "mutation_id": "e8443dac-c849-4c39-8ddb-913f6c762dc5",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/forpus-coelestis-2008-2024.pdf",
+    "section": "pp.4–6,47–48",
+    "note": "La distribuzione e la quantità delle pezzature non sono prevedibili. Nessuna deduzione della dose dal piumaggio. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "recessive",
+        "label": "Pezzato recessivo",
+        "inheritance": "AR"
+      },
+      {
+        "id": "dominant",
+        "label": "Pezzato dominante",
+        "inheritance": "AD"
+      }
+    ],
+    "male_allowed": [
+      "recessive|AA",
+      "recessive|Aa",
+      "recessive|aa",
+      "dominant|AA",
+      "dominant|Aa",
+      "dominant|aa"
+    ],
+    "female_allowed": [
+      "recessive|AA",
+      "recessive|Aa",
+      "recessive|aa",
+      "dominant|AA",
+      "dominant|Aa",
+      "dominant|aa"
+    ],
+    "excludedParentTraits": [
+      "mottle",
+      "progressivo"
+    ],
+    "positive_cases": 18,
+    "negative_cases": 56
+  },
+  {
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Argento Bordato",
+    "mutation_id": "2a1f418d-393c-49cf-9df6-60695f18f7bc",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Valkparkiet-2016-2025.pdf",
+    "section": "p.8; dominant edged = dominant silver",
+    "note": "Solo Dominant Edged identificato. Edged dilute/Marbled recessivo escluso: non è un sinonimo. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "dominant_edged",
+        "label": "Dominant Edged / Argento dominante",
+        "inheritance": "ID"
+      }
+    ],
+    "male_allowed": [
+      "dominant_edged|AA",
+      "dominant_edged|Aa",
+      "dominant_edged|aa"
+    ],
+    "female_allowed": [
+      "dominant_edged|AA",
+      "dominant_edged|Aa",
+      "dominant_edged|aa"
+    ],
+    "excludedParentTraits": [
+      "edged dilute",
+      "marbled",
+      "argento recessivo",
+      "recessive silver"
+    ],
+    "positive_cases": 9,
+    "negative_cases": 21,
+    "previous_name": "Argento Bordato",
+    "aliases": []
+  },
+  {
+    "specie": "Nymphicus hollandicus",
+    "mutazione": "Fallow",
+    "mutation_id": "f72a712b-8955-4d71-bbf1-feb0661bba98",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Valkparkiet-2016-2025.pdf",
+    "section": "p.8; Bronze Fallow allele recessivo a-locus",
+    "note": "Solo Bronze Fallow identificato. Le altre denominazioni Fallow e Silver restano escluse. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "bronze",
+        "label": "Bronze Fallow",
+        "inheritance": "AR"
+      }
+    ],
+    "male_allowed": [
+      "bronze|AA",
+      "bronze|Aa",
+      "bronze|aa"
+    ],
+    "female_allowed": [
+      "bronze|AA",
+      "bronze|Aa",
+      "bronze|aa"
+    ],
+    "excludedParentTraits": [
+      "ino",
+      "ashen",
+      "dun",
+      "pale fallow",
+      "argento"
+    ],
+    "positive_cases": 9,
+    "negative_cases": 22
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Fallow",
+    "mutation_id": "8583adb7-eb3a-4aec-8c80-e8f8c8727473",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.ornitho-mutations.bestofbreeds.com/gen1.pdf",
+    "section": "p.1, Didier Mervilde, English and German Fallow loci",
+    "note": "Le linee inglese e tedesca sono distinte: incroci tra le due linee e altri alleli dello stesso locus esclusi. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "german",
+        "label": "Fallow tedesco / Bronze",
+        "inheritance": "AR"
+      },
+      {
+        "id": "english",
+        "label": "Fallow inglese",
+        "inheritance": "AR"
+      }
+    ],
+    "male_allowed": [
+      "german|AA",
+      "german|Aa",
+      "german|aa",
+      "english|AA",
+      "english|Aa",
+      "english|aa"
+    ],
+    "female_allowed": [
+      "german|AA",
+      "german|Aa",
+      "german|aa",
+      "english|AA",
+      "english|Aa",
+      "english|aa"
+    ],
+    "excludedParentTraits": [
+      "ino",
+      "lacewing",
+      "cannella",
+      "cinnamon"
+    ],
+    "positive_cases": 18,
+    "negative_cases": 60
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Dorso Giallo",
+    "mutation_id": "ebda9ad0-72cc-475d-8df5-cc26fc23d2fd",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gouldamadine-2017-2025.pdf",
+    "section": "pp.13–14,20–21",
+    "note": "Solo dose del Pastello europeo sul cromosoma Z. Il dorso giallo da solo non identifica la mutazione: Giallo Australiano, effetti di petto e testa e tonalità finale esclusi. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "pastel",
+        "label": "Pastello europeo identificato",
+        "inheritance": "SLID"
+      }
+    ],
+    "male_allowed": [
+      "pastel|ZZ",
+      "pastel|ZmZ",
+      "pastel|ZmZm"
+    ],
+    "female_allowed": [
+      "pastel|ZW",
+      "pastel|ZmW"
+    ],
+    "excludedParentTraits": [
+      "australian yellow",
+      "giallo australiano",
+      "blu",
+      "blue",
+      "petto bianco",
+      "white breast"
+    ],
+    "positive_cases": 6,
+    "negative_cases": 23
+  },
+  {
+    "specie": "Neophema elegans",
+    "mutazione": "Fallow",
+    "mutation_id": "0fa046fd-cd34-4c18-b8df-f41126a318d1",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "p.11, occurrence explicitly lists Elegantparkiet",
+    "note": "Tre linee distinte documentate nella specie. Nessun incrocio fra linee o altri alleli. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "bronze",
+        "label": "Bronze Fallow",
+        "inheritance": "AR"
+      },
+      {
+        "id": "pale",
+        "label": "Pale Fallow",
+        "inheritance": "AR"
+      },
+      {
+        "id": "dun",
+        "label": "Dun Fallow",
+        "inheritance": "AR"
+      }
+    ],
+    "male_allowed": [
+      "bronze|AA",
+      "bronze|Aa",
+      "bronze|aa",
+      "pale|AA",
+      "pale|Aa",
+      "pale|aa",
+      "dun|AA",
+      "dun|Aa",
+      "dun|aa"
+    ],
+    "female_allowed": [
+      "bronze|AA",
+      "bronze|Aa",
+      "bronze|aa",
+      "pale|AA",
+      "pale|Aa",
+      "pale|aa",
+      "dun|AA",
+      "dun|Aa",
+      "dun|aa"
+    ],
+    "excludedParentTraits": [
+      "ino",
+      "pastel",
+      "pastello",
+      "cinnamon"
+    ],
+    "positive_cases": 27,
+    "negative_cases": 117
+  },
+  {
+    "specie": "Neophema pulchella",
+    "mutazione": "Fallow",
+    "mutation_id": "814a8313-b49d-4d6e-ba6a-28e29957e2aa",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Overige-Neophema-parkieten-2015-2021.pdf",
+    "section": "p.11, occurrence explicitly lists Turquoisineparkiet",
+    "note": "Solo Bronze e Pale Fallow identificati. Dun Fallow e incroci fra linee esclusi. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "bronze",
+        "label": "Bronze Fallow",
+        "inheritance": "AR"
+      },
+      {
+        "id": "pale",
+        "label": "Pale Fallow",
+        "inheritance": "AR"
+      }
+    ],
+    "male_allowed": [
+      "bronze|AA",
+      "bronze|Aa",
+      "bronze|aa",
+      "pale|AA",
+      "pale|Aa",
+      "pale|aa"
+    ],
+    "female_allowed": [
+      "bronze|AA",
+      "bronze|Aa",
+      "bronze|aa",
+      "pale|AA",
+      "pale|Aa",
+      "pale|aa"
+    ],
+    "excludedParentTraits": [
+      "ino",
+      "pastel",
+      "pastello",
+      "cinnamon",
+      "dun"
+    ],
+    "positive_cases": 18,
+    "negative_cases": 62
+  },
+  {
+    "specie": "Neophema splendida",
+    "mutazione": "Fallow",
+    "mutation_id": "7070dca7-1246-4130-986a-f0a079747496",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Spendidparkiet-2015-2023.pdf",
+    "section": "pp.14–16, species occurrence",
+    "note": "Tre linee distinte documentate nella specie. Nessun incrocio fra linee o altri alleli. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "bronze",
+        "label": "Bronze Fallow",
+        "inheritance": "AR"
+      },
+      {
+        "id": "pale",
+        "label": "Pale Fallow",
+        "inheritance": "AR"
+      },
+      {
+        "id": "dun",
+        "label": "Dun Fallow",
+        "inheritance": "AR"
+      }
+    ],
+    "male_allowed": [
+      "bronze|AA",
+      "bronze|Aa",
+      "bronze|aa",
+      "pale|AA",
+      "pale|Aa",
+      "pale|aa",
+      "dun|AA",
+      "dun|Aa",
+      "dun|aa"
+    ],
+    "female_allowed": [
+      "bronze|AA",
+      "bronze|Aa",
+      "bronze|aa",
+      "pale|AA",
+      "pale|Aa",
+      "pale|aa",
+      "dun|AA",
+      "dun|Aa",
+      "dun|aa"
+    ],
+    "excludedParentTraits": [
+      "ino",
+      "pastel",
+      "pastello",
+      "cinnamon"
+    ],
+    "positive_cases": 27,
+    "negative_cases": 117
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Fallow",
+    "mutation_id": "445901cc-bcfe-424f-939e-bc24c09879fb",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Bourkeparkiet-2015-2025.pdf",
+    "section": "pp.9–10,16–19",
+    "note": "Solo Bronze e Pale Fallow identificati. Dun Fallow e incroci fra linee esclusi. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "bronze",
+        "label": "Bronze Fallow",
+        "inheritance": "AR"
+      },
+      {
+        "id": "pale",
+        "label": "Pale Fallow",
+        "inheritance": "AR"
+      }
+    ],
+    "male_allowed": [
+      "bronze|AA",
+      "bronze|Aa",
+      "bronze|aa",
+      "pale|AA",
+      "pale|Aa",
+      "pale|aa"
+    ],
+    "female_allowed": [
+      "bronze|AA",
+      "bronze|Aa",
+      "bronze|aa",
+      "pale|AA",
+      "pale|Aa",
+      "pale|aa"
+    ],
+    "excludedParentTraits": [
+      "ino",
+      "pastel",
+      "pastello",
+      "cinnamon",
+      "dun"
+    ],
+    "positive_cases": 18,
+    "negative_cases": 62
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Eumo",
+    "mutation_id": "441cacc1-e1e9-426d-9f2c-ec1648396083",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://allevamentoeneaciccarelli.com/diamante-mandarino/grigio-eumo/",
+    "section": "Enea Ciccarelli: ereditarietà, accoppiamento, soggetti riprodotti",
+    "note": "Solo Eumo europeo su base grigia. Escluso il Charcoal australiano. Percentuali al concepimento: qualità del piumaggio, capacità di volo e sopravvivenza non sono previste. Selezionare la stessa linea documentata per entrambi i genitori, anche ancestrali, e genotipi certi. Combinazioni con altri fattori escluse.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "european",
+        "label": "Eumo europeo identificato",
+        "inheritance": "AR"
+      }
+    ],
+    "male_allowed": [
+      "european|AA",
+      "european|Aa",
+      "european|aa"
+    ],
+    "female_allowed": [
+      "european|AA",
+      "european|Aa",
+      "european|aa"
+    ],
+    "excludedParentTraits": [
+      "charcoal",
+      "blackface",
+      "faccia nera",
+      "bruno",
+      "cinnamon"
+    ],
+    "positive_cases": 9,
+    "negative_cases": 22
+  }
+]

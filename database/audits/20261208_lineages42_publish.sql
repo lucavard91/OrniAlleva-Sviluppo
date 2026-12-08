@@ -1,0 +1,4 @@
+begin;
+do $$begin if (select count(*) from ob_global_genetic_safety_v1 where previsione_autorizzata)<>535 then raise exception 'Unexpected permissions';end if;if not exists(select from ob_app_releases where channel='development' and version='34.18.41') then raise exception 'Release changed';end if;end$$;
+update ob_app_releases set version='34.18.42',title='OrniAlleva Sviluppo — genetica: dodici voci con linee verificate',notes=ARRAY['12 ulteriori voci del catalogo abilitate con scelta della linea genetica certa: Fallow, Pezzato, Ala Grigia, Argento Bordato, Dorso Giallo ed Eumo.','Linee autosomiche e legate al sesso mantenute distinte; incroci fra linee e genotipi incerti bloccati.','535 associazioni utilizzabili negli ambiti verificati; 150 ancora da risolvere.'],active=true,published_at=now() where channel='development' and version='34.18.41';
+commit;
