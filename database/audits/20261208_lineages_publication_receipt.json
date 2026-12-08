@@ -1,0 +1,49 @@
+{
+  "release": {
+    "version": "34.18.41",
+    "channel": "development",
+    "active": true,
+    "published_at": "2026-12-08 13:03:45.140144+00"
+  },
+  "runtime_commit": "d09b98415a03016b94ef538626b360e1bada2a5c",
+  "development_project": "pystaqeovjgbfmraaxnl",
+  "deployment": {
+    "id": 48065831129,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "files": [
+    {
+      "file": "index.html",
+      "matches": true,
+      "sha256": "272a43432d7079e5c24b1144566404412717f941ec5e8b26bb98dc5287f39673"
+    },
+    {
+      "file": "service-worker.js",
+      "matches": true,
+      "sha256": "85c7497892b865192788a137b649f71d15e2e7619d07f99cd0611251c0f3e193"
+    },
+    {
+      "file": "guest-local.js",
+      "matches": true,
+      "sha256": "9b859e68e0810b4ac529f7f29351b34a3f6f1d3394148260820a0166da37505c"
+    },
+    {
+      "file": "guest-catalog.js",
+      "matches": true,
+      "sha256": "bb08ef7a0a0208d1de9ea7cad30af325366975f8b2e4db5145843d600369940e"
+    }
+  ],
+  "counts": {
+    "active": 685,
+    "enabled": 523,
+    "remaining": 162
+  },
+  "tests": {
+    "positive": 4687,
+    "negative": 4005,
+    "css_unchanged": true,
+    "inline_scripts": 37
+  },
+  "production_changed": false
+}
