@@ -1,0 +1,35 @@
+{
+  "verified_at": "2026-12-08T01:07:53.395783+00:00",
+  "version": "34.18.40",
+  "commit": "e5f162737dfbe45744ad06289e82a7a95f33c0fa",
+  "workflow_id": 47900963928,
+  "workflow_conclusion": "success",
+  "assets": [
+    {
+      "path": "index.html",
+      "bytes": 1582327,
+      "matches_local": true,
+      "sha256": "7d3040719d5ac935a911a5afd144117098858aa0bfb01f7dd09c7e7a3de01972"
+    },
+    {
+      "path": "guest-local.js",
+      "bytes": 13626,
+      "matches_local": true,
+      "sha256": "9b859e68e0810b4ac529f7f29351b34a3f6f1d3394148260820a0166da37505c"
+    },
+    {
+      "path": "guest-catalog.js",
+      "bytes": 49501,
+      "matches_local": true,
+      "sha256": "bb08ef7a0a0208d1de9ea7cad30af325366975f8b2e4db5145843d600369940e"
+    },
+    {
+      "path": "service-worker.js",
+      "bytes": 4440,
+      "matches_local": true,
+      "sha256": "de0e048412df90c4d48e6865c09435b8f15645a4f55441b5f084437c82f05880"
+    }
+  ],
+  "browser_check": "PASS: guest entry, settings reset choices, season confirmation, cancellation without mutation",
+  "manual_iphone_test": false
+}

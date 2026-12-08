@@ -14,7 +14,7 @@ La funzione originale e la schermata Impostazioni sono state sostituite direttam
 
 `tests/reset-allevamento.cjs`: PASS su annullamento, parola errata, cambio allevamento, errore RPC, doppia richiesta, conservazione dati locali, 1001 fotografie, reset Ospite e rollback in caso di memoria piena. Tutti i 37 script inline compilano. Regressione catalogo genetico e Ospite PASS. Database e catalogo: 519 associazioni abilitate identiche.
 
-Verifica grafica automatica non eseguita: browser Chromium locale privo dell’eseguibile. Nessun test manuale iPhone dichiarato.
+Verifica browser dell’8 dicembre: accesso Ospite, schermata delle due modalità, conferma del reset stagioni e annullamento senza cancellazioni riusciti. Nessun test manuale iPhone dichiarato.
 
 Controllo sicurezza: la nuova funzione non introduce segnalazioni; avvisi già presenti su altre funzioni, accesso ospite e protezione password non modificati da questo intervento.
 

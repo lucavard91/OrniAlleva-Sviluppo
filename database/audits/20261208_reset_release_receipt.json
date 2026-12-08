@@ -1,0 +1,23 @@
+{
+  "release": {
+    "channel": "development",
+    "version": "34.18.40",
+    "title": "OrniAlleva Sviluppo — scelta del reset allevamento",
+    "notes": [
+      "Reset solo stagioni: conserva tutti i soggetti, compresi i pulli registrati, foto, genealogie e gabbie.",
+      "Reset completo: azzera anche contabilità, contatti e checklist dell’allevamento selezionato.",
+      "Conferme distinte e cancellazione dei dati in un’unica operazione; altri allevamenti e account conservati."
+    ],
+    "update_url": "./",
+    "active": true,
+    "published_at": "2026-12-08 01:08:06.884393+00"
+  },
+  "genetics": {
+    "active": 685,
+    "enabled": 519,
+    "remaining": 166
+  },
+  "database_tests": "PASS_WITH_ROLLBACK",
+  "browser": "PASS: guest, settings, confirmation, cancel",
+  "clienti_modified": false
+}
