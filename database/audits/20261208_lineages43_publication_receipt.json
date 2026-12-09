@@ -1,0 +1,58 @@
+{
+  "release": {
+    "channel": "development",
+    "version": "34.18.43",
+    "active": true,
+    "published_at": "2026-12-09 05:08:39.197253+00"
+  },
+  "runtime_commit": "235a443c9cfb8a9abb0102b9d992a20dc3927ce2",
+  "tree_sha": "52153dfbe576b5507564c417b485c279d87198e0",
+  "pages": {
+    "run_id": 48233628618,
+    "conclusion": "success"
+  },
+  "live_files": [
+    {
+      "path": "index.html",
+      "match": true,
+      "sha256": "00c46c7e38af7f9734cd788defd2424ba9f514a0796a9d51d74e2aec6338e668",
+      "bytes": 1601031
+    },
+    {
+      "path": "service-worker.js",
+      "match": true,
+      "sha256": "b20fa6545c8e56540386915d30ca2e8e5956139d0ad62ce3742755022f51560b",
+      "bytes": 4440
+    },
+    {
+      "path": "guest-local.js",
+      "match": true,
+      "sha256": "9b859e68e0810b4ac529f7f29351b34a3f6f1d3394148260820a0166da37505c",
+      "bytes": 13626
+    },
+    {
+      "path": "guest-catalog.js",
+      "match": true,
+      "sha256": "bb08ef7a0a0208d1de9ea7cad30af325366975f8b2e4db5145843d600369940e",
+      "bytes": 49501
+    }
+  ],
+  "database": {
+    "project": "pystaqeovjgbfmraaxnl",
+    "active_associations": 685,
+    "enabled": 541,
+    "remaining": 144,
+    "newly_enabled": 6
+  },
+  "tests": {
+    "positive": 4947,
+    "negative": 4830,
+    "total": 9777,
+    "reset": "PASS",
+    "inline_scripts": 37,
+    "css_unchanged": true,
+    "visual_iphone_test": false
+  },
+  "production_changed": false,
+  "scope": "Solo linee e genotipi documentati, non completamento universale degli incroci."
+}
