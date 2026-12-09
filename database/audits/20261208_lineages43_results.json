@@ -1,0 +1,975 @@
+{
+  "parsedScripts": 37,
+  "positiveCases": 86,
+  "negativeCases": 223,
+  "summary": [
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "positive": 32,
+      "negative": 35
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Bruno",
+      "positive": 6,
+      "negative": 21
+    },
+    {
+      "species": "Tortora diamantina",
+      "mutation": "Isabella",
+      "positive": 9,
+      "negative": 21
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Argento Dominante",
+      "positive": 3,
+      "negative": 26
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "positive": 18,
+      "negative": 52
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "positive": 18,
+      "negative": 62
+    }
+  ],
+  "records": [
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|BA/BA",
+      "female": "cinnamon_ino|BA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/BA|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|BA/BA",
+      "female": "cinnamon_ino|bA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/bA|Cannella|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|BA/BA",
+      "female": "cinnamon_ino|Ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/Ba|Ino|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|BA/BA",
+      "female": "cinnamon_ino|ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/ba|Cannella + Ino|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|BA/bA",
+      "female": "cinnamon_ino|BA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/BA|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/bA|Cannella|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|BA/bA",
+      "female": "cinnamon_ino|bA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/bA|Cannella|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/bA|No|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|BA/bA",
+      "female": "cinnamon_ino|Ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/Ba|Ino|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|Ba/bA|Cannella + Ino|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|BA/bA",
+      "female": "cinnamon_ino|ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/ba|Cannella + Ino|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/ba|Ino|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|BA/Ba",
+      "female": "cinnamon_ino|BA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/BA|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/Ba|Ino|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|BA/Ba",
+      "female": "cinnamon_ino|bA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/bA|Cannella|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|Ba/bA|Cannella + Ino|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|BA/Ba",
+      "female": "cinnamon_ino|Ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/Ba|Ino|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/Ba|No|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|BA/Ba",
+      "female": "cinnamon_ino|ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/ba|Cannella + Ino|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/ba|Cannella|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|bA/bA",
+      "female": "cinnamon_ino|BA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/bA|Cannella|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|bA/bA",
+      "female": "cinnamon_ino|bA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/bA|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|bA/bA",
+      "female": "cinnamon_ino|Ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|Ba/bA|Cannella + Ino|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|bA/bA",
+      "female": "cinnamon_ino|ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/ba|Ino|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|bA/ba",
+      "female": "cinnamon_ino|BA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/bA|Cannella|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/ba|Cannella + Ino|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|bA/ba",
+      "female": "cinnamon_ino|bA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/bA|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/ba|Ino|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|bA/ba",
+      "female": "cinnamon_ino|Ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|Ba/bA|Cannella + Ino|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/ba|Cannella|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|bA/ba",
+      "female": "cinnamon_ino|ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/ba|Ino|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/ba|No|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|Ba/Ba",
+      "female": "cinnamon_ino|BA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/Ba|Ino|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|Ba/Ba",
+      "female": "cinnamon_ino|bA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|Ba/bA|Cannella + Ino|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|Ba/Ba",
+      "female": "cinnamon_ino|Ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/Ba|No|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|Ba/Ba",
+      "female": "cinnamon_ino|ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/ba|Cannella|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|Ba/ba",
+      "female": "cinnamon_ino|BA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/Ba|Ino|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/ba|Cannella + Ino|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|Ba/ba",
+      "female": "cinnamon_ino|bA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|Ba/bA|Cannella + Ino|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/ba|Ino|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|Ba/ba",
+      "female": "cinnamon_ino|Ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/Ba|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/ba|Cannella|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|Ba/ba",
+      "female": "cinnamon_ino|ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/W|No|25%",
+        "Femmina|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/W|No|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/ba|Cannella|25%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/ba|No|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|ba/ba",
+      "female": "cinnamon_ino|BA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ancestrale|cinnamon_ino|BA/ba|Cannella + Ino|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|ba/ba",
+      "female": "cinnamon_ino|bA/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Cannella|cinnamon_ino|bA/ba|Ino|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|ba/ba",
+      "female": "cinnamon_ino|Ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Ino|cinnamon_ino|Ba/ba|Cannella|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Lacewing",
+      "male": "cinnamon_ino|ba/ba",
+      "female": "cinnamon_ino|ba/W",
+      "expected": [
+        "Femmina|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/W|No|50%",
+        "Maschio|Lacewing da Cannella-Ino identificato: Lacewing (Cannella-Ino)|cinnamon_ino|ba/ba|No|50%"
+      ]
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Bruno",
+      "male": "cinnamon|ZZ",
+      "female": "cinnamon|ZW",
+      "expected": [
+        "Femmina|Bruno / Cinnamon identificato: Non mutata|cinnamon|ZW|No|50%",
+        "Maschio|Bruno / Cinnamon identificato: Non mutato|cinnamon|Z/Z|No|50%"
+      ]
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Bruno",
+      "male": "cinnamon|ZZ",
+      "female": "cinnamon|ZmW",
+      "expected": [
+        "Femmina|Bruno / Cinnamon identificato: Non mutata|cinnamon|ZW|No|50%",
+        "Maschio|Bruno / Cinnamon identificato: Non mutato|cinnamon|Zm/Z|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Bruno",
+      "male": "cinnamon|ZmZ",
+      "female": "cinnamon|ZW",
+      "expected": [
+        "Femmina|Bruno / Cinnamon identificato: Mutata|cinnamon|ZmW|No|25%",
+        "Femmina|Bruno / Cinnamon identificato: Non mutata|cinnamon|ZW|No|25%",
+        "Maschio|Bruno / Cinnamon identificato: Non mutato|cinnamon|Z/Z|No|25%",
+        "Maschio|Bruno / Cinnamon identificato: Non mutato|cinnamon|Zm/Z|Portatore|25%"
+      ]
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Bruno",
+      "male": "cinnamon|ZmZ",
+      "female": "cinnamon|ZmW",
+      "expected": [
+        "Femmina|Bruno / Cinnamon identificato: Mutata|cinnamon|ZmW|No|25%",
+        "Femmina|Bruno / Cinnamon identificato: Non mutata|cinnamon|ZW|No|25%",
+        "Maschio|Bruno / Cinnamon identificato: Mutato|cinnamon|Zm/Zm|No|25%",
+        "Maschio|Bruno / Cinnamon identificato: Non mutato|cinnamon|Zm/Z|Portatore|25%"
+      ]
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Bruno",
+      "male": "cinnamon|ZmZm",
+      "female": "cinnamon|ZW",
+      "expected": [
+        "Femmina|Bruno / Cinnamon identificato: Mutata|cinnamon|ZmW|No|50%",
+        "Maschio|Bruno / Cinnamon identificato: Non mutato|cinnamon|Zm/Z|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Diamante di Gould",
+      "mutation": "Bruno",
+      "male": "cinnamon|ZmZm",
+      "female": "cinnamon|ZmW",
+      "expected": [
+        "Femmina|Bruno / Cinnamon identificato: Mutata|cinnamon|ZmW|No|50%",
+        "Maschio|Bruno / Cinnamon identificato: Mutato|cinnamon|Zm/Zm|No|50%"
+      ]
+    },
+    {
+      "species": "Tortora diamantina",
+      "mutation": "Isabella",
+      "male": "topaz|AA",
+      "female": "topaz|AA",
+      "expected": [
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Non mutato|topaz|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Tortora diamantina",
+      "mutation": "Isabella",
+      "male": "topaz|AA",
+      "female": "topaz|Aa",
+      "expected": [
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Non mutato|topaz|AA|No|50%",
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Non mutato|topaz|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Tortora diamantina",
+      "mutation": "Isabella",
+      "male": "topaz|AA",
+      "female": "topaz|aa",
+      "expected": [
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Non mutato|topaz|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Tortora diamantina",
+      "mutation": "Isabella",
+      "male": "topaz|Aa",
+      "female": "topaz|AA",
+      "expected": [
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Non mutato|topaz|AA|No|50%",
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Non mutato|topaz|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Tortora diamantina",
+      "mutation": "Isabella",
+      "male": "topaz|Aa",
+      "female": "topaz|Aa",
+      "expected": [
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Mutato|topaz|aa|No|25%",
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Non mutato|topaz|AA|No|25%",
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Non mutato|topaz|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Tortora diamantina",
+      "mutation": "Isabella",
+      "male": "topaz|Aa",
+      "female": "topaz|aa",
+      "expected": [
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Mutato|topaz|aa|No|50%",
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Non mutato|topaz|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Tortora diamantina",
+      "mutation": "Isabella",
+      "male": "topaz|aa",
+      "female": "topaz|AA",
+      "expected": [
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Non mutato|topaz|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Tortora diamantina",
+      "mutation": "Isabella",
+      "male": "topaz|aa",
+      "female": "topaz|Aa",
+      "expected": [
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Mutato|topaz|aa|No|50%",
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Non mutato|topaz|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Tortora diamantina",
+      "mutation": "Isabella",
+      "male": "topaz|aa",
+      "female": "topaz|aa",
+      "expected": [
+        "Maschi e femmine|Topazio (già Agata / Isabel) identificato: Mutato|topaz|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Argento Dominante",
+      "male": "dominant_silver|aa",
+      "female": "dominant_silver|aa",
+      "expected": [
+        "Maschi e femmine|Argento dominante su base grigia: Non mutato|dominant_silver|aa|—|100%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Argento Dominante",
+      "male": "dominant_silver|aa",
+      "female": "dominant_silver|Aa",
+      "expected": [
+        "Maschi e femmine|Argento dominante su base grigia: Mutato|dominant_silver|Aa|—|50%",
+        "Maschi e femmine|Argento dominante su base grigia: Non mutato|dominant_silver|aa|—|50%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Argento Dominante",
+      "male": "dominant_silver|Aa",
+      "female": "dominant_silver|aa",
+      "expected": [
+        "Maschi e femmine|Argento dominante su base grigia: Mutato|dominant_silver|Aa|—|50%",
+        "Maschi e femmine|Argento dominante su base grigia: Non mutato|dominant_silver|aa|—|50%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|aa;ZZ",
+      "female": "dominant_fawn|aa;ZW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;ZW|No|50%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Z/Z|No|50%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|aa;ZZ",
+      "female": "dominant_fawn|aa;ZmW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;ZW|No|50%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Zm/Z|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|aa;ZZ",
+      "female": "dominant_fawn|Aa;ZW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;ZW|No|25%",
+        "Femmina|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;ZW|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Z/Z|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;Z/Z|No|25%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|aa;ZZ",
+      "female": "dominant_fawn|Aa;ZmW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;ZW|No|25%",
+        "Femmina|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;ZW|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Zm/Z|Bruno|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;Zm/Z|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|aa;ZmZ",
+      "female": "dominant_fawn|aa;ZW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;ZW|No|25%",
+        "Femmina|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;ZmW|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Z/Z|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Zm/Z|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|aa;ZmZ",
+      "female": "dominant_fawn|aa;ZmW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;ZW|No|25%",
+        "Femmina|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;ZmW|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Zm/Z|Bruno|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;Zm/Zm|No|25%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|aa;ZmZ",
+      "female": "dominant_fawn|Aa;ZW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;ZW|No|12,5%",
+        "Femmina|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;ZW|No|12,5%",
+        "Femmina|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;ZmW|No|12,5%",
+        "Femmina|Crema da Diluito dominante + Bruno: Crema dominante|dominant_fawn|Aa;ZmW|No|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Z/Z|No|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Zm/Z|Bruno|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;Z/Z|No|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;Zm/Z|Bruno|12,5%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|aa;ZmZ",
+      "female": "dominant_fawn|Aa;ZmW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;ZW|No|12,5%",
+        "Femmina|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;ZW|No|12,5%",
+        "Femmina|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;ZmW|No|12,5%",
+        "Femmina|Crema da Diluito dominante + Bruno: Crema dominante|dominant_fawn|Aa;ZmW|No|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Zm/Z|Bruno|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;Zm/Z|Bruno|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;Zm/Zm|No|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Crema dominante|dominant_fawn|Aa;Zm/Zm|No|12,5%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|aa;ZmZm",
+      "female": "dominant_fawn|aa;ZW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;ZmW|No|50%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Zm/Z|Bruno|50%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|aa;ZmZm",
+      "female": "dominant_fawn|aa;ZmW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;ZmW|No|50%",
+        "Maschio|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;Zm/Zm|No|50%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|aa;ZmZm",
+      "female": "dominant_fawn|Aa;ZW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;ZmW|No|25%",
+        "Femmina|Crema da Diluito dominante + Bruno: Crema dominante|dominant_fawn|Aa;ZmW|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Zm/Z|Bruno|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;Zm/Z|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|aa;ZmZm",
+      "female": "dominant_fawn|Aa;ZmW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;ZmW|No|25%",
+        "Femmina|Crema da Diluito dominante + Bruno: Crema dominante|dominant_fawn|Aa;ZmW|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;Zm/Zm|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Crema dominante|dominant_fawn|Aa;Zm/Zm|No|25%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|Aa;ZZ",
+      "female": "dominant_fawn|aa;ZW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;ZW|No|25%",
+        "Femmina|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;ZW|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Z/Z|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;Z/Z|No|25%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|Aa;ZZ",
+      "female": "dominant_fawn|aa;ZmW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;ZW|No|25%",
+        "Femmina|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;ZW|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Zm/Z|Bruno|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;Zm/Z|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|Aa;ZmZ",
+      "female": "dominant_fawn|aa;ZW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;ZW|No|12,5%",
+        "Femmina|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;ZW|No|12,5%",
+        "Femmina|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;ZmW|No|12,5%",
+        "Femmina|Crema da Diluito dominante + Bruno: Crema dominante|dominant_fawn|Aa;ZmW|No|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Z/Z|No|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Zm/Z|Bruno|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;Z/Z|No|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;Zm/Z|Bruno|12,5%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|Aa;ZmZ",
+      "female": "dominant_fawn|aa;ZmW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;ZW|No|12,5%",
+        "Femmina|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;ZW|No|12,5%",
+        "Femmina|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;ZmW|No|12,5%",
+        "Femmina|Crema da Diluito dominante + Bruno: Crema dominante|dominant_fawn|Aa;ZmW|No|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Zm/Z|Bruno|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;Zm/Z|Bruno|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;Zm/Zm|No|12,5%",
+        "Maschio|Crema da Diluito dominante + Bruno: Crema dominante|dominant_fawn|Aa;Zm/Zm|No|12,5%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|Aa;ZmZm",
+      "female": "dominant_fawn|aa;ZW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;ZmW|No|25%",
+        "Femmina|Crema da Diluito dominante + Bruno: Crema dominante|dominant_fawn|Aa;ZmW|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Ancestrale|dominant_fawn|aa;Zm/Z|Bruno|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Argento dominante|dominant_fawn|Aa;Zm/Z|Bruno|25%"
+      ]
+    },
+    {
+      "species": "Diamante Mandarino",
+      "mutation": "Crema Dominante",
+      "male": "dominant_fawn|Aa;ZmZm",
+      "female": "dominant_fawn|aa;ZmW",
+      "expected": [
+        "Femmina|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;ZmW|No|25%",
+        "Femmina|Crema da Diluito dominante + Bruno: Crema dominante|dominant_fawn|Aa;ZmW|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Bruno|dominant_fawn|aa;Zm/Zm|No|25%",
+        "Maschio|Crema da Diluito dominante + Bruno: Crema dominante|dominant_fawn|Aa;Zm/Zm|No|25%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "german|AA",
+      "female": "german|AA",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Non mutato|german|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "german|AA",
+      "female": "german|Aa",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Non mutato|german|AA|No|50%",
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Non mutato|german|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "german|AA",
+      "female": "german|aa",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Non mutato|german|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "german|Aa",
+      "female": "german|AA",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Non mutato|german|AA|No|50%",
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Non mutato|german|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "german|Aa",
+      "female": "german|Aa",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Mutato|german|aa|No|25%",
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Non mutato|german|AA|No|25%",
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Non mutato|german|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "german|Aa",
+      "female": "german|aa",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Mutato|german|aa|No|50%",
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Non mutato|german|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "german|aa",
+      "female": "german|AA",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Non mutato|german|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "german|aa",
+      "female": "german|Aa",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Mutato|german|aa|No|50%",
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Non mutato|german|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "german|aa",
+      "female": "german|aa",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow tedesco identificato: Mutato|german|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "english|AA",
+      "female": "english|AA",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Non mutato|english|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "english|AA",
+      "female": "english|Aa",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Non mutato|english|AA|No|50%",
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Non mutato|english|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "english|AA",
+      "female": "english|aa",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Non mutato|english|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "english|Aa",
+      "female": "english|AA",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Non mutato|english|AA|No|50%",
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Non mutato|english|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "english|Aa",
+      "female": "english|Aa",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Mutato|english|aa|No|25%",
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Non mutato|english|AA|No|25%",
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Non mutato|english|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "english|Aa",
+      "female": "english|aa",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Mutato|english|aa|No|50%",
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Non mutato|english|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "english|aa",
+      "female": "english|AA",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Non mutato|english|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "english|aa",
+      "female": "english|Aa",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Mutato|english|aa|No|50%",
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Non mutato|english|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Ondulato di colore",
+      "mutation": "Fulvo",
+      "male": "english|aa",
+      "female": "english|aa",
+      "expected": [
+        "Maschi e femmine|Fulvo / Fallow inglese identificato: Mutato|english|aa|No|100%"
+      ]
+    }
+  ]
+}

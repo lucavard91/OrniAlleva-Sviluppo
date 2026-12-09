@@ -1,0 +1,310 @@
+[
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Lacewing",
+    "mutation_id": "83320b14-d2de-40d3-aa7a-78ce56325a46",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.euronet.nl/users/hnl/lacewing.htm",
+    "section": "Inte Onsman, MUTAVI: prove di allevamento e ricombinanti",
+    "supporting_sources": [
+      "https://anbc.org.au/colours-standards-december-2026-lacewing/"
+    ],
+    "note": "Solo linea Cannella-Ino identificata e fase nota. I due fattori sono sul cromosoma Z: maschi doppi eterozigoti esclusi perché richiedono un tasso di ricombinazione accertato. Nessuna equivalenza automatica con altre linee chiamate Lacewing; colore di fondo escluso. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "cinnamon_ino",
+        "label": "Lacewing da Cannella-Ino identificato",
+        "inheritance": "ZBA",
+        "locusNames": [
+          "Cannella",
+          "Ino"
+        ],
+        "haplotypeNames": {
+          "BA": "Ancestrale",
+          "bA": "Cannella",
+          "Ba": "Ino",
+          "ba": "Lacewing (Cannella-Ino)"
+        }
+      }
+    ],
+    "excludedParentTraits": [
+      "brownwing",
+      "brown wing",
+      "corpo chiaro",
+      "clearbody",
+      "opalino",
+      "opaline"
+    ],
+    "male_allowed": [
+      "cinnamon_ino|BA/BA",
+      "cinnamon_ino|BA/bA",
+      "cinnamon_ino|BA/Ba",
+      "cinnamon_ino|BA/ba",
+      "cinnamon_ino|bA/bA",
+      "cinnamon_ino|bA/Ba",
+      "cinnamon_ino|bA/ba",
+      "cinnamon_ino|Ba/Ba",
+      "cinnamon_ino|Ba/ba",
+      "cinnamon_ino|ba/ba"
+    ],
+    "female_allowed": [
+      "cinnamon_ino|BA/W",
+      "cinnamon_ino|bA/W",
+      "cinnamon_ino|Ba/W",
+      "cinnamon_ino|ba/W"
+    ],
+    "positive_cases": 32,
+    "negative_cases": 35
+  },
+  {
+    "specie": "Diamante di Gould",
+    "mutazione": "Bruno",
+    "mutation_id": "6abea7e3-0dbe-4a8b-b494-ea3066ab3d3e",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Gouldamadine-2017-2025.pdf",
+    "section": "p.15 Cinnamon; pp.20–21",
+    "supporting_sources": [
+      "https://allevamentoeneaciccarelli.com/diamante-di-gould/pastello-petto-bianco/"
+    ],
+    "note": "Solo Cinnamon legato al sesso identificato. Bruno DH e altre linee brune non sono sinonimi accertati. Il calcolo riguarda il solo fattore Cinnamon; colori di testa e petto esclusi. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "cinnamon",
+        "label": "Bruno / Cinnamon identificato",
+        "inheritance": "SLR"
+      }
+    ],
+    "excludedParentTraits": [
+      "bruno dh",
+      "brown dh",
+      "ino",
+      "pastello",
+      "pastel"
+    ],
+    "male_allowed": [
+      "cinnamon|ZZ",
+      "cinnamon|ZmZ",
+      "cinnamon|ZmZm"
+    ],
+    "female_allowed": [
+      "cinnamon|ZW",
+      "cinnamon|ZmW"
+    ],
+    "positive_cases": 6,
+    "negative_cases": 21
+  },
+  {
+    "specie": "Tortora diamantina",
+    "mutazione": "Isabella",
+    "mutation_id": "50bc9fc5-3d1a-4a5a-9029-74ca6950799d",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Diamantduif-2017-2025.pdf",
+    "section": "pp.5–7: nomenclatura Topaas / Agaat / Isabel e trasmissione recessiva",
+    "supporting_sources": [],
+    "note": "Solo linea Topaas/Topazio identificata, denominata anche Agata o Isabel nella nomenclatura storica. Altre linee chiamate Isabella e combinazioni con Bruno escluse. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "topaz",
+        "label": "Topazio (già Agata / Isabel) identificato",
+        "inheritance": "AR"
+      }
+    ],
+    "excludedParentTraits": [
+      "bruno",
+      "brown",
+      "pastello",
+      "pastel",
+      "satinet"
+    ],
+    "male_allowed": [
+      "topaz|AA",
+      "topaz|Aa",
+      "topaz|aa"
+    ],
+    "female_allowed": [
+      "topaz|AA",
+      "topaz|Aa",
+      "topaz|aa"
+    ],
+    "positive_cases": 9,
+    "negative_cases": 21
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Argento Dominante",
+    "mutation_id": "cdf720ac-200b-45ba-8d01-1a922353f1d3",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.zebrafinch.com/NewZebra/Pastel.html",
+    "section": "Dominant Silver, nomenclatura e fenotipo",
+    "supporting_sources": [
+      "https://www.zebrafinch.com/NewZebra/Cream.html",
+      "https://allevamentoeneaciccarelli.com/diamante-mandarino-2/bruno-diluito/"
+    ],
+    "note": "Solo Diluito dominante identificato su base grigia. Incroci fra ancestrali oppure eterozigote certo × ancestrale, in entrambi i versi. Due mutati e genitori omozigoti esclusi: il calcolo non presume vitalità o riconoscibilità del doppio fattore. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "dominant_silver",
+        "label": "Argento dominante su base grigia",
+        "inheritance": "AD",
+        "supportedCrosses": [
+          [
+            "aa",
+            "aa"
+          ],
+          [
+            "Aa",
+            "aa"
+          ],
+          [
+            "aa",
+            "Aa"
+          ]
+        ]
+      }
+    ],
+    "excludedParentTraits": [
+      "bruno",
+      "fawn",
+      "cinnamon",
+      "recessivo",
+      "recessive",
+      "dorso chiaro",
+      "lightback"
+    ],
+    "male_allowed": [
+      "dominant_silver|aa",
+      "dominant_silver|Aa"
+    ],
+    "female_allowed": [
+      "dominant_silver|aa",
+      "dominant_silver|Aa"
+    ],
+    "positive_cases": 3,
+    "negative_cases": 26
+  },
+  {
+    "specie": "Diamante Mandarino",
+    "mutazione": "Crema Dominante",
+    "mutation_id": "86314bc6-5f62-40c7-a4bd-53bad889c13a",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.zebrafinch.com/NewZebra/Cream.html",
+    "section": "Dominant Cream = Dominant Dilute Fawn",
+    "supporting_sources": [
+      "https://www.zebrafinch.com/NewZebra/Genetics.html",
+      "https://allevamentoeneaciccarelli.com/diamante-mandarino-2/bruno-diluito/"
+    ],
+    "note": "Diluito dominante autosomico + Bruno recessivo legato al sesso: entrambi i genotipi devono essere certi. Per il fattore dominante, consentiti solo ancestrale × ancestrale oppure eterozigote × ancestrale e reciproco; due mutati e omozigoti esclusi. La tonalità finale e la sopravvivenza non sono previste. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "dominant_fawn",
+        "label": "Crema da Diluito dominante + Bruno",
+        "inheritance": "ASR",
+        "autosomalInheritance": "AD",
+        "autosomalSupportedCrosses": [
+          [
+            "aa",
+            "aa"
+          ],
+          [
+            "Aa",
+            "aa"
+          ],
+          [
+            "aa",
+            "Aa"
+          ]
+        ],
+        "autosomalTrait": "Argento dominante",
+        "sexLinkedTrait": "Bruno",
+        "combinedPhenotype": "Crema dominante"
+      }
+    ],
+    "excludedParentTraits": [
+      "recessivo",
+      "recessive",
+      "dorso chiaro",
+      "lightback",
+      "mascherato",
+      "cfw"
+    ],
+    "male_allowed": [
+      "dominant_fawn|aa;ZZ",
+      "dominant_fawn|aa;ZmZ",
+      "dominant_fawn|aa;ZmZm",
+      "dominant_fawn|Aa;ZZ",
+      "dominant_fawn|Aa;ZmZ",
+      "dominant_fawn|Aa;ZmZm"
+    ],
+    "female_allowed": [
+      "dominant_fawn|aa;ZW",
+      "dominant_fawn|aa;ZmW",
+      "dominant_fawn|Aa;ZW",
+      "dominant_fawn|Aa;ZmW"
+    ],
+    "positive_cases": 18,
+    "negative_cases": 52
+  },
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Fulvo",
+    "mutation_id": "82b4cd93-2682-4a3e-8039-f3d4460be900",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.ornitho-mutations.bestofbreeds.com/gen1.pdf",
+    "section": "Didier Mervilde, p.1: German e English Fallow distinti, autosomici recessivi",
+    "supporting_sources": [
+      "https://www.foi.it/download.html?e=pdf&n=FOI_CTN_OP_Mutazioni_riconosciute_2016",
+      "https://www.world-budgerigar.org/colourstds.htm"
+    ],
+    "note": "Solo Fulvo riconosciuto come Fallow tedesco o inglese. La voce coincide con le linee già documentate sotto Fallow, non è una nuova mutazione biologica. Incroci fra linee o altri alleli dello stesso locus esclusi. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "german",
+        "label": "Fulvo / Fallow tedesco identificato",
+        "inheritance": "AR"
+      },
+      {
+        "id": "english",
+        "label": "Fulvo / Fallow inglese identificato",
+        "inheritance": "AR"
+      }
+    ],
+    "excludedParentTraits": [
+      "ino",
+      "lacewing",
+      "cannella",
+      "cinnamon",
+      "opalino",
+      "opaline"
+    ],
+    "male_allowed": [
+      "german|AA",
+      "german|Aa",
+      "german|aa",
+      "english|AA",
+      "english|Aa",
+      "english|aa"
+    ],
+    "female_allowed": [
+      "german|AA",
+      "german|Aa",
+      "german|aa",
+      "english|AA",
+      "english|Aa",
+      "english|aa"
+    ],
+    "positive_cases": 18,
+    "negative_cases": 62
+  }
+]

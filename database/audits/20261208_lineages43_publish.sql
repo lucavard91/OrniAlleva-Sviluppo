@@ -1,0 +1,4 @@
+begin;
+do $$begin if (select count(*) from ob_global_genetic_safety_v1 where previsione_autorizzata)<>541 then raise exception 'Unexpected permissions';end if;if not exists(select from ob_app_releases where channel='development' and version='34.18.42') then raise exception 'Release changed';end if;end$$;
+update ob_app_releases set version='34.18.43',title='OrniAlleva Sviluppo — genetica: linee e combinazioni documentate',notes=ARRAY['6 ulteriori voci abilitate: Lacewing, Fulvo, Bruno del Gould, Isabella della Tortora diamantina, Argento e Crema dominante del Diamante mandarino.','Genotipi certi e linee identificate obbligatori. Ricombinazioni non accertate e doppi fattori non validati restano esclusi.','541 associazioni utilizzabili negli ambiti verificati; 144 ancora da risolvere.'],active=true,published_at=now() where channel='development' and version='34.18.42';
+commit;
