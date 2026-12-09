@@ -1,0 +1,4 @@
+begin;
+do $$begin if (select count(*) from ob_global_genetic_safety_v1 where previsione_autorizzata)<>543 then raise exception 'Unexpected permissions';end if;if not exists(select from ob_app_releases where channel='development' and version='34.18.43') then raise exception 'Release changed';end if;end$$;
+update ob_app_releases set version='34.18.44',title='OrniAlleva Sviluppo — genetica delle pezzature combinate',notes=ARRAY['Calcolo del Chiaro a occhi scuri del Kakariki: due fattori distinti, genotipi certi e blocco dei doppi eterozigoti.','Grigio dominante del Parrocchetto monaco limitato alla linea europea identificata, distinta dalla linea americana recessiva.','543 associazioni utilizzabili negli ambiti verificati; 142 ancora da risolvere.'],active=true,published_at=now() where channel='development' and version='34.18.43';
+commit;

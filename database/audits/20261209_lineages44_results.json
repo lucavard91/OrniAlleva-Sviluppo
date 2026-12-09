@@ -1,0 +1,765 @@
+{
+  "parsedScripts": 37,
+  "positiveCases": 74,
+  "negativeCases": 64,
+  "summary": [
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "positive": 65,
+      "negative": 43
+    },
+    {
+      "species": "Parrocchetto monaco",
+      "mutation": "Grigio Dominante",
+      "positive": 9,
+      "negative": 21
+    }
+  ],
+  "records": [
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;AA",
+      "female": "double_pied|AA;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;AA|No|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;AA",
+      "female": "double_pied|AA;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;AA|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;AA",
+      "female": "double_pied|AA;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;AA",
+      "female": "double_pied|Aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;AA|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;AA",
+      "female": "double_pied|Aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;AA",
+      "female": "double_pied|aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;AA",
+      "female": "double_pied|aa;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;AA",
+      "female": "double_pied|aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;Aa",
+      "female": "double_pied|AA;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;AA|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;Aa",
+      "female": "double_pied|AA;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|AA;aa|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;Aa",
+      "female": "double_pied|AA;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|AA;aa|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;Aa",
+      "female": "double_pied|Aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|25%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;Aa",
+      "female": "double_pied|Aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|AA;aa|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|25%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;Aa",
+      "female": "double_pied|aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;Aa",
+      "female": "double_pied|aa;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;Aa",
+      "female": "double_pied|aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;aa",
+      "female": "double_pied|AA;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;aa",
+      "female": "double_pied|AA;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|AA;aa|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;aa",
+      "female": "double_pied|AA;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|AA;aa|No|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;aa",
+      "female": "double_pied|Aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;aa",
+      "female": "double_pied|Aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|AA;aa|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;aa",
+      "female": "double_pied|aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;aa",
+      "female": "double_pied|aa;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;aa",
+      "female": "double_pied|aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;AA",
+      "female": "double_pied|AA;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;AA|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;AA",
+      "female": "double_pied|AA;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|25%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;AA",
+      "female": "double_pied|AA;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;AA",
+      "female": "double_pied|Aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;AA",
+      "female": "double_pied|Aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;AA",
+      "female": "double_pied|aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;AA|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;AA",
+      "female": "double_pied|aa;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|25%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;AA",
+      "female": "double_pied|aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;aa",
+      "female": "double_pied|AA;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;aa",
+      "female": "double_pied|AA;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|AA;aa|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|25%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;aa",
+      "female": "double_pied|AA;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|AA;aa|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;aa",
+      "female": "double_pied|Aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|AA;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;aa",
+      "female": "double_pied|Aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|AA;aa|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato recessivo|double_pied|aa;aa|No|25%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;aa",
+      "female": "double_pied|aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;aa",
+      "female": "double_pied|aa;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato recessivo|double_pied|aa;aa|No|25%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|Aa;aa",
+      "female": "double_pied|aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato recessivo|double_pied|aa;aa|No|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;AA",
+      "female": "double_pied|AA;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;AA",
+      "female": "double_pied|AA;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;AA",
+      "female": "double_pied|AA;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;AA",
+      "female": "double_pied|Aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;AA|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;AA",
+      "female": "double_pied|Aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;AA",
+      "female": "double_pied|aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;AA|No|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;AA",
+      "female": "double_pied|aa;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;AA|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;AA",
+      "female": "double_pied|aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;Aa",
+      "female": "double_pied|AA;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;Aa",
+      "female": "double_pied|AA;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;Aa",
+      "female": "double_pied|AA;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;Aa",
+      "female": "double_pied|Aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|25%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;Aa",
+      "female": "double_pied|Aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato recessivo|double_pied|aa;aa|No|25%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;Aa",
+      "female": "double_pied|aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;AA|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;Aa",
+      "female": "double_pied|aa;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;AA|No|25%",
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato recessivo|double_pied|aa;aa|No|25%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;Aa",
+      "female": "double_pied|aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato recessivo|double_pied|aa;aa|No|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;aa",
+      "female": "double_pied|AA;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;aa",
+      "female": "double_pied|AA;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;aa",
+      "female": "double_pied|AA;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;aa",
+      "female": "double_pied|Aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;aa",
+      "female": "double_pied|Aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Chiaro a occhi scuri (DEC)|double_pied|Aa;aa|No|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato recessivo|double_pied|aa;aa|No|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;aa",
+      "female": "double_pied|aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;aa",
+      "female": "double_pied|aa;Aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Ancestrale|double_pied|aa;Aa|Pezzato recessivo|50%",
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato recessivo|double_pied|aa;aa|No|50%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|aa;aa",
+      "female": "double_pied|aa;aa",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato recessivo|double_pied|aa;aa|No|100%"
+      ]
+    },
+    {
+      "species": "Kakariki fronte rossa",
+      "mutation": "Chiaro a Occhi Scuri",
+      "male": "double_pied|AA;aa",
+      "female": "double_pied|aa;AA",
+      "expected": [
+        "Maschi e femmine|DEC da due pezzature identificate: Pezzato dominante|double_pied|Aa;Aa|Pezzato recessivo|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto monaco",
+      "mutation": "Grigio Dominante",
+      "male": "european_grey|AA",
+      "female": "european_grey|AA",
+      "expected": [
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Doppio fattore|european_grey|AA|—|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto monaco",
+      "mutation": "Grigio Dominante",
+      "male": "european_grey|AA",
+      "female": "european_grey|Aa",
+      "expected": [
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Doppio fattore|european_grey|AA|—|50%",
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Singolo fattore|european_grey|Aa|—|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto monaco",
+      "mutation": "Grigio Dominante",
+      "male": "european_grey|AA",
+      "female": "european_grey|aa",
+      "expected": [
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Singolo fattore|european_grey|Aa|—|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto monaco",
+      "mutation": "Grigio Dominante",
+      "male": "european_grey|Aa",
+      "female": "european_grey|AA",
+      "expected": [
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Doppio fattore|european_grey|AA|—|50%",
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Singolo fattore|european_grey|Aa|—|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto monaco",
+      "mutation": "Grigio Dominante",
+      "male": "european_grey|Aa",
+      "female": "european_grey|Aa",
+      "expected": [
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Doppio fattore|european_grey|AA|—|25%",
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Non mutato|european_grey|aa|—|25%",
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Singolo fattore|european_grey|Aa|—|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto monaco",
+      "mutation": "Grigio Dominante",
+      "male": "european_grey|Aa",
+      "female": "european_grey|aa",
+      "expected": [
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Non mutato|european_grey|aa|—|50%",
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Singolo fattore|european_grey|Aa|—|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto monaco",
+      "mutation": "Grigio Dominante",
+      "male": "european_grey|aa",
+      "female": "european_grey|AA",
+      "expected": [
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Singolo fattore|european_grey|Aa|—|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto monaco",
+      "mutation": "Grigio Dominante",
+      "male": "european_grey|aa",
+      "female": "european_grey|Aa",
+      "expected": [
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Non mutato|european_grey|aa|—|50%",
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Singolo fattore|european_grey|Aa|—|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto monaco",
+      "mutation": "Grigio Dominante",
+      "male": "european_grey|aa",
+      "female": "european_grey|aa",
+      "expected": [
+        "Maschi e femmine|Grigio europeo a dominanza incompleta identificato: Non mutato|european_grey|aa|—|100%"
+      ]
+    }
+  ]
+}

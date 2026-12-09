@@ -1,0 +1,90 @@
+[
+  {
+    "specie": "Ondulato di colore",
+    "mutazione": "Ciuffato",
+    "mutation_id": "eccd18b0-18f0-407e-a099-e7f608ad14c5",
+    "classification": "ENGINE_REQUIRED",
+    "reason": "Non applicare automaticamente il modello letale del ciuffo del canarino. Servono ereditarietà, penetranza e modello specifici per ondulati.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kleurgrasparkiet-2017-2026.pdf",
+    "section": "species mutation tables",
+    "audit": "20261206_batch100_blocked.json",
+    "review_20261209": {
+      "classification": "MULTIFACTORIAL_UNRESOLVED",
+      "source": "https://www.omia.org/OMIA000240/13146/",
+      "reason": "OMIA non conferma carattere monogenico; BCSA descrive penetranza incompleta ed espressività poligenica. Le teorie e le percentuali storiche divergenti non giustificano una previsione universale.",
+      "supporting_sources": [
+        "https://bcsa.com.au/crested-budgerigars-genetics/",
+        "https://www.ornitho-mutations.bestofbreeds.com/crests/crest1.htm",
+        "https://www.euronet.nl/users/hnl/crested.htm"
+      ]
+    }
+  },
+  {
+    "specie": "Bolborhynchus lineola",
+    "mutazione": "Cannella",
+    "mutation_id": "d0b8907f-220e-4bf0-98dc-da28ace46270",
+    "classification": "NAME_AMBIGUITY",
+    "reason": "Cannella non identificata: il testo distingue Grigio Ala dal Cinnamon recessivo.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Catharina-parkiet-2015-2025.pdf",
+    "section": "PDF p. 7",
+    "audit": "20261206_batch200_blocked.json",
+    "review_20261209": {
+      "classification": "INHERITANCE_UNCONFIRMED",
+      "source": "https://www.nbvv.nl/wp-content/uploads/Catharina-parkiet-2015-2025.pdf",
+      "reason": "La fonte aggiornata p.7 dichiara che la trasmissione Cinnamon non è ancora stabilita. SLR è un condizionale, non un risultato validato. Non confondere con Grigio Ala SLID.",
+      "supporting_sources": []
+    }
+  },
+  {
+    "specie": "Neopsephotus bourkii",
+    "mutazione": "Faded",
+    "mutation_id": "a9091706-79d8-48af-86c8-62b98ba6c72c",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Separare Fallow specifici e denominazioni; tabella generale non prova presenza nella specie.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Bourkeparkiet-2015-2025.pdf",
+    "section": "PDF pp. 7–10, species occurrence and nomenclature",
+    "audit": "20261206_batch200_blocked.json",
+    "review_20261209": {
+      "classification": "SPECIES_EVIDENCE_INSUFFICIENT",
+      "source": "https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf",
+      "reason": "Il paragrafo Faded p.11 elenca pulchella, splendida ed elegans, non Bourke. La frase successiva sulla nascita nel Bourke riguarda Marbled. Non trasferire la regola da altre specie.",
+      "supporting_sources": []
+    }
+  },
+  {
+    "specie": "Tortora diamantina",
+    "mutazione": "Coda Bianca",
+    "mutation_id": "6bc4c365-1652-4df2-b68e-028e72f62f13",
+    "classification": "NAME_OR_VIABILITY_UNRESOLVED",
+    "reason": "Nomenclatura non riconciliata con i fattori NBvV; vitalità/dosaggio da verificare.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Diamantduif-2017-2025.pdf",
+    "section": "PDF pp. 5–8, genetic names and inheritance",
+    "audit": "20261206_batch200_blocked.json",
+    "review_20261209": {
+      "classification": "SOURCE_CONFLICT",
+      "source": "https://www.exoticdove.com/IDS/DDColors/ddBreedingChart.htm",
+      "reason": "Le tabelle IDS indicizzate per White Tail non coincidono con un modello dose semplice: riportano figli ancestrali anche da WT × WT. NBvV distingue le dosi Witstuit ma non riconcilia la denominazione WT. Nessuna autorizzazione automatica.",
+      "supporting_sources": [
+        "https://www.nbvv.nl/wp-content/uploads/Diamantduif-2017-2025.pdf"
+      ]
+    }
+  },
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Spangle",
+    "mutation_id": "730a089b-6de5-4191-8ab2-d53b8768c6f0",
+    "classification": "SPECIES_ALLELE_IDENTITY_MISSING",
+    "reason": "Il catalogo generico non identifica Blu 1/Blu 2 o Spangle della linea.",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "Species mutation descriptions; blue-series names",
+    "audit": "20261206_batch200_blocked.json",
+    "review_20261209": {
+      "classification": "SOURCE_CONFLICT",
+      "source": "https://www.featheredtreasuresaviary.com/kakariki-mutations.html",
+      "reason": "La fonte di allevamento chiama Edged/Spangle autosomico recessivo; NBvV descrive Dominant gezoomd incompletamente dominante nella fronte gialla. Identità e linea introgressa restano da documentare; non trasferire il modello.",
+      "supporting_sources": [
+        "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf"
+      ]
+    }
+  }
+]

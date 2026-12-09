@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.43"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.44"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2980,7 +2980,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.43";
+const OB_APP_VERSION="34.18.44";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3055,7 +3055,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.43","title":"OrniAlleva Sviluppo — genetica: linee e combinazioni documentate","notes":["6 ulteriori voci abilitate: Lacewing, Fulvo, Bruno del Gould, Isabella della Tortora diamantina, Argento e Crema dominante del Diamante mandarino.","Genotipi certi e linee identificate obbligatori. Ricombinazioni non accertate e doppi fattori non validati restano esclusi.","541 associazioni utilizzabili negli ambiti verificati; 144 ancora da risolvere."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.44","title":"OrniAlleva Sviluppo — genetica delle pezzature combinate","notes":["Calcolo del Chiaro a occhi scuri del Kakariki: due fattori distinti, genotipi certi e blocco dei doppi eterozigoti.","Grigio dominante del Parrocchetto monaco limitato alla linea europea identificata, distinta dalla linea americana recessiva.","543 associazioni utilizzabili negli ambiti verificati; 142 ancora da risolvere."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11718,6 +11718,9 @@ const V239_COMPLEX_RULES = [
   {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; modello allelico con genotipi espliciti; altri fattori esclusi.",engine:"AMBITO_LIMITATO"},
 ];
 const V21_GENETIC_RULES = [
+  {"species":"Kakariki fronte rossa","mutation":"Chiaro a Occhi Scuri","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf (pp.10–11: pezzato dominante, recessivo e combinazione Gele zwartoog)","note":"Solo combinazione identificata di Pezzato dominante e Pezzato recessivo su base verde. Occorrono entrambi i genotipi. Genitori doppi eterozigoti esclusi: non si presume indipendenza dei loci o un tasso di ricombinazione. La quantità e la distribuzione del bianco/giallo non sono previste. Selezionare per entrambi i genitori la stessa linea documentata e genotipi certi. Percentuali teoriche al concepimento.","excludedParentTraits":["cinnamon","cannella","fallow","ino","turchese","turquoise","mottle","spangle","edged"],"lineages":[{"id":"double_pied","label":"DEC da due pezzature identificate","inheritance":"A2R","firstTrait":"Pezzato dominante","secondTrait":"Pezzato recessivo","combinedPhenotype":"Chiaro a occhi scuri (DEC)"}]},
+  {"species":"Parrocchetto monaco","mutation":"Grigio Dominante","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.quakerparakeets.net/genetic-basics-1 (Co-dominant: European Grey Green versus recessive US Grey Green)","note":"Solo linea europea di Grigio a dominanza incompleta identificata. Esclusa la linea americana recessiva. Il risultato indica la dose del fattore; colore di fondo e combinazioni con altre mutazioni non sono calcolati. Selezionare per entrambi i genitori la stessa linea documentata e genotipi certi. Percentuali teoriche al concepimento.","excludedParentTraits":["recessivo","recessive","american","americano","us grey"],"lineages":[{"id":"european_grey","label":"Grigio europeo a dominanza incompleta identificato","inheritance":"ID"}]},
+
   {"species":"Ondulato di colore","mutation":"Lacewing","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.euronet.nl/users/hnl/lacewing.htm (Inte Onsman, MUTAVI: prove di allevamento e ricombinanti)","note":"Solo linea Cannella-Ino identificata e fase nota. I due fattori sono sul cromosoma Z: maschi doppi eterozigoti esclusi perché richiedono un tasso di ricombinazione accertato. Nessuna equivalenza automatica con altre linee chiamate Lacewing; colore di fondo escluso. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.","excludedParentTraits":["brownwing","brown wing","corpo chiaro","clearbody","opalino","opaline"],"lineages":[{"id":"cinnamon_ino","label":"Lacewing da Cannella-Ino identificato","inheritance":"ZBA","locusNames":["Cannella","Ino"],"haplotypeNames":{"BA":"Ancestrale","bA":"Cannella","Ba":"Ino","ba":"Lacewing (Cannella-Ino)"}}]},
   {"species":"Diamante di Gould","mutation":"Bruno","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Gouldamadine-2017-2025.pdf (p.15 Cinnamon; pp.20–21)","note":"Solo Cinnamon legato al sesso identificato. Bruno DH e altre linee brune non sono sinonimi accertati. Il calcolo riguarda il solo fattore Cinnamon; colori di testa e petto esclusi. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.","excludedParentTraits":["bruno dh","brown dh","ino","pastello","pastel"],"lineages":[{"id":"cinnamon","label":"Bruno / Cinnamon identificato","inheritance":"SLR"}]},
   {"species":"Tortora diamantina","mutation":"Isabella","inheritance":"LIN","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"https://www.nbvv.nl/wp-content/uploads/Diamantduif-2017-2025.pdf (pp.5–7: nomenclatura Topaas / Agaat / Isabel e trasmissione recessiva)","note":"Solo linea Topaas/Topazio identificata, denominata anche Agata o Isabel nella nomenclatura storica. Altre linee chiamate Isabella e combinazioni con Bruno escluse. Selezionare per entrambi i genitori la stessa linea documentata, anche per gli ancestrali. Percentuali teoriche al concepimento.","excludedParentTraits":["bruno","brown","pastello","pastel","satinet"],"lineages":[{"id":"topaz","label":"Topazio (già Agata / Isabel) identificato","inheritance":"AR"}]},
@@ -12457,7 +12460,8 @@ function v21CardellinoOptions(sex){
  return out;
 }
 function v21Options(inh, sex, rule){
-  if(inh==="LIN")return [{v:"?",t:"Linea o genotipo non determinati"},...(rule?.lineages||[]).filter(l=>["AR","AD","ID","SLR","SLID","ASR","ZBA"].includes(l.inheritance)).flatMap(l=>v21Options(l.inheritance,sex,l).filter(o=>o.v!=="?").map(o=>({v:l.id+"|"+o.v,t:l.label+" — "+o.t})))];
+  if(inh==="LIN")return [{v:"?",t:"Linea o genotipo non determinati"},...(rule?.lineages||[]).filter(l=>["AR","AD","ID","SLR","SLID","ASR","ZBA","A2R"].includes(l.inheritance)).flatMap(l=>v21Options(l.inheritance,sex,l).filter(o=>o.v!=="?").map(o=>({v:l.id+"|"+o.v,t:l.label+" — "+o.t})))];
+  if(inh==="A2R")return [{v:"?",t:"Stato genetico non determinabile"},...v21Options("AD",sex).filter(o=>o.v!=="?").flatMap(a=>v21Options("AR",sex).filter(o=>o.v!=="?").map(b=>({v:a.v+";"+b.v,t:(rule?.firstTrait||"Fattore dominante")+": "+a.t+" · "+(rule?.secondTrait||"Fattore recessivo")+": "+b.t+(a.v==="Aa"&&b.v==="Aa"?" (doppio eterozigote: calcolo bloccato)":"")})))];
   if(inh==="ASR"){
     const mode=rule?.autosomalInheritance||"AR";
     if(!["AR","AD"].includes(mode))return [{v:"?",t:"Modello genetico non supportato"}];
@@ -12606,14 +12610,27 @@ function v21AutosomalSexLinked(m,f,rule){
     return {sex:z.sex,genotype:a.genotype+";"+z.genotype,phenotype:am?(zm?both:an):(zm?zn:"Ancestrale"),carrier:carriers.join(" + ")||"No",p:a.p*z.p};
   }));
 }
+// Two autosomal factors, AD + AR; no assortment or phase assumption for double heterozygotes.
+function v21AutosomalPair(m,f,rule){
+  const male=String(m).split(";"),female=String(f).split(";");
+  if(male.length!==2||female.length!==2)return null;
+  if([male,female].some(pair=>pair[0]==="Aa"&&pair[1]==="Aa"))return null;
+  const first=v21Autosomal(male[0],female[0],"AD"),second=v21Autosomal(male[1],female[1],"AR");
+  if(!first||!second)return null;
+  const an=rule?.firstTrait||"Fattore dominante",bn=rule?.secondTrait||"Fattore recessivo",both=rule?.combinedPhenotype||an+" + "+bn;
+  return first.flatMap(a=>second.map(b=>{
+    const am=a.genotype!=="aa",bm=b.genotype==="aa";
+    return {sex:"Maschi e femmine",genotype:a.genotype+";"+b.genotype,phenotype:am?(bm?both:an):(bm?bn:"Ancestrale"),carrier:b.carrier==="Sì"?bn:"No",p:a.p*b.p};
+  }));
+}
 function v21LineageRows(m,f,rule){
   const male=String(m).split("|"),female=String(f).split("|");
   if(male.length!==2||female.length!==2||male[0]!==female[0])return null;
   const line=rule?.lineages?.find(l=>l.id===male[0]);
-  if(!line||!["AR","AD","ID","SLR","SLID","ASR","ZBA"].includes(line.inheritance))return null;
+  if(!line||!["AR","AD","ID","SLR","SLID","ASR","ZBA","A2R"].includes(line.inheritance))return null;
   const mg=male[1],fg=female[1];
   if(mg==="?"||fg==="?"||!v21Options(line.inheritance,"M",line).some(o=>o.v===mg)||!v21Options(line.inheritance,"F",line).some(o=>o.v===fg))return null;
-  const rows=line.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,line):line.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,line):["SLR","SLID"].includes(line.inheritance)?v21SexLinked(mg,fg,line.inheritance):v21Autosomal(mg,fg,line.inheritance,line);
+  const rows=line.inheritance==="A2R"?v21AutosomalPair(mg,fg,line):line.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,line):line.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,line):["SLR","SLID"].includes(line.inheritance)?v21SexLinked(mg,fg,line.inheritance):v21Autosomal(mg,fg,line.inheritance,line);
   return rows?.map(r=>({...r,genotype:line.id+"|"+r.genotype,phenotype:line.label+": "+r.phenotype}))||null;
 }
 function v21RenderCalc(rows,rule){

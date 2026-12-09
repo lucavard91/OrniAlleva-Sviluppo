@@ -1,0 +1,101 @@
+[
+  {
+    "specie": "Kakariki fronte rossa",
+    "mutazione": "Chiaro a Occhi Scuri",
+    "mutation_id": "82702eac-5397-4786-873a-5adac274dae9",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf",
+    "section": "pp.10–11: pezzato dominante, recessivo e combinazione Gele zwartoog",
+    "supporting_sources": [
+      "https://www.featheredtreasuresaviary.com/kakariki-mutations.html"
+    ],
+    "note": "Solo combinazione identificata di Pezzato dominante e Pezzato recessivo su base verde. Occorrono entrambi i genotipi. Genitori doppi eterozigoti esclusi: non si presume indipendenza dei loci o un tasso di ricombinazione. La quantità e la distribuzione del bianco/giallo non sono previste. Selezionare per entrambi i genitori la stessa linea documentata e genotipi certi. Percentuali teoriche al concepimento.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "double_pied",
+        "label": "DEC da due pezzature identificate",
+        "inheritance": "A2R",
+        "firstTrait": "Pezzato dominante",
+        "secondTrait": "Pezzato recessivo",
+        "combinedPhenotype": "Chiaro a occhi scuri (DEC)"
+      }
+    ],
+    "excludedParentTraits": [
+      "cinnamon",
+      "cannella",
+      "fallow",
+      "ino",
+      "turchese",
+      "turquoise",
+      "mottle",
+      "spangle",
+      "edged"
+    ],
+    "male_allowed": [
+      "double_pied|aa;AA",
+      "double_pied|aa;Aa",
+      "double_pied|aa;aa",
+      "double_pied|Aa;AA",
+      "double_pied|Aa;Aa",
+      "double_pied|Aa;aa",
+      "double_pied|AA;AA",
+      "double_pied|AA;Aa",
+      "double_pied|AA;aa"
+    ],
+    "female_allowed": [
+      "double_pied|aa;AA",
+      "double_pied|aa;Aa",
+      "double_pied|aa;aa",
+      "double_pied|Aa;AA",
+      "double_pied|Aa;Aa",
+      "double_pied|Aa;aa",
+      "double_pied|AA;AA",
+      "double_pied|AA;Aa",
+      "double_pied|AA;aa"
+    ],
+    "positive_cases": 65,
+    "negative_cases": 43
+  },
+  {
+    "specie": "Parrocchetto monaco",
+    "mutazione": "Grigio Dominante",
+    "mutation_id": "4940bf1a-f3db-4e47-ab03-dce9123231df",
+    "model": "LIN",
+    "mode": "CONDITIONAL_LINEAGE",
+    "source": "https://www.quakerparakeets.net/genetic-basics-1",
+    "section": "Co-dominant: European Grey Green versus recessive US Grey Green",
+    "supporting_sources": [
+      "https://www.quakerparakeets.net/the-quaker-parakeet-and-its-mutatio"
+    ],
+    "note": "Solo linea europea di Grigio a dominanza incompleta identificata. Esclusa la linea americana recessiva. Il risultato indica la dose del fattore; colore di fondo e combinazioni con altre mutazioni non sono calcolati. Selezionare per entrambi i genitori la stessa linea documentata e genotipi certi. Percentuali teoriche al concepimento.",
+    "engine": "EXPLICIT_LINEAGE_V1",
+    "lineages": [
+      {
+        "id": "european_grey",
+        "label": "Grigio europeo a dominanza incompleta identificato",
+        "inheritance": "ID"
+      }
+    ],
+    "excludedParentTraits": [
+      "recessivo",
+      "recessive",
+      "american",
+      "americano",
+      "us grey"
+    ],
+    "male_allowed": [
+      "european_grey|aa",
+      "european_grey|Aa",
+      "european_grey|AA"
+    ],
+    "female_allowed": [
+      "european_grey|aa",
+      "european_grey|Aa",
+      "european_grey|AA"
+    ],
+    "positive_cases": 9,
+    "negative_cases": 21
+  }
+]
