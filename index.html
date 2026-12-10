@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.52"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.53"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -586,7 +586,26 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:600px){.ob-repro-title-actions{gap:6px}.ob-breeding-advice-btn{width:38px!important;height:38px!important;min-width:38px!important}.ob-advice-dialog{padding:14px!important}.ob-advice-head h3{font-size:18px}}
 
 
-.ob-v3078-total{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;height:auto!important;margin:4px 0 6px!important;padding:0!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important}.ob-v3078-total img{display:block!important;position:static!important;width:8cm!important;height:2cm!important;max-width:calc(100% - 58px)!important;object-fit:contain!important;object-position:left center!important;transform:none!important;border-radius:14px!important;flex:0 1 auto!important}.ob-v3078-total-count{position:static!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:50%!important;background:#2f7657!important;border:2px solid #d8b65a!important;color:#fff!important;font-size:19px!important;font-weight:900!important;line-height:1!important;z-index:2!important}.ob-v3078-end-season{position:relative;border:0;background:transparent;padding:0;cursor:pointer;max-width:720px;width:100%}.ob-v3078-end-season img{display:block;width:100%;height:auto;border-radius:16px}.ob-v3078-end-year{position:absolute;left:24.7%;bottom:13%;font-weight:900;font-size:clamp(13px,2.2vw,24px);color:#7a4b12;background:#fff4d5cc;padding:1px 7px;border-radius:8px}.ob-v3078-chick{border:1px solid #d8e3d8;border-radius:12px;margin:8px 0;background:#fff}.ob-v3078-chick summary{cursor:pointer;padding:12px;font-weight:800;color:#31543a}.ob-v3078-chick .ob-pullo-row{padding:0 12px 12px}.ob-v3078-kin-banner{width:100%;max-width:760px;border:0;background:transparent;padding:0;cursor:pointer}.ob-v3078-kin-banner img{width:100%;display:block;border-radius:18px}.ob-v3078-kin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ob-v3078-kin-grid select{width:100%}@media(max-width:650px){.ob-v3078-kin-grid{grid-template-columns:1fr}.ob-v3078-total{width:100%!important;height:auto!important;margin:3px 0 5px!important;gap:6px!important}.ob-v3078-total img{width:8cm!important;height:2cm!important;max-width:calc(100% - 48px)!important;object-fit:contain!important;object-position:left center!important}.ob-v3078-total-count{width:40px!important;height:40px!important;flex-basis:40px!important;font-size:15px!important;border-width:2px!important}}
+.ob-v3078-total{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;height:auto!important;margin:4px 0 6px!important;padding:0!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important}.ob-v3078-total img{display:block!important;position:static!important;width:8cm!important;height:2cm!important;max-width:calc(100% - 58px)!important;object-fit:contain!important;object-position:left center!important;transform:none!important;border-radius:14px!important;flex:0 1 auto!important}.ob-v3078-total-count{position:static!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:50%!important;background:#2f7657!important;border:2px solid #d8b65a!important;color:#fff!important;font-size:19px!important;font-weight:900!important;line-height:1!important;z-index:2!important}.ob-v3078-end-season{position:relative;border:0;background:transparent;padding:0;cursor:pointer;max-width:720px;width:100%}.ob-v3078-end-season img{display:block;width:100%;height:auto;border-radius:16px}.ob-v3078-end-year{position:absolute;left:24.7%;bottom:13%;font-weight:900;font-size:clamp(13px,2.2vw,24px);color:#7a4b12;background:#fff4d5cc;padding:1px 7px;border-radius:8px}.ob-v3078-chick{border:1px solid #d8e3d8;border-radius:12px;margin:8px 0;background:#fff}.ob-v3078-chick summary{cursor:pointer;padding:12px;font-weight:800;color:#31543a}.ob-v3078-chick .ob-pullo-row{padding:0 12px 12px}.ob-v3078-kin-banner{width:100%;max-width:760px;border:0;background:transparent;padding:0;cursor:pointer}.ob-v3078-kin-banner img{width:100%;display:block;border-radius:18px}.ob-v3078-kin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ob-v3078-kin-grid select{width:100%}
+#obKinResult{text-align:center;margin:14px 0}
+#obKinResult p{margin:4px 0;color:#31543a;font-weight:700}
+.ob-kin-report{border:1px solid #dce5de;border-radius:16px;overflow:hidden;margin:12px 0;background:#fff}
+.ob-kin-status{text-align:center;padding:18px 12px;color:#175b38;background:#edf8ef}
+.ob-kin-status[data-level="distant"]{color:#874b0b;background:#fff3df}
+.ob-kin-status[data-level="close"]{color:#9e2529;background:#fff0ef}
+.ob-kin-status h3{margin:4px 0;font-size:clamp(19px,5vw,25px);color:inherit;line-height:1.2}
+.ob-kin-status p{margin:6px 0 0;color:inherit;font-size:14px}
+.ob-kin-symbol{display:block;font-size:30px;font-weight:800;line-height:1}
+.ob-kin-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 12px;align-items:start;text-align:center}
+.ob-kin-metrics span{display:block;color:#52625b;font-size:13px;margin-bottom:6px}
+.ob-kin-metrics strong{display:block;color:#213b2d;font-size:17px;overflow-wrap:anywhere}
+.ob-kin-metrics .ob-kin-pct{font-size:30px;line-height:1.1}
+.ob-kin-explanation{padding:0 12px 14px;margin:0;font-size:14px;color:#34483d;line-height:1.45}
+.ob-kin-warning{padding:12px;margin:0 12px 14px;border:1px solid #e8c58b;border-radius:10px;background:#fff8e9;color:#754407;font-size:14px;line-height:1.4}
+.ob-kin-warning strong{display:block;margin-bottom:4px}
+.ob-kin-subjects{border-top:1px solid #dce5de;margin-top:12px;padding-top:8px;font-size:14px;overflow-wrap:anywhere}
+.ob-kin-subjects p{margin:8px 0 12px}
+#obKinNew{margin-top:8px}@media(max-width:650px){.ob-v3078-kin-grid{grid-template-columns:1fr}.ob-v3078-total{width:100%!important;height:auto!important;margin:3px 0 5px!important;gap:6px!important}.ob-v3078-total img{width:8cm!important;height:2cm!important;max-width:calc(100% - 48px)!important;object-fit:contain!important;object-position:left center!important}.ob-v3078-total-count{width:40px!important;height:40px!important;flex-basis:40px!important;font-size:15px!important;border-width:2px!important}}
 
 
 .ob-catalog-field{position:relative;display:flex;align-items:center;width:100%;min-width:0;box-sizing:border-box}
@@ -2578,8 +2597,8 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   </div>
   <div id="listaRiproduzione"></div>
 </section>
-<section id="parentelaRapida" class="page hidden"><div class="page-title"><h2>Controllo rapido parentela</h2></div><div class="card"><img src="ornibreed_parentela_rapida_v2.png" alt="Controllo rapido parentela" style="display:block;width:25%;max-width:190px;height:auto;margin:0 auto 12px;border-radius:12px"><p class="small">Scegli il sesso e seleziona due soggetti, poi premi Verifica parentela.</p><div class="ob-v3078-kin-grid"><fieldset><legend><b>Soggetto 1</b></legend><select id="obKinSexA" aria-label="Sesso soggetto 1"><option value="">Seleziona Maschio o Femmina</option><option value="M">Maschio</option><option value="F">Femmina</option></select><select id="obKinA" aria-label="Seleziona soggetto 1" disabled><option value="">Seleziona soggetto</option></select></fieldset><fieldset><legend><b>Soggetto 2</b></legend><select id="obKinSexB" aria-label="Sesso soggetto 2"><option value="">Seleziona Maschio o Femmina</option><option value="M">Maschio</option><option value="F">Femmina</option></select><select id="obKinB" aria-label="Seleziona soggetto 2" disabled><option value="">Seleziona soggetto</option></select></fieldset></div><button id="obKinVerify" type="button" class="primary" disabled>Verifica parentela</button><div id="obKinResult" class="hidden" style="margin-top:12px" role="status" aria-live="polite"></div></div></section>
-<section id="parentelaRisultato" class="page hidden"><div class="page-title"><h2>Risultato parentela</h2></div><div class="card"><button id="obKinBack" type="button" class="secondary">← Torna alla selezione</button><img src="ornibreed_parentela_rapida_v2.png" alt="" style="display:block;width:25%;max-width:190px;height:auto;margin:12px auto;border-radius:12px"><div id="obKinPairSummary"></div><div id="obKinReport" class="card" role="status" aria-live="polite"></div><button id="obKinNew" type="button" class="primary">Nuova verifica</button></div></section>
+<section id="parentelaRapida" class="page hidden"><div class="page-title"><h2>Controllo rapido parentela</h2></div><div class="card"><img src="ornibreed_parentela_rapida_v2.png" alt="Controllo rapido parentela" style="display:block;width:25%;max-width:190px;height:auto;margin:0 auto 12px;border-radius:12px"><p class="small">Scegli il sesso e seleziona due soggetti, poi premi Verifica parentela.</p><div class="ob-v3078-kin-grid"><fieldset><legend><b>Soggetto 1</b></legend><select id="obKinSexA" aria-label="Sesso soggetto 1"><option value="">Seleziona Maschio o Femmina</option><option value="M">Maschio</option><option value="F">Femmina</option></select><select id="obKinA" aria-label="Seleziona soggetto 1" disabled><option value="">Seleziona soggetto</option></select></fieldset><fieldset><legend><b>Soggetto 2</b></legend><select id="obKinSexB" aria-label="Sesso soggetto 2"><option value="">Seleziona Maschio o Femmina</option><option value="M">Maschio</option><option value="F">Femmina</option></select><select id="obKinB" aria-label="Seleziona soggetto 2" disabled><option value="">Seleziona soggetto</option></select></fieldset></div><button id="obKinVerify" type="button" class="primary" disabled>Verifica parentela</button><div id="obKinResult" class="hidden" role="status" aria-live="polite"></div></div></section>
+<section id="parentelaRisultato" class="page hidden"><div class="page-title"><h2>Risultato parentela</h2></div><div class="card"><button id="obKinBack" type="button" class="secondary">← Torna alla selezione</button><img src="ornibreed_parentela_rapida_v2.png" alt="" style="display:block;width:25%;max-width:190px;height:auto;margin:12px auto;border-radius:12px"><div id="obKinReport" class="ob-kin-report" role="status" aria-live="polite"></div><div id="obKinPairSummary" class="ob-kin-subjects"></div><button id="obKinNew" type="button" class="primary">Nuova verifica</button></div></section>
 <section id="genealogia" class="hidden ob-gene-page">
   <div class="ob-gene-titlebar">
     <div class="ob-gene-titlemark" aria-hidden="true"><img src="assets_embedded/assets_embedded/ob_asset_039_ca7db9b81a.jpg" alt=""></div>
@@ -3031,7 +3050,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.52";
+const OB_APP_VERSION="34.18.53";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3106,7 +3125,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.52","title":"OrniAlleva Sviluppo — Fase attuale e verifica parentela","notes":["Selezione manuale della fase attuale dalla Home: Riposo, Muta, Riproduzione e Preparazione; scelta esclusivamente manuale, memorizzata sul dispositivo per allevamento.","Verifica parentela con pulsante, caricamento e pagina dedicata al risultato.","Ritorno alla selezione senza perdere i soggetti; nuova verifica per ripartire."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.53","title":"OrniAlleva Sviluppo — Risultato parentela più chiaro","notes":["Risultato della parentela semplificato: grado di parentela, percentuale di consanguineità nota e indicazione colorata.","Avviso distinto per genealogia incompleta; lo 0% non esclude legami non registrati.","Indicatore di verifica visibile prima dell’apertura del risultato."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -16482,20 +16501,28 @@ function obKinReportRelation(a,b){
  return label;
 }
 function obKinSubjectSummary(x){return esc([x.numero||'-',x.anno||'-'].join(' / ')+' · RNA '+(x.rna||'-')+(x.razza?' · '+x.razza:'')+' · '+(x.sesso||'Sesso non indicato'));}
+function obKinPresentation(rel,pct,inc){
+ const has=pct>0||rel!=='Nessuna parentela rilevata';
+ const close=has&&(pct>=12.5||/^(?:Fratell|Sorell|Un genitore in comune|Genitore|Padre|Madre|Figlio|Figlia|Nonno|Nonna|Nipote|Zio|Zia)/i.test(rel));
+ const level=has?(close?'close':'distant'):'none';
+ const heading=has?(close?'Parentela stretta':'Parentela rilevata'):'Nessuna parentela rilevata';
+ const grade=has?rel:'Non rilevata';
+ const explanation=has?'I dati genealogici registrati indicano legami di parentela. La percentuale stima la consanguineità della possibile prole.':'Nei dati registrati non risultano legami di parentela. Lo 0% riguarda solo gli antenati conosciuti.';
+ const warning=inc?'<div class="ob-kin-warning"><strong>⚠ Genealogia incompleta</strong>Non si possono escludere altri legami di parentela non registrati. La percentuale potrebbe essere più alta.</div>':'';
+ return '<div class="ob-kin-status" data-level="'+level+'"><span class="ob-kin-symbol" aria-hidden="true">'+(has?'⚠':'✓')+'</span><h3>'+heading+'</h3><p>In base alla genealogia disponibile</p></div><div class="ob-kin-metrics"><div><span>Grado di parentela</span><strong>'+esc(grade)+'</strong></div><div><span>Consanguineità nota della prole</span><strong class="ob-kin-pct">'+pct.toLocaleString('it-IT',{maximumFractionDigits:2})+'%</strong></div></div><p class="ob-kin-explanation">'+explanation+'</p>'+warning;
+}
 async function obV3078ControllaParentela(){
  if($('obKinVerify').disabled)return;
  obKinClearResult();const token=obKinRun,box=$('obKinResult'),a=obPairSubjectsCache.find(s=>String(s.id)===$('obKinA').value),b=obPairSubjectsCache.find(s=>String(s.id)===$('obKinB').value);
  if(!obKinReady||!a||!b||String(a.id)===String(b.id))return;
  $('obKinVerify').disabled=true;box.classList.remove('hidden');box.setAttribute('aria-busy','true');box.innerHTML='<div class="v248-spinner" aria-hidden="true"></div><p>Verifica della parentela in corso…</p>';
- await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,300)));
+ box.scrollIntoView({block:'nearest',behavior:'auto'});
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(resolve,750))));
  if(token!==obKinRun||obPaginaVisibile()!=='parentelaRapida')return;
  try{
-  const pct=Math.round(obPairKinship(a,b)*10000)/100,rel=obKinReportRelation(a,b),inc=obPairGenealogyIncomplete(a)||obPairGenealogyIncomplete(b),has=pct>0||rel!=='Nessuna parentela rilevata';
+  const pct=Math.round(obPairKinship(a,b)*10000)/100,rel=obKinReportRelation(a,b),inc=obPairGenealogyIncomplete(a)||obPairGenealogyIncomplete(b);
   $('obKinPairSummary').innerHTML='<p><b>Soggetto 1</b><br>'+obKinSubjectSummary(a)+'</p><p><b>Soggetto 2</b><br>'+obKinSubjectSummary(b)+'</p>';
-  const report=$('obKinReport');
-  report.innerHTML=has?'<h3>Parentela rilevata</h3><h2>'+esc(rel)+'</h2>':'<h3>Nessuna parentela rilevata nei dati disponibili</h3>';
-  report.insertAdjacentHTML('beforeend','<p>Consanguineità teorica della prole dai legami noti: <b>'+pct.toLocaleString('it-IT',{maximumFractionDigits:2})+'%</b></p>');
-  if(inc)report.insertAdjacentHTML('beforeend','<p class="small">La genealogia di uno o entrambi i soggetti è incompleta: ulteriori legami di parentela non possono essere esclusi.</p>');
+  $('obKinReport').innerHTML=obKinPresentation(rel,pct,inc);
   obKinReportReady=true;obKinClearResult();await window.apriPagina('parentelaRisultato');
  }catch(e){if(token===obKinRun){box.textContent='Impossibile calcolare la parentela con i dati disponibili.';box.setAttribute('aria-busy','false');$('obKinVerify').disabled=false;}}
 }
