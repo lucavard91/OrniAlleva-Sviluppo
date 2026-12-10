@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.50"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.51"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3031,7 +3031,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.50";
+const OB_APP_VERSION="34.18.51";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3106,7 +3106,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.50","title":"OrniAlleva Sviluppo — Risultato parentela dedicato","notes":["Pulsante Verifica parentela, attivo dopo la scelta di due soggetti.","Caricamento e nuova pagina interna con soggetti, grado di parentela e consanguineità teorica.","Ritorno alla selezione senza perdere i soggetti; nuova verifica per ripartire."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.51","title":"OrniAlleva Sviluppo — Fase attuale e verifica parentela","notes":["Selezione manuale della fase attuale dalla Home: Riposo, Muta, Riproduzione e Preparazione; scelta memorizzata sul dispositivo per allevamento, con modalità automatica facoltativa.","Verifica parentela con pulsante, caricamento e pagina dedicata al risultato.","Ritorno alla selezione senza perdere i soggetti; nuova verifica per ripartire."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -4211,6 +4211,7 @@ async function apriPagina(nome,opzioni={}){
   pagina.style.display="block";
   salvaStatoNavigazione(nome);
   if(window.obV436SyncResponsiveHome)window.obV436SyncResponsiveHome(nome);
+  if(nome==="home")window.obV2633UpdatePhase?.();
   // Riporta sempre la nuova pagina all'inizio: evita schermate apparentemente bianche
   // quando si arriva da una Home molto lunga o da una stampa/report.
   const destinazioneScroll=Number(opzioni.scroll||0);
@@ -14362,13 +14363,13 @@ table{max-width:100%}
           </div>
           <button class="ob2633-refresh" id="obV2633WeatherRefresh" type="button" aria-label="Aggiorna meteo" title="Aggiorna meteo">↻</button>
         </div>
-        <div class="ob2633-item ob2633-phase" id="obV2633PhaseItem" role="button" tabindex="0" aria-label="Apri consigli per la fase attuale">
+        <div class="ob2633-item ob2633-phase" id="obV2633PhaseItem" role="button" tabindex="0" aria-label="Seleziona fase attuale" aria-haspopup="dialog">
           <div class="ob2633-image" id="obV2633PhaseImg"></div>
           <div class="ob2633-content">
             <div class="ob2633-main" id="obV2633Phase">Muta</div>
             <div class="ob2633-sub" id="obV2633PhaseSub">Fase attuale</div>
           </div>
-          <button class="ob2633-refresh" id="obV2633PhaseRefresh" type="button" aria-label="Aggiorna fase" title="Aggiorna fase">↻</button>
+          <span class="ob2633-refresh" aria-hidden="true">›</span>
         </div>
         <div class="ob2633-item ob2633-week" id="obV2633WeekItem" role="button" tabindex="0" aria-label="Apri controlli di questa settimana">
           <div class="ob2633-image" id="obV2633WeekImg"></div>
@@ -14378,7 +14379,21 @@ table{max-width:100%}
           </div>
           <button class="ob2633-refresh" id="obV2633WeekOpen" type="button" aria-label="Apri questa settimana" title="Apri questa settimana">›</button>
         </div>
-      </div>`;
+      </div>
+      <dialog id="obV2633PhaseDialog" class="card" aria-labelledby="obV2633PhaseTitle">
+        <h3 id="obV2633PhaseTitle">Fase attuale</h3>
+        <form method="dialog">
+          <p class="small">Seleziona la fase del tuo allevamento.</p>
+          <div class="grid">
+            <button type="submit" class="primary" value="Riposo">Riposo</button>
+            <button type="submit" class="primary" value="Muta">Muta</button>
+            <button type="submit" class="primary" value="Riproduzione">Riproduzione</button>
+            <button type="submit" class="primary" value="Preparazione">Preparazione</button>
+            <button type="submit" value="automatic">Automatica (in base alla data)</button>
+            <button type="submit" value="cancel">Annulla</button>
+          </div>
+        </form>
+      </dialog>`;
     welcome.insertAdjacentElement("afterend",bar);
     // Usiamo immagini individuali già presenti e approvate nell'app: nessun ritaglio da mockup.
     // V26.37.8: "Questa settimana" è ricostruita dentro la stessa fascia di Ora/Meteo/Muta.
@@ -14414,13 +14429,60 @@ table{max-width:100%}
     if(day>=32 && day<=73) return {name:"Preparazione alla riproduzione",sub:"Fase attuale"};
     return {name:"Riproduzione",sub:"Fase attuale"};
   }
+  const PHASE_OPTIONS=["Riposo","Muta","Riproduzione","Preparazione"];
+  const PHASE_KEY="ornialleva_home_phase_v1";
+  let phaseLatitude, phaseDialogKey=null;
+  const phaseMemory=new Map();
+  function phaseKey(){
+    try{
+      if(sessionUser?.id && allevamentoAttivo?.id)
+        return PHASE_KEY+":"+sessionUser.id+":"+allevamentoAttivo.id;
+      if(sessionUser?.id)return PHASE_KEY+":"+sessionUser.id;
+    }catch(_){}
+    return PHASE_KEY+":local";
+  }
+  function selectedPhase(key=phaseKey()){
+    if(phaseMemory.has(key)) return phaseMemory.get(key);
+    try{
+      const value=localStorage.getItem(key);
+      if(PHASE_OPTIONS.includes(value))return value;
+    }catch(_){}
+    return "";
+  }
   function updatePhase(lat){
-    const p=getPhase(new Date(),lat);
+    if(typeof lat==="number"&&Number.isFinite(lat))phaseLatitude=lat;
+    const automatic=getPhase(new Date(),phaseLatitude);
+    const selected=selectedPhase();
     const el=byId("obV2633Phase");
     const sub=byId("obV2633PhaseSub");
-    if(el) el.textContent=p.name;
-    if(sub) sub.textContent=p.sub;
+    if(el) el.textContent=selected|| (automatic.name==="Preparazione alla riproduzione"?"Preparazione":automatic.name);
+    if(sub) sub.textContent="Fase attuale";
   }
+  function openPhase(){
+    const dialog=byId("obV2633PhaseDialog");
+    if(!dialog||dialog.open)return;
+    phaseDialogKey=phaseKey();
+    dialog.returnValue="cancel";
+    const current=selectedPhase(phaseDialogKey)||"automatic";
+    const button=[...dialog.querySelectorAll("button")].find(b=>b.value===current);
+    dialog.showModal();
+    button?.focus();
+  }
+  function savePhase(){
+    const dialog=byId("obV2633PhaseDialog");
+    const choice=dialog?.returnValue;
+    const key=phaseDialogKey;
+    phaseDialogKey=null;
+    if(!key||key!==phaseKey()||(!PHASE_OPTIONS.includes(choice)&&choice!=="automatic"))return;
+    const value=choice==="automatic"?"":choice;
+    phaseMemory.set(key,value);
+    try{
+      if(value)localStorage.setItem(key,value);
+      else localStorage.removeItem(key);
+    }catch(_){}
+    updatePhase();
+  }
+  window.obV2633UpdatePhase=updatePhase;
   function weatherDesc(code){
     const c=Number(code);
     if(c===0) return "Sereno";
@@ -14501,11 +14563,15 @@ table{max-width:100%}
   function bind(){
     const timeBtn=byId("obV2633TimeRefresh");
     const weatherBtn=byId("obV2633WeatherRefresh");
-    const phaseBtn=byId("obV2633PhaseRefresh");
     const phaseItem=byId("obV2633PhaseItem");
+    const phaseDialog=byId("obV2633PhaseDialog");
     if(timeBtn) timeBtn.addEventListener("click",e=>{e.stopPropagation();updateClock();});
     if(weatherBtn) weatherBtn.addEventListener("click",e=>{e.stopPropagation();geolocateWeather(true);});
-    if(phaseBtn) phaseBtn.addEventListener("click",e=>{e.stopPropagation();updatePhase();});
+    if(phaseItem){
+      phaseItem.addEventListener("click",openPhase);
+      phaseItem.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPhase();}});
+    }
+    if(phaseDialog)phaseDialog.addEventListener("close",savePhase);
   }
   function init(){
     mountProfile();
@@ -14518,7 +14584,7 @@ table{max-width:100%}
       if(cached) renderWeather(cached);
     }catch(_){}
     try{if(navigator.permissions?.query){navigator.permissions.query({name:"geolocation"}).then(p=>{if(p.state==="granted")geolocateWeather(false);}).catch(()=>{});}}catch(_){}
-    setInterval(updateClock,30000);
+    setInterval(()=>{updateClock();updatePhase();},30000);
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
