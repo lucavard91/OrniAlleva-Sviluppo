@@ -3106,7 +3106,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.51","title":"OrniAlleva Sviluppo — Fase attuale e verifica parentela","notes":["Selezione manuale della fase attuale dalla Home: Riposo, Muta, Riproduzione e Preparazione; scelta memorizzata sul dispositivo per allevamento, con modalità automatica facoltativa.","Verifica parentela con pulsante, caricamento e pagina dedicata al risultato.","Ritorno alla selezione senza perdere i soggetti; nuova verifica per ripartire."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.51","title":"OrniAlleva Sviluppo — Fase attuale e verifica parentela","notes":["Selezione manuale della fase attuale dalla Home: Riposo, Muta, Riproduzione e Preparazione; scelta esclusivamente manuale, memorizzata sul dispositivo per allevamento.","Verifica parentela con pulsante, caricamento e pagina dedicata al risultato.","Ritorno alla selezione senza perdere i soggetti; nuova verifica per ripartire."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -14366,7 +14366,7 @@ table{max-width:100%}
         <div class="ob2633-item ob2633-phase" id="obV2633PhaseItem" role="button" tabindex="0" aria-label="Seleziona fase attuale" aria-haspopup="dialog">
           <div class="ob2633-image" id="obV2633PhaseImg"></div>
           <div class="ob2633-content">
-            <div class="ob2633-main" id="obV2633Phase">Muta</div>
+            <div class="ob2633-main" id="obV2633Phase">Seleziona</div>
             <div class="ob2633-sub" id="obV2633PhaseSub">Fase attuale</div>
           </div>
           <span class="ob2633-refresh" aria-hidden="true">›</span>
@@ -14380,7 +14380,7 @@ table{max-width:100%}
           <button class="ob2633-refresh" id="obV2633WeekOpen" type="button" aria-label="Apri questa settimana" title="Apri questa settimana">›</button>
         </div>
       </div>
-      <dialog id="obV2633PhaseDialog" class="card" aria-labelledby="obV2633PhaseTitle">
+      <dialog id="obV2633PhaseDialog" class="ob-advice-dialog" aria-labelledby="obV2633PhaseTitle">
         <h3 id="obV2633PhaseTitle">Fase attuale</h3>
         <form method="dialog">
           <p class="small">Seleziona la fase del tuo allevamento.</p>
@@ -14389,7 +14389,6 @@ table{max-width:100%}
             <button type="submit" class="primary" value="Muta">Muta</button>
             <button type="submit" class="primary" value="Riproduzione">Riproduzione</button>
             <button type="submit" class="primary" value="Preparazione">Preparazione</button>
-            <button type="submit" value="automatic">Automatica (in base alla data)</button>
             <button type="submit" value="cancel">Annulla</button>
           </div>
         </form>
@@ -14419,19 +14418,9 @@ table{max-width:100%}
       date.textContent=txt.charAt(0).toUpperCase()+txt.slice(1);
     }
   }
-  function getPhase(date,lat){
-    const d=new Date(date);
-    const start=new Date(d.getFullYear(),0,0);
-    let day=Math.floor((d-start)/86400000);
-    if(typeof lat==="number" && lat<0) day=((day+182-1)%365)+1;
-    if(day>=213 && day<=288) return {name:"Muta",sub:"Fase attuale"};
-    if(day>=289 || day<=31) return {name:"Riposo",sub:"Fase attuale"};
-    if(day>=32 && day<=73) return {name:"Preparazione alla riproduzione",sub:"Fase attuale"};
-    return {name:"Riproduzione",sub:"Fase attuale"};
-  }
   const PHASE_OPTIONS=["Riposo","Muta","Riproduzione","Preparazione"];
   const PHASE_KEY="ornialleva_home_phase_v1";
-  let phaseLatitude, phaseDialogKey=null;
+  let phaseDialogKey=null;
   const phaseMemory=new Map();
   function phaseKey(){
     try{
@@ -14449,13 +14438,11 @@ table{max-width:100%}
     }catch(_){}
     return "";
   }
-  function updatePhase(lat){
-    if(typeof lat==="number"&&Number.isFinite(lat))phaseLatitude=lat;
-    const automatic=getPhase(new Date(),phaseLatitude);
+  function updatePhase(){
     const selected=selectedPhase();
     const el=byId("obV2633Phase");
     const sub=byId("obV2633PhaseSub");
-    if(el) el.textContent=selected|| (automatic.name==="Preparazione alla riproduzione"?"Preparazione":automatic.name);
+    if(el) el.textContent=selected||"Seleziona";
     if(sub) sub.textContent="Fase attuale";
   }
   function openPhase(){
@@ -14463,23 +14450,19 @@ table{max-width:100%}
     if(!dialog||dialog.open)return;
     phaseDialogKey=phaseKey();
     dialog.returnValue="cancel";
-    const current=selectedPhase(phaseDialogKey)||"automatic";
+    const current=selectedPhase(phaseDialogKey);
     const button=[...dialog.querySelectorAll("button")].find(b=>b.value===current);
     dialog.showModal();
-    button?.focus();
+    (button||dialog.querySelector('button[value="Riposo"]'))?.focus();
   }
   function savePhase(){
     const dialog=byId("obV2633PhaseDialog");
     const choice=dialog?.returnValue;
     const key=phaseDialogKey;
     phaseDialogKey=null;
-    if(!key||key!==phaseKey()||(!PHASE_OPTIONS.includes(choice)&&choice!=="automatic"))return;
-    const value=choice==="automatic"?"":choice;
-    phaseMemory.set(key,value);
-    try{
-      if(value)localStorage.setItem(key,value);
-      else localStorage.removeItem(key);
-    }catch(_){}
+    if(!key||key!==phaseKey()||!PHASE_OPTIONS.includes(choice))return;
+    phaseMemory.set(key,choice);
+    try{localStorage.setItem(key,choice);}catch(_){}
     updatePhase();
   }
   window.obV2633UpdatePhase=updatePhase;
@@ -14506,7 +14489,6 @@ table{max-width:100%}
       const parts=[data.place, data.desc].filter(Boolean);
       text.textContent=parts.join(" · ") || "Meteo aggiornato";
     }
-    updatePhase(typeof data.lat==="number"?data.lat:undefined);
   }
   async function reversePlace(lat,lon){
     try{
