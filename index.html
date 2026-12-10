@@ -1880,6 +1880,30 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
  <div id="obChatRooms" class="hidden"></div>
  <div id="obChatConversation" class="hidden">
   <h3 id="obChatTitle"></h3>
+  <div id="obChatPublicTools" class="hidden"><button type="button" id="obChatNewPost" class="secondary">＋ Nuovo annuncio / evento</button><label for="obChatFilter">Mostra</label><select id="obChatFilter"><option value="">Tutti i contenuti</option><option value="discussion">Discussioni</option><option value="announcement">Annunci</option><option value="event">Eventi e locandine</option></select></div>
+  <form id="obChatPostForm" class="hidden">
+   <h3 id="obChatPostHeading">Nuova pubblicazione</h3>
+   <label for="obChatPostKind">Tipo di pubblicazione</label><select id="obChatPostKind"><option value="announcement">Annuncio</option><option value="event">Evento / mostra scambio</option></select>
+   <div id="obChatAnnouncementFields">
+    <label for="obChatAnnType">Tipologia</label><select id="obChatAnnType"><option value="vendo">Vendo</option><option value="cerco">Cerco</option><option value="scambio">Scambio</option></select>
+    <label for="obChatSpecies">Specie</label><input id="obChatSpecies" maxlength="150" placeholder="Es. Canarino">
+    <label for="obChatVariety">Razza o mutazione (facoltativa)</label><input id="obChatVariety" maxlength="150">
+    <label for="obChatPrice">Prezzo in euro (facoltativo)</label><input id="obChatPrice" type="number" min="0" max="99999999.99" step="0.01">
+   </div>
+   <div id="obChatEventFields" class="hidden">
+    <label for="obChatEventTitle">Titolo evento</label><input id="obChatEventTitle" maxlength="150">
+    <label for="obChatEventDate">Data</label><input id="obChatEventDate" type="date">
+    <label for="obChatEventContact">Contatto pubblico (facoltativo)</label><input id="obChatEventContact" maxlength="200">
+    <label for="obChatEventLink">Link pubblico (facoltativo)</label><input id="obChatEventLink" type="url" maxlength="500">
+   </div>
+   <label for="obChatLocality">Località</label><input id="obChatLocality" maxlength="150" required>
+   <label for="obChatPostBody">Descrizione</label><textarea id="obChatPostBody" maxlength="4000" rows="4" required></textarea>
+   <label for="obChatImages" id="obChatImagesLabel">Fotografie (max 3, 5 MB ciascuna)</label><input type="file" id="obChatImages" accept="image/jpeg,image/png,image/webp" multiple>
+   <p class="small" id="obChatExistingMedia"></p>
+   <label id="obChatRemoveMediaLabel" class="hidden"><input type="checkbox" id="obChatRemoveMedia"> Rimuovi immagini esistenti</label>
+   <p class="small">Pubblica soltanto contenuti e immagini che hai il diritto di condividere. Rispetta le norme applicabili alla cessione degli animali.</p>
+   <button type="submit" class="primary" id="obChatPublish">Pubblica</button><button type="button" class="secondary" id="obChatCancelPost">Annulla</button>
+  </form>
   <div id="obChatMessages" role="log" aria-live="polite"></div>
   <div id="obChatPersonActions" class="hidden"><p>Azioni allevatore</p><button type="button" id="obChatPersonAgenda">📒 Aggiungi all’Agenda</button> <button type="button" id="obChatPersonPrivate">✉️ Chat privata</button> <button type="button" id="obChatPersonCancel">Chiudi</button></div>
   <form id="obChatSendForm"><textarea id="obChatBody" maxlength="4000" rows="2" placeholder="Scrivi un messaggio..." required></textarea><button type="submit" class="primary">Invia</button></form>
@@ -3796,15 +3820,17 @@ async function obNavigateBack(){
   if(cur&&cur!=="home")await apriPagina("home",{daCronologia:true,scroll:0});
 }
 window.obNavigateBack=obNavigateBack;
-let obChatTarget=null,obChatRefreshTimer=null;
+let obChatTarget=null,obChatRefreshTimer=null,obChatEditing=null,obChatPosting=false,obChatLoadSeq=0;
+const OB_CHAT_MEDIA_BUCKET="ob-chat-publications";
 function obChatError(message){const e=$("obChatError");if(e)e.textContent=message||"";}
-function obChatShowMenu(){toggle("obChatPersonActions",false);obChatTarget=null;toggle("obChatMenu",true);toggle("obChatRooms",false);toggle("obChatConversation",false);obChatError("");}
+function obChatShowMenu(){obChatClosePost();obChatLoadSeq++;toggle("obChatPersonActions",false);obChatTarget=null;toggle("obChatMenu",true);toggle("obChatRooms",false);toggle("obChatConversation",false);obChatError("");}
 function obChatOpen(){apriPagina("obChat");obChatShowMenu();}
 async function obChatRoom(kind,groupCode=null,taxonId=null,recipientId=null,title="Conversazione"){
  try{
   const me=await utenteCorrente();
   if(kind==="direct"&&recipientId===me.id){obChatError("Non puoi scrivere a te stesso.");return;}
-  obChatTarget={kind,groupCode,taxonId,recipientId,me:me.id};
+  obChatClosePost();obChatLoadSeq++;obChatTarget={kind,groupCode,taxonId,recipientId,me:me.id};
+  toggle("obChatPublicTools",kind==="general");$("obChatFilter").value="";
   $("obChatTitle").textContent=title;
   toggle("obChatMenu",false);toggle("obChatRooms",false);toggle("obChatConversation",true);
   await obChatLoad();
@@ -3812,23 +3838,102 @@ async function obChatRoom(kind,groupCode=null,taxonId=null,recipientId=null,titl
 }
 async function obChatLoad(){
  if(!obChatTarget||$("obChat")?.classList.contains("hidden"))return;
- const t=obChatTarget;
- let query=sb.from("ob_chat_messages").select("id,sender_id,recipient_id,body,created_at").eq("room_kind",t.kind).is("deleted_at",null);
+ const t=obChatTarget,seq=++obChatLoadSeq;
+ let query=sb.from("ob_chat_messages").select("id,sender_id,recipient_id,body,created_at,publication_kind,announcement_type,species_label,variety_label,publication_title,locality,price_eur,event_date,event_contact,event_link,image_paths").eq("room_kind",t.kind).is("deleted_at",null);
+ if(t.kind==="general"&&$("obChatFilter").value)query=query.eq("publication_kind",$("obChatFilter").value);
  if(t.kind==="group")query=query.eq("group_code",t.groupCode);
  if(t.kind==="species")query=query.eq("taxon_id",t.taxonId);
  if(t.kind==="direct")query=query.or("and(sender_id.eq."+t.me+",recipient_id.eq."+t.recipientId+"),and(sender_id.eq."+t.recipientId+",recipient_id.eq."+t.me+")");
- const {data,error}=await query.order("created_at",{ascending:true}).limit(150);
+ const {data,error}=await query.order("created_at",{ascending:false}).order("id",{ascending:false}).limit(150);
  if(error)throw error;
- const list=$("obChatMessages");list.replaceChildren();
+ if(seq!==obChatLoadSeq||t!==obChatTarget)return;
+ const list=$("obChatMessages"),fragment=document.createDocumentFragment();
  const identities=new Map();
  await Promise.all([...new Set((data||[]).map(m=>m.sender_id).filter(id=>id!==t.me))].map(async id=>{const {data:profile}=await sb.rpc("ob_chat_public_identity",{p_user_id:id});if(profile?.[0])identities.set(id,profile[0]);}));
- for(const m of data||[]){
+ for(const m of (data||[]).slice().reverse()){
   const div=document.createElement("div");div.className="ob-chat-line"+(m.sender_id===t.me?" ob-chat-mine":"");
   const who=document.createElement("button");who.type="button";who.textContent=m.sender_id===t.me?"Tu":([identities.get(m.sender_id)?.nome,identities.get(m.sender_id)?.cognome].filter(Boolean).join(" ")||"Allevatore");who.disabled=m.sender_id===t.me;who.dataset.obChatPerson=m.sender_id;who.title="Apri azioni allevatore";
   const body=document.createElement("div");body.textContent=m.body;
   const date=document.createElement("small");date.textContent=new Date(m.created_at).toLocaleString("it-IT");
-  div.append(who,body,date);list.append(div);
+  div.append(who);
+  if(m.publication_kind==="announcement"||m.publication_kind==="event")await obChatRenderPublication(div,m,t,identities);
+  div.append(body,date);
+  fragment.append(div);
  }
+ if(seq===obChatLoadSeq&&t===obChatTarget)list.replaceChildren(fragment);
+}
+function obChatText(parent,tag,value){if(value===null||value===undefined||value==="")return;const el=document.createElement(tag);el.textContent=String(value);parent.append(el);return el;}
+function obChatAction(parent,label,fn){const b=document.createElement("button");b.type="button";b.className="secondary";b.textContent=label;b.addEventListener("click",fn);parent.append(b);}
+async function obChatRenderPublication(div,m,t,identities){
+ const event=m.publication_kind==="event";
+ obChatText(div,"strong",event?"📅 EVENTO / MOSTRA SCAMBIO":"📢 ANNUNCIO · "+String(m.announcement_type||"").toUpperCase());
+ obChatText(div,"h4",event?m.publication_title:[m.species_label,m.variety_label].filter(Boolean).join(" — "));
+ obChatText(div,"p",m.locality);
+ if(event&&m.event_date){
+  const today=new Date(),localToday=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+  obChatText(div,"p",m.event_date.split("-").reverse().join("/")+(m.event_date<localToday?" · Evento trascorso":""));
+ }
+ if(!event&&m.price_eur!==null)obChatText(div,"p",Number(m.price_eur).toLocaleString("it-IT",{style:"currency",currency:"EUR"}));
+ if(event&&m.event_contact)obChatText(div,"p","Contatto: "+m.event_contact);
+ if(event&&m.event_link){try{const u=new URL(m.event_link);if(["https:","http:"].includes(u.protocol)){const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Informazioni evento";div.append(a);}}catch(_){}}
+ const paths=Array.isArray(m.image_paths)?m.image_paths:[];
+ if(paths.length){const {data:urls}=await sb.storage.from(OB_CHAT_MEDIA_BUCKET).createSignedUrls(paths,300);
+  for(const item of urls||[]){if(!item.signedUrl)continue;const a=document.createElement("a");a.href=item.signedUrl;a.target="_blank";a.rel="noopener noreferrer";const img=document.createElement("img");img.src=item.signedUrl;img.alt=event?"Locandina evento":"Foto annuncio";img.loading="lazy";img.width=240;img.className="ob-chat-banner";a.append(img);div.append(a);}
+ }
+ if(m.sender_id!==t.me){const name=[identities.get(m.sender_id)?.nome,identities.get(m.sender_id)?.cognome].filter(Boolean).join(" ")||"Allevatore";obChatAction(div,"✉️ Contatta in privato",()=>void obChatRoom("direct",null,null,m.sender_id,name));}
+ else{obChatAction(div,"Modifica",()=>obChatOpenPost(m));obChatAction(div,"Rimuovi",()=>void obChatRemovePost(m));}
+}
+function obChatClosePost(){
+ obChatEditing=null;const form=$("obChatPostForm");if(form){form.reset();toggle("obChatPostForm",false);toggle("obChatSendForm",true);}
+}
+function obChatPostKindChanged(){
+ const event=$("obChatPostKind").value==="event";
+ toggle("obChatAnnouncementFields",!event);toggle("obChatEventFields",event);
+ for(const id of ["obChatAnnType","obChatSpecies","obChatVariety","obChatPrice"])$(id).disabled=event;
+ for(const id of ["obChatEventTitle","obChatEventDate","obChatEventContact","obChatEventLink"])$(id).disabled=!event;
+ $("obChatSpecies").required=!event;$("obChatEventTitle").required=event;$("obChatEventDate").required=event;
+ $("obChatImages").multiple=!event;$("obChatImagesLabel").textContent=event?"Locandina (max 5 MB)":"Fotografie (max 3, 5 MB ciascuna)";
+}
+function obChatOpenPost(m=null){
+ if(obChatTarget?.kind!=="general"||obChatPosting)return;
+ $("obChatPostForm").reset();obChatEditing=m;
+ $("obChatPostHeading").textContent=m?"Modifica pubblicazione":"Nuova pubblicazione";$("obChatPublish").textContent=m?"Salva modifiche":"Pubblica";
+ $("obChatPostKind").value=m?.publication_kind||"announcement";$("obChatPostKind").disabled=!!m;
+ const fields={obChatAnnType:"announcement_type",obChatSpecies:"species_label",obChatVariety:"variety_label",obChatPrice:"price_eur",obChatEventTitle:"publication_title",obChatEventDate:"event_date",obChatEventContact:"event_contact",obChatEventLink:"event_link",obChatLocality:"locality",obChatPostBody:"body"};
+ for(const [id,key] of Object.entries(fields))if(m?.[key]!=null)$(id).value=m[key];
+ const count=m?.image_paths?.length||0;
+ $("obChatExistingMedia").textContent=count?count+" immagini già presenti. Scegli nuovi file per sostituirle.":"";
+ toggle("obChatRemoveMediaLabel",count>0);obChatPostKindChanged();
+ toggle("obChatPostForm",true);toggle("obChatSendForm",false);obChatError("");$("obChatPostForm").scrollIntoView({block:"start"});
+}
+async function obChatRemovePost(m){
+ if(obChatPosting||obChatTarget?.kind!=="general"||m.sender_id!==obChatTarget.me||!confirm("Rimuovere questa pubblicazione?"))return;
+ const {data,error}=await sb.from("ob_chat_messages").delete().eq("id",m.id).eq("sender_id",m.sender_id).select("id");
+ if(error||!data?.length){obChatError(error?.message||"Pubblicazione non rimossa.");return;}
+ if(m.image_paths?.length){const {error:mediaError}=await sb.storage.from(OB_CHAT_MEDIA_BUCKET).remove(m.image_paths);if(mediaError){await obChatLoad();obChatError("Pubblicazione rimossa; pulizia immagini non riuscita.");return;}}
+ await obChatLoad();
+}
+async function obChatSavePost(e){
+ e.preventDefault();if(obChatPosting||obChatTarget?.kind!=="general")return;
+ const t=obChatTarget,editing=obChatEditing,event=$("obChatPostKind").value==="event",val=id=>$(id).value.trim(),files=Array.from($("obChatImages").files||[]),uploaded=[];
+ const record={publication_kind:event?"event":"announcement",body:val("obChatPostBody"),locality:val("obChatLocality"),announcement_type:event?null:val("obChatAnnType"),species_label:event?null:val("obChatSpecies"),variety_label:event?null:val("obChatVariety")||null,price_eur:event||!val("obChatPrice")?null:Number(val("obChatPrice")),publication_title:event?val("obChatEventTitle"):null,event_date:event?val("obChatEventDate"):null,event_contact:event?val("obChatEventContact")||null:null,event_link:event?val("obChatEventLink")||null:null,image_paths:[]};
+ if(!record.body||!record.locality||(!event&&!record.species_label)||(event&&(!record.publication_title||!record.event_date))){obChatError("Completa i campi obbligatori.");return;}
+ if(record.event_link&&!/^https?:\/\//i.test(record.event_link)){obChatError("Inserisci un link http o https.");return;}
+ const extensions={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
+ if(files.length>(event?1:3)||files.some(f=>!extensions[f.type]||f.size>5242880||!f.size)){obChatError("Usa immagini JPG, PNG o WebP fino a 5 MB ciascuna.");return;}
+ obChatPosting=true;$("obChatPublish").disabled=true;
+ let saved=false;
+ try{
+  for(const f of files){const path=t.me+"/"+crypto.randomUUID()+"."+extensions[f.type];const {error}=await sb.storage.from(OB_CHAT_MEDIA_BUCKET).upload(path,f,{contentType:f.type,upsert:false});if(error)throw error;uploaded.push(path);}
+  record.image_paths=files.length?uploaded:($("obChatRemoveMedia").checked?[]:editing?.image_paths||[]);
+  const q=editing?sb.from("ob_chat_messages").update(record).eq("id",editing.id).eq("sender_id",t.me):sb.from("ob_chat_messages").insert({...record,sender_id:t.me,room_kind:"general"});
+  const {data,error}=await q.select("id").single();if(error||!data)throw error||new Error("Pubblicazione non salvata.");
+  saved=true;
+  const old=(editing?.image_paths||[]).filter(p=>!record.image_paths.includes(p));let cleanupWarning=false;
+  if(old.length){const {error:cleanupError}=await sb.storage.from(OB_CHAT_MEDIA_BUCKET).remove(old);cleanupWarning=!!cleanupError;}
+  if(obChatTarget===t){obChatClosePost();$("obChatFilter").value="";await obChatLoad();obChatError(cleanupWarning?"Pubblicazione salvata; pulizia immagini precedenti non riuscita.":"");}
+ }catch(err){if(!saved&&uploaded.length)await sb.storage.from(OB_CHAT_MEDIA_BUCKET).remove(uploaded);obChatError(saved?"Pubblicazione salvata; aggiornamento schermata non riuscito.":err.message||"Impossibile pubblicare.");}
+ finally{obChatPosting=false;$("obChatPublish").disabled=false;}
 }
 async function obChatChoose(kind){
  obChatError("");
@@ -3905,6 +4010,11 @@ async function obChatAgendaPerson(){
  $("obAgendaSpecie").value=obChatSelectedProfile?.specie||"";
 }
 function obChatInit(){
+ $("obChatNewPost")?.addEventListener("click",()=>obChatOpenPost());
+ $("obChatPostKind")?.addEventListener("change",obChatPostKindChanged);
+ $("obChatCancelPost")?.addEventListener("click",()=>{if(!obChatPosting)obChatClosePost();});
+ $("obChatPostForm")?.addEventListener("submit",obChatSavePost);
+ $("obChatFilter")?.addEventListener("change",()=>obChatLoad().catch(e=>obChatError(e.message)));
  $("btnObChat")?.addEventListener("click",obChatOpen);
  $("obChatMessages")?.addEventListener("click",e=>{const b=e.target.closest("[data-ob-chat-person]");if(b)obChatSelectPerson(b.dataset.obChatPerson);});
  $("obChatPersonPrivate")?.addEventListener("click",()=>{if(obChatSelectedPerson)void obChatRoom("direct",null,null,obChatSelectedPerson,"Chat privata");toggle("obChatPersonActions",false);});
@@ -3923,7 +4033,7 @@ function obChatInit(){
   if(error){obChatError(error.message);return;}
   $("obChatBody").value="";obChatError("");await obChatLoad();
  });
- obChatRefreshTimer=setInterval(()=>{if(obChatTarget&&!$("obChat")?.classList.contains("hidden"))obChatLoad().catch(e=>obChatError(e.message));},12000);
+ obChatRefreshTimer=setInterval(()=>{if(obChatTarget&&!obChatPosting&&$("obChatPostForm")?.classList.contains("hidden")&&!$("obChat")?.classList.contains("hidden"))obChatLoad().catch(e=>obChatError(e.message));},12000);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",obChatInit,{once:true});else obChatInit();
 
