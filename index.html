@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.48"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.49"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2578,7 +2578,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   </div>
   <div id="listaRiproduzione"></div>
 </section>
-<section id="parentelaRapida" class="page hidden"><div class="page-title"><h2>Controllo rapido parentela</h2></div><div class="card"><img src="ornibreed_parentela_rapida_v2.png" alt="Controllo rapido parentela" style="display:block;width:25%;max-width:190px;height:auto;margin:0 auto 12px;border-radius:12px"><p class="small">Seleziona due soggetti. Il controllo usa la stessa genealogia già registrata in OrniBreed.</p><div class="ob-v3078-kin-grid"><label><b>Soggetto 1</b><select id="obKinA"></select></label><label><b>Soggetto 2</b><select id="obKinB"></select></label></div><button type="button" class="primary" style="margin-top:12px" onclick="obV3078ControllaParentela()">Controlla parentela</button><div id="obKinResult" class="card hidden" style="margin-top:12px"></div></div></section>
+<section id="parentelaRapida" class="page hidden"><div class="page-title"><h2>Controllo rapido parentela</h2></div><div class="card"><img src="ornibreed_parentela_rapida_v2.png" alt="Controllo rapido parentela" style="display:block;width:25%;max-width:190px;height:auto;margin:0 auto 12px;border-radius:12px"><p class="small">Scegli il sesso e seleziona due soggetti. Il grado di parentela viene calcolato automaticamente usando la genealogia registrata in OrniAlleva.</p><div class="ob-v3078-kin-grid"><fieldset><legend><b>Soggetto 1</b></legend><select id="obKinSexA" aria-label="Sesso soggetto 1"><option value="">Seleziona Maschio o Femmina</option><option value="M">Maschio</option><option value="F">Femmina</option></select><select id="obKinA" aria-label="Seleziona soggetto 1" disabled><option value="">Seleziona soggetto</option></select></fieldset><fieldset><legend><b>Soggetto 2</b></legend><select id="obKinSexB" aria-label="Sesso soggetto 2"><option value="">Seleziona Maschio o Femmina</option><option value="M">Maschio</option><option value="F">Femmina</option></select><select id="obKinB" aria-label="Seleziona soggetto 2" disabled><option value="">Seleziona soggetto</option></select></fieldset></div><div id="obKinResult" class="card hidden" style="margin-top:12px" role="status" aria-live="polite"></div></div></section>
 <section id="genealogia" class="hidden ob-gene-page">
   <div class="ob-gene-titlebar">
     <div class="ob-gene-titlemark" aria-hidden="true"><img src="assets_embedded/assets_embedded/ob_asset_039_ca7db9b81a.jpg" alt=""></div>
@@ -3030,7 +3030,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.48";
+const OB_APP_VERSION="34.18.49";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3105,7 +3105,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.48","title":"OrniAlleva Sviluppo — Gestione messaggi e cronologia","notes":["Eliminazione dei messaggi e allegati per sé o per tutti da parte dell’autore.","Svuotamento personale, ricerca, filtro allegati e risposta con citazione.","Amministrazione della chat generale con conferma e selezione 30, 60, 90 giorni."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.49","title":"OrniAlleva Sviluppo — Sistemazione e parentela rapida","notes":["Numero sistemazione vuoto senza trattino preimpostato.","Scelta Maschio/Femmina indipendente per entrambi i soggetti e controllo automatico con caricamento.","Verifica del grado di parentela e gestione della genealogia incompleta."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -5838,7 +5838,7 @@ async function modificaSoggetto(id){
     $("s_sesso").value=s.sesso||"";
     $("s_padre").value=s.padre||"";
     $("s_madre").value=s.madre||"";
-    $("s_gabbia").value=obGabbiaDisplay(s.gabbia||"");
+    $("s_gabbia").value=String(s.gabbia||"").trim()==="-"?"":String(s.gabbia||"").trim();
     $("s_stato").value=obV435StatoSoggetto(s.stato||"In allevamento");
     $("s_note").value=s.note||"";
 
@@ -5966,23 +5966,26 @@ function obPairRefMatches(ref,x){
   if(m)return norm(m[1])===n&&(!m[2]||!y||norm(m[2])===y)&&(!m[3]||!rna||norm(m[3])===rna);
   return false;
 }
-function obPairResolveRef(ref){return obPairSubjectsCache.find(x=>obPairRefMatches(ref,x))||null;}
+function obPairResolveRef(ref){const matches=obPairSubjectsCache.filter(x=>obPairRefMatches(ref,x));return matches.length===1?matches[0]:null;}
 function obPairResolveFields(prefix){
   const numero=valore(`c_${prefix}_anellino`),anno=obNormalizzaAnno(valore(`c_${prefix}_anno`)),rna=valore(`c_${prefix}_rna`);
   if(!numero&&!anno&&!rna)return null;
   return obPairSubjectsCache.find(x=>(!numero||obNorm(x.numero)===obNorm(numero))&&(!anno||obAnnoUguale(x.anno,anno))&&(!rna||obNorm(x.rna)===obNorm(rna)))||null;
 }
 function obPairParents(x){return x?[obPairResolveRef(x.padre),obPairResolveRef(x.madre)]:[null,null];}
-function obPairKinship(a,b,memo=new Map(),stack=new Set()){
+function obPairGeneration(x,cache=new Map(),path=new Set()){
+  if(!x)return -1;const id=String(x.id||[x.numero,x.anno,x.rna].join('/'));if(cache.has(id))return cache.get(id);if(path.has(id))throw new Error('Ciclo nella genealogia');path.add(id);const [p,m]=obPairParents(x);const depth=1+Math.max(obPairGeneration(p,cache,path),obPairGeneration(m,cache,path));path.delete(id);cache.set(id,depth);return depth;
+}
+function obPairKinship(a,b,memo=new Map(),stack=new Set(),generations=new Map()){
   if(!a||!b)return 0;
   const aid=String(a.id||`${a.numero}/${a.anno}/${a.rna}`),bid=String(b.id||`${b.numero}/${b.anno}/${b.rna}`);
   const key=aid<bid?aid+'|'+bid:bid+'|'+aid;if(memo.has(key))return memo.get(key);if(stack.has(key))return 0;stack.add(key);
   let v=0;
-  if(aid===bid){const [p,m]=obPairParents(a);v=.5*(1+(p&&m?obPairKinship(p,m,memo,stack):0));}
+  if(aid===bid){const [p,m]=obPairParents(a);v=.5*(1+(p&&m?obPairKinship(p,m,memo,stack,generations):0));}
   else{
-    let [ap,am]=obPairParents(a),[bp,bm]=obPairParents(b);
-    if(ap||am)v=.5*((ap?obPairKinship(ap,b,memo,stack):0)+(am?obPairKinship(am,b,memo,stack):0));
-    else if(bp||bm)v=.5*((bp?obPairKinship(a,bp,memo,stack):0)+(bm?obPairKinship(a,bm,memo,stack):0));
+    const [ap,am]=obPairParents(a),[bp,bm]=obPairParents(b),ga=obPairGeneration(a,generations),gb=obPairGeneration(b,generations);
+    if((ap||am)&&ga>=gb)v=.5*((ap?obPairKinship(ap,b,memo,stack,generations):0)+(am?obPairKinship(am,b,memo,stack,generations):0));
+    else if(bp||bm)v=.5*((bp?obPairKinship(a,bp,memo,stack,generations):0)+(bm?obPairKinship(a,bm,memo,stack,generations):0));
     else v=0;
   }
   stack.delete(key);memo.set(key,v);return v;
@@ -5997,8 +6000,11 @@ function obPairRelation(a,b){
   const [ap,am]=obPairParents(a),[bp,bm]=obPairParents(b);
   if([ap,am].some(x=>String(x?.id||'')===bid)||[bp,bm].some(x=>String(x?.id||'')===aid))return 'Genitore × Figlio';
   const pa=[ap,am].filter(Boolean),pb=[bp,bm].filter(Boolean),shared=pa.filter(x=>pb.some(y=>String(x.id)===String(y.id))).length;
-  if(shared===2)return 'Fratello × Sorella';if(shared===1)return 'Fratellastri';
-  const A=obPairAncestorDepths(a),B=obPairAncestorDepths(b);let best=null;
+  if(shared===2){const sa=String(a.sesso||'').toLowerCase(),sb=String(b.sesso||'').toLowerCase();return sa.startsWith('m')&&sb.startsWith('m')?'Fratelli':sa.startsWith('f')&&sb.startsWith('f')?'Sorelle':'Fratello × Sorella';}
+  if(shared===1)return pa.length===2&&pb.length===2?'Fratellastri':'Un genitore in comune (possibili fratellastri)';
+  const A=obPairAncestorDepths(a),B=obPairAncestorDepths(b),direct=A.get(bid)?.d||B.get(aid)?.d||0;
+  if(direct===2)return 'Nonno/Nonna × Nipote';if(direct>2)return 'Ascendente × Discendente ('+direct+' generazioni)';
+  let best=null;
   A.forEach((va,id)=>{const vb=B.get(id);if(vb&&va.d>0&&vb.d>0){const score=va.d+vb.d;if(!best||score<best.score)best={score,da:va.d,db:vb.d};}});
   if(best){if((best.da===1&&best.db===2)||(best.da===2&&best.db===1))return 'Zio/Zia × Nipote';if(best.da===2&&best.db===2)return 'Primi cugini';return 'Parentela genealogica rilevata';}
   return 'Nessuna parentela rilevata';
@@ -16393,14 +16399,46 @@ document.addEventListener('focusin',e=>{if(e.target?.id==='s_gabbia'||e.target?.
  const field=document.getElementById('s_gabbia'),type=document.getElementById('s_gabbia_tipo'),num=document.getElementById('s_gabbia_numero');
  if(!field||!type||!num)return;
  const types=['Gabbia','Voliera','Riproduzione','Svezzamento','Infermeria','Quarantena','Altro'];
- const update=()=>{const n=num.value.trim();field.value=type.value?(type.value+(n?' '+n:'')):n;};
- const sync=()=>{const raw=field.value.trim();if(!raw)return;const label=raw.replace('::',' ');const matched=types.find(t=>label.toLowerCase().startsWith(t.toLowerCase()+' '));if(matched){type.value=matched;num.value=label.slice(matched.length).trim()}else if(label.toLowerCase().startsWith('gabbia da riproduzione ')){type.value='Riproduzione';num.value=label.slice('Gabbia da riproduzione '.length)}else{type.value='Gabbia';num.value=label}};
+ const cleanNumber=v=>String(v||'').trim()==='-'?'':String(v||'').trim();
+ const update=()=>{const n=cleanNumber(num.value);if(num.value.trim()==='-')num.value='';field.value=n?(type.value?obGabbiaRef(type.value,n):n):'';};
+ const sync=()=>{const raw=field.value.trim();type.value='';num.value='';if(!raw||raw==='-'){field.value='';return;}if(raw.includes('::')){const [t,...parts]=raw.split('::');const canon=types.find(x=>x.toLowerCase()===t.trim().toLowerCase());type.value=canon||'Gabbia';num.value=cleanNumber(parts.join('::'));}else{const label=raw;const prefixes=[['Gabbia da riproduzione','Riproduzione'],['Gabbia singola','Gabbia'],...types.map(t=>[t,t])];const match=prefixes.find(([prefix])=>label.toLowerCase()===prefix.toLowerCase()||label.toLowerCase().startsWith(prefix.toLowerCase()+' '));if(match){type.value=match[1];num.value=cleanNumber(label.slice(match[0].length));}else{type.value='Gabbia';num.value=cleanNumber(label);}}update();};
  type.addEventListener('change',update);num.addEventListener('input',update);
  document.getElementById('newSoggetto')?.addEventListener('click',()=>{type.value='';num.value='';field.value=''});
  const form=document.getElementById('formSoggetto');if(form)new MutationObserver(()=>{if(!form.classList.contains('hidden'))sync()}).observe(form,{attributes:true,attributeFilter:['class']});
 })();;
-async function obV3078CaricaParentela(){try{obPairSubjectsCache=(await leggi('soggetti')).filter(obV435SoggettoPresente);const opts='<option value="">Seleziona soggetto</option>'+obPairSubjectsCache.map(s=>`<option value="${esc(s.id)}">${esc(s.numero||'-')} / ${esc(s.anno||'-')} · RNA ${esc(s.rna||'-')} · ${esc(s.sesso||'-')}</option>`).join('');if($('obKinA'))$('obKinA').innerHTML=opts;if($('obKinB'))$('obKinB').innerHTML=opts;}catch(e){errore(e)}}
-async function obV3078ControllaParentela(){if(!obPairSubjectsCache?.length)await obV3078CaricaParentela();const a=obPairSubjectsCache.find(s=>String(s.id)===String($('obKinA')?.value)),b=obPairSubjectsCache.find(s=>String(s.id)===String($('obKinB')?.value)),box=$('obKinResult');if(!a||!b){box.classList.remove('hidden');box.innerHTML='<b>Seleziona due soggetti.</b>';return}if(String(a.id)===String(b.id)){box.classList.remove('hidden');box.innerHTML='<b>Seleziona due soggetti diversi.</b>';return}const pct=Math.round(obPairKinship(a,b)*10000)/100,rel=obPairRelation(a,b),inc=obPairGenealogyIncomplete(a)||obPairGenealogyIncomplete(b),has=pct>0;box.classList.remove('hidden');box.innerHTML=has?`<h3>Parentela rilevata</h3><p><b>${esc(rel)}</b></p><p>Consanguineità conosciuta: <b>${pct.toFixed(pct%1?2:0)}%</b></p>`:`<h3>Nessuna parentela rilevata nei dati disponibili</h3>${inc?'<p class="small">La genealogia di uno o entrambi i soggetti è incompleta: una parentela non registrata non può essere esclusa.</p>':''}`;}
+let obKinRun=0,obKinLoadRun=0,obKinReady=false;
+function obKinSex(s){const sex=String(s?.sesso||'').trim().toLowerCase();return sex.startsWith('m')?'M':sex.startsWith('f')?'F':'';}
+function obKinPopulate(side){
+ const sex=$('obKinSex'+side).value,select=$('obKin'+side),other=$('obKin'+(side==='A'?'B':'A')).value,old=select.value;
+ const entries=obPairSubjectsCache.filter(s=>obV435SoggettoPresente(s)&&obKinSex(s)===sex&&String(s.id)!==other);
+ select.replaceChildren(new Option(sex&&!entries.length?'Nessun soggetto disponibile':'Seleziona soggetto',''));
+ if(sex)for(const s of entries)select.add(new Option([s.numero||'-',s.anno||'-'].join(' / ')+' · RNA '+(s.rna||'-')+(s.razza?' · '+s.razza:''),String(s.id)));
+ select.disabled=!obKinReady||!sex||!entries.length;select.value=entries.some(s=>String(s.id)===old)?old:'';
+}
+function obKinClearResult(){obKinRun++;const box=$('obKinResult');box.replaceChildren();box.classList.add('hidden');box.setAttribute('aria-busy','false');}
+async function obV3078CaricaParentela(){
+ const token=++obKinLoadRun;obKinReady=false;obKinClearResult();
+ for(const side of ['A','B']){$('obKinSex'+side).value='';$('obKinSex'+side).disabled=true;$('obKin'+side).value='';$('obKin'+side).disabled=true;}
+ try{const all=await leggi('soggetti');if(token!==obKinLoadRun)return;obPairSubjectsCache=all||[];obKinReady=true;for(const side of ['A','B']){$('obKinSex'+side).disabled=false;obKinPopulate(side);}}
+ catch(e){if(token===obKinLoadRun){const box=$('obKinResult');box.textContent='Impossibile caricare i soggetti. Riapri la schermata per riprovare.';box.classList.remove('hidden');}}
+}
+async function obV3078ControllaParentela(){
+ obKinClearResult();const token=obKinRun,box=$('obKinResult'),a=obPairSubjectsCache.find(s=>String(s.id)===$('obKinA').value),b=obPairSubjectsCache.find(s=>String(s.id)===$('obKinB').value);
+ if(!obKinReady||!a||!b)return;
+ if(String(a.id)===String(b.id)){box.textContent='Seleziona due soggetti diversi.';box.classList.remove('hidden');return;}
+ box.classList.remove('hidden');box.setAttribute('aria-busy','true');box.innerHTML='<div class="v248-spinner" aria-hidden="true"></div><p>Calcolo del grado di parentela…</p>';
+ await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,150)));
+ if(token!==obKinRun||$('parentelaRapida').classList.contains('hidden'))return;
+ try{
+  const pct=Math.round(obPairKinship(a,b)*10000)/100,rel=obPairRelation(a,b),inc=obPairGenealogyIncomplete(a)||obPairGenealogyIncomplete(b),has=pct>0||rel!=='Nessuna parentela rilevata';
+  box.innerHTML=has?'<h3>Parentela rilevata</h3><p><b>'+esc(rel)+'</b></p><p>Consanguineità conosciuta: <b>'+pct.toFixed(pct%1?2:0)+'%</b></p>':'<h3>Nessuna parentela rilevata nei dati disponibili</h3>';
+  if(inc)box.insertAdjacentHTML('beforeend','<p class="small">La genealogia di uno o entrambi i soggetti è incompleta: ulteriori legami di parentela non possono essere esclusi.</p>');
+ }catch(e){box.textContent='Impossibile calcolare la parentela con i dati disponibili.';}finally{box.setAttribute('aria-busy','false');}
+}
+for(const side of ['A','B']){
+ $('obKinSex'+side).addEventListener('change',()=>{$('obKin'+side).value='';obKinPopulate(side);obKinPopulate(side==='A'?'B':'A');void obV3078ControllaParentela();});
+ $('obKin'+side).addEventListener('change',()=>{obKinPopulate(side==='A'?'B':'A');void obV3078ControllaParentela();});
+}
 const obV3078ApriPagina=window.apriPagina;window.apriPagina=async function(id,...args){const r=await obV3078ApriPagina.call(this,id,...args);if(id==='parentelaRapida')await obV3078CaricaParentela();return r};
 </script>
 <script id="ob-v3086-dialogs-js">function obAvviso(msg,titolo="OrniAlleva"){return new Promise(resolve=>{document.getElementById("obV3086Dialog")?.remove();const m=document.createElement("div");m.id="obV3086Dialog";m.className="ob-pair-modal";m.innerHTML=`<div class="ob-pair-dialog ob-v3086-dialog"><h3>${esc(titolo)}</h3><div class="ob-v3086-dialog-text">${esc(String(msg??"" )).replace(/\n/g,"<br>")}</div><button class="primary" data-ok>OK</button></div>`;document.body.appendChild(m);m.querySelector("[data-ok]").onclick=()=>{m.remove();resolve(true)}})}function obConferma(msg,titolo="Conferma"){return new Promise(resolve=>{document.getElementById("obV3086Confirm")?.remove();const m=document.createElement("div");m.id="obV3086Confirm";m.className="ob-pair-modal";m.innerHTML=`<div class="ob-pair-dialog ob-v3086-dialog"><h3>${esc(titolo)}</h3><div class="ob-v3086-dialog-text">${esc(String(msg??"" )).replace(/\n/g,"<br>")}</div><div class="actions"><button class="secondary" data-no>Annulla</button><button class="primary" data-yes>Conferma</button></div></div>`;document.body.appendChild(m);const done=v=>{m.remove();resolve(v)};m.querySelector("[data-no]").onclick=()=>done(false);m.querySelector("[data-yes]").onclick=()=>done(true)})}function obRichiediTesto(msg,valore='',titolo='Conferma'){return new Promise(resolve=>{document.getElementById('obV3086Prompt')?.remove();const m=document.createElement('div');m.id='obV3086Prompt';m.className='ob-pair-modal';m.innerHTML=`<div class="ob-pair-dialog ob-v3086-dialog"><h3>${esc(titolo)}</h3><div class="ob-v3086-dialog-text">${esc(String(msg||''))}</div><input data-value type="text" value="${esc(String(valore||''))}" autocomplete="off"><div class="actions"><button class="secondary" data-no>Annulla</button><button class="primary" data-yes>Conferma</button></div></div>`;document.body.appendChild(m);const input=m.querySelector('[data-value]');input.focus();const done=v=>{m.remove();resolve(v)};m.querySelector('[data-no]').onclick=()=>done(null);m.querySelector('[data-yes]').onclick=()=>done(input.value);input.onkeydown=e=>{if(e.key==='Enter')done(input.value)}})}</script><style id="ob-v3087-collaudo-css">.ob-v3086-dialog{width:min(520px,94vw)!important}.ob-v3086-dialog-text{padding:14px 2px;line-height:1.5;color:#31483c}.ob-v3086-cage-count{width:auto!important;margin:5px 0 0!important;padding:6px 10px!important;border:1px solid #9bb6a3!important;background:#f7fbf8!important;color:#31543a!important;font-weight:800!important}.ob-v3086-cage-open{border:1px solid #b8d7c4!important;background:#f3fbf6!important;color:#17603e!important;white-space:nowrap}.ob-pullo-dest-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.ob-pullo-dest-grid select,.ob-pullo-dest-grid input{margin-bottom:0}
