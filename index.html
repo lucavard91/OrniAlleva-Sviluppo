@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.57"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.58"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2478,9 +2478,8 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 <section id="coppie" class="hidden">
   <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_027_5aa7543ad9.jpg" alt=""> <span>Coppie</span></h2><button id="newCoppia" class="ob-action-new">+ Nuova coppia</button></div>
   <div class="card">
-  <h3><img class="ob-action-icon" src="assets_embedded/assets_embedded/ob_asset_005_cc38f88be0.jpg" alt=""> Formazione coppie con AI</h3>
-  <p>Gratuito: verifica specie, razza e genealogia dei soggetti disponibili. Le compensazioni morfologiche saranno proposte soltanto quando sono presenti valutazioni AI affidabili.</p>
-  <div class="ob-ai-actions"><button id="btnAICoppie" class="success ob-action ob-act-ai">Suggerisci coppie con AI</button><button type="button" class="v3035-available-entry" onclick="v3034ApriSceltaDisponibili()" aria-label="Apri soggetti disponibili per la riproduzione"><picture><source media="(max-width:600px)" srcset="ornibreed_soggetti_disponibili_mobile_v2.png"><img src="assets_embedded/assets_embedded/ob_asset_063_929f187bb4.png" alt="Soggetti disponibili per la riproduzione"></picture></button></div>
+  <h3 id="obPairAvailableTitle">Soggetti disponibili per la riproduzione</h3><template id="obAiPairIntro"><h3><img class="ob-action-icon" src="assets_embedded/assets_embedded/ob_asset_005_cc38f88be0.jpg" alt=""> Formazione coppie con AI</h3><p>Gratuito: verifica specie, razza e genealogia dei soggetti disponibili. Le compensazioni morfologiche saranno proposte soltanto quando sono presenti valutazioni AI affidabili.</p></template>
+  <div class="ob-ai-actions"><template id="obAiPairButton"><button id="btnAICoppie" class="success ob-action ob-act-ai">Suggerisci coppie con AI</button></template><button type="button" class="v3035-available-entry" onclick="v3034ApriSceltaDisponibili()" aria-label="Apri soggetti disponibili per la riproduzione"><picture><source media="(max-width:600px)" srcset="ornibreed_soggetti_disponibili_mobile_v2.png"><img src="assets_embedded/assets_embedded/ob_asset_063_929f187bb4.png" alt="Soggetti disponibili per la riproduzione"></picture></button></div>
     <div id="risultatoAICoppie"></div>
 </div>
   <div id="formCoppia" class="card hidden">
@@ -2985,7 +2984,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
     <h3>La memoria del tuo allevamento</h3>
     <p>Consulta schede e genealogie, registra gli eventi, prepara registri da stampare e osserva statistiche e riepiloghi nel tempo.</p>
     <h3>Genetica e intelligenza artificiale</h3>
-    <p>Scopri mutazioni, genetica e genealogie. La valutazione AI gratuita con foto e video di 30–50 secondi (5 al giorno) ti aiuta a osservare i soggetti; l’assistenza AI alla formazione delle coppie mira a confrontare punti forti e punti deboli dei riproduttori per individuare abbinamenti complementari e aiutarti nella selezione del tuo ceppo. La scelta finale resta sempre tua.</p>
+    <p>Scopri mutazioni, genetica e genealogie. Registra soggetti, coppie e schede di giudizio ricevute in mostra.</p><template id="obAiInfo"><p>La valutazione AI e la formazione coppie con AI sono in fase di sviluppo.</p></template>
     <p><b>Un solo posto per le informazioni, più tempo per ciò che ami.</b></p>
     <p><b>Il tuo allevamento cresce. OrniAlleva cresce con te.</b></p>
     <button type="button" id="obIntroExploreBtn" class="success" style="width:100%;margin-bottom:7px">✨ Scopri OrniAlleva</button>
@@ -3056,8 +3055,10 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.57";
+const OB_APP_VERSION="34.18.58";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
+const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
+if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
 function obV3415VersionParts(v){
@@ -3131,7 +3132,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.57","title":"OrniAlleva Sviluppo — Forma coppia dal controllo parentela","notes":["Pulsante Forma coppia nel risultato per maschio e femmina, con qualsiasi grado di parentela.","Conferma per parentela stretta o genealogia incompleta; avviso per coppie già attive.","Modulo originale Coppie precompilato con i soggetti verificati, senza sostituzioni automatiche quando si indica la gabbia."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.58","title":"OrniAlleva Sviluppo — Scheda FOI automatica e controllo AI","notes":["Collegamento automatico delle griglie FOI 2026 verificate per bianco recessivo, bianco dominante e lipocromici gialli e rossi con categoria esplicita.","La valutazione e formazione coppie AI rimangono riservate a Sviluppo."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -4202,6 +4203,7 @@ function obChatInit(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",obChatInit,{once:true});else obChatInit();
 
 async function apriPagina(nome,opzioni={}){
+  if(nome==="aiValutazione"&&!OB_AI_ENABLED)nome="soggetti";
   if(nome==="admin"){ window.location.assign(new URL("./admin.html?v=ornialleva-admin-rewrite-20261029",window.location.href).href); return; }
   const precedente=obPaginaVisibile();
   if(!opzioni.daCronologia&&precedente&&precedente!==nome){
@@ -5443,6 +5445,7 @@ function normalizzaFotoUrl(url){
   return u;
 }
 async function apriValutazioneAI(id){
+  if(!OB_AI_ENABLED){await apriPagina("soggetti");return;}
   const root=$("aiValutazioneRoot");
   if(!root){ obAvviso("Errore: schermata valutazione AI non trovata."); return; }
   try{
@@ -5572,6 +5575,7 @@ function fermaScansioneAI(){
   if(wrap){wrap.classList.remove("ob-ai-scanning");wrap.querySelector(".ob-ai-scan-line")?.remove();}
 }
 async function eseguiValutazioneAI(id){
+  if(!OB_AI_ENABLED)return;
   if(window.__obGuestMode){obAvviso("La valutazione AI online non è disponibile nella prova ospite locale.");return;}
   const root=$("aiResult");
   const btn=$("btnEseguiValutazioneAI");
@@ -5795,7 +5799,7 @@ async function obV436AggiornaSoggettiCompleto(){
     const soggettiConValutazione=new Set();
     try{
       const ids=dati.map(s=>s.id).filter(Boolean);
-      if(ids.length){
+      if(OB_AI_ENABLED&&ids.length){
         const q=await sb.from("valutazioni_ai").select("soggetto_id").in("soggetto_id",ids);
         if(!q.error)(q.data||[]).forEach(v=>{if(v?.soggetto_id!==null&&v?.soggetto_id!==undefined)soggettiConValutazione.add(String(v.soggetto_id));});
       }
@@ -5809,12 +5813,12 @@ async function obV436AggiornaSoggettiCompleto(){
       <p><b>Gabbia:</b> ${esc(obGabbiaDisplay(s.gabbia||"-"))}</p><p><b>Padre:</b> ${esc(s.padre||"-")} &nbsp; <b>Madre:</b> ${esc(s.madre||"-")}</p>
       <p><b>Stato:</b> ${esc(obV435StatoSoggetto(s.stato))}</p><p><b>Note:</b> ${esc(s.note||"-")}</p>
       <div class="ob-soggetto-photo-row"><div class="soggetto-foto-box ob-foto-big" data-foto-box="${esc(s.id)}"><span class="small">📷</span></div><div class="ob-soggetto-photo-tools"><button type="button" class="secondary ob-photo-change" data-photo-soggetto="${esc(s.id)}">${s.foto_url?"Cambia foto":"Carica foto"}</button><button type="button" class="danger ob-photo-delete" data-remove-photo-soggetto="${esc(s.id)}" ${s.foto_url?"":"hidden"}>Elimina foto</button></div></div>
-      ${(()=>{const av=JSON.parse(localStorage.getItem('myagari_ai_scores')||'{}')[String(s.id)];return av&&Number.isFinite(Number(av.score))?'<p class="ai-punteggio"><img class="ob-action-icon" src="assets_embedded/assets_embedded/ob_asset_005_cc38f88be0.jpg" alt=""> Valutazione AI: '+Number(av.score).toFixed(1)+' / 100</p>':'';})()}
+      ${(()=>{if(!OB_AI_ENABLED)return '';const av=JSON.parse(localStorage.getItem('myagari_ai_scores')||'{}')[String(s.id)];return av&&Number.isFinite(Number(av.score))?'<p class="ai-punteggio"><img class="ob-action-icon" src="assets_embedded/assets_embedded/ob_asset_005_cc38f88be0.jpg" alt=""> Valutazione AI: '+Number(av.score).toFixed(1)+' / 100</p>':'';})()}
       <div class="actions ob-subject-four-actions" style="display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important">
         <button class="ob-action ob-act-modifica" data-edit-soggetto="${esc(s.id)}">Modifica</button>
         
-        <button type="button" class="success ob-action ob-act-ai" data-ai-soggetto="${esc(s.id)}">Valuta con AI</button>
-        ${soggettiConValutazione.has(String(s.id))?`<button type="button" class="secondary ob-action ob-act-valutazione" data-osserva-ai-soggetto="${esc(s.id)}">Osserva valutazione</button>`:""}
+        ${OB_AI_ENABLED?`<button type="button" class="success ob-action ob-act-ai" data-ai-soggetto="${esc(s.id)}">Valuta con AI</button>`:""}
+        ${OB_AI_ENABLED&&soggettiConValutazione.has(String(s.id))?`<button type="button" class="secondary ob-action ob-act-valutazione" data-osserva-ai-soggetto="${esc(s.id)}">Osserva valutazione</button>`:""}
         <button type="button" class="secondary ob-action ob-act-foi" data-foi-soggetto="${esc(s.id)}">${esc(v19J("sheet"))}</button>
         
         
@@ -5948,7 +5952,7 @@ function obV436MostraRisultatiSoggettiCompleti(dati,opzioni={}){
     <div class="actions">
       <button class="ob-action ob-act-modifica" data-edit-soggetto="${esc(s.id)}">Modifica</button>
       
-      <button type="button" class="success ob-action ob-act-ai" data-ai-soggetto="${esc(s.id)}">Valuta con AI</button>
+      ${OB_AI_ENABLED?`<button type="button" class="success ob-action ob-act-ai" data-ai-soggetto="${esc(s.id)}">Valuta con AI</button>`:""}
       <button type="button" class="secondary ob-action ob-act-foi" data-foi-soggetto="${esc(s.id)}">${esc(v19J("sheet"))}</button>
       ${obV435SoggettoPresente(s)?``:""}
       <button class="danger ob-action ob-act-elimina" type="button" onclick="obV437EliminaSoggettoDaScheda(\'${esc(s.id)}\')" title="Rimuovi soggetto">Rimuovi</button>
@@ -8572,6 +8576,7 @@ function bindPageButtons(){
  document.querySelectorAll("[data-page]").forEach(b=>{b.onclick=(ev)=>{if(b.classList.contains("ob-home-nav-card")&&ev?.target?.closest("button,a,input,select,textarea")&&ev.target!==b)return;apriPagina(b.dataset.page);};if(b.classList.contains("ob-home-nav-card")){b.onkeydown=(ev)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();apriPagina(b.dataset.page);}};}});
 }
 async function suggerisciCoppieAI(){
+  if(!OB_AI_ENABLED)return;
   try{
     const { data, error } = await sb
       .from("soggetti")
@@ -9421,6 +9426,7 @@ function htmlSchedaAIV17(p){
   ${p.limitazioni_foto?`<div class="ai-v17-reliability"><strong>Limiti della foto:</strong> ${escapeHtmlV17(p.limitazioni_foto)}</div>`:""}</div>`;
 }
 async function mostraValutazioneSalvata(id){
+  if(!OB_AI_ENABLED)return;
   const modal=document.getElementById("aiV17SavedModal"),content=document.getElementById("aiV17SavedContent");
   if(!modal||!content)return;
   modal.classList.add("open");modal.setAttribute("aria-hidden","false");content.innerHTML="<p>Caricamento...</p>";
@@ -11406,6 +11412,28 @@ async function v3104ResolveBreedTemplate(breedId,sex="",mode="AUTO"){
   return criteria.length?{template,criteria,mode}:null;
 }
 async function v3092ResolveTemplate({taxonId=null,breedId=null,mutationId=null,variant="",sex="",mode="AUTO"}){if(!taxonId&&!breedId)return null;let sq=await sb.from("ob_standard_versions").select("*").eq("is_current",true);if(sq.error){console.warn("Standard dinamici",sq.error);return null;}let standards=(Array.isArray(sq.data)?sq.data:[]).filter(s=>String(s.status||"").toUpperCase()!=="SUPERSEDED");if(breedId){standards=standards.filter(s=>String(s.breed_id||"")===String(breedId));}else{standards=standards.filter(s=>String(s.taxon_id||"")===String(taxonId)&&!s.breed_id);}if(mutationId){const exact=standards.filter(s=>String(s.mutation_id||"")===String(mutationId));if(exact.length)standards=exact;else standards=standards.filter(s=>!s.mutation_id);}else standards=standards.filter(s=>!s.mutation_id);if(!standards.length)return null;const sids=standards.map(s=>s.id);const tq=await sb.from("ob_judging_sheet_templates").select("*").in("standard_version_id",sids);if(tq.error){console.warn("Template dinamici",tq.error);return null;}let rows=(Array.isArray(tq.data)?tq.data:[]).filter(t=>String(t.status||"").toUpperCase()!=="SUPERSEDED");if(!rows.length)return null;const vk=v3092NormKey(variant),sx=v19Norm(sex).toUpperCase();const score=t=>{let n=0,tm=v3092Meta(t),tv=v3092NormKey(tm.variant_key||tm.variant_name),ts=v19Norm(t.sex||tm.sex).toUpperCase();if(vk&&tv)n+=tv===vk?200:-1000;else if(!vk&&tv)n-=100;if(sx&&ts)n+=ts===sx?30:-1000;if(String(t.status||"").toUpperCase()==="VERIFIED")n+=20;if(t.official_sheet===true)n+=10;return n;};rows=rows.map(t=>({t,n:score(t)})).filter(x=>x.n>-500).sort((a,b)=>b.n-a.n);if(!rows.length)return null;if(rows[1]&&rows[1].n===rows[0].n)return {ambiguous:true,candidates:rows.filter(x=>x.n===rows[0].n).map(x=>x.t)};const template=rows[0].t,fq=await sb.from("ob_judging_sheet_fields").select("*").eq("template_id",template.id);if(fq.error)return null;const fields=(Array.isArray(fq.data)?fq.data:[]).sort((a,b)=>Number(a.sort_order??100)-Number(b.sort_order??100));const criteria=fields.map((r,i)=>({id:r.id,criterio:v19Norm(r.field_name||r.criterion_name||r.criterio||r.voce||r.name||r.label),massimo:Number(r.official_max??r.max_points??r.punteggio_max??r.massimo??r.punti_max),descrizione:v19Norm(r.description||r.descrizione||v3092Meta(r).description),fonte:v19Norm(template.source_id),versione:v19Norm(template.version_label),sort_order:Number(r.sort_order??i)})).filter(r=>r.criterio&&Number.isFinite(r.massimo)&&r.massimo>0);return criteria.length?{template,criteria,mode}:null;}
+function v3092ColourGrid(s){
+ const species=v3092NormKey(s?.specie),breed=v3092NormKey(s?.razza),m=v3092NormKey(v3092SubjectMutation(s));
+ if(!["canarino","canarino domestico","serinus canaria domestica"].includes(species)||!["canarino di colore","canarini di colore"].includes(breed))return "";
+ if(["bianco recessivo","bianco","albino recessivo","lipocromico bianco recessivo"].includes(m))return m==="bianco"?"":"LIPOCROMICI_BIANCHI";
+ if(["bianco dominante","albino dominante","lipocromico bianco dominante"].includes(m))return "BIANCHI_ALBINI_DOMINANTI";
+ if(/^(?:lipocromico )?(?:giallo|rosso|giallo avorio|rosso avorio) (?:intenso|brinato|mosaico)(?: (?:tipo )?[12])?$/.test(m))return "LIPOCROMICI";
+ return "";
+}
+async function v3092ResolveColourManual(s,taxon){
+ const grid=v3092ColourGrid(s);
+ if(!grid||!taxon?.id)return null;
+ const tq=await sb.from("ob_judging_sheet_templates").select("*").eq("source_id","src:foi:canarini-colore:scheda-2026").eq("taxon_id",taxon.id).eq("official_sheet",true).eq("status","VERIFIED");
+ if(tq.error)return null;
+ const matches=(tq.data||[]).filter(t=>v3092Meta(t).grid_code===grid&&v3092Meta(t).numeric_grid_verified===true&&Number(v3092Meta(t).grid_total)===100);
+ if(matches.length!==1)return null;
+ const template=matches[0],fq=await sb.from("ob_judging_sheet_fields").select("*").eq("template_id",template.id);
+ if(fq.error)return null;
+ const fields=(fq.data||[]).filter(r=>r.numeric_field!==false).sort((a,b)=>Number(a.sort_order??100)-Number(b.sort_order??100));
+ const criteria=fields.map(r=>({id:r.id,criterio:v19Norm(r.criterion_name),massimo:Number(r.official_max),descrizione:"",fonte:template.source_id,versione:template.version_label,sort_order:r.sort_order}));
+ if(criteria.length!==Number(v3092Meta(template).criteria_count)||criteria.some(c=>!c.criterio||!Number.isFinite(c.massimo)||c.massimo<=0)||criteria.reduce((a,c)=>a+c.massimo,0)!==100)return null;
+ return {template,criteria,mode:"AUTO"};
+}
 async function v3092AutoResolve(s){
   await v3092LoadCatalog();
   const specieText=v19Norm(s?.specie),razzaText=v19Norm(s?.razza);
@@ -11470,6 +11498,10 @@ async function v3092AutoResolve(s){
   if(mutation&&mutName&&![mutation.name,...(Array.isArray(mutation.aliases)?mutation.aliases:[])].map(v3092NormKey).includes(v3092NormKey(mutName)))mutation=null;
   if(!mutation&&taxon&&mutName)mutation=v3092FindMutation(taxon.id,breed?.id,mutName);
 
+  if(["canarino di colore","canarini di colore"].includes(v3092NormKey(razzaText))){
+    const route=await v3092ResolveColourManual(s,taxon);
+    return route?{...route,taxon,breed,mutation,variant:v3092ColourGrid(s)}:{reason:"TEMPLATE_NOT_FOUND",taxon,breed,mutation,variant:""};
+  }
   let resolved=breed?.id?await v3104ResolveBreedTemplate(breed.id,v3092SubjectSex(s),"AUTO"):null;
   if(!resolved)resolved=await v3092ResolveTemplate({taxonId:taxon?.id||breed?.taxon_id||null,breedId:breed?.id||null,mutationId:mutation?.id||null,variant:"",sex:v3092SubjectSex(s),mode:"AUTO"});
   if(!resolved)return {reason:"TEMPLATE_NOT_FOUND",taxon,breed,mutation,variant:""};
