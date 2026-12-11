@@ -1,4 +1,12 @@
 const OB_CACHE = "ornialleva-development-update-gate-v341817";
+const OB_RECOVERY_MIN = "34.18.62";
+function obVersionAtLeast(actual, minimum) {
+  if (!/^\d+\.\d+\.\d+$/.test(actual || "") || !/^\d+\.\d+\.\d+$/.test(minimum || "")) return false;
+  const a = actual.split(".").map(Number), b = minimum.split(".").map(Number);
+  for (let i=0; i<3; i++) { if (a[i] !== b[i]) return a[i] > b[i]; }
+  return true;
+}
+function obHtmlVersion(html) { return html.match(/name="ornibreed-version"\s+content="V?(\d+\.\d+\.\d+)"/)?.[1]; }
 const OB_STATIC = ["./", "./vendor/supabase.js", "./vendor/html2pdf.bundle.min.js", "./vendor/html2canvas.min.js", "./guest-local.js?v=20261207-reset40", "./guest-catalog.js?v=20261207-reset40", "./OrniAlleva_Banner_Interno.png?v=20261101", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon-32.png", "./favicon-16.png", "./ob_asset_051_3aefa10cbb.jpg", "./ornibreed_home_banner_v2.png"];
 self.addEventListener("install", event => {
   // One-time recovery for installations blocked before they can approve an update.
@@ -8,10 +16,10 @@ self.addEventListener("install", event => {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 15000);
       try {
-        const fresh = await fetch("./?ob_recovery=34.18.61", {cache:"no-store", signal:controller.signal});
+        const fresh = await fetch("./?ob_recovery="+OB_RECOVERY_MIN, {cache:"no-store", signal:controller.signal});
         if (!fresh.ok) throw new Error("Recovery HTTP " + fresh.status);
         const html = await fresh.clone().text();
-        if (!html.includes('name="ornibreed-version" content="V34.18.61"')) throw new Error("Recovery release not ready");
+        if (!obVersionAtLeast(obHtmlVersion(html), OB_RECOVERY_MIN)) throw new Error("Recovery release not ready");
         await cache.addAll(OB_STATIC.slice(1).map(url => new Request(url, {cache:"reload"})));
         await cache.put("./", fresh);
       } finally {
@@ -49,14 +57,15 @@ self.addEventListener("fetch", event => {
       const cache = await caches.open(OB_CACHE);
       if (approved) {
         try {
-          const fresh = await fetch(req, {cache:"no-store"});
-          if (!fresh.ok) throw new Error("HTTP " + fresh.status);
-          const html = await fresh.clone().text();
-          const installed=html.match(/name="ornibreed-version"\s+content="V?(\d+\.\d+\.\d+)"/)?.[1];
-          const parts=v=>v.split('.').map(Number);
-          const actual=installed?parts(installed):[],wanted=parts(target);
-          const delta=actual.map((n,i)=>n-wanted[i]).find(n=>n!==0)||0;
-          if(!installed||delta<0)throw new Error("Requested release not available");
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 15000);
+          let fresh, html;
+          try {
+            fresh = await fetch(req, {cache:"no-store", signal:controller.signal});
+            if (!fresh.ok) throw new Error("HTTP " + fresh.status);
+            html = await fresh.clone().text();
+          } finally { clearTimeout(timeout); }
+          if (!obVersionAtLeast(obHtmlVersion(html), target)) throw new Error("Requested release not available");
           await cache.put("./", fresh.clone());
           return fresh;
         } catch (e) {
