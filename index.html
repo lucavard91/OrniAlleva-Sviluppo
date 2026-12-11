@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.60"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.61"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3055,7 +3055,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.60";
+const OB_APP_VERSION="34.18.61";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3132,7 +3132,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.60","title":"OrniAlleva Sviluppo — Storico valutazioni FOI","notes":["Storico giudizi in apertura, nuova scheda separata.","Consultazione, modifica ed eliminazione con conferma; modifica senza duplicare e con criteri storici conservati.","Dopo il salvataggio ritorno allo storico."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.61","title":"OrniAlleva Sviluppo — Griglie ufficiali EFI 2026","notes":["Schede di giudizio EFI del 7 settembre 2026 associate a 63 specie di estrildidi e fringillidi.","Griglia ordinaria e griglia bianchi/apigmentati, scelta proposta dai dati del soggetto e verificabile prima della compilazione.","Griglie consultabili anche negli standard associati; nessuna attivazione AI."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -4994,7 +4994,12 @@ async function obRenderStandardJudging(id,container,request){
  try{
   const templates=await sb.from('ob_judging_sheet_templates').select('id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('standard_version_id',id).order('title');
   if(templates.error)throw templates.error;
-  const rows=(templates.data||[]).filter(t=>t.status!=='SUPERSEDED');
+  let rows=(templates.data||[]).filter(t=>t.status!=='SUPERSEDED');
+  const standard=obStandardLibrary?.versions?.find(v=>String(v.id)===String(id));
+  if(standard?.taxon_id){
+   const shared=await sb.from('ob_judging_sheet_templates').select('id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('taxon_id',standard.taxon_id).eq('source_id','src:foi:efi:scheda-2026-09-07').eq('is_current',true);
+   if(!shared.error){const official=(shared.data||[]).filter(v3092OfficialTemplate);rows=[...official,...rows.filter(t=>!official.some(o=>o.id===t.id))];}
+  }
   if(request!==obStandardRequest)return;
   if(!rows.length){container.textContent='Scheda di giudizio non ancora disponibile per questo standard.';return;}
   const fields=await sb.from('ob_judging_sheet_fields').select('id,template_id,criterion_name,official_max,sort_order,numeric_field').in('template_id',rows.map(t=>t.id)).order('sort_order');
@@ -11418,7 +11423,7 @@ function v3092OfficialCriteria(template,rows){
 function v3092PickTemplate(rows,scope){
  const id=v=>String(v||""),vk=v3092NormKey(scope.variant),sx=v3092SubjectSex({sesso:scope.sex});
  const matches=(rows||[]).filter(t=>{
-  if(!v3092OfficialTemplate(t)||t.is_current!==true||id(t.taxon_id)!==id(scope.taxonId)||id(t.breed_id)!==id(scope.breedId))return false;
+  if(!v3092OfficialTemplate(t)||t.is_current!==true||v3092Meta(t).shared_official_grid===true||id(t.taxon_id)!==id(scope.taxonId)||id(t.breed_id)!==id(scope.breedId))return false;
   const m=v3092Meta(t),ts=v3092SubjectSex({sesso:t.sex||m.sex}),tv=v3092NormKey(m.variant_key||m.variant_name);
   if((t.sex||m.sex)&&(!ts||ts!==sx))return false;
   if(t.mutation_id&&id(t.mutation_id)!==id(scope.mutationId))return false;
@@ -11471,12 +11476,33 @@ function v3092NamedRows(rows,name,label){
  const k=v3092NormKey(name);if(!k)return [];
  return rows.filter(x=>[label?label(x):x.name,x.name,x.form_name,x.scientific_name,...(Array.isArray(x.aliases)?x.aliases:[])].map(v3092NormKey).includes(k));
 }
+function v3092EFIGrid(s){
+ const m=v3092NormKey(v3092SubjectMutation(s));
+ return /^(?:bianc[oa]|albino|albina|apigmentat[oa]|completamente bianc[oa])(?: (?:recessiv[oa]|dominante|totale))?$/.test(m)?"EFI_WHITE":"EFI_STANDARD";
+}
+async function v3092ResolveEFI(s,taxon){
+ if(!taxon?.id||taxon.group_code!=="EFI")return null;
+ const tq=await sb.from("ob_judging_sheet_templates").select("*").eq("taxon_id",taxon.id).eq("source_id","src:foi:efi:scheda-2026-09-07").eq("is_current",true).eq("official_sheet",true).eq("status","VERIFIED");
+ if(tq.error)return null;
+ const rows=(tq.data||[]).filter(v3092OfficialTemplate);
+ if(rows.length!==2)return null;
+ const choices=[];
+ for(const code of ["EFI_STANDARD","EFI_WHITE"]){
+  const found=rows.filter(t=>v3092Meta(t).grid_code===code);if(found.length!==1)return null;
+  const template=found[0],fq=await sb.from("ob_judging_sheet_fields").select("*").eq("template_id",template.id);if(fq.error)return null;
+  const criteria=v3092OfficialCriteria(template,fq.data);if(!criteria.length)return null;
+  choices.push({template,criteria,taxon,breed:null,mutation:null,variant:v3092SubjectMutation(s),mode:"AUTO"});
+ }
+ const selected=choices.find(x=>v3092Meta(x.template).grid_code===v3092EFIGrid(s));
+ return selected?{...selected,efiChoices:choices}:null;
+}
 async function v3092AutoResolve(s){
  await v3092LoadCatalog();
  const taxa=v3092FindTaxaBySubject(s),breedName=v19Norm(s?.razza),mutName=v3092SubjectMutation(s);
  if(!taxa.length)return {reason:"TAXON_NOT_RECOGNIZED"};
  const taxon=taxa.length===1?taxa[0]:taxa.find(t=>String(t.id)===String(s.taxon_id));
  if(!taxon)return {reason:"AMBIGUOUS"};
+ const efi=await v3092ResolveEFI(s,taxon);if(efi)return efi;
  const within=x=>String(x.taxon_id)===String(taxon.id);
  const catalog=v19ManualCatalog;
  if(["canarino di colore","canarini di colore"].includes(v3092NormKey(breedName))){
@@ -11534,7 +11560,14 @@ function v19JudgeShowHistory(message=""){
  const box=$("v19JudgingContent");if(!box)return;
  box.innerHTML=v19JudgeHead("📋 "+v19J("sheet"))+'<div class="v19-judge-history"><h3>Storico valutazioni in mostra</h3><div id="v19JudgingHistory"></div></div><div class="v19-judge-actions"><button id="v19JudgeNew" type="button" class="success">＋ Nuova scheda giudizio</button></div>';
  v19RenderStorico();v19JudgeMessage(message);
- $("v19JudgeNew").onclick=()=>{if(v19JudgeBusy)return;v19JudgeMode="new";v19JudgeRecord=null;v19JudgingRoute=v19JudgeAuto?.template?v19JudgeAuto:null;v19JudgingCriteria=v19JudgeAuto?.criteria||[];v19RenderSchedaGiudizio();v19JudgeScrollTop();};
+ if(v19JudgeAuto?.efiChoices?.length===2){
+  const label=document.createElement("label");label.textContent="Griglia della nuova scheda";const sel=document.createElement("select");sel.id="v19EFIGrid";
+  for(const x of v19JudgeAuto.efiChoices){const opt=document.createElement("option");opt.value=x.template.id;opt.textContent=v3092Meta(x.template).grid_code==="EFI_WHITE"?"Bianchi / apigmentati (Colore e Disegno insieme)":"Ordinaria";sel.append(opt);}
+  sel.value=v19JudgeAuto.template.id;label.append(sel);
+  const note=document.createElement("p");note.className="small";note.textContent="Griglia proposta dai dati registrati. Se il soggetto è interamente bianco o apigmentato, verifica la scelta prima di compilare.";
+  const actions=$("v19JudgeNew").parentElement;actions.before(label,note);
+ }
+ $("v19JudgeNew").onclick=()=>{if(v19JudgeBusy)return;v19JudgeMode="new";v19JudgeRecord=null;const selected=v19JudgeAuto?.efiChoices?.find(x=>x.template.id===$("v19EFIGrid")?.value);v19JudgingRoute=selected||(v19JudgeAuto?.template?v19JudgeAuto:null);v19JudgingCriteria=v19JudgingRoute?.criteria||[];v19RenderSchedaGiudizio();v19JudgeScrollTop();};
  v19JudgeScrollTop();
 }
 async function v19EliminaScheda(id){
