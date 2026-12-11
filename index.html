@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.59"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.60"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3055,7 +3055,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.59";
+const OB_APP_VERSION="34.18.60";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3132,7 +3132,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.59","title":"OrniAlleva Sviluppo — Collegamento unico schede FOI e standard","notes":["Risoluzione automatica per specie, razza, mutazione, forma, variante e sesso su tutto il catalogo.","Controllo della provenienza FOI, completezza della griglia e totale 100 prima della compilazione; nessun ripiego su schede non corrispondenti.","La consultazione Standard FOI usa la stessa verifica delle griglie. Le schede mancanti restano segnalate."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.60","title":"OrniAlleva Sviluppo — Storico valutazioni FOI","notes":["Storico giudizi in apertura, nuova scheda separata.","Consultazione, modifica ed eliminazione con conferma; modifica senza duplicare e con criteri storici conservati.","Dopo il salvataggio ritorno allo storico."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11377,6 +11377,7 @@ let v19JudgingSubject=null;
 let v19JudgingCriteria=[];
 let v19JudgingHistory=[];
 let v19JudgingRoute=null;
+let v19JudgeMode='history',v19JudgeAuto=null,v19JudgeRecord=null,v19JudgeBusy=false,v19JudgeRequest=0,v19JudgeDeleteId=null,v19JudgeHistoryError=false;
 let v19ManualCatalog={taxa:[],breeds:[],mutations:[],forms:[],variants:[]};
 function v19Norm(x){return String(x||"").trim();}
 function v19Esc(x){return escapeHtml(String(x??""));}
@@ -11497,13 +11498,53 @@ async function v3092AutoResolve(s){
  return {...resolved,taxon,breed,mutation,variant:mutName};
 }
 async function v19CaricaStoricoGiudizi(soggettoId){
-  try{const q=await sb.from("schede_giudizio").select("*").eq("soggetto_id",soggettoId).order("data_giudizio",{ascending:false}).order("created_at",{ascending:false});if(q.error)throw q.error;return Array.isArray(q.data)?q.data:[];}catch(e){console.warn("Storico schede giudizio non disponibile",e);return [];}
+ const q=await sb.from("schede_giudizio").select("*").eq("soggetto_id",soggettoId).order("data_giudizio",{ascending:false,nullsFirst:false}).order("created_at",{ascending:false});
+ if(q.error)throw q.error;return Array.isArray(q.data)?q.data:[];
 }
 function v19TotaleGiudizio(){let totale=0,validi=0;document.querySelectorAll("#v19JudgingRows input[data-score]").forEach(inp=>{const n=Number(inp.value);if(inp.value!==""&&Number.isFinite(n)){totale+=n;validi++;}});const el=$("v19JudgingTotal");if(el)el.textContent=validi?String(totale):"—";}
+function v19JudgeMessage(msg){const el=$("v19JudgeStatus");if(el){el.textContent=msg;el.classList.toggle("hidden",!msg);}}
+function v19JudgeScrollTop(){const modal=$("v19JudgingModal");if(modal)modal.scrollTop=0;}
+function v19JudgeHead(title){
+ const s=v19JudgingSubject||{};
+ return '<div class="v19-judge-head"><h2>'+v19Esc(title)+'</h2><div class="v19-judge-meta">'+v19Esc(v19J("subject"))+': <b>'+v19Esc(s.numero||s.codice||s.anellino||"—")+'</b> · '+v19Esc(s.specie||"—")+' · '+v19Esc(s.razza||"—")+' · '+v19Esc(v3092SubjectMutation(s)||"—")+'</div></div><div id="v19JudgeStatus" class="v19-judge-note hidden" role="status"></div>';
+}
+function v19JudgeStoredCriteria(x){
+ const snap=x?.template_snapshot?.criteria,scores=Array.isArray(x?.punteggi)?x.punteggi:[];
+ const raw=Array.isArray(snap)&&snap.length?snap:scores;
+ const result=raw.map((c,i)=>({id:c.id||c.field_id||null,criterio:v19Norm(c.criterion||c.criterio),massimo:Number(c.official_max??c.punteggio_max),sort_order:c.sort_order??i}));
+ if(!result.length||result.some(c=>!c.criterio||!Number.isFinite(c.massimo)||c.massimo<=0)||new Set(result.map(c=>v3092NormKey(c.criterio))).size!==result.length)return [];
+ return result;
+}
+function v19JudgeFindScore(c,scores){
+ return scores.find(z=>c.id&&z.field_id&&String(z.field_id)===String(c.id))||scores.find(z=>v3092NormKey(z.criterio)===v3092NormKey(c.criterio));
+}
 function v19RenderStorico(){
-  const box=$("v19JudgingHistory");if(!box)return;
-  if(!v19JudgingHistory.length){box.innerHTML='<p class="small">'+v19Esc(v19J("none"))+'</p>';return;}
-  box.innerHTML=v19JudgingHistory.map(x=>'<div class="v19-judge-history-item"><b>📋 '+v19Esc(x.data_giudizio||v19J("sheet"))+'</b>'+(x.mostra?'<div>'+v19Esc(x.mostra)+'</div>':'')+(x.giudice?'<div>'+v19Esc(v19J("judgeLabel"))+': '+v19Esc(x.giudice)+'</div>':'')+'<div><b>'+v19Esc(v19J("total"))+': '+v19Esc(x.totale??"—")+'</b></div>'+(x.template_version_label?'<div class="small">Standard: '+v19Esc(x.template_version_label)+'</div>':'')+'<div class="small">'+v19Esc(x.note||"")+'</div><div class="v19-judge-actions"><button type="button" class="secondary" onclick="v19CaricaSchedaSalvata(\''+v19Esc(x.id)+'\')">'+v19Esc(v19J("open"))+'</button></div></div>').join("");
+ const box=$("v19JudgingHistory");if(!box)return;
+ if(v19JudgeHistoryError){box.innerHTML='<p>Impossibile caricare lo storico. Riapri la scheda per riprovare.</p>';return;}
+ if(!v19JudgingHistory.length){box.innerHTML='<p class="small">'+v19Esc(v19J("none"))+'</p>';return;}
+ box.innerHTML=v19JudgingHistory.map(x=>{
+ const id=v19Esc(x.id),max=v19JudgeStoredCriteria(x).reduce((a,c)=>a+c.massimo,0);
+ const buttons=v19JudgeDeleteId===String(x.id)?'<p>Eliminare definitivamente questa scheda di giudizio?</p><div class="v19-judge-actions"><button type="button" class="secondary" data-judge-action="cancel" data-judge-id="'+id+'">Annulla</button><button type="button" class="danger" data-judge-action="confirm" data-judge-id="'+id+'">Conferma elimina</button></div>':'<div class="v19-judge-actions"><button type="button" class="secondary" data-judge-action="view" data-judge-id="'+id+'">Apri</button><button type="button" class="primary" data-judge-action="edit" data-judge-id="'+id+'">Modifica</button><button type="button" class="danger" data-judge-action="delete" data-judge-id="'+id+'">Elimina</button></div>';
+ return '<div class="v19-judge-history-item"><b>📋 '+v19Esc(x.mostra||v19J("sheet"))+'</b>'+(x.data_giudizio?'<div>'+v19Esc(x.data_giudizio)+'</div>':'')+(x.giudice?'<div>'+v19Esc(v19J("judgeLabel"))+': '+v19Esc(x.giudice)+'</div>':'')+'<h3>'+v19Esc(v19J("total"))+': '+v19Esc(x.totale??"—")+(max?' / '+max:'')+'</h3>'+(x.template_version_label?'<div class="small">Standard: '+v19Esc(x.template_version_label)+'</div>':'')+buttons+'</div>';
+ }).join("");
+ box.querySelectorAll("[data-judge-action]").forEach(b=>b.onclick=()=>{if(v19JudgeBusy)return;const id=b.dataset.judgeId;switch(b.dataset.judgeAction){case "view":v19CaricaSchedaSalvata(id,false);break;case "edit":v19CaricaSchedaSalvata(id,true);break;case "delete":v19JudgeDeleteId=id;v19RenderStorico();break;case "cancel":v19JudgeDeleteId=null;v19RenderStorico();break;case "confirm":void v19EliminaScheda(id);break;}});
+}
+function v19JudgeShowHistory(message=""){
+ v19JudgeMode="history";v19JudgeRecord=null;v19JudgeDeleteId=null;
+ const box=$("v19JudgingContent");if(!box)return;
+ box.innerHTML=v19JudgeHead("📋 "+v19J("sheet"))+'<div class="v19-judge-history"><h3>Storico valutazioni in mostra</h3><div id="v19JudgingHistory"></div></div><div class="v19-judge-actions"><button id="v19JudgeNew" type="button" class="success">＋ Nuova scheda giudizio</button></div>';
+ v19RenderStorico();v19JudgeMessage(message);
+ $("v19JudgeNew").onclick=()=>{if(v19JudgeBusy)return;v19JudgeMode="new";v19JudgeRecord=null;v19JudgingRoute=v19JudgeAuto?.template?v19JudgeAuto:null;v19JudgingCriteria=v19JudgeAuto?.criteria||[];v19RenderSchedaGiudizio();v19JudgeScrollTop();};
+ v19JudgeScrollTop();
+}
+async function v19EliminaScheda(id){
+ if(v19JudgeBusy||v19JudgeDeleteId!==String(id)||!v19JudgingHistory.some(x=>String(x.id)===String(id)))return;
+ v19JudgeBusy=true;const token=v19JudgeRequest,subject=v19JudgingSubject.id;
+ try{const u=await utenteCorrente();if(!u?.id)throw Error("Utente non autenticato.");
+ const q=await sb.from("schede_giudizio").delete().eq("id",id).eq("soggetto_id",subject).eq("user_id",u.id).select("id").single();if(q.error||!q.data)throw Error("Impossibile eliminare la scheda.");
+ if(token!==v19JudgeRequest)return;
+ v19JudgingHistory=v19JudgingHistory.filter(x=>String(x.id)!==String(id));v19JudgeShowHistory("Scheda eliminata.");
+ }catch(e){if(token===v19JudgeRequest)v19JudgeMessage(e.message||"Eliminazione non riuscita.");}finally{v19JudgeBusy=false;}
 }
 function v3092ManualPanel(reason=""){const taxa=[...v19ManualCatalog.taxa].sort((a,b)=>v3092LabelTaxon(a).localeCompare(v3092LabelTaxon(b),"it"));return '<div class="v19-judge-note"><b>Selezione manuale scheda</b><br>Usa lo stesso catalogo della scheda soggetto. Puoi anche scrivere liberamente.</div>'+(reason?'<div class="v19-judge-note">'+v19Esc(reason)+'</div>':'')+'<div class="v19-judge-grid"><label>Specie<input id="v3092ManualTaxonText" list="v3092TaxonList" type="text" placeholder="Scrivi o scegli la specie"><datalist id="v3092TaxonList">'+[...new Set(taxa.map(v3092LabelTaxon))].map(x=>'<option value="'+v19Esc(x)+'"></option>').join('')+'</datalist></label><label>Razza<input id="v3092ManualBreedText" list="v3092BreedList" type="text" placeholder="Scrivi o scegli la razza"><datalist id="v3092BreedList"></datalist></label><label>Mutazione / varietà<input id="v3092ManualMutationText" list="v3092MutationList" type="text" placeholder="Scrivi o scegli mutazione/varietà"><datalist id="v3092MutationList"></datalist></label><label>Sesso<select id="v3092ManualSex"><option value="">— Non rilevante —</option><option value="M">Maschio</option><option value="F">Femmina</option></select></label></div><div class="v19-judge-actions"><button type="button" id="v3092ManualSearch">🔎 Cerca scheda corretta</button></div>';}
 function v3092BindManual(){const tax=$("v3092ManualTaxonText"),breed=$("v3092ManualBreedText"),mut=$("v3092ManualMutationText");if(!tax)return;const taxa=()=>v3092FindTaxaBySubject({specie:tax.value});const breedRows=()=>{const ids=new Set(taxa().map(t=>String(t.id)));return v19ManualCatalog.breeds.filter(b=>ids.has(String(b.taxon_id)));};const resolveBreed=()=>v3092FindBreedAny(breed.value,taxa());const refresh=()=>{const br=breedRows();$("v3092BreedList").innerHTML=[...new Set(br.map(v3092BreedLabel))].sort((a,b)=>a.localeCompare(b,"it")).map(x=>'<option value="'+v19Esc(x)+'"></option>').join('');const b=resolveBreed(),t=b?v19ManualCatalog.taxa.find(x=>String(x.id)===String(b.taxon_id)):taxa()[0],ms=t?v19ManualCatalog.mutations.filter(x=>String(x.taxon_id)===String(t.id)&&(!b||!x.breed_id||String(x.breed_id)===String(b.id))):[];let labels=ms.map(v3092MutationLabel);const H=window.OB_CATALOG_HELPERS;if(H&&t&&H.isCanary(t)&&typeof H.mutationItems==="function")labels=H.mutationItems();$("v3092MutationList").innerHTML=[...new Set(labels)].sort((a,b)=>a.localeCompare(b,"it")).map(x=>'<option value="'+v19Esc(x)+'"></option>').join('');};tax.addEventListener("input",refresh);breed.addEventListener("input",refresh);refresh();$("v3092ManualSearch").onclick=async()=>{
@@ -11516,53 +11557,69 @@ function v3092BindManual(){const tax=$("v3092ManualTaxonText"),breed=$("v3092Man
  v19JudgingRoute={...resolved,mode:"MANUAL"};v19JudgingCriteria=resolved.criteria;v19RenderSchedaGiudizio();
  };}
 function v19RenderSchedaGiudizio(reason=""){
-  const box=$("v19JudgingContent"),s=v19JudgingSubject;if(!box||!s)return;
-  const route=v19JudgingRoute,template=route?.template||null;
-  const specie=v19Norm(s.specie)||v3092LabelTaxon(route?.taxon)||"—",razza=v19Norm(s.razza)||v19Norm(route?.breed?.name)||"—",mut=v3092SubjectMutation(s)||v19Norm(route?.mutation?.name)||v19Norm(route?.variant)||"—";
-  const maxTot=v19JudgingCriteria.reduce((a,c)=>a+c.massimo,0);
-  const rows=v19JudgingCriteria.map((c,i)=>'<tr><td><b>'+v19Esc(v19CriterioDisplay(c.criterio))+'</b>'+(c.descrizione?'<div class="small">'+v19Esc(v1811Lingua==="it"?c.descrizione:v1811TraduciTesto(c.descrizione,v1811Lingua))+'</div>':'')+'</td><td>'+c.massimo+'</td><td><input type="number" min="0" max="'+c.massimo+'" step="1" data-score data-i="'+i+'" autocomplete="off"></td></tr>').join("");
-  box.innerHTML='<div class="v19-judge-head"><h2>📋 '+v19Esc(v19J("sheet"))+'</h2><div class="v19-judge-meta">'+v19Esc(v19J("subject"))+': <b>'+v19Esc(s.numero||s.codice||s.anellino||"—")+'</b> · '+v19Esc(v19J("species"))+': <b>'+v19Esc(specie)+'</b> · '+v19Esc(v19J("breed"))+': <b>'+v19Esc(razza)+'</b> · Mutazione/varietà: <b>'+v19Esc(mut)+'</b></div>'+(template?'<div class="v19-judge-meta">Scheda: <b>'+v19Esc(template.title||"—")+'</b> · Versione: <b>'+v19Esc(template.version_label||"—")+'</b> · Risoluzione: <b>'+v19Esc(route.mode||"AUTO")+'</b></div>':'')+'</div><div class="v19-judge-note">'+v19Esc(v19J("intro"))+'</div>'+
-  (v19JudgingCriteria.length?'<div class="v19-judge-grid"><label>'+v19Esc(v19J("date"))+'<input id="v19JudgeDate" type="date" autocomplete="off"></label><label>'+v19Esc(v19J("show"))+'<input id="v19JudgeShow" type="text" placeholder="'+v19Esc(v19J("showPh"))+'" autocomplete="off"></label><label>'+v19Esc(v19J("judge"))+'<input id="v19JudgeName" type="text" placeholder="'+v19Esc(v19J("judgePh"))+'" autocomplete="off"></label><label>'+v19Esc(v19J("award"))+'<input id="v19JudgeAward" type="text" placeholder="'+v19Esc(v19J("optional"))+'" autocomplete="off"></label></div><table class="v19-judge-table"><thead><tr><th>'+v19Esc(v19J("criterion"))+'</th><th>'+v19Esc(v19J("max"))+'</th><th>'+v19Esc(v19J("score"))+'</th></tr></thead><tbody id="v19JudgingRows">'+rows+'</tbody></table><div class="v19-judge-total"><span>'+v19Esc(v19J("total"))+'</span><span id="v19JudgingTotal">—</span><span>/ '+maxTot+'</span></div><label><b>'+v19Esc(v19J("notes"))+'</b><textarea id="v19JudgeNotes" rows="4" placeholder="'+v19Esc(v19J("notesPh"))+'"></textarea></label><div class="v19-judge-actions"><button id="v19JudgeSave" type="button" class="success">💾 '+v19Esc(v19J("save"))+'</button><button id="v3092ChangeRoute" type="button" class="secondary">✏️ Cambia scheda / dati manuali</button></div>':v3092ManualPanel(reason||"Scheda automatica non trovata."))+
-  '<div class="v19-judge-history"><h3>'+v19Esc(v19J("history"))+'</h3><div id="v19JudgingHistory"></div></div>';
-  document.querySelectorAll("#v19JudgingRows input[data-score]").forEach(inp=>inp.addEventListener("input",v19TotaleGiudizio));
-  if($("v19JudgeSave"))$("v19JudgeSave").onclick=v19SalvaSchedaGiudizio;
-  if($("v3092ChangeRoute"))$("v3092ChangeRoute").onclick=()=>{v19JudgingCriteria=[];v19JudgingRoute=null;v19RenderSchedaGiudizio("Selezione manuale richiesta.");};
-  v3092BindManual();
-  // Precompila la ricerca manuale con i dati del soggetto già registrato.
-  // Non sostituisce la verifica della disponibilità della scheda FOI.
-  const manualTax=$("v3092ManualTaxonText"),manualBreed=$("v3092ManualBreedText"),manualMutation=$("v3092ManualMutationText"),manualSex=$("v3092ManualSex");
-  if(manualTax){
-    manualTax.value=v19Norm(s.specie)||"";
-    manualTax.dispatchEvent(new Event("input",{bubbles:true}));
-    if(manualBreed){manualBreed.value=v19Norm(s.razza)||"";manualBreed.dispatchEvent(new Event("input",{bubbles:true}));}
-    if(manualMutation)manualMutation.value=v3092SubjectMutation(s)||"";
-    if(manualSex)manualSex.value=v3092SubjectSex(s)||"";
-  }
-  v19RenderStorico();
+ const box=$("v19JudgingContent"),s=v19JudgingSubject;if(!box||!s)return;
+ if(v19JudgeMode==="history"){v19JudgeShowHistory();return;}
+ const record=v19JudgeRecord,readonly=v19JudgeMode==="view",edit=v19JudgeMode==="edit",route=v19JudgingRoute,t=route?.template,criteria=v19JudgingCriteria;
+ const title=readonly?"Scheda giudizio salvata":edit?"Modifica scheda giudizio":"Nuova scheda giudizio";
+ const templateTitle=record?.template_snapshot?.title||t?.title||"";
+ const version=record?.template_version_label||t?.version_label||"";
+ const max=criteria.reduce((a,c)=>a+c.massimo,0);
+ const scores=Array.isArray(record?.punteggi)?record.punteggi:[];
+ const rows=criteria.map((c,i)=>{const val=v19JudgeFindScore(c,scores)?.punteggio??"";return '<tr><td><b>'+v19Esc(v19CriterioDisplay(c.criterio))+'</b></td><td>'+c.massimo+'</td><td><input type="number" min="0" max="'+c.massimo+'" step="any" data-score data-i="'+i+'" value="'+v19Esc(val)+'" autocomplete="off" '+(readonly?'readonly':'')+'></td></tr>';}).join("");
+ const field=(label,id,type,val)=>'<label>'+v19Esc(label)+'<input id="'+id+'" type="'+type+'" value="'+v19Esc(val||"")+'" autocomplete="off" '+(readonly?'readonly':'')+'></label>';
+ box.innerHTML=v19JudgeHead("📋 "+title)+'<div class="v19-judge-actions"><button type="button" id="v19JudgeBack" class="secondary">← Torna allo storico</button></div>'+(templateTitle?'<div class="v19-judge-meta">Scheda: <b>'+v19Esc(templateTitle)+'</b> · Standard: <b>'+v19Esc(version||"—")+'</b></div>':'')+
+ (criteria.length?'<div class="v19-judge-grid">'+field(v19J("date"),"v19JudgeDate","date",record?.data_giudizio)+field(v19J("show"),"v19JudgeShow","text",record?.mostra)+field(v19J("judge"),"v19JudgeName","text",record?.giudice)+field(v19J("award"),"v19JudgeAward","text",record?.premio)+'</div><table class="v19-judge-table"><thead><tr><th>'+v19Esc(v19J("criterion"))+'</th><th>'+v19Esc(v19J("max"))+'</th><th>'+v19Esc(v19J("score"))+'</th></tr></thead><tbody id="v19JudgingRows">'+rows+'</tbody></table><div class="v19-judge-total"><span>'+v19Esc(v19J("total"))+'</span><span id="v19JudgingTotal">—</span><span>/ '+max+'</span></div><label><b>'+v19Esc(v19J("notes"))+'</b><textarea id="v19JudgeNotes" rows="4" '+(readonly?'readonly':'')+'>'+v19Esc(record?.note||"")+'</textarea></label>'+(readonly?'':'<div class="v19-judge-actions"><button id="v19JudgeSave" type="button" class="success">💾 '+v19Esc(edit?"Salva modifiche":v19J("save"))+'</button></div>'):'<div class="v19-judge-note">'+v19Esc(reason||(record?"Criteri storici non disponibili: questa scheda non può essere modificata in sicurezza.":"Scheda ufficiale verificata non ancora disponibile per il soggetto registrato."))+'</div>'+(record?'<p>Totale salvato: '+v19Esc(record.totale??"—")+'</p>':''));
+ $("v19JudgeBack").onclick=()=>{if(!v19JudgeBusy)v19JudgeShowHistory();};
+ document.querySelectorAll("#v19JudgingRows input[data-score]").forEach(inp=>inp.addEventListener("input",v19TotaleGiudizio));
+ if($("v19JudgeSave"))$("v19JudgeSave").onclick=v19SalvaSchedaGiudizio;
+ v19TotaleGiudizio();
 }
 async function v19ApriSchedaGiudizio(id){
-  try{
-    let soggetto=null;try{const q=await sb.from("soggetti").select("*").eq("id",id).maybeSingle();if(!q.error&&q.data)soggetto=q.data;}catch(_){}
-    if(!soggetto&&typeof leggi==="function"){try{const dati=await leggi("soggetti");soggetto=(Array.isArray(dati)?dati:[]).find(x=>String(x.id)===String(id))||null;}catch(_){}}
-    if(!soggetto){obAvviso(v19J("notFound"));return;}
-    v19JudgingSubject=soggetto;v19JudgingCriteria=[];v19JudgingRoute=null;
-    const [auto,history]=await Promise.all([v3092AutoResolve(soggetto),v19CaricaStoricoGiudizi(soggetto.id)]);v19JudgingHistory=history;
-    if(auto?.template){v19JudgingRoute=auto;v19JudgingCriteria=auto.criteria||[];v19RenderSchedaGiudizio();}
-    else{const msg=auto?.reason==="TAXON_NOT_RECOGNIZED"?"Specie non riconosciuta nel catalogo: verifica la denominazione.":auto?.reason==="AMBIGUOUS"?"La combinazione corrisponde a più schede: specifica manualmente i dati.":"Scheda ufficiale verificata non disponibile per questo soggetto. Puoi cercare manualmente senza usare schede di altre specie o razze.";v19RenderSchedaGiudizio(msg);}
-    const modal=$("v19JudgingModal");if(!modal)throw new Error("Modal scheda valutazione FOI non trovato");modal.classList.add("open");modal.style.display="flex";modal.setAttribute("aria-hidden","false");window.__obJudgeScrollY=window.scrollY||0;document.body.style.position="fixed";document.body.style.top=(-window.__obJudgeScrollY)+"px";document.body.style.width="100%";document.body.style.overflow="hidden";try{modal.scrollTop=0;}catch(_){}
-  }catch(e){console.error("Apertura scheda valutazione FOI:",e);obAvviso(v19J("cantOpen"));}
+ if(v19JudgeBusy)return;
+ const token=++v19JudgeRequest;
+ try{
+ const dati=await leggi("soggetti");const soggetto=(Array.isArray(dati)?dati:[]).find(x=>String(x.id)===String(id));
+ if(token!==v19JudgeRequest)return;if(!soggetto){obAvviso(v19J("notFound"));return;}
+ v19JudgingSubject=soggetto;v19JudgingCriteria=[];v19JudgingRoute=null;v19JudgeAuto=null;v19JudgingHistory=[];v19JudgeHistoryError=false;
+ const results=await Promise.allSettled([v3092AutoResolve(soggetto),v19CaricaStoricoGiudizi(soggetto.id)]);
+ if(token!==v19JudgeRequest)return;
+ v19JudgeAuto=results[0].status==="fulfilled"?results[0].value:null;
+ v19JudgeHistoryError=results[1].status!=="fulfilled";v19JudgingHistory=v19JudgeHistoryError?[]:results[1].value;
+ const modal=$("v19JudgingModal");if(!modal)throw Error("Modal scheda valutazione FOI non trovato");
+ if(!modal.classList.contains("open")){window.__obJudgeScrollY=window.scrollY||0;document.body.style.position="fixed";document.body.style.top=(-window.__obJudgeScrollY)+"px";document.body.style.width="100%";document.body.style.overflow="hidden";}
+ modal.classList.add("open");modal.style.display="flex";modal.setAttribute("aria-hidden","false");
+ v19JudgeShowHistory();
+ }catch(e){if(token===v19JudgeRequest){console.error(e);obAvviso(v19J("cantOpen"));}}
 }
 async function v19SalvaSchedaGiudizio(){
-  if(!v19JudgingSubject||!v19JudgingCriteria.length||!v19JudgingRoute?.template)return;
-  const punteggi=[];let totale=0;const inputs=[...document.querySelectorAll("#v19JudgingRows input[data-score]")];
-  for(const inp of inputs){const i=Number(inp.dataset.i),c=v19JudgingCriteria[i],raw=inp.value;if(raw===""){obAvviso(v19J("fillAll"));return;}const n=Number(raw);if(!Number.isFinite(n)||n<0||n>c.massimo){obAvviso(v19J("checkScore")+" "+v19CriterioDisplay(c.criterio));return;}totale+=n;punteggi.push({criterio:c.criterio,punteggio_max:c.massimo,punteggio:n,field_id:c.id||null});}
-  const u=await utenteCorrente();if(!u){obAvviso(v19J("notAuth"));return;}
-  const t=v19JudgingRoute.template;
-  const payload={user_id:u.id,allevamento_id:allevamentoAttivo?.id||null,soggetto_id:v19JudgingSubject.id,specie:v19Norm(v19JudgingSubject.specie)||v3092LabelTaxon(v19JudgingRoute.taxon),razza:v19Norm(v19JudgingSubject.razza)||v19Norm(v19JudgingRoute.breed?.name),data_giudizio:$("v19JudgeDate")?.value||null,mostra:v19Norm($("v19JudgeShow")?.value),giudice:v19Norm($("v19JudgeName")?.value),premio:v19Norm($("v19JudgeAward")?.value),punteggi,totale,note:v19Norm($("v19JudgeNotes")?.value),fonte:v19Norm(t.source_id)||"Fonte template OrniBreed",tipo:"ufficiale_trascritto",template_id:t.id,standard_version_id:t.standard_version_id||null,template_version_label:v19Norm(t.version_label),mutation_id:t.mutation_id||v19JudgingRoute.mutation?.id||null,template_snapshot:{template_id:t.id,title:t.title||null,version_label:t.version_label||null,source_id:t.source_id||null,status:t.status||null,official_sheet:t.official_sheet===true,variant_key:v3092Meta(t).variant_key||null,variant_name:v3092Meta(t).variant_name||null,criteria:v19JudgingCriteria.map(c=>({id:c.id||null,criterion:c.criterio,official_max:c.massimo,sort_order:c.sort_order}))},resolution_mode:v19JudgingRoute.mode||"AUTO",official_sheet:t.official_sheet===true};
-  const r=await sb.from("schede_giudizio").insert(payload).select().single();if(r.error){console.error(r.error);obAvviso(v19J("saveFail"));return;}v19JudgingHistory=await v19CaricaStoricoGiudizi(v19JudgingSubject.id);v19RenderSchedaGiudizio();obAvviso(v19J("saved"));
+ if(v19JudgeBusy||!["new","edit"].includes(v19JudgeMode)||!v19JudgingSubject||!v19JudgingCriteria.length)return;
+ const edit=v19JudgeMode==="edit",record=v19JudgeRecord,t=v19JudgingRoute?.template;
+ if(edit?!record?.id:!t?.id)return;
+ const punteggi=[];let totale=0;const inputs=[...document.querySelectorAll("#v19JudgingRows input[data-score]")];
+ if(inputs.length!==v19JudgingCriteria.length)return;
+ for(const inp of inputs){const c=v19JudgingCriteria[Number(inp.dataset.i)],raw=inp.value,n=Number(raw);if(!c||raw===""||!Number.isFinite(n)||n<0||n>c.massimo){v19JudgeMessage(v19J("checkScore")+" "+(c?.criterio||""));return;}totale+=n;punteggi.push({criterio:c.criterio,punteggio_max:c.massimo,punteggio:n,field_id:c.id||null});}
+ const changes={data_giudizio:$("v19JudgeDate")?.value||null,mostra:v19Norm($("v19JudgeShow")?.value),giudice:v19Norm($("v19JudgeName")?.value),premio:v19Norm($("v19JudgeAward")?.value),punteggi,totale,note:v19Norm($("v19JudgeNotes")?.value)};
+ const token=v19JudgeRequest,subject=v19JudgingSubject.id,btn=$("v19JudgeSave");v19JudgeBusy=true;if(btn)btn.disabled=true;
+ try{
+ const u=await utenteCorrente();if(!u?.id)throw Error("Utente non autenticato.");
+ let q;
+ if(edit){q=await sb.from("schede_giudizio").update(changes).eq("id",record.id).eq("soggetto_id",subject).eq("user_id",u.id).select().single();}
+ else{const payload={...changes,user_id:u.id,allevamento_id:allevamentoAttivo?.id||null,soggetto_id:subject,specie:v19Norm(v19JudgingSubject.specie),razza:v19Norm(v19JudgingSubject.razza),fonte:t.source_id,tipo:"ufficiale_trascritto",template_id:t.id,standard_version_id:t.standard_version_id||null,template_version_label:v19Norm(t.version_label),mutation_id:t.mutation_id||v19JudgingRoute.mutation?.id||null,template_snapshot:{template_id:t.id,title:t.title,version_label:t.version_label,source_id:t.source_id,status:t.status,official_sheet:t.official_sheet===true,variant_key:v3092Meta(t).variant_key||null,variant_name:v3092Meta(t).variant_name||null,criteria:v19JudgingCriteria.map(c=>({id:c.id,criterion:c.criterio,official_max:c.massimo,sort_order:c.sort_order}))},resolution_mode:v19JudgingRoute.mode||"AUTO",official_sheet:t.official_sheet===true};q=await sb.from("schede_giudizio").insert(payload).select().single();}
+ if(q.error||!q.data)throw Error("Salvataggio non riuscito. Riprova.");
+ if(token!==v19JudgeRequest)return;
+ try{v19JudgingHistory=await v19CaricaStoricoGiudizi(subject);v19JudgeHistoryError=false;}catch(_){v19JudgingHistory=[q.data,...v19JudgingHistory.filter(x=>String(x.id)!==String(q.data.id))];}
+ v19JudgeShowHistory(edit?"Modifiche salvate.":"Scheda giudizio salvata.");
+ }catch(e){if(token===v19JudgeRequest)v19JudgeMessage(e.message||"Salvataggio non riuscito.");}finally{v19JudgeBusy=false;if(btn)btn.disabled=false;}
 }
-function v19CaricaSchedaSalvata(id){const x=v19JudgingHistory.find(r=>String(r.id)===String(id));if(!x)return;const scores=Array.isArray(x.punteggi)?x.punteggi:[];if($("v19JudgeDate"))$("v19JudgeDate").value=x.data_giudizio||"";if($("v19JudgeShow"))$("v19JudgeShow").value=x.mostra||"";if($("v19JudgeName"))$("v19JudgeName").value=x.giudice||"";if($("v19JudgeAward"))$("v19JudgeAward").value=x.premio||"";if($("v19JudgeNotes"))$("v19JudgeNotes").value=x.note||"";document.querySelectorAll("#v19JudgingRows input[data-score]").forEach(inp=>{const c=v19JudgingCriteria[Number(inp.dataset.i)];const found=scores.find(z=>String(z.field_id||"")===String(c.id||"")||String(z.criterio)===String(c.criterio));inp.value=found?.punteggio??"";});v19TotaleGiudizio();}
+function v19CaricaSchedaSalvata(id,edit=false){
+ if(v19JudgeBusy)return;
+ const x=v19JudgingHistory.find(r=>String(r.id)===String(id));if(!x)return;
+ v19JudgeRecord=x;v19JudgingRoute=null;v19JudgingCriteria=v19JudgeStoredCriteria(x);
+ v19JudgeMode=edit&&v19JudgingCriteria.length?"edit":"view";v19RenderSchedaGiudizio();v19JudgeScrollTop();
+}
 function v19ChiudiSchedaGiudizio(){
+  if(v19JudgeBusy)return;
+  ++v19JudgeRequest;
   const modal=$("v19JudgingModal");
   if(modal){modal.classList.remove("open");modal.style.display="none";modal.setAttribute("aria-hidden","true");}
   // Ripristina SEMPRE lo scroll della pagina: il vecchio codice lasciava il body fixed.
