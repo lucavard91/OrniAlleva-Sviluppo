@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.55"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.56"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2603,7 +2603,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   </div>
   <div id="listaRiproduzione"></div>
 </section>
-<section id="parentelaRapida" class="page hidden"><div class="page-title"><h2>Controllo rapido parentela</h2></div><div class="card"><img src="ornibreed_parentela_rapida_v2.png" alt="Controllo rapido parentela" style="display:block;width:25%;max-width:190px;height:auto;margin:0 auto 12px;border-radius:12px"><p class="small">Cerca e seleziona due soggetti, poi premi Verifica parentela. Il filtro del sesso è facoltativo.</p><div class="ob-v3078-kin-grid"><fieldset><legend><b>Soggetto 1</b></legend><div id="obKinSexA" class="ob-kin-sex" role="group" aria-label="Sesso soggetto 1" data-sex="T"><button type="button" data-sex="T" aria-pressed="true" disabled>Tutti</button><button type="button" data-sex="M" aria-pressed="false" disabled>♂ Maschi</button><button type="button" data-sex="F" aria-pressed="false" disabled>♀ Femmine</button></div><input id="obKinSearchA" type="search" autocomplete="off" placeholder="Cerca numero, RNA o anno…" aria-label="Cerca soggetto 1 per numero, RNA o anno" disabled><select id="obKinA" aria-label="Seleziona soggetto 1" disabled><option value="">Seleziona soggetto</option></select></fieldset><fieldset><legend><b>Soggetto 2</b></legend><div id="obKinSexB" class="ob-kin-sex" role="group" aria-label="Sesso soggetto 2" data-sex="T"><button type="button" data-sex="T" aria-pressed="true" disabled>Tutti</button><button type="button" data-sex="M" aria-pressed="false" disabled>♂ Maschi</button><button type="button" data-sex="F" aria-pressed="false" disabled>♀ Femmine</button></div><input id="obKinSearchB" type="search" autocomplete="off" placeholder="Cerca numero, RNA o anno…" aria-label="Cerca soggetto 2 per numero, RNA o anno" disabled><select id="obKinB" aria-label="Seleziona soggetto 2" disabled><option value="">Seleziona soggetto</option></select></fieldset></div><button id="obKinVerify" type="button" class="primary" disabled>Verifica parentela</button><div id="obKinResult" class="hidden" role="status" aria-live="polite"></div></div></section>
+<section id="parentelaRapida" class="page hidden"><div class="page-title"><h2>Controllo rapido parentela</h2></div><div class="card"><img src="ornibreed_parentela_rapida_v2.png" alt="Controllo rapido parentela" style="display:block;width:25%;max-width:190px;height:auto;margin:0 auto 12px;border-radius:12px"><p class="small">Digita il numero, RNA o anno. Se il soggetto è univoco viene selezionato subito; altrimenti scegli dall’elenco.</p><div class="ob-v3078-kin-grid"><fieldset><legend><b>Soggetto 1</b></legend><div id="obKinSexA" class="ob-kin-sex" role="group" aria-label="Sesso soggetto 1" data-sex="T"><button type="button" data-sex="T" aria-pressed="true" disabled>Tutti</button><button type="button" data-sex="M" aria-pressed="false" disabled>♂ Maschi</button><button type="button" data-sex="F" aria-pressed="false" disabled>♀ Femmine</button></div><input id="obKinSearchA" type="search" autocomplete="off" placeholder="Cerca numero, RNA o anno…" aria-label="Cerca soggetto 1 per numero, RNA o anno" disabled><select id="obKinA" aria-label="Seleziona soggetto 1" disabled><option value="">Seleziona soggetto</option></select><p class="small" id="obKinMatchesA" role="status" aria-live="polite" hidden></p></fieldset><fieldset><legend><b>Soggetto 2</b></legend><div id="obKinSexB" class="ob-kin-sex" role="group" aria-label="Sesso soggetto 2" data-sex="T"><button type="button" data-sex="T" aria-pressed="true" disabled>Tutti</button><button type="button" data-sex="M" aria-pressed="false" disabled>♂ Maschi</button><button type="button" data-sex="F" aria-pressed="false" disabled>♀ Femmine</button></div><input id="obKinSearchB" type="search" autocomplete="off" placeholder="Cerca numero, RNA o anno…" aria-label="Cerca soggetto 2 per numero, RNA o anno" disabled><select id="obKinB" aria-label="Seleziona soggetto 2" disabled><option value="">Seleziona soggetto</option></select><p class="small" id="obKinMatchesB" role="status" aria-live="polite" hidden></p></fieldset></div><button id="obKinVerify" type="button" class="primary" disabled>Verifica parentela</button><div id="obKinResult" class="hidden" role="status" aria-live="polite"></div></div></section>
 <section id="parentelaRisultato" class="page hidden"><div class="page-title"><h2>Risultato parentela</h2></div><div class="card"><button id="obKinBack" type="button" class="secondary">← Torna alla selezione</button><img src="ornibreed_parentela_rapida_v2.png" alt="" style="display:block;width:25%;max-width:190px;height:auto;margin:12px auto;border-radius:12px"><div id="obKinReport" class="ob-kin-report" role="status" aria-live="polite"></div><div id="obKinPairSummary" class="ob-kin-subjects"></div><button id="obKinNew" type="button" class="primary">Nuova verifica</button></div></section>
 <section id="genealogia" class="hidden ob-gene-page">
   <div class="ob-gene-titlebar">
@@ -3056,7 +3056,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.55";
+const OB_APP_VERSION="34.18.56";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_RELEASE_POLL_MS=120000; // Realtime se disponibile, controllo di riserva ogni 2 minuti.
 let obReleaseTimer=null,obReleaseRealtime=null,obReleaseBusy=false,obReleaseSnoozedVersion="",obReleasePending=null,obReleaseLastCheckOk=false;
@@ -3131,7 +3131,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.55","title":"OrniAlleva Sviluppo — Tutti e ricerca anellini","notes":["Filtro Tutti attivo inizialmente, con Maschi e Femmine selezionabili indipendentemente.","Ricerca numerica degli anellini con o senza zeri iniziali e priorità al numero esatto.","Ricerca combinata per anellino, RNA e anno; sesso indicato nell'elenco."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.56","title":"OrniAlleva Sviluppo — Selezione immediata anellini","notes":["Digitando un numero di anellino, selezione immediata quando la corrispondenza esatta è univoca, anche con zeri iniziali o suffissi come «10 test».","Se più soggetti corrispondono, indicazione del numero di risultati e scelta manuale; nessuna selezione ambigua.","Filtri Tutti, Maschi e Femmine e schermata del risultato invariati."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -16493,34 +16493,53 @@ function obKinRingNumber(v){
  const text=obKinSearchNormalize(v);
  return /^\d+$/.test(text)?text.replace(/^0+(?=\d)/,''):null;
 }
+function obKinStoredRingNumber(v){
+ const text=obKinSearchNormalize(v);
+ const match=text.match(/^(\d+)(?:\s|$)/);
+ return match?obKinRingNumber(match[1]):null;
+}
 function obKinSearchTokens(query){return obKinSearchNormalize(query).split(/[\s/·,]+/).filter(Boolean);}
 function obKinSearchMatches(s,query){
  const fields=[s.numero,s.rna,s.anno].map(obKinSearchNormalize);
- const ring=obKinRingNumber(s.numero);
+ const ring=obKinStoredRingNumber(s.numero);
  return obKinSearchTokens(query).every(token=>{
   const number=obKinRingNumber(token);
   return fields.some(field=>field.includes(token))||(number!==null&&ring!==null&&(ring===number||ring.includes(number)));
  });
 }
 function obKinSearchRank(s,query){
- const tokens=obKinSearchTokens(query),ring=obKinRingNumber(s.numero);
+ const tokens=obKinSearchTokens(query),ring=obKinStoredRingNumber(s.numero);
  if(!tokens.length)return 0;
  const exact=tokens.some(token=>token===obKinSearchNormalize(s.numero)||(ring!==null&&obKinRingNumber(token)===ring));
  return exact?0:1;
 }
-function obKinPopulate(side){
- const sex=$('obKinSex'+side).dataset.sex,search=$('obKinSearch'+side),select=$('obKin'+side),other=$('obKin'+(side==='A'?'B':'A')).value,old=select.value;
- const entries=obPairSubjectsCache.filter(s=>obV435SoggettoPresente(s)&&(sex==='T'||obKinSex(s)===sex)&&String(s.id)!==other&&obKinSearchMatches(s,search.value));
- if(search.value.trim())entries.sort((a,b)=>obKinSearchRank(a,search.value)-obKinSearchRank(b,search.value));
- select.replaceChildren(new Option(sex&&!entries.length?'Nessun soggetto trovato':'Seleziona soggetto',''));
+function obKinPopulate(side,mode='preserve'){
+ const sex=$('obKinSex'+side).dataset.sex,search=$('obKinSearch'+side),select=$('obKin'+side),other=$('obKin'+(side==='A'?'B':'A')).value,old=select.value,feedback=$('obKinMatches'+side);
+ const query=search.value.trim();
+ const entries=obPairSubjectsCache.filter(s=>obV435SoggettoPresente(s)&&(sex==='T'||obKinSex(s)===sex)&&String(s.id)!==other&&obKinSearchMatches(s,query));
+ if(query)entries.sort((a,b)=>obKinSearchRank(a,query)-obKinSearchRank(b,query));
+ const placeholder=!entries.length?'Nessun soggetto trovato':query?entries.length+' '+(entries.length===1?'soggetto trovato':'soggetti trovati')+' — seleziona':'Seleziona soggetto';
+ select.replaceChildren(new Option(placeholder,''));
  if(sex)for(const s of entries)select.add(new Option([s.numero||'-',s.anno||'-'].join(' / ')+' · RNA '+(s.rna||'-')+' · '+(obKinSex(s)==='M'?'♂ Maschio':obKinSex(s)==='F'?'♀ Femmina':'Sesso non indicato')+(s.razza?' · '+s.razza:''),String(s.id)));
  search.disabled=!obKinReady||!sex;
- select.disabled=!obKinReady||!sex||!entries.length;select.value=entries.some(s=>String(s.id)===old)?old:'';
+ select.disabled=!obKinReady||!sex||!entries.length;
+ const preserved=entries.some(s=>String(s.id)===old)?old:'';
+ let next=mode==='query'?'':preserved;
+ if(query&&mode!=='preserve'&&!next){
+  const exact=entries.filter(s=>obKinSearchRank(s,query)===0);
+  if(exact.length===1)next=String(exact[0].id);
+  else if(entries.length===1)next=String(entries[0].id);
+ }
+ select.value=next;
+ if(feedback){
+  feedback.hidden=!query;
+  feedback.textContent=!query?'':next?'Soggetto selezionato':entries.length===0?'Nessun soggetto trovato':entries.length===1?'1 soggetto trovato: selezionalo dall’elenco':entries.length+' soggetti trovati: scegli dall’elenco';
+ }
 }
 function obKinClearResult(){obKinRun++;const box=$('obKinResult');box.replaceChildren();box.classList.add('hidden');box.setAttribute('aria-busy','false');$('obKinVerify').disabled=!obKinReady||!$('obKinA').value||!$('obKinB').value||$('obKinA').value===$('obKinB').value;}
 async function obV3078CaricaParentela(){
  const token=++obKinLoadRun;obKinReady=false;obKinReportReady=false;obKinClearResult();
- for(const side of ['A','B']){obKinSetSex(side,'T',false);$('obKinSearch'+side).value='';$('obKinSearch'+side).disabled=true;$('obKin'+side).value='';$('obKin'+side).disabled=true;}
+ for(const side of ['A','B']){obKinSetSex(side,'T',false);$('obKinSearch'+side).value='';$('obKinSearch'+side).disabled=true;$('obKin'+side).value='';$('obKin'+side).disabled=true;$('obKinMatches'+side).hidden=true;$('obKinMatches'+side).textContent='';}
  try{const all=await leggi('soggetti');if(token!==obKinLoadRun)return;obPairSubjectsCache=all||[];obKinReady=true;for(const side of ['A','B']){obKinSetSex(side,$('obKinSex'+side).dataset.sex,true);obKinPopulate(side);}}
  catch(e){if(token===obKinLoadRun){const box=$('obKinResult');box.textContent='Impossibile caricare i soggetti. Riapri la schermata per riprovare.';box.classList.remove('hidden');}}
 }
@@ -16563,10 +16582,10 @@ async function obV3078ControllaParentela(){
 for(const side of ['A','B']){
  $('obKinSex'+side).addEventListener('click',e=>{
   const button=e.target.closest('button[data-sex]');if(!button||button.disabled||button.dataset.sex===$('obKinSex'+side).dataset.sex)return;
-  obKinSetSex(side,button.dataset.sex);obKinPopulate(side);obKinPopulate(side==='A'?'B':'A');obKinClearResult();
+  obKinSetSex(side,button.dataset.sex);obKinPopulate(side,'filter');obKinPopulate(side==='A'?'B':'A');obKinClearResult();
  });
- $('obKinSearch'+side).addEventListener('input',()=>{obKinPopulate(side);obKinPopulate(side==='A'?'B':'A');obKinClearResult();});
- $('obKin'+side).addEventListener('change',()=>{obKinPopulate(side==='A'?'B':'A');obKinClearResult();});
+ $('obKinSearch'+side).addEventListener('input',()=>{obKinPopulate(side,'query');obKinPopulate(side==='A'?'B':'A');obKinClearResult();});
+ $('obKin'+side).addEventListener('change',()=>{obKinPopulate(side);obKinPopulate(side==='A'?'B':'A');obKinClearResult();});
 }
 $('obKinVerify').addEventListener('click',()=>void obV3078ControllaParentela());
 $('obKinBack').addEventListener('click',()=>void obNavigateBack());
