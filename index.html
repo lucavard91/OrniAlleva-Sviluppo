@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.61"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.62"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3055,7 +3055,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.61";
+const OB_APP_VERSION="34.18.62";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3132,7 +3132,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.61","title":"OrniAlleva Sviluppo — Griglie ufficiali EFI 2026","notes":["Schede di giudizio EFI del 7 settembre 2026 associate a 63 specie di estrildidi e fringillidi.","Griglia ordinaria e griglia bianchi/apigmentati, scelta proposta dai dati del soggetto e verificabile prima della compilazione.","Griglie consultabili anche negli standard associati; nessuna attivazione AI."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.62","title":"OrniAlleva Sviluppo — Schede FOI per tutte le specie del catalogo","notes":["Griglie comuni EFI e psittacidi associate alle specie del catalogo.","Ondulato di colore: scelta esplicita tra schede C e D. Canto: meriti, demeriti e totale ufficiale trascritto.","Storico invariato; standard specifici e ulteriori griglie da verificare separatamente."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11512,7 +11512,8 @@ async function v3092ResolveSharedJudging(s,taxon){
 }
 async function v3092AutoResolve(s){
  await v3092LoadCatalog();
- const taxa=v3092FindTaxaBySubject(s),breedName=v19Norm(s?.razza),mutName=v3092SubjectMutation(s);
+ const breedName=v19Norm(s?.razza),mutName=v3092SubjectMutation(s);let taxa=v3092FindTaxaBySubject(s);
+ if(taxa.some(t=>t.group_code==="CANARINI")&&breedName){const song=v19ManualCatalog.taxa.filter(t=>t.group_code==="CANTO"&&[t.common_name,...(Array.isArray(t.aliases)?t.aliases:[])].map(v3092NormKey).includes(v3092NormKey(breedName)));if(song.length===1)taxa=song;}
  if(!taxa.length)return {reason:"TAXON_NOT_RECOGNIZED"};
  const taxon=taxa.length===1?taxa[0]:taxa.find(t=>String(t.id)===String(s.taxon_id));
  if(!taxon)return {reason:"AMBIGUOUS"};
@@ -11579,7 +11580,7 @@ function v19JudgeShowHistory(message=""){
  if(choices.length>1){
   const label=document.createElement("label");label.textContent="Griglia della nuova scheda";const sel=document.createElement("select");sel.id="v19EFIGrid";
   if(v19JudgeAuto.explicitChoice){const p=document.createElement("option");p.value="";p.textContent="Seleziona la griglia ufficiale";sel.append(p);}
-  for(const x of choices){const opt=document.createElement("option");opt.value=x.template.id;opt.textContent=v3092Meta(x.template).selection_label||(v3092Meta(x.template).grid_code==="EFI_WHITE"?"Bianchi / apigmentati (Colore e Disegno insieme)":"Ordinaria");sel.append(opt);}
+  for(const x of choices){const opt=document.createElement("option");opt.value=x.template.id;opt.textContent=({C:"C – varietà ordinarie",D:"D – Ino, gialli, bianchi e pezzati recessivi"})[v3092Meta(x.template).grid_code]||v3092Meta(x.template).selection_label||(v3092Meta(x.template).grid_code==="EFI_WHITE"?"Bianchi / apigmentati (Colore e Disegno insieme)":"Ordinaria");sel.append(opt);}
   sel.value=v19JudgeAuto.explicitChoice?"":v19JudgeAuto.template.id;label.append(sel);
   const note=document.createElement("p");note.className="small";note.textContent=v19JudgeAuto.explicitChoice?"Scegli la griglia riportata sulla scheda del giudice.":"Griglia proposta dai dati registrati. Se il soggetto è interamente bianco o apigmentato, verifica la scelta prima di compilare.";
   const actions=$("v19JudgeNew").parentElement;actions.before(label,note);
