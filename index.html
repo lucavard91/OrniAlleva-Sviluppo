@@ -3132,7 +3132,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.63","title":"OrniAlleva Sviluppo — Denominazioni ufficiali FOI e catalogo specie","notes":["Conservazione delle denominazioni originali delle schede di giudizio, senza traduzioni descrittive.","Consultazione del catalogo specie remoto e riconoscimento dei nomi scientifici tra parentesi.","Punteggi, identificativi e storico conservati. Verifica documentale delle singole griglie ancora in corso.","Timbrado: ordine e denominazioni confrontati con il testo delle schede della CTN Canto; limite individuale specifico di 100 punti."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.63","title":"OrniAlleva Sviluppo — Denominazioni ufficiali FOI e catalogo specie","notes":["Conservazione delle denominazioni originali delle schede di giudizio, senza traduzioni descrittive.","Consultazione del catalogo specie remoto e riconoscimento dei nomi scientifici tra parentesi.","Punteggi, identificativi e storico conservati. Verifica documentale delle singole griglie ancora in corso.","Timbrado: ordine e denominazioni confrontati con il testo delle schede della CTN Canto; limite individuale specifico di 100 punti.","Canarini di colore: selezione esplicita della griglia archiviata se la mutazione non identifica la categoria; nessun nuovo criterio numerico introdotto."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11466,23 +11466,35 @@ async function v3092ResolveTemplate({taxonId=null,breedId=null,mutationId=null,f
  return criteria.length?{template,criteria,mode}:null;
 }
 function v3092ColourGrid(s){
- const species=v3092NormKey(s?.specie),breed=v3092NormKey(s?.razza),m=v3092NormKey(v3092SubjectMutation(s));
- if(!["canarino","canarino domestico","serinus canaria domestica"].includes(species)||!["canarino di colore","canarini di colore"].includes(breed))return "";
+ const breed=v3092NormKey(s?.razza),m=v3092NormKey(v3092SubjectMutation(s));
+ if(!["canarino di colore","canarini di colore"].includes(breed))return "";
  if(["bianco recessivo","bianco","albino recessivo","lipocromico bianco recessivo"].includes(m))return m==="bianco"?"":"LIPOCROMICI_BIANCHI";
  if(["bianco dominante","albino dominante","lipocromico bianco dominante"].includes(m))return "BIANCHI_ALBINI_DOMINANTI";
  if(/^(?:lipocromico )?(?:giallo|rosso|giallo avorio|rosso avorio) (?:intenso|brinato|mosaico)(?: (?:tipo )?[12])?$/.test(m))return "LIPOCROMICI";
  return "";
 }
 async function v3092ResolveColourManual(s,taxon){
- const grid=v3092ColourGrid(s);if(!grid||!taxon?.id)return null;
+ if(!taxon?.id||taxon.group_code!=="CANARINI")return null;
+ const grid=v3092ColourGrid(s);
+ const codes=["MELANINICI","MELANINICI_APIGMENTATI","LIPOCROMICI","LIPOCROMICI_BIANCHI","BIANCHI_ALBINI_DOMINANTI"];
+ // Trascrizione manuale delle griglie numeriche archiviate; non attiva gli standard o il giudizio AI.
  const tq=await sb.from("ob_judging_sheet_templates").select("*").eq("source_id","src:foi:canarini-colore:scheda-2026").eq("taxon_id",taxon.id).eq("official_sheet",true).eq("status","VERIFIED");
  if(tq.error)return null;
- const matches=(tq.data||[]).filter(t=>v3092OfficialTemplate(t)&&v3092Meta(t).grid_code===grid&&v3092Meta(t).numeric_grid_verified===true&&Number(v3092Meta(t).grid_total)===100);
- if(matches.length!==1)return null;
- const template=matches[0],fq=await sb.from("ob_judging_sheet_fields").select("*").eq("template_id",template.id);
- if(fq.error)return null;
- const criteria=v3092OfficialCriteria(template,fq.data);
- return criteria.length?{template,criteria,mode:"AUTO"}:null;
+ const rows=(tq.data||[]).filter(t=>v3092OfficialTemplate(t)&&v3092Meta(t).numeric_grid_verified===true&&Number(v3092Meta(t).grid_total)===100);
+ const choices=[];
+ for(const code of codes){
+  const matches=rows.filter(t=>v3092Meta(t).grid_code===code);
+  if(matches.length!==1)continue;
+  const template=matches[0],fq=await sb.from("ob_judging_sheet_fields").select("*").eq("template_id",template.id);
+  if(fq.error)continue;
+  const criteria=v3092OfficialCriteria(template,fq.data);
+  if(criteria.length)choices.push({template,criteria,taxon,breed:null,variant:code,mode:"AUTO"});
+ }
+ const selected=choices.find(x=>x.variant===grid);
+ if(selected)return selected;
+ if(grid||choices.length!==codes.length)return null;
+ // Una mutazione da sola non identifica sempre la categoria espositiva. Nessuna scelta predefinita.
+ return {...choices[0],gridChoices:choices,explicitChoice:true};
 }
 function v3092NamedRows(rows,name,label){
  const k=v3092NormKey(name);if(!k)return [];
@@ -11535,7 +11547,9 @@ async function v3092AutoResolve(s){
  const catalog=v19ManualCatalog;
  if(["canarino di colore","canarini di colore"].includes(v3092NormKey(breedName))){
   const route=await v3092ResolveColourManual(s,taxon);
-  return route?{...route,taxon,breed:null,mutation:v3092NamedRows(catalog.mutations.filter(within),mutName)[0]||null,variant:v3092ColourGrid(s)}:{reason:"TEMPLATE_NOT_FOUND",taxon};
+  if(!route)return {reason:"TEMPLATE_NOT_FOUND",taxon};
+  const mutation=v3092NamedRows(catalog.mutations.filter(within),mutName)[0]||null;
+  return {...route,taxon,breed:null,mutation,...(route.gridChoices?{gridChoices:route.gridChoices.map(x=>({...x,mutation}))}:{})};
  }
  const breeds=v3092NamedRows(catalog.breeds.filter(within),breedName,v3092BreedLabel);
  const forms=v3092NamedRows(catalog.forms.filter(within),breedName);
@@ -11592,7 +11606,7 @@ function v19JudgeShowHistory(message=""){
  if(choices.length>1){
   const label=document.createElement("label");label.textContent="Griglia della nuova scheda";const sel=document.createElement("select");sel.id="v19EFIGrid";
   if(v19JudgeAuto.explicitChoice){const p=document.createElement("option");p.value="";p.textContent="Seleziona la griglia ufficiale";sel.append(p);}
-  for(const x of choices){const opt=document.createElement("option");opt.value=x.template.id;opt.textContent=({C:"C – varietà ordinarie",D:"D – Ino, gialli, bianchi e pezzati recessivi"})[v3092Meta(x.template).grid_code]||v3092Meta(x.template).selection_label||(v3092Meta(x.template).grid_code==="EFI_WHITE"?"Bianchi / apigmentati (Colore e Disegno insieme)":"Ordinaria");sel.append(opt);}
+  for(const x of choices){const opt=document.createElement("option");opt.value=x.template.id;opt.textContent=({C:"C – varietà ordinarie",D:"D – Ino, gialli, bianchi e pezzati recessivi"})[v3092Meta(x.template).grid_code]||v3092Meta(x.template).selection_label||v3092Meta(x.template).subject_scope||(v3092Meta(x.template).grid_code==="EFI_WHITE"?"Bianchi / apigmentati (Colore e Disegno insieme)":"Ordinaria");sel.append(opt);}
   sel.value=v19JudgeAuto.explicitChoice?"":v19JudgeAuto.template.id;label.append(sel);
   const note=document.createElement("p");note.className="small";note.textContent=v19JudgeAuto.explicitChoice?"Scegli la griglia riportata sulla scheda del giudice.":"Griglia proposta dai dati registrati. Se il soggetto è interamente bianco o apigmentato, verifica la scelta prima di compilare.";
   const actions=$("v19JudgeNew").parentElement;actions.before(label,note);
