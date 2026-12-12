@@ -11520,19 +11520,27 @@ async function v3092ResolveEFI(s,taxon){
  const selected=choices.find(x=>v3092Meta(x.template).grid_code===v3092EFIGrid(s));
  return selected?{...selected,efiChoices:choices}:null;
 }
+function v3092BudgieSheetCodes(s){
+ const shape=v3092NormKey([s?.specie,s?.razza,v3092SubjectMutation(s)].join(" "));
+ if(/ciuff|arricci/.test(shape))return ["E","F"];
+ if(/forma (?:e |and )?posizione|inglese|\bf p\b|\bf&p\b/.test(shape))return ["A","B"];
+ if(/(?:di |da )?colore/.test(shape))return ["C","D"];
+ // Senza una forma esplicita, il modello cartaceo del giudice determina la categoria.
+ return ["A","B","C","D","E","F"];
+}
 async function v3092ResolveSharedJudging(s,taxon){
  const song=taxon.group_code==="CANTO",budgie=v3092NormKey(taxon.scientific_name)==="melopsittacus undulatus";
  if(!song&&taxon.group_code!=="PSITTACIFORMI")return null;
  const missing=()=>({reason:"TEMPLATE_NOT_FOUND",taxon});
- if(budgie&&/ciuff|arricci|forma e posizione|inglese/.test(v3092NormKey([s.specie,s.razza,v3092SubjectMutation(s)].join(" "))))return missing();
  const songName=v3092NormKey(taxon.common_name);
  const songSpec=({"harz roller":["src:foi:canto:harzer",["Harzer"]],"malinois waterslager":["src:foi:canto:malinois",["Malinois"]],"timbrado espanol":["src:foi:canto:timbrado",["Classico","Floreado"]]})[songName];
  if(song&&!songSpec)return missing();
- const source=song?songSpec[0]:budgie?"src:foi:ondulato:colore-2022":"src:foi:psittacidi:scheda-2022";
- const expected=song?songSpec[1]:budgie?["C","D"]:null;
- const q=await sb.from("ob_judging_sheet_templates").select("*").eq("taxon_id",taxon.id).eq("source_id",source).eq("is_current",true).eq("organization_id","FOI").eq("official_sheet",true).eq("status","VERIFIED");
+ const sources=song?[songSpec[0]]:budgie?["src:foi:ondulato:forma-posizione-2022","src:foi:ondulato:colore-2022","src:foi:ondulato:arricciato-ciuffato-2022"]:["src:foi:psittacidi:scheda-2022"];
+ const expected=song?songSpec[1]:budgie?v3092BudgieSheetCodes(s):null;
+ const q=await sb.from("ob_judging_sheet_templates").select("*").eq("taxon_id",taxon.id).in("source_id",sources).eq("is_current",true).eq("organization_id","FOI").eq("official_sheet",true).eq("status","VERIFIED");
  if(q.error)return missing();
- const rows=(q.data||[]).filter(v3092OfficialTemplate);
+ let rows=(q.data||[]).filter(v3092OfficialTemplate);
+ if(budgie)rows=rows.filter(t=>expected.includes(v3092Meta(t).grid_code));
  if(expected?(rows.length!==expected.length||expected.some(code=>rows.filter(t=>v3092Meta(t).grid_code===code).length!==1)):rows.length!==1)return missing();
  const choices=[];
  for(const template of rows){
