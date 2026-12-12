@@ -5045,9 +5045,50 @@ async function obOpenStandard(id){
   if(request!==obStandardRequest)return;
   root.replaceChildren();
   const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
+  const card=(heading)=>{const box=add(root,'div','');box.className='card';add(box,'h4',heading);return box;};
+  const text=x=>String(x??'').trim();
+  const described=criteria.filter(c=>text(c.ideal));
+  const missing=criteria.filter(c=>!text(c.ideal));
   add(root,'h3',v.title);
-  add(root,'p',reading?'Descrizioni FOI · Edizione '+reading.edition:'Edizione '+(v.version_label||'non indicata'));
-  const judging=add(root,'div','Caricamento scheda di giudizio…');judging.className='card';
+  add(root,'p','Guida pratica allo standard · '+(reading?.edition||v.version_label||'Edizione non indicata'));
+  if(!v.is_current)add(root,'p','Riferimento storico: verificare l’edizione vigente prima di una mostra.');
+  if(!criteria.length||missing.length||v.status!=='VERIFIED'&&!reading){
+   add(card('Stato della documentazione'),'p',!criteria.length?'Descrizione specifica non ancora disponibile. La griglia di giudizio non sostituisce lo standard.':missing.length?'Descrizioni disponibili: '+described.length+' su '+criteria.length+'. Le voci mancanti non sono state ricostruite per supposizione.':'Descrizioni presenti; la verifica documentale complessiva non è ancora conclusa.');
+  }
+  const measures=described.filter(c=>/taglia|lunghezza|dimension/i.test(c.criterion_name||''));
+  if(measures.length){
+   const box=card('Taglia e misure');
+   for(const c of measures)add(box,'p',c.ideal);
+  }
+  if(described.length){
+   const box=card('Come deve essere il soggetto');
+   for(const c of described){
+    add(box,'h5',c.criterion_name);
+    add(box,'p',c.ideal);
+   }
+  }
+  const defects=criteria.filter(c=>text(c.defects));
+  if(defects.length){
+   const box=card('Difetti da riconoscere');
+   for(const c of defects){add(box,'h5',c.criterion_name);add(box,'p',c.defects);}
+  }
+  const exclusions=criteria.filter(c=>text(c.exclusions));
+  if(exclusions.length){
+   const box=card('Motivi di esclusione dal giudizio');
+   for(const c of exclusions){add(box,'h5',c.criterion_name);add(box,'p',c.exclusions);}
+  }
+  if(missing.length){
+   const box=card('Caratteristiche ancora da documentare');
+   const list=add(box,'ul','');for(const c of missing)add(list,'li',c.criterion_name);
+  }
+  if(described.length){
+   const box=card('Consigli pratici per la selezione del ceppo');
+   add(box,'p','Indicazioni generali di allevamento, distinte dallo standard FOI.');
+   const list=add(box,'ul','');
+   for(const advice of ['Confronta i tuoi soggetti adulti con le caratteristiche ideali descritte, osservandoli con calma.','Annota pregi e difetti dei riproduttori e dei figli. Scegli soggetti sani con caratteristiche complementari, senza trascurare la diversità genetica.','Controlla i risultati a ogni generazione e seleziona senza sacrificare salute e benessere. Prima di una mostra consulta le regole della categoria.'])add(list,'li',advice);
+  }
+  const details=add(root,'details','');details.className='card';add(details,'summary','Consulta la scheda di giudizio FOI');
+  const judging=add(details,'div','Caricamento scheda di giudizio…');
   if(v.metadata?.display_grid){
    judging.replaceChildren();add(judging,'h4','Scheda di giudizio — FOI 2026');
    const table=add(judging,'table','');table.style.width='100%';
@@ -5056,28 +5097,17 @@ async function obOpenStandard(id){
    const foot=add(add(table,'tfoot',''),'tr','');add(foot,'th','Totale');add(foot,'td','100');
    add(judging,'p','Fonte: Canarini_di_Colore_2026.pdf. Griglia 2026 distinta dalle descrizioni del 2024; non è una valutazione del soggetto.');
   }else void obRenderStandardJudging(id,judging,request);
-  const measures=criteria.filter(c=>/taglia|lunghezza|dimension/i.test(c.criterion_name||''));
-  if(measures.length){
-   const card=add(root,'div','');card.className="card";
-   add(card,'h4','Taglia e misure');
-   for(const c of measures)add(card,'p',c.ideal||'Descrizione da completare.');
-  }
-  if(!criteria.length)add(root,'p','Le descrizioni di questo standard devono ancora essere collegate al materiale disponibile.');
-  for(const c of criteria){
-   const card=add(root,'div','');card.className="card";
-   add(card,'h4',c.criterion_name);
-   add(card,'p',c.ideal||'Descrizione da completare.');
-   if(c.defects){add(card,'h5','Difetti da osservare');add(card,'p',c.defects);}
-   if(c.exclusions){add(card,'h5','Esclusioni dal giudizio');add(card,'p',c.exclusions);}
-  }
-  const details=add(root,'details','');add(details,'summary','Fonte e note della scheda');
+  const sources=add(root,'details','');sources.className='card';add(sources,'summary','Fonte ufficiale ed edizione');
   const source=obStandardLibrary.sources.get(v.source_id);
-  add(details,'p',reading?.document||source?.title||'Fonte da completare.');
-  if(reading){
-   add(details,'p','Trascrizione dal materiale salvato · '+reading.source_file);
-   for(const note of [...new Set(criteria.map(c=>c.note).filter(Boolean))])add(details,'p',note);
+  add(sources,'p',reading?.document||source?.title||'Fonte da completare.');
+  if(v.metadata?.practical_description_source){
+   add(sources,'p','Sintesi delle descrizioni integrate: '+v.metadata.practical_description_source);
+   for(const p of v.metadata.practical_description_pages||[])add(sources,'p',p.criterion+' · pagina '+p.page);
   }
-  if(!v.is_current)add(details,'p','Riferimento storico presente nel catalogo.');
+  if(reading){
+   add(sources,'p','Materiale consultato: '+reading.source_file);
+   for(const note of [...new Set(criteria.map(c=>c.note).filter(Boolean))])add(sources,'p',note);
+  }
  }catch(e){if(request===obStandardRequest)root.textContent='Impossibile leggere questo standard. Riprova.';console.warn('Lettura standard',e);}
 }
 
