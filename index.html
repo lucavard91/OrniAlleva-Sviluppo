@@ -11410,7 +11410,7 @@ function v3092FindTaxaBySubject(s){
  if(!raw)return s?.taxon_id?v19ManualCatalog.taxa.filter(t=>String(t.id)===String(s.taxon_id)):[];
  const H=window.OB_CATALOG_HELPERS,k=v3092NormKey(raw);
  const scientific=raw.match(/\(([^()]+)\)\s*$/)?.[1];
- const alias={"gola tagliata":"amadina fasciata","golatagliata":"amadina fasciata"};
+ const alias={"gola tagliata":"amadina fasciata","golatagliata":"amadina fasciata","ondulato inglese":"melopsittacus undulatus","ondulato di forma e posizione":"melopsittacus undulatus","ondulato forma e posizione":"melopsittacus undulatus","ondulato di forma posizione":"melopsittacus undulatus","ondulato f p":"melopsittacus undulatus","ondulato di colore arricciato":"melopsittacus undulatus","ondulato di colore ciuffato":"melopsittacus undulatus","ondulato arricciato":"melopsittacus undulatus","ondulato ciuffato":"melopsittacus undulatus","timbrado spagnolo":"timbrado espanol","harzer":"harz roller"};
  const keys=new Set([k,alias[k],scientific?v3092NormKey(scientific):""]);keys.delete(undefined);keys.delete("");
  return v19ManualCatalog.taxa.filter(t=>{
   const names=[t.common_name,t.scientific_name,...(Array.isArray(t.aliases)?t.aliases:[]),...(H?[H.taxLabel(t),...H.names(t)]:[])].map(v3092NormKey).filter(Boolean);
@@ -11522,10 +11522,12 @@ async function v3092ResolveEFI(s,taxon){
 }
 function v3092BudgieSheetCodes(s){
  const shape=v3092NormKey([s?.specie,s?.razza,v3092SubjectMutation(s)].join(" "));
+ const breed=v3092NormKey(s?.razza);
  if(/ciuff|arricci/.test(shape))return ["E","F"];
- if(/forma (?:e |and )?posizione|inglese|\bf p\b|\bf&p\b/.test(shape))return ["A","B"];
- if(/(?:di |da )?colore/.test(shape))return ["C","D"];
- // Senza una forma esplicita, il modello cartaceo del giudice determina la categoria.
+ if(/forma (?:e |and )?posizione|inglese|\bf p\b/.test(shape))return ["A","B"];
+ if(/\bcolore\b/.test(breed))return ["C","D"];
+ // Il nome di catalogo «Ondulato di colore» non distingue da solo
+ // tutte le forme espositive. In assenza di una razza esplicita, scelta A-F.
  return ["A","B","C","D","E","F"];
 }
 async function v3092ResolveSharedJudging(s,taxon){
@@ -11557,7 +11559,7 @@ async function v3092ResolveSharedJudging(s,taxon){
 async function v3092AutoResolve(s){
  await v3092LoadCatalog();
  const breedName=v19Norm(s?.razza),mutName=v3092SubjectMutation(s);let taxa=v3092FindTaxaBySubject(s);
- if(taxa.some(t=>t.group_code==="CANARINI")&&breedName){const song=v19ManualCatalog.taxa.filter(t=>t.group_code==="CANTO"&&[t.common_name,...(Array.isArray(t.aliases)?t.aliases:[])].map(v3092NormKey).includes(v3092NormKey(breedName)));if(song.length===1)taxa=song;}
+ if(taxa.some(t=>t.group_code==="CANARINI")&&breedName){const song=v19ManualCatalog.taxa.filter(t=>t.group_code==="CANTO"&&[t.common_name,...(Array.isArray(t.aliases)?t.aliases:[]),...(v3092NormKey(t.common_name)==="timbrado espanol"?["Timbrado Spagnolo"]:v3092NormKey(t.common_name)==="harz roller"?["Harzer"]:[])].map(v3092NormKey).includes(v3092NormKey(breedName)));if(song.length===1)taxa=song;}
  if(!taxa.length)return {reason:"TAXON_NOT_RECOGNIZED"};
  const taxon=taxa.length===1?taxa[0]:taxa.find(t=>String(t.id)===String(s.taxon_id));
  if(!taxon)return {reason:"AMBIGUOUS"};
