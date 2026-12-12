@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.63"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.64"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3055,7 +3055,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.63";
+const OB_APP_VERSION="34.18.64";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3132,7 +3132,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.63","title":"OrniAlleva Sviluppo — Denominazioni ufficiali FOI e catalogo specie","notes":["Conservazione delle denominazioni originali delle schede di giudizio, senza traduzioni descrittive.","Consultazione del catalogo specie remoto e riconoscimento dei nomi scientifici tra parentesi.","Punteggi, identificativi e storico conservati. Verifica documentale delle singole griglie ancora in corso.","Timbrado: ordine e denominazioni confrontati con il testo delle schede della CTN Canto; limite individuale specifico di 100 punti.","Canarini di colore: selezione esplicita della griglia archiviata se la mutazione non identifica la categoria; nessun nuovo criterio numerico introdotto.","Ondulati e canto: controllo di completezza delle griglie e blocco della scelta automatica quando manca una scheda prevista."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.64","title":"OrniAlleva Sviluppo — Collaudo schede ufficiali FOI","notes":["Revisione delle griglie federali EFI, Psittacidi, canarini di colore, lisci e arricciati.","Ondulati: scelta delle sei griglie A–F secondo la tipologia espositiva.","Canarini da canto: riconoscimento delle denominazioni e delle varianti; conservazione della terminologia federale.","Storico delle valutazioni conservato. Collaudo delle associazioni nell'app e verifiche documentali residue ancora da completare."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -11410,7 +11410,7 @@ function v3092FindTaxaBySubject(s){
  if(!raw)return s?.taxon_id?v19ManualCatalog.taxa.filter(t=>String(t.id)===String(s.taxon_id)):[];
  const H=window.OB_CATALOG_HELPERS,k=v3092NormKey(raw);
  const scientific=raw.match(/\(([^()]+)\)\s*$/)?.[1];
- const alias={"gola tagliata":"amadina fasciata","golatagliata":"amadina fasciata"};
+ const alias={"gola tagliata":"amadina fasciata","golatagliata":"amadina fasciata","ondulato inglese":"melopsittacus undulatus","ondulato di forma e posizione":"melopsittacus undulatus","ondulato forma e posizione":"melopsittacus undulatus","ondulato di forma posizione":"melopsittacus undulatus","ondulato f p":"melopsittacus undulatus","ondulato di colore arricciato":"melopsittacus undulatus","ondulato di colore ciuffato":"melopsittacus undulatus","ondulato arricciato":"melopsittacus undulatus","ondulato ciuffato":"melopsittacus undulatus","timbrado spagnolo":"timbrado espanol","harzer":"harz roller"};
  const keys=new Set([k,alias[k],scientific?v3092NormKey(scientific):""]);keys.delete(undefined);keys.delete("");
  return v19ManualCatalog.taxa.filter(t=>{
   const names=[t.common_name,t.scientific_name,...(Array.isArray(t.aliases)?t.aliases:[]),...(H?[H.taxLabel(t),...H.names(t)]:[])].map(v3092NormKey).filter(Boolean);
@@ -11520,19 +11520,29 @@ async function v3092ResolveEFI(s,taxon){
  const selected=choices.find(x=>v3092Meta(x.template).grid_code===v3092EFIGrid(s));
  return selected?{...selected,efiChoices:choices}:null;
 }
+function v3092BudgieSheetCodes(s){
+ const shape=v3092NormKey([s?.specie,s?.razza,v3092SubjectMutation(s)].join(" "));
+ const breed=v3092NormKey(s?.razza);
+ if(/ciuff|arricci/.test(shape))return ["E","F"];
+ if(/forma (?:e |and )?posizione|inglese|\bf p\b/.test(shape))return ["A","B"];
+ if(/\bcolore\b/.test(breed))return ["C","D"];
+ // Il nome di catalogo «Ondulato di colore» non distingue da solo
+ // tutte le forme espositive. In assenza di una razza esplicita, scelta A-F.
+ return ["A","B","C","D","E","F"];
+}
 async function v3092ResolveSharedJudging(s,taxon){
  const song=taxon.group_code==="CANTO",budgie=v3092NormKey(taxon.scientific_name)==="melopsittacus undulatus";
  if(!song&&taxon.group_code!=="PSITTACIFORMI")return null;
  const missing=()=>({reason:"TEMPLATE_NOT_FOUND",taxon});
- if(budgie&&/ciuff|arricci|forma e posizione|inglese/.test(v3092NormKey([s.specie,s.razza,v3092SubjectMutation(s)].join(" "))))return missing();
  const songName=v3092NormKey(taxon.common_name);
  const songSpec=({"harz roller":["src:foi:canto:harzer",["Harzer"]],"malinois waterslager":["src:foi:canto:malinois",["Malinois"]],"timbrado espanol":["src:foi:canto:timbrado",["Classico","Floreado"]]})[songName];
  if(song&&!songSpec)return missing();
- const source=song?songSpec[0]:budgie?"src:foi:ondulato:colore-2022":"src:foi:psittacidi:scheda-2022";
- const expected=song?songSpec[1]:budgie?["C","D"]:null;
- const q=await sb.from("ob_judging_sheet_templates").select("*").eq("taxon_id",taxon.id).eq("source_id",source).eq("is_current",true).eq("organization_id","FOI").eq("official_sheet",true).eq("status","VERIFIED");
+ const sources=song?[songSpec[0]]:budgie?["src:foi:ondulato:forma-posizione-2022","src:foi:ondulato:colore-2022","src:foi:ondulato:arricciato-ciuffato-2022"]:["src:foi:psittacidi:scheda-2022"];
+ const expected=song?songSpec[1]:budgie?v3092BudgieSheetCodes(s):null;
+ const q=await sb.from("ob_judging_sheet_templates").select("*").eq("taxon_id",taxon.id).in("source_id",sources).eq("is_current",true).eq("organization_id","FOI").eq("official_sheet",true).eq("status","VERIFIED");
  if(q.error)return missing();
- const rows=(q.data||[]).filter(v3092OfficialTemplate);
+ let rows=(q.data||[]).filter(v3092OfficialTemplate);
+ if(budgie)rows=rows.filter(t=>expected.includes(v3092Meta(t).grid_code));
  if(expected?(rows.length!==expected.length||expected.some(code=>rows.filter(t=>v3092Meta(t).grid_code===code).length!==1)):rows.length!==1)return missing();
  const choices=[];
  for(const template of rows){
@@ -11549,7 +11559,7 @@ async function v3092ResolveSharedJudging(s,taxon){
 async function v3092AutoResolve(s){
  await v3092LoadCatalog();
  const breedName=v19Norm(s?.razza),mutName=v3092SubjectMutation(s);let taxa=v3092FindTaxaBySubject(s);
- if(taxa.some(t=>t.group_code==="CANARINI")&&breedName){const song=v19ManualCatalog.taxa.filter(t=>t.group_code==="CANTO"&&[t.common_name,...(Array.isArray(t.aliases)?t.aliases:[])].map(v3092NormKey).includes(v3092NormKey(breedName)));if(song.length===1)taxa=song;}
+ if(taxa.some(t=>t.group_code==="CANARINI")&&breedName){const song=v19ManualCatalog.taxa.filter(t=>t.group_code==="CANTO"&&[t.common_name,...(Array.isArray(t.aliases)?t.aliases:[]),...(v3092NormKey(t.common_name)==="timbrado espanol"?["Timbrado Spagnolo"]:v3092NormKey(t.common_name)==="harz roller"?["Harzer"]:[])].map(v3092NormKey).includes(v3092NormKey(breedName)));if(song.length===1)taxa=song;}
  if(!taxa.length)return {reason:"TAXON_NOT_RECOGNIZED"};
  const taxon=taxa.length===1?taxa[0]:taxa.find(t=>String(t.id)===String(s.taxon_id));
  if(!taxon)return {reason:"AMBIGUOUS"};
