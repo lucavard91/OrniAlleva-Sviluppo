@@ -5030,8 +5030,8 @@ async function obRenderStandardJudging(id,container,request){
   if(fields.error)throw fields.error;
   if(request!==obStandardRequest)return;
   container.replaceChildren();
-  const populated=rows.filter(t=>(fields.data||[]).some(f=>f.template_id===t.id));
-  if(!populated.length){container.textContent='Scheda di giudizio non ancora disponibile: nessuna griglia con criteri documentati.';return;}
+  const populated=rows.filter(t=>v3092OfficialCriteria(t,(fields.data||[]).filter(f=>f.template_id===t.id)).length>0);
+  if(!populated.length){container.textContent='Scheda ufficiale di giudizio non confermata per questo riferimento. Nessun punteggio ricostruito o non verificato viene mostrato.';return;}
   for(const sheet of populated){
    const section=add(container,'details','');section.open=true;
    add(section,'summary','Scheda di giudizio · '+sheet.title);
