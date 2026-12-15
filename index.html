@@ -4959,7 +4959,7 @@ function obStandardMatches(v,filters){
  const c=obStandardLibrary,b=c.breeds.get(v.breed_id)||{},m=c.mutations.get(v.mutation_id)||{};
  const taxa=new Set(obStandardTaxa().map(t=>t.id));
  return (!filters.species||taxa.has(v.taxon_id))&&
-  (!filters.breed||obStandardNames("Breed",b).some(n=>n.includes(filters.breed))||obStandardNorm(v.title).includes(filters.breed))&&
+  (!filters.breed||obStandardNames("Breed",b).some(n=>n.includes(filters.breed))||obStandardNorm(v.title).includes(filters.breed)||(v.id==='a7721e50-5553-40ec-9377-18db26b28197'&&['canarino di colore','canarini di colore'].includes(filters.breed)))&&
   (!filters.mutation||obStandardNames("Mutation",m).some(n=>n.includes(filters.mutation))||obStandardNorm(v.title).includes(filters.mutation)||(c.criteriaByStandard?.get(v.id)||[]).some(n=>n.includes(filters.mutation)));
 }
 function obStandardInputChanged(kind){
