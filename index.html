@@ -11880,8 +11880,10 @@ let v21CarrierRequest=0;
 function v21CarrierIsCertain(subject){return ["DICHIARATO","CALCOLATO"].includes(String(subject?.portatore_origine||"").trim().toUpperCase());}
 function v21SubjectMatches(subject,query){
   const words=v22Norm(query).split(/\s+/).filter(Boolean);
-  const values=[subject.numero,subject.anno,subject.rna,subject.specie,subject.razza,subject.mutazione,subject.portatore_di,subject.portatore_origine].map(v=>v22Norm(String(v??""))).join(" ");
-  return words.every(w=>values.includes(w));
+  const number=v22Norm(String(subject.numero??"")),year=v22Norm(String(subject.anno??""));
+  const values=[subject.rna,subject.specie,subject.razza,subject.mutazione,subject.portatore_di,subject.portatore_origine].map(v=>v22Norm(String(v??""))).join(" ");
+  const numericEqual=(a,b)=>a===b||(/^\d+$/.test(a)&&/^\d+$/.test(b)&&a.replace(/^0+(?=\d)/,"")===b.replace(/^0+(?=\d)/,""));
+  return words.every(w=>/^\d+$/.test(w)?numericEqual(number,w)||numericEqual(year,w):values.includes(w)||number.includes(w)||year.includes(w));
 }
 async function v21RenderPortatori(filtro=""){
   const req=++v21CarrierRequest,box=document.getElementById("v21GeneticaLista"),pending=document.getElementById("v233GeneticaDaVerificare"),summary=document.getElementById("v233CarrierSummary");
