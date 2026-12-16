@@ -1,0 +1,61 @@
+name: Genetics result page QA
+on:
+  push:
+    branches: ['qa/genetica-risultato-341872']
+permissions:
+  contents: read
+jobs:
+  calculator-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser dependencies
+        run: |
+          npm install --no-save --ignore-scripts --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Check engines and browser navigation
+        shell: bash
+        run: |
+          node tests/genetics.cjs
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/ornialleva-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > .qa-results.cjs <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});
+              await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+              await page.addInitScript(p=>{window.__qaPermissions=p;},JSON.parse(fs.readFileSync('tests/genetics/result-permissions.json','utf8')));
+              await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'load'});
+              await page.waitForTimeout(1200);
+              const result=await page.evaluate(require('./tests/genetics/calculator-results.cjs'));
+              assert.ok(result.checks.every(x=>x.ok));
+              for(const width of [390,1280]){
+                await page.setViewportSize({width,height:844});
+                const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,visible:document.getElementById('geneticaRisultato').innerText}));
+                assert.ok(layout.scroll<=layout.width+1,JSON.stringify(layout));
+                assert.ok(layout.visible.includes('100% — Gialli portatori di bianco recessivo'));
+                assert.ok(!layout.visible.includes('Genotipo'));
+                assert.ok(!layout.visible.includes('Ipotesi di fondo'));
+                await page.screenshot({path:'result-'+width+'.png',fullPage:true});
+              }
+              fs.writeFileSync('browser-results.json',JSON.stringify(result,null,2));
+              console.log(JSON.stringify({passed:result.checks.length,rules:result.rules,crosses:result.crosses,blocked:result.blocked,layouts:[390,1280]}));
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node .qa-results.cjs
+      - name: Preserve test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculator-results
+          path: |
+            browser-results.json
+            result-*.png
