@@ -2239,6 +2239,16 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 </section>
 <section id="genetica" class="hidden">
   <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_024_3000805ce9.jpg" alt=""> <span>Genetica e Portatori</span></h2><button type="button" class="secondary v17-close-x" data-page="home" aria-label="Chiudi e torna alla Home">✕</button></div>
+<div id="v21GenMenu">
+  <div class="card"><p>Scegli la funzione da utilizzare.</p></div>
+  <div class="card"><button type="button" class="secondary" data-genetic-open="portatori">🔎 Ricerca portatori ›</button><p class="small">Cerca per numero, anno, RNA, specie e mutazione.</p></div>
+  <div class="card"><button type="button" class="secondary" data-genetic-open="scheda">🗂️ Scheda genetica soggetto ›</button><p class="small">Consulta tutti i soggetti, anche senza portatori registrati.</p></div>
+  <div class="card"><button type="button" class="secondary" data-genetic-open="genealogia">🌳 Verifica genetica dalla genealogia ›</button><p class="small">Individua portatori certi dai genitori registrati.</p></div>
+  <div class="card"><button type="button" class="secondary" data-genetic-open="calcolo">🧮 Calcolatore genetico ›</button><p class="small">Seleziona specie, mutazione e genotipi dei riproduttori.</p></div>
+  <div class="card"><button type="button" class="secondary" data-genetic-open="registro">📚 Registro delle mutazioni ›</button><p class="small">Consulta regole autorizzate, fonti e copertura.</p></div>
+</div>
+<div id="v21GenPanel_portatori" data-genetic-panel="portatori" class="hidden">
+  <div class="page-title"><h3>🔎 Ricerca portatori</h3><button type="button" class="secondary" data-genetic-open="menu">← Genetica</button></div>
   <div class="card">
     <h3 class="ob-v2623-heading"><img src="assets_embedded/assets_embedded/ob_asset_059_eadad2769a.jpg" alt="">Cerca portatori</h3>
     <p class="small">La lista mostra esclusivamente i soggetti per i quali è registrata un'informazione “Portatore di”. Puoi cercare per numero, anno, RNA, specie, razza, mutazione o carattere portato.</p><p class="small"><b>Regola di sicurezza:</b> “Da verificare” non equivale a portatore certo e non deve essere usato come certezza nei calcoli automatici.</p>
@@ -2251,7 +2261,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   <div class="card">
     <h3>📋 Portatori certi</h3>
     <p class="small">Comprende solo soggetti con origine genetica <b>DICHIARATO</b> o <b>CALCOLATO</b>. Le informazioni ancora dubbie non vengono mescolate con i portatori certi.</p>
-    <div id="v233CarrierSummary" class="small" style="margin:8px 0"></div>
+    <div id="v233CarrierSummary" class="small" role="status" aria-live="polite" style="margin:8px 0">Caricamento non ancora avviato.</div>
     <div id="v21GeneticaLista" class="v18-table-wrap"></div>
   </div>
   <div class="card">
@@ -2259,28 +2269,45 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
     <p class="small">Questi soggetti hanno una possibile informazione genetica, ma OrniAlleva non la considera certa finché non viene confermata dall'allevatore o da una regola genetica verificata.</p>
     <div id="v233GeneticaDaVerificare" class="v18-table-wrap"></div>
   </div>
+
+</div>
+<div id="v21GenPanel_scheda" data-genetic-panel="scheda" class="hidden">
+  <div class="page-title"><h3>🗂️ Scheda genetica soggetto</h3><button type="button" class="secondary" data-genetic-open="menu">← Genetica</button></div>
   <div class="card">
     <h3>🗂️ Scheda genetica soggetto</h3>
     <p class="small">Riepilogo dei dati genetici già registrati. Non crea nuove deduzioni: distingue fenotipo, portatori certi e informazioni da verificare.</p>
-    <label>Soggetto</label>
+    <label for="v248DossierSearch">Cerca soggetto</label>
+<input id="v248DossierSearch" type="search" placeholder="Numero, RNA, anno, specie..." autocomplete="off">
+<p id="v21GenSubjectsStatus" class="small" role="status" aria-live="polite"></p>
+<label for="v236DossierSubject">Soggetto</label>
     <select id="v236DossierSubject"><option value="">— Seleziona —</option></select>
     <div id="v236DossierBox" style="margin-top:10px"></div>
   </div>
+
+</div>
+<div id="v21GenPanel_genealogia" data-genetic-panel="genealogia" class="hidden">
+  <div class="page-title"><h3>🌳 Verifica genetica dalla genealogia</h3><button type="button" class="secondary" data-genetic-open="menu">← Genetica</button></div>
+  <div class="card"><h3>Verifica i portatori dalla genealogia</h3><p>Analizza i soggetti con padre e madre registrati, usando solo regole autorizzate. Nessun dato viene modificato senza conferma.</p><p class="small">Genitori identificabili e genotipi certi sono indispensabili. Una probabilità inferiore al 100% non viene salvata come portatore certo.</p><button id="v22GenAggiornaPortatori" type="button" class="primary">Verifica genealogia</button><div id="v21GenGenealogyStatus" class="small" role="status" aria-live="polite" style="margin-top:12px">Premi Verifica genealogia per iniziare.</div></div>
+
+</div>
+<div id="v21GenPanel_calcolo" data-genetic-panel="calcolo" class="hidden">
+  <div class="page-title"><h3>🧮 Calcolatore genetico</h3><button type="button" class="secondary" data-genetic-open="menu">← Genetica</button></div>
   <div class="card">
     <h3>🧪 Calcolo accoppiamento genetico</h3>
     <p class="small">Il calcolatore usa esclusivamente regole ereditarie presenti nel registro genetico verificato. Le percentuali sono probabilità teoriche mendeliane, non una garanzia sul singolo nido.</p>
     <label>Specie / gruppo</label>
-    <div class="v21-gen-picker"><input id="v21GenSpecieSearch" type="search" autocomplete="off" placeholder="Cerca o scegli una specie" aria-label="Cerca specie"><button id="v21GenSpecieToggle" type="button" aria-label="Apri elenco specie" aria-expanded="false">⌄</button><div id="v21GenSpecieSuggestions" role="listbox" hidden></div></div>
-    <select id="v21GenSpecie" style="display:none" aria-hidden="true"></select>
+    <input id="v21GenSpecieSearch" type="search" autocomplete="off" placeholder="Filtra specie" aria-label="Filtra specie">
+    <select id="v21GenSpecie" aria-label="Seleziona specie"><option value="">— Seleziona specie —</option></select>
     <label>Mutazione / carattere</label>
-    <div class="v21-gen-picker"><input id="v21GenMutazioneSearch" type="search" autocomplete="off" placeholder="Cerca o scegli una mutazione" aria-label="Cerca mutazione"><button id="v21GenMutazioneToggle" type="button" aria-label="Apri elenco mutazione" aria-expanded="false">⌄</button><div id="v21GenMutazioneSuggestions" role="listbox" hidden></div></div>
-    <select id="v21GenMutazione" style="display:none" aria-hidden="true"></select>
+    <input id="v21GenMutazioneSearch" type="search" autocomplete="off" placeholder="Filtra mutazione" aria-label="Filtra mutazione">
+    <select id="v21GenMutazione" aria-label="Seleziona mutazione"><option value="">— Seleziona mutazione —</option></select>
+    <p id="v21GenCatalogStatus" class="small" role="status" aria-live="polite"></p>
     <div id="v21GenRegolaInfo" class="small" style="margin:8px 0 12px"></div>
     <div class="card" style="margin:10px 0">
       <h4>🐦 Usa soggetti registrati (facoltativo)</h4>
       <div class="grid">
-        <div><label>Maschio registrato</label><select id="v22GenMaschioSoggetto"><option value="">— Seleziona —</option></select></div>
-        <div><label>Femmina registrata</label><select id="v22GenFemminaSoggetto"><option value="">— Seleziona —</option></select></div>
+        <div><label for="v22GenMaschioSearch">Cerca maschio</label><input id="v22GenMaschioSearch" type="search" placeholder="Numero, RNA, anno" autocomplete="off"><label for="v22GenMaschioSoggetto">Maschio registrato</label><select id="v22GenMaschioSoggetto"><option value="">— Seleziona —</option></select></div>
+        <div><label for="v22GenFemminaSearch">Cerca femmina</label><input id="v22GenFemminaSearch" type="search" placeholder="Numero, RNA, anno" autocomplete="off"><label for="v22GenFemminaSoggetto">Femmina registrata</label><select id="v22GenFemminaSoggetto"><option value="">— Seleziona —</option></select></div>
       </div>
       <p id="v22GenSoggettiInfo" class="small">Se OrniAlleva può determinare con certezza lo stato genetico dai dati del soggetto, compilerà automaticamente i campi sotto. In caso contrario lascerà “stato genetico non determinabile”.</p><p class="small"><b>V23.4:</b> un dato marcato <b>DA VERIFICARE</b> non viene mai usato come portatore certo nel calcolo. OrniAlleva mostra anche il motivo per cui uno stato genetico è stato determinato o bloccato.</p>
     </div>
@@ -2294,29 +2321,21 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
         <select id="v21GenFemmina"></select>
       </div>
     </div>
-    <div id="v235GenSafety" class="small" style="margin:8px 0">
+    <div id="v235GenSafety" class="small" role="status" style="margin:8px 0"></div>
     <div id="v2311SexLinkedRule" class="small" style="margin-top:6px"></div>
     <div class="small" style="margin-top:6px"><b>Percentuali:</b> i valori del calcolatore sono probabilità mendeliane teoriche per ciascun nato; non garantiscono che una singola covata riproduca esattamente quelle proporzioni.</div>
-    <div id="v2314VerificationBadge" class="small" style="margin-top:6px"><b>Controllo motore:</b> in attesa del self-test.</div><span>ℹ️ Il calcolo considera un solo carattere genetico verificato alla volta.</span></div>
+    <div id="v2314VerificationBadge" class="small" style="margin-top:6px"><b>Controllo motore:</b> in attesa del self-test.</div><p class="small">ℹ️ Il calcolo considera un solo carattere genetico verificato alla volta.</p>
     <button id="v21GenCalcola" type="button" class="success">Calcola prole teorica</button>
-    <button id="v22GenAggiornaPortatori" type="button" class="secondary">Cerca portatori certi dalla genealogia</button>
     <div id="v237PairAudit" class="card" style="margin-top:12px">
       <h4>🔍 Controllo dati della coppia</h4>
       <div id="v237PairAuditBox" class="small">Seleziona i soggetti registrati per controllare automaticamente i dati disponibili prima del calcolo.</div>
     </div>
-    <div id="v21GenRisultato" style="margin-top:12px"></div>
+    <div id="v21GenRisultato" role="status" aria-live="polite" style="margin-top:12px"></div>
   </div>
-  <div class="card">
-    <h3>ℹ️ Come usare la Genetica in sicurezza</h3>
-    <div class="small">
-      <p><b>Portatore di</b> indica la mutazione recessiva nascosta. Più mutazioni possono essere registrate separandole con punto e virgola.</p>
-      <p><b>Origine:</b> DICHIARATO = informazione nota/inserita; CALCOLATO = deduzione automatica certa secondo una regola verificata; DA_VERIFICARE = informazione incerta, che non viene usata come certezza nei calcoli automatici.</p>
-      <p><b>Genealogia:</b> l'app salva automaticamente un portatore calcolato soltanto quando, con i dati disponibili e la regola genetica verificata, la probabilità di essere portatore è del 100%.</p>
-      <p><b>Calcolo accoppiamento:</b> le percentuali sono probabilità mendeliane teoriche per ciascun nato. Non garantiscono la composizione di una singola covata.</p>
-      <p><b>Regole complesse:</b> relazioni alleliche, loci collegati/crossing-over, combinazioni multiple e singolo/doppio fattore restano protetti finché il motore non può rappresentarli correttamente.</p>
-      <p><b>Principio di sicurezza:</b> se il genotipo dei genitori non è determinabile con certezza, OrniAlleva non lo presume.</p>
-    </div>
-  </div>
+
+</div>
+<div id="v21GenPanel_registro" data-genetic-panel="registro" class="hidden">
+  <div class="page-title"><h3>📚 Registro delle mutazioni</h3><button type="button" class="secondary" data-genetic-open="menu">← Genetica</button></div>
   <div class="card">
     <details>
       <summary style="cursor:pointer;padding:8px 0;font-weight:700;font-size:1.12em">📊 Copertura del motore genetico — tocca per vedere le regole</summary>
@@ -2360,6 +2379,19 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
     <p class="small"><b>Legenda:</b> AR = autosomica recessiva · AD = autosomica dominante · SLR = recessiva legata al sesso. Le fonti morfologiche FOI vengono usate geneticamente solo quando dichiarano esplicitamente il tipo di trasmissione.</p>
     </details>
   </div>
+  <div class="card">
+    <h3>ℹ️ Come usare la Genetica in sicurezza</h3>
+    <div class="small">
+      <p><b>Portatore di</b> indica la mutazione recessiva nascosta. Più mutazioni possono essere registrate separandole con punto e virgola.</p>
+      <p><b>Origine:</b> DICHIARATO = informazione nota/inserita; CALCOLATO = deduzione automatica certa secondo una regola verificata; DA_VERIFICARE = informazione incerta, che non viene usata come certezza nei calcoli automatici.</p>
+      <p><b>Genealogia:</b> l'app salva automaticamente un portatore calcolato soltanto quando, con i dati disponibili e la regola genetica verificata, la probabilità di essere portatore è del 100%.</p>
+      <p><b>Calcolo accoppiamento:</b> le percentuali sono probabilità mendeliane teoriche per ciascun nato. Non garantiscono la composizione di una singola covata.</p>
+      <p><b>Regole complesse:</b> relazioni alleliche, loci collegati/crossing-over, combinazioni multiple e singolo/doppio fattore restano protetti finché il motore non può rappresentarli correttamente.</p>
+      <p><b>Principio di sicurezza:</b> se il genotipo dei genitori non è determinabile con certezza, OrniAlleva non lo presume.</p>
+    </div>
+  </div>
+
+</div>
 </section>
 <section id="mostra_soggetti" class="hidden">
   <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="mostra_di_uccelli_ornamentali.png?v=20261110-icons" alt=""><span>Soggetti da mostra</span></h2></div>
@@ -4257,6 +4289,7 @@ async function apriPagina(nome,opzioni={}){
     if(nome==="registro")await v18AggiornaRegistro();
     if(nome==="contabilita")await v18AggiornaContabilita();
     if(nome==="genealogia")await mostraGenealogia();
+    if(nome==="genetica")v21OpenGeneticPanel("menu");
     if(nome==="gabbie")await aggiornaGabbie();
     if(nome==="cestino")await obV437MostraCestino();
     if(nome==="agenda_allevatori"&&typeof window.obV2612CaricaAgenda==="function")await window.obV2612CaricaAgenda();
@@ -9342,7 +9375,7 @@ async function init(){
  try{
   if(!window.supabase||typeof window.supabase.createClient!=="function")throw new Error("Libreria Supabase non caricata.");
   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-  void v21LoadCatalogChoices();
+  // Il catalogo genetico viene caricato all’apertura del calcolatore.
   bindUI();
   obV3415CollegaPulsanti();
   if($("obStaySignedIn"))$("obStaySignedIn").checked=obStaySignedIn();
@@ -11822,10 +11855,10 @@ function v21TogglePassword(targetId, btn){
   btn.title=show?"Nascondi password":"Mostra password";
 }
 function v233OriginLabel(origin){
-  const o=String(origin||"DICHIARATO").toUpperCase();
+  const o=String(origin||"").trim().toUpperCase();
   if(o==="CALCOLATO")return "🧮 Calcolato";
-  if(o==="DA_VERIFICARE")return "⚠️ Da verificare";
-  return "✍️ Dichiarato";
+  if(o==="DICHIARATO")return "✍️ Dichiarato";
+  return "⚠️ Da verificare";
 }
 function v233CarrierRows(items){
   return items.map(s=>'<tr>'+
@@ -11843,48 +11876,55 @@ function v233CarrierTable(items,emptyText){
   return '<table class="v18-table"><thead><tr><th>'+esc(v221gt("Numero"))+'</th><th>'+esc(v221gt("Anno"))+'</th><th>RNA</th><th>'+esc(v221gt("Specie / Razza"))+'</th><th>'+esc(v221gt("Fenotipo / Mutazione"))+'</th><th>'+esc(v221gt("Portatore di"))+'</th><th>'+esc(v221gt("Origine"))+'</th></tr></thead><tbody>'+
     v233CarrierRows(items)+'</tbody></table>';
 }
+let v21CarrierRequest=0;
+function v21CarrierIsCertain(subject){return ["DICHIARATO","CALCOLATO"].includes(String(subject?.portatore_origine||"").trim().toUpperCase());}
+function v21SubjectMatches(subject,query){
+  const words=v22Norm(query).split(/\s+/).filter(Boolean);
+  const values=[subject.numero,subject.anno,subject.rna,subject.specie,subject.razza,subject.mutazione,subject.portatore_di,subject.portatore_origine].map(v=>v22Norm(String(v??""))).join(" ");
+  return words.every(w=>values.includes(w));
+}
 async function v21RenderPortatori(filtro=""){
-  const box=document.getElementById("v21GeneticaLista");
-  const pendingBox=document.getElementById("v233GeneticaDaVerificare");
-  if(!box)return;
+  const req=++v21CarrierRequest,box=document.getElementById("v21GeneticaLista"),pending=document.getElementById("v233GeneticaDaVerificare"),summary=document.getElementById("v233CarrierSummary");
+  if(!box)return false;
+  if(summary)summary.textContent="Caricamento portatori…";
   try{
     const dati=await leggi("soggetti");
-    const q=String(filtro||"").trim().toLowerCase();
-    const all=(Array.isArray(dati)?dati:[])
-      .filter(s=>String(s.portatore_di||"").trim()!=="")
-      .filter(s=>{
-        if(!q)return true;
-        return [s.numero,s.anno,s.rna,s.specie,s.razza,s.mutazione,s.portatore_di,s.portatore_origine]
-          .some(v=>String(v||"").toLowerCase().includes(q));
-      })
-      .sort((a,b)=>(Number(b.anno||0)-Number(a.anno||0))||String(a.numero||"").localeCompare(String(b.numero||""),undefined,{numeric:true}));
-    const confirmed=all.filter(s=>String(s.portatore_origine||"DICHIARATO").toUpperCase()!=="DA_VERIFICARE");
-    const uncertain=all.filter(s=>String(s.portatore_origine||"").toUpperCase()==="DA_VERIFICARE");
-    box.innerHTML=v233CarrierTable(confirmed,"Nessun portatore certo trovato.");
-    if(pendingBox)pendingBox.innerHTML=v233CarrierTable(uncertain,"Nessun portatore da verificare.");
-    const summary=document.getElementById("v233CarrierSummary");
-    if(summary)summary.innerHTML='<b>'+confirmed.length+'</b> portatori certi · <b>'+uncertain.length+'</b> da verificare';
+    if(req!==v21CarrierRequest)return false;
+    const subjects=Array.isArray(dati)?dati:[];
+    const all=subjects.filter(x=>String(x.portatore_di||"").trim()&&v21SubjectMatches(x,filtro)).sort((a,b)=>(Number(b.anno||0)-Number(a.anno||0))||String(a.numero||"").localeCompare(String(b.numero||""),undefined,{numeric:true}));
+    const confirmed=all.filter(v21CarrierIsCertain),uncertain=all.filter(x=>!v21CarrierIsCertain(x));
+    box.innerHTML=v233CarrierTable(confirmed,"Nessun portatore certo corrisponde alla ricerca.");
+    if(pending)pending.innerHTML=v233CarrierTable(uncertain,"Nessun portatore da verificare.");
+    if(summary)summary.textContent=subjects.length+" soggetti registrati · "+confirmed.length+" portatori certi · "+uncertain.length+" da verificare"+(!all.length?" — Consulta Scheda genetica soggetto per vedere anche chi non ha portatori registrati.":"");
+    return true;
   }catch(e){
-    console.error("V23.3 elenco portatori:",e);
-    box.innerHTML='<div class="empty">Impossibile caricare i portatori. Verifica la connessione e la struttura dati della Genetica.</div>';
-    if(pendingBox)pendingBox.innerHTML="";
+    if(req!==v21CarrierRequest)return false;
+    console.error("Caricamento portatori",e);
+    box.textContent="Impossibile caricare i portatori. Verifica la connessione e premi Cerca per riprovare.";
+    if(pending)pending.textContent="";
+    if(summary)summary.textContent="Caricamento non riuscito.";
+    return false;
   }
 }
+function v21OpenGeneticPanel(name){
+  const menu=document.getElementById("v21GenMenu");if(!menu)return;
+  const panels=[...document.querySelectorAll("#genetica [data-genetic-panel]")],chosen=panels.find(p=>p.dataset.geneticPanel===name);
+  menu.classList.toggle("hidden",!!chosen);panels.forEach(p=>p.classList.toggle("hidden",p!==chosen));
+  if(chosen){
+    if(name==="portatori")void v21RenderPortatori(document.getElementById("v21GeneticaSearch")?.value||"");
+    if(name==="scheda"||name==="calcolo")void v22LoadGenSubjects();
+    if(name==="calcolo")void v21LoadCatalogChoices();
+    if(name==="registro"){void v232RenderRegistry();void v238RenderCoverage();v239RenderComplexRules();}
+  }
+  window.scrollTo(0,0);
+}
 document.addEventListener("DOMContentLoaded",()=>{
-  document.querySelectorAll("[data-password-target]").forEach(btn=>{
-    btn.addEventListener("click",()=>v21TogglePassword(btn.dataset.passwordTarget,btn));
-  });
-  document.getElementById("v21GeneticaCerca")?.addEventListener("click",async()=>{if(window.v248OpShow)v248OpShow("Ricerca portatori…");try{await v21RenderPortatori(document.getElementById("v21GeneticaSearch")?.value||"");if(window.v248OpDone)v248OpDone("Ricerca completata");}catch(e){if(window.v248OpHide)v248OpHide();throw e;}});
-  document.getElementById("v21GeneticaTutti")?.addEventListener("click",()=>{
-    const i=document.getElementById("v21GeneticaSearch"); if(i)i.value="";
-    v21RenderPortatori("");
-  });
-  document.getElementById("v21GeneticaSearch")?.addEventListener("input",e=>v21RenderPortatori(e.target.value));
-});
-// Refresh carrier list whenever Genetics is opened.
-document.addEventListener("click",e=>{
-  const b=e.target?.closest?.('[data-page="genetica"],[data-v18-page="genetica"]');
-  if(b)setTimeout(()=>v21RenderPortatori(document.getElementById("v21GeneticaSearch")?.value||""),50);
+  document.querySelectorAll("[data-password-target]").forEach(btn=>btn.addEventListener("click",()=>v21TogglePassword(btn.dataset.passwordTarget,btn)));
+  document.querySelectorAll("#genetica [data-genetic-open]").forEach(btn=>btn.addEventListener("click",()=>v21OpenGeneticPanel(btn.dataset.geneticOpen)));
+  const input=document.getElementById("v21GeneticaSearch");
+  document.getElementById("v21GeneticaCerca")?.addEventListener("click",()=>v21RenderPortatori(input?.value||""));
+  document.getElementById("v21GeneticaTutti")?.addEventListener("click",()=>{if(input)input.value="";void v21RenderPortatori("");});
+  let timer;input?.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>v21RenderPortatori(input.value),250);});
 });
 // ===== V22.1 TRADUZIONI GENETICA / PORTATORI =====
 const V221_GENETICS_TRANSLATIONS={
@@ -12938,10 +12978,6 @@ document.addEventListener("DOMContentLoaded",()=>{
     if(i)i.value="";
     v232RenderRegistry();
   });
-  v232RenderRegistry();
-});
-document.addEventListener("click",e=>{
-  if(e.target?.closest?.('[data-page="genetica"],[data-v18-page="genetica"]'))setTimeout(v232RenderRegistry,60);
 });
 function v21MutationMatches(rule,name){
   const key=v22Norm(name);
@@ -12963,25 +12999,31 @@ async function v21AuthorizedRules(){
 function v21RuleAuthorized(rule,permissions){
   return permissions.some(row=>obSameCatalogSpecies(row.specie,rule.species)&&v21MutationMatches(rule,row.mutazione));
 }
-let v21CatalogTaxa=[],v21CatalogMutations=[];
+let v21CatalogTaxa=[],v21CatalogMutations=[],v21CatalogRequest=0;
 async function v21LoadCatalogChoices(){
+  const req=++v21CatalogRequest,status=document.getElementById("v21GenCatalogStatus");
+  if(status)status.textContent="Caricamento catalogo genetico…";
   try{
-    const [taxa,mutations]=await Promise.all([
-      sb.from("ob_taxa").select("id,common_name,scientific_name,active").range(0,999),
-      sb.from("ob_mutations").select("id,taxon_id,name").neq("status","SUPERSEDED").range(0,999)
-    ]);
-    if(taxa.error||mutations.error)throw taxa.error||mutations.error;
-    v21CatalogTaxa=(taxa.data||[]).filter(t=>t.active!==false);
-    v21CatalogMutations=mutations.data||[];
-    const sp=document.getElementById("v21GenSpecie");
-    if(!sp)return;
-    const old=sp.value;
-    const names=[...new Set([...V21_GENETIC_RULES.map(r=>r.species),...v21CatalogTaxa.map(t=>t.common_name||t.scientific_name).filter(Boolean)])].filter(x=>x!=="Canarino").sort((a,b)=>a.localeCompare(b,"it"));
-    sp.innerHTML=names.map(x=>'<option value="'+esc(x)+'">'+esc(x==="Canarino domestico"?"Canarino":v222OrnithoName(x))+'</option>').join("");
-    if(names.includes(old))sp.value=old;
-    v21RefreshGeneticMutation();
-    v21SearchChoices("species",false);
-  }catch(e){console.warn("Catalogo genetico consultazione non disponibile",e);}
+    const readAll=async (table,cols,filter)=>{
+      let out=[];
+      for(let offset=0;;offset+=500){
+        let query=sb.from(table).select(cols);if(filter)query=filter(query);
+        const page=await query.order("id").range(offset,offset+499);
+        if(page.error)throw page.error;
+        const rows=page.data||[];out.push(...rows);if(rows.length<500)return out;
+      }
+    };
+    const [taxa,mutations]=await Promise.all([readAll("ob_taxa","id,common_name,scientific_name,active"),readAll("ob_mutations","id,taxon_id,name",q=>q.neq("status","SUPERSEDED"))]);
+    if(req!==v21CatalogRequest)return false;
+    v21CatalogTaxa=taxa.filter(t=>t.active!==false);v21CatalogMutations=mutations;v21RefreshSpeciesChoices();
+    if(status)status.textContent="Catalogo caricato. Seleziona specie e mutazione; l'autorizzazione al calcolo viene controllata prima del risultato.";
+    return true;
+  }catch(e){
+    if(req!==v21CatalogRequest)return false;
+    console.warn("Catalogo genetico",e);
+    if(status)status.textContent="Catalogo completo non disponibile. Puoi consultare le regole presenti nell’app; il calcolo richiede comunque la verifica delle autorizzazioni. Riapri il calcolatore per riprovare.";
+    return false;
+  }
 }
 function v21Pct(n){return (Math.round(n*10000)/100).toLocaleString("it-IT")+"%";}
 function v21CardellinoAlleles(m,f){
@@ -13196,53 +13238,36 @@ function v21RenderCalc(rows,rule){
     (rule.note?'<p class="small"><b>Ambito del calcolo:</b> '+esc(rule.note)+'</p>':'')+
     '<p class="small">'+esc(v221gt("Le percentuali descrivono probabilità genetiche teoriche su un numero elevato di nati; una singola covata può avere proporzioni differenti."))+'</p>';
 }
-function v21SearchChoices(kind,open=false){
-  const isSpecies=kind==="species", prefix=isSpecies?"v21GenSpecie":"v21GenMutazione";
-  const select=document.getElementById(prefix),input=document.getElementById(prefix+"Search");
-  const list=document.getElementById(prefix+"Suggestions"),toggle=document.getElementById(prefix+"Toggle");
-  if(!select||!input||!list)return;
-  list.hidden=!open;
-  if(toggle)toggle.setAttribute("aria-expanded",String(open));
-  if(!open)return;
-  const norm=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-  const q=norm(input.value.trim());
-  const opts=Array.from(select.options).filter(o=>o.value&&norm(o.textContent+" "+o.value).includes(q));
-  list.replaceChildren();
-  if(!opts.length){const msg=document.createElement("div");msg.className="small";msg.textContent="Nessun risultato";list.append(msg);return;}
-  opts.forEach(o=>{
-    const btn=document.createElement("button");btn.type="button";
-    btn.textContent=o.textContent;
-    btn.addEventListener("click",()=>{
-      select.value=o.value;input.value=o.textContent;
-      v21SearchChoices(kind,false);
-      select.dispatchEvent(new Event("change",{bubbles:true}));
-      if(isSpecies){const mu=document.getElementById("v21GenMutazioneSearch");if(mu)mu.value="";}
-    });
-    list.append(btn);
-  });
+const v21ChoiceOptions={species:[],mutation:[]};
+function v21SearchChoices(kind,refresh=false){
+  const prefix=kind==="species"?"v21GenSpecie":"v21GenMutazione",select=document.getElementById(prefix),input=document.getElementById(prefix+"Search");
+  if(!select)return;
+  const old=select.value,q=v22Norm(input?.value||""),opts=v21ChoiceOptions[kind].filter(o=>v22Norm(o.label+" "+o.value).includes(q));
+  select.innerHTML='<option value="">'+(opts.length?"— Seleziona "+(kind==="species"?"specie":"mutazione")+" —":"— Nessun risultato —")+'</option>'+opts.map(o=>'<option value="'+esc(o.value)+'">'+esc(o.label)+'</option>').join("");
+  if(opts.some(o=>o.value===old))select.value=old;
+  if(refresh&&old!==select.value){if(kind==="species")v21RefreshGeneticMutation();else v21RefreshGeneticParents();}
 }
 function v21InitSearchChoices(){
   for(const kind of ["species","mutation"]){
-    const prefix=kind==="species"?"v21GenSpecie":"v21GenMutazione";
-    const el=document.getElementById(prefix+"Search"),toggle=document.getElementById(prefix+"Toggle");
-    if(!el||el.dataset.searchBound)continue;
-    el.dataset.searchBound="1";
-    el.addEventListener("input",()=>v21SearchChoices(kind,true));
-    el.addEventListener("focus",()=>{if(el.value.trim())v21SearchChoices(kind,true);});
-    toggle?.addEventListener("click",()=>v21SearchChoices(kind,document.getElementById(prefix+"Suggestions")?.hidden!==false));
-    v21SearchChoices(kind,false);
+    const prefix=kind==="species"?"v21GenSpecie":"v21GenMutazione",el=document.getElementById(prefix+"Search");
+    if(!el||el.dataset.searchBound)continue;el.dataset.searchBound="1";el.addEventListener("input",()=>v21SearchChoices(kind,true));
   }
 }
-function v21RefreshGeneticMutation(){
-  const sp=document.getElementById("v21GenSpecie"), mu=document.getElementById("v21GenMutazione"); if(!sp||!mu)return;
-  const rules=V21_GENETIC_RULES.filter(r=>obSameCatalogSpecies(r.species,sp.value));
-  const taxa=v21CatalogTaxa.filter(t=>obSameCatalogSpecies(t.common_name||t.scientific_name,sp.value));
-  const taxonIds=new Set(taxa.map(t=>String(t.id)));
-  const names=[...new Set([...rules.map(r=>r.mutation),...v21CatalogMutations.filter(m=>taxonIds.has(String(m.taxon_id))).map(m=>v21FindRule(sp.value,m.name)?.mutation||m.name).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"it"));
-  mu.innerHTML=names.map(name=>'<option value="'+esc(name)+'">'+esc(v222OrnithoName(name))+'</option>').join("");
-  v21RefreshGeneticParents();
-  const search=document.getElementById("v21GenMutazioneSearch");if(search)search.value="";
+function v21RefreshSpeciesChoices(){
+  const names=[...new Set([...V21_GENETIC_RULES.map(r=>r.species),...v21CatalogTaxa.map(t=>t.common_name||t.scientific_name).filter(Boolean)])].filter(x=>x!=="Canarino"||!V21_GENETIC_RULES.some(r=>r.species==="Canarino domestico")).sort((a,b)=>a.localeCompare(b,"it"));
+  v21ChoiceOptions.species=names.map(value=>({value,label:value==="Canarino domestico"?"Canarino":v222OrnithoName(value)}));
+  v21SearchChoices("species",false);v21RefreshGeneticMutation(true);
+}
+function v21RefreshGeneticMutation(preserve=false){
+  const sp=document.getElementById("v21GenSpecie"),mu=document.getElementById("v21GenMutazione");if(!sp||!mu)return;
+  const old=mu.value,rules=sp.value?V21_GENETIC_RULES.filter(r=>obSameCatalogSpecies(r.species,sp.value)):[];
+  const ids=new Set(v21CatalogTaxa.filter(t=>sp.value&&obSameCatalogSpecies(t.common_name||t.scientific_name,sp.value)).map(t=>String(t.id)));
+  const names=[...new Set([...rules.map(r=>r.mutation),...v21CatalogMutations.filter(m=>ids.has(String(m.taxon_id))).map(m=>v21FindRule(sp.value,m.name)?.mutation||m.name).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"it"));
+  v21ChoiceOptions.mutation=names.map(value=>({value,label:v222OrnithoName(value)}));
+  if(preserve!==true){mu.value="";const search=document.getElementById("v21GenMutazioneSearch");if(search)search.value="";}
   v21SearchChoices("mutation",false);
+  if(preserve===true&&[...mu.options].some(o=>o.value===old))mu.value=old;
+  v21RefreshGeneticParents();
 }
 function v21RefreshGeneticParents(){
   const r=v21GenRule();
@@ -13254,10 +13279,10 @@ function v21RefreshGeneticParents(){
       "ala grigia":"Nel canarino Nero Pastello l’effetto Ali Grigie dipende anche da geni modificatori. La FOI descrive il carattere a pag. 13–14 dei Criteri di giudizio 2024. La probabilità del fenotipo nella prole resta indeterminata.",
       "mogano":"I canarini Mogano e Opale studiati condividono una variante di MLPH. Il contributo dei modificatori resta da definire, quindi il fenotipo Mogano non ha una percentuale verificata (Bovo et al., DOI 10.1111/age.13331)."
     };
-    if(info)info.textContent=(obDomesticCanaryName(specie)&&canaryNotes[mutation])||"Mutazione presente nel catalogo; calcolo non disponibile finché il motore non supporta una regola verificata.";
+    if(info)info.textContent=!specie?"Seleziona prima una specie.":!mutation?"Seleziona la mutazione da calcolare.":(obDomesticCanaryName(specie)&&canaryNotes[mutation])||"Mutazione presente nel catalogo; calcolo non disponibile finché il motore non supporta una regola verificata.";
     for(const id of ["v21GenMaschio","v21GenFemmina"]){
       const select=document.getElementById(id);
-      if(select)select.replaceChildren();
+      if(select)select.innerHTML='<option value="?">— Seleziona prima la mutazione —</option>';
     }
     const result=document.getElementById("v21GenRisultato");if(result)result.textContent="";
     return;
@@ -13268,36 +13293,31 @@ function v21RefreshGeneticParents(){
   if(info)info.innerHTML='<b>'+esc(r.mutation)+'</b> — '+esc(v221gt(v232InheritanceLabel(r.inheritance)))+(r.note?'<br>'+esc(r.note):'');
   const box=document.getElementById("v21GenRisultato"); if(box)box.innerHTML="";
 }
-function v21InitGeneticEngine(){
-  const sp=document.getElementById("v21GenSpecie"); if(!sp)return;
-  const species=[...new Set(V21_GENETIC_RULES.map(r=>r.species))];
-  sp.innerHTML=species.map(x=>'<option value="'+esc(x)+'">'+esc(v222OrnithoName(x))+'</option>').join("");
-  v21RefreshGeneticMutation();
-  v21InitSearchChoices();
-}
+function v21InitGeneticEngine(){v21InitSearchChoices();v21RefreshSpeciesChoices();}
 document.addEventListener("DOMContentLoaded",()=>{
   v21InitGeneticEngine();
-  document.getElementById("v21GenSpecie")?.addEventListener("change",v21RefreshGeneticMutation);
+  document.getElementById("v21GenSpecie")?.addEventListener("change",()=>v21RefreshGeneticMutation());
   document.getElementById("v21GenMutazione")?.addEventListener("change",v21RefreshGeneticParents);
-  document.getElementById("v21GenCalcola")?.addEventListener("click",async()=>{
-    if(window.v248OpShow)v248OpShow("Verifica genetica…");
-    const box=document.getElementById("v21GenRisultato");
-    const deny=msg=>{if(window.v248OpHide)v248OpHide();if(box)box.textContent=msg;};
+  const button=document.getElementById("v21GenCalcola");
+  button?.addEventListener("click",async()=>{
+    if(button.disabled)return;
+    const box=document.getElementById("v21GenRisultato"),show=msg=>{if(box){box.textContent=msg;box.scrollIntoView({behavior:"smooth",block:"nearest"});}};
+    const r=v21GenRule();if(!r){show("Seleziona specie e mutazione con una regola genetica disponibile.");return;}
+    const precheck=v235Precheck(r);if(!precheck.ok){show(precheck.msg);return;}
+    const m=document.getElementById("v21GenMaschio")?.value,f=document.getElementById("v21GenFemmina")?.value;
+    const known=(value,sex)=>!!value&&value!=="?"&&v21Options(r.inheritance,sex,r).some(o=>o.v===value);
+    if(!known(m,"M")||!known(f,"F")){show("Seleziona lo stato genetico certo di entrambi i riproduttori. Un soggetto non mutato non è automaticamente non portatore.");return;}
+    button.disabled=true;show("Verifica autorizzazione genetica…");
     try{
-      const r=v21GenRule();if(!r){deny("Regola genetica non disponibile.");return;}
       const permissions=await v21AuthorizedRules();
-      if(!v21RuleAuthorized(r,permissions)){deny("Calcolo non autorizzato per questa mutazione.");return;}
-      const precheck=v235Precheck(r);
-      if(!precheck.ok){deny(precheck.msg);return;}
-      const m=document.getElementById("v21GenMaschio")?.value,f=document.getElementById("v21GenFemmina")?.value;
-      const knownParent=(value,sex)=>value!=="?"&&v21Options(r.inheritance,sex,r).some(option=>option.v===value);
-      if(!knownParent(m,"M")||!knownParent(f,"F")){deny("Calcolo bloccato: genotipo dei riproduttori non determinato.");return;}
-      const rows=r.inheritance==="LIN"?v21LineageRows(m,f,r):r.inheritance==="ASR"?v21AutosomalSexLinked(m,f,r):r.inheritance==="AAL"?v21AutosomalAlleles(m,f,r):r.inheritance==="ZAL"?v21CardellinoAlleles(m,f):r.inheritance==="ZBA"?v21LinkedBrunoAgata(m,f,r):["SLR","SLID"].includes(r.inheritance)?v21SexLinked(m,f,r.inheritance):v21Autosomal(m,f,r.inheritance,r);
-      if(!rows){deny("Calcolo bloccato. "+(r.note||"Combinazione genetica non documentata."));return;}
+      if(!v21RuleAuthorized(r,permissions)){show("Calcolo non ancora autorizzato per questa mutazione. Consulta il registro delle regole.");return;}
+      if(v21GenRule()!==r||document.getElementById("v21GenMaschio")?.value!==m||document.getElementById("v21GenFemmina")?.value!==f){show("Selezione modificata. Premi Calcola per verificare i nuovi dati.");return;}
+      const currentCheck=v235Precheck(r);if(!currentCheck.ok){show(currentCheck.msg);return;}
+      const rows=v22RowsFor(r,m,f);if(!rows){show("Combinazione non calcolabile. "+(r.note||"Combinazione genetica non documentata."));return;}
       v21RenderCalc(rows,r);
       if(box){box.setAttribute("tabindex","-1");box.scrollIntoView({behavior:"smooth",block:"start"});box.focus({preventScroll:true});}
-      if(window.v248OpDone)v248OpDone("Calcolo completato");
-    }catch(error){console.error("Calcolo genetico",error);deny("Impossibile verificare la sicurezza del calcolo genetico.");}
+    }catch(error){console.error("Calcolo genetico",error);show("Impossibile caricare le autorizzazioni genetiche. Verifica la connessione e riprova.");}
+    finally{button.disabled=false;}
   });
 });
 // ===== V22 COLLEGAMENTO SOGGETTI + INFERENZA CONSERVATIVA =====
@@ -13318,9 +13338,8 @@ function v22KnownGenotype(subject, rule, sex){
   if(["ZBA","AAL","ASR","LIN"].includes(rule?.inheritance))return "?"; // Require explicit two-locus genotype; never derive phase from a phenotype name.
   if(!subject||!rule||!v22SpeciesCompatible(subject,rule))return "?";
   const affected=v21MutationMatches(rule,subject.mutazione);
-  const origin=String(subject?.portatore_origine||"DICHIARATO").toUpperCase();
-  // V23.4: an entry marked DA_VERIFICARE is never promoted to a certain carrier genotype.
-  const carrier=origin!=="DA_VERIFICARE" && [rule.mutation,...(rule.aliases||[])].some(name=>v22CarrierHas(subject,name));
+  // Solo origini esplicite e certe vengono utilizzate nel calcolo.
+  const carrier=v21CarrierIsCertain(subject) && [rule.mutation,...(rule.aliases||[])].some(name=>v22CarrierHas(subject,name));
   if(rule.inheritance==="AR"){
     if(affected)return "aa";
     if(carrier)return "Aa";
@@ -13345,14 +13364,14 @@ function v236SubjectGeneticSummary(subject){
   if(!subject)return "";
   const origin=String(subject.portatore_origine||"").toUpperCase();
   const carriers=v231CarrierTokens(subject.portatore_di);
-  const certain=origin!=="DA_VERIFICARE";
+  const certain=v21CarrierIsCertain(subject);
   const phenotype=String(subject.mutazione||"").trim();
   let carrierHtml="";
   if(!carriers.length){
     carrierHtml='<div class="small">Portatori registrati: <b>nessuno</b></div>';
   }else{
     carrierHtml='<div class="small">Portatore di: <b>'+carriers.map(x=>esc(v222OrnithoName(x))).join(" · ")+'</b></div>'+
-      '<div class="small">Origine: <b>'+esc(v233OriginLabel(origin||"DICHIARATO"))+'</b></div>'+
+      '<div class="small">Origine: <b>'+esc(v233OriginLabel(origin))+'</b></div>'+
       (certain?'':'<div class="small">⚠️ Queste informazioni non vengono utilizzate come certezza nei calcoli automatici.</div>');
   }
   const verifiedPhenotype=phenotype && V21_GENETIC_RULES.some(r=>v22SpeciesCompatible(subject,r)&&v22Norm(r.mutation)===v22Norm(phenotype));
@@ -13365,32 +13384,46 @@ function v236SubjectGeneticSummary(subject){
   '</div>';
 }
 function v236PopulateDossier(){
-  const sel=document.getElementById("v236DossierSubject");
-  if(!sel)return;
-  const old=sel.value;
-  sel.innerHTML='<option value="">— Seleziona —</option>'+
-    [...V22_GEN_SUBJECTS].sort((a,b)=>(Number(b.anno||0)-Number(a.anno||0))||String(a.numero||"").localeCompare(String(b.numero||""),undefined,{numeric:true}))
-      .map(x=>'<option value="'+esc(String(x.id))+'">'+esc(v22SubjectLabel(x))+'</option>').join("");
-  if([...sel.options].some(o=>o.value===old))sel.value=old;
+  const sel=document.getElementById("v236DossierSubject");if(!sel)return;
+  const old=sel.value,q=document.getElementById("v248DossierSearch")?.value||"";
+  const items=V22_GEN_SUBJECTS.filter(x=>v21SubjectMatches(x,q)).sort((a,b)=>(Number(b.anno||0)-Number(a.anno||0))||String(a.numero||"").localeCompare(String(b.numero||""),undefined,{numeric:true}));
+  sel.innerHTML='<option value="">'+(items.length?"— Seleziona soggetto —":"— Nessun soggetto trovato —")+'</option>'+items.map(x=>'<option value="'+esc(String(x.id))+'">'+esc(v22SubjectLabel(x))+'</option>').join("");
+  if(items.some(x=>String(x.id)===old))sel.value=old;
+  v236RenderDossier();
 }
 function v236RenderDossier(){
-  const sel=document.getElementById("v236DossierSubject"), box=document.getElementById("v236DossierBox");
-  if(!sel||!box)return;
+  const sel=document.getElementById("v236DossierSubject"),box=document.getElementById("v236DossierBox");if(!sel||!box)return;
   const subject=V22_GEN_SUBJECTS.find(x=>String(x.id)===String(sel.value));
   box.innerHTML=subject?v236SubjectGeneticSummary(subject):'<div class="empty">Seleziona un soggetto per vedere la sua scheda genetica.</div>';
 }
+function v22RefreshSubjectSelectors(){
+  for(const [suffix,sex] of [["Maschio","masch"],["Femmina","femm"]]){
+    const sel=document.getElementById("v22Gen"+suffix+"Soggetto");if(!sel)continue;
+    const old=sel.value,q=document.getElementById("v22Gen"+suffix+"Search")?.value||"";
+    const list=V22_GEN_SUBJECTS.filter(x=>v22Norm(x.sesso).startsWith(sex)&&v21SubjectMatches(x,q));
+    sel.innerHTML='<option value="">'+(list.length?"— Seleziona —":"— Nessun soggetto corrispondente —")+'</option>'+list.map(x=>'<option value="'+esc(String(x.id))+'">'+esc(v22SubjectLabel(x))+'</option>').join("");
+    if(list.some(x=>String(x.id)===old))sel.value=old;
+    if(old&&sel.value!==old){const target=document.getElementById(suffix==="Maschio"?"v21GenMaschio":"v21GenFemmina");if(target)target.value="?";}
+  }
+  v237PairAudit();
+}
+let v22GenSubjectsRequest=0;
 async function v22LoadGenSubjects(){
+  const req=++v22GenSubjectsRequest,status=document.getElementById("v21GenSubjectsStatus"),info=document.getElementById("v22GenSoggettiInfo");
+  if(status)status.textContent="Caricamento soggetti…";
   try{
-    V22_GEN_SUBJECTS=await leggi("soggetti");
-    v236PopulateDossier();
-    v236RenderDossier();
-    setTimeout(v237PairAudit,0);
-    const m=document.getElementById("v22GenMaschioSoggetto"), f=document.getElementById("v22GenFemminaSoggetto");
-    if(!m||!f)return;
-    const opt=(arr)=>'<option value="">'+esc(v221gt("— Seleziona —"))+'</option>'+arr.map(x=>'<option value="'+esc(String(x.id))+'">'+esc(v22SubjectLabel(x))+'</option>').join("");
-    m.innerHTML=opt(V22_GEN_SUBJECTS.filter(x=>v22Norm(x.sesso).startsWith("masch")));
-    f.innerHTML=opt(V22_GEN_SUBJECTS.filter(x=>v22Norm(x.sesso).startsWith("femm")));
-  }catch(e){console.warn("V22 caricamento soggetti genetica",e);}
+    const rows=await leggi("soggetti");if(req!==v22GenSubjectsRequest)return false;
+    V22_GEN_SUBJECTS=Array.isArray(rows)?rows:[];v236PopulateDossier();v22RefreshSubjectSelectors();
+    if(status)status.textContent=V22_GEN_SUBJECTS.length+" soggetti disponibili.";
+    if(info)info.textContent=V22_GEN_SUBJECTS.length?"Scegli un soggetto registrato oppure inserisci manualmente un genotipo certo.":"Nessun soggetto registrato. Puoi usare il calcolatore con genotipi noti inseriti manualmente.";
+    return true;
+  }catch(e){
+    if(req!==v22GenSubjectsRequest)return false;
+    console.warn("Caricamento soggetti genetica",e);V22_GEN_SUBJECTS=[];v236PopulateDossier();v22RefreshSubjectSelectors();
+    if(status)status.textContent="Impossibile caricare i soggetti. Torna al menu Genetica e riapri la scheda per riprovare.";
+    if(info)info.textContent="Impossibile caricare i soggetti registrati. Puoi comunque inserire manualmente genotipi certi; il calcolo richiede una regola autorizzata.";
+    return false;
+  }
 }
 function v22ApplyRegisteredSubject(which){
   const rule=v21GenRule(); if(!rule)return;
@@ -13533,6 +13566,10 @@ function v237PairAudit(){
   box.innerHTML=rows.map(x=>"<div>"+x+"</div>").join("");
 }
 async function v22InferCertainCarriers(){
+  const button=document.getElementById("v22GenAggiornaPortatori"),status=document.getElementById("v21GenGenealogyStatus");
+  if(button?.disabled)return;
+  if(button)button.disabled=true;
+  if(status)status.textContent="Analisi della genealogia in corso…";
   try{
     V22_GEN_SUBJECTS=await leggi("soggetti");
     const permissions=await v21AuthorizedRules();
@@ -13564,7 +13601,7 @@ async function v22InferCertainCarriers(){
           const origin=String(child.portatore_origine||"").toUpperCase();
           // With the current single-origin field we must not turn an existing DECLARED
           // or TO_VERIFY list into CALCULATED, because that would destroy provenance.
-          if(existing && origin && origin!=="CALCOLATO"){
+          if(existing && origin!=="CALCOLATO"){
             provenanceConflicts++;
             conflicts.push({child,rule,origin});
             continue;
@@ -13576,13 +13613,15 @@ async function v22InferCertainCarriers(){
     if(!proposals.length){
       let msg="Analisi completata. Nessun nuovo portatore al 100% salvabile automaticamente con i dati genetici attualmente registrati. OrniAlleva non ha fatto supposizioni.";
       if(provenanceConflicts)msg+="\n\n⚠️ "+provenanceConflicts+" deduzioni certe non sono state scritte perché il soggetto contiene già informazioni con origine DICHIARATO/DA_VERIFICARE. Questo evita di perdere la provenienza del dato.";
+      if(status)status.textContent=msg;
       obAvviso(msg);
       return;
     }
     const preview=proposals.map(p=>"• "+v22SubjectLabel(p.child)+" → portatore di "+p.rule.mutation+" [100%]").join("\n");
     let extra="";
     if(provenanceConflicts)extra="\n\n⚠️ "+provenanceConflicts+" altre deduzioni certe sono state lasciate inalterate per non sovrascrivere la provenienza di informazioni genetiche già registrate.";
-    if(!await obConferma("OrniAlleva ha trovato "+proposals.length+" attribuzioni geneticamente certe (100% con i dati registrati):\n\n"+preview+extra+"\n\nVuoi salvarle come Origine = CALCOLATO?"))return;
+    if(status)status.textContent=proposals.length+" attribuzioni certe trovate. Conferma per salvarle.";
+    if(!await obConferma("OrniAlleva ha trovato "+proposals.length+" attribuzioni geneticamente certe (100% con i dati registrati):\n\n"+preview+extra+"\n\nVuoi salvarle come Origine = CALCOLATO?")){if(status)status.textContent="Analisi completata. Nessun dato modificato.";return;}
     for(const p of proposals){
       const next=v231CarrierAdd(p.child.portatore_di,p.rule.mutation);
       const {error}=await sb.from("soggetti").update({
@@ -13590,14 +13629,18 @@ async function v22InferCertainCarriers(){
         portatore_origine:"CALCOLATO"
       }).eq("id",p.child.id).eq("allevamento_id",allevamentoAttivo.id);
       if(error)throw error;
+      p.child.portatore_di=next;
+      p.child.portatore_origine="CALCOLATO";
       updates++;
     }
+    if(status)status.textContent="Verifica completata: "+updates+" attribuzioni salvate.";
     await v22LoadGenSubjects();
     await v21RenderPortatori("");
     obAvviso("✅ Aggiornati "+updates+" soggetti. Sono state salvate esclusivamente attribuzioni con probabilità genetica del 100%."+(
       provenanceConflicts?"\n⚠️ "+provenanceConflicts+" casi non scritti per proteggere la provenienza dei dati esistenti.":""
     ));
-  }catch(e){errore(e);}
+  }catch(e){if(status)status.textContent="Verifica non completata. "+String(e?.message||"Controlla la connessione e riprova.");errore(e);}
+  finally{if(button)button.disabled=false;}
 }
 const v22OldRefreshParents=v21RefreshGeneticParents;
 v21RefreshGeneticParents=function(){
@@ -13607,28 +13650,18 @@ v21RefreshGeneticParents=function(){
   if(f&&f.value)v22ApplyRegisteredSubject("F");
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  setTimeout(v22LoadGenSubjects,250);
   document.getElementById("v236DossierSubject")?.addEventListener("change",v236RenderDossier);
+  document.getElementById("v248DossierSearch")?.addEventListener("input",v236PopulateDossier);
+  ["v22GenMaschioSearch","v22GenFemminaSearch"].forEach(id=>document.getElementById(id)?.addEventListener("input",v22RefreshSubjectSelectors));
   ["v21GenSpecie","v21GenMutazione","v22GenMaschioSoggetto","v22GenFemminaSoggetto"].forEach(id=>{
     document.getElementById(id)?.addEventListener("change",()=>setTimeout(v237PairAudit,0));
   });
     document.getElementById("v22GenMaschioSoggetto")?.addEventListener("change",()=>v22ApplyRegisteredSubject("M"));
   document.getElementById("v22GenFemminaSoggetto")?.addEventListener("change",()=>v22ApplyRegisteredSubject("F"));
   document.getElementById("v22GenAggiornaPortatori")?.addEventListener("click",v22InferCertainCarriers);
-  document.addEventListener("click",e=>{
-    if(e.target?.closest?.('[data-page="genetica"],[data-v18-page="genetica"]'))setTimeout(v22LoadGenSubjects,80);
-  });
+
 });
-// Override calculation guard: unknown genotype must never be silently converted into a Mendelian state.
-document.addEventListener("click",e=>{
-  if(e.target?.id!=="v21GenCalcola")return;
-  const m=document.getElementById("v21GenMaschio")?.value, f=document.getElementById("v21GenFemmina")?.value;
-  if(m==="?"||f==="?"){
-    e.stopImmediatePropagation();
-    const box=document.getElementById("v21GenRisultato");
-    if(box)box.innerHTML='<div class="card"><b>'+esc(v221gt("⚠️ Calcolo bloccato."))+'</b><p>'+esc(v221gt("Lo stato genetico di almeno uno dei due riproduttori non è determinabile con certezza. Se conosci il genotipo, selezionalo manualmente; OrniAlleva non presume che un soggetto fenotipicamente normale sia automaticamente non portatore."))+'</p></div>';
-  }
-},true);
+// Il controllo dei genotipi è gestito dal pulsante Calcola nella funzione originale.
 // ===== V19.5 FIX apertura Scheda valutazione FOI =====
 // Event delegation: funziona anche quando le card Soggetti vengono ricreate dinamicamente.
 document.addEventListener("click",(ev)=>{
@@ -13661,23 +13694,13 @@ document.addEventListener("click",(ev)=>{
   </div>
 </div>
 <script>
-document.addEventListener("click",e=>{
-  if(e.target?.id!=="v21GenCalcola")return;
-  const c=v235ShowPrecheck();
-  if(!c.ok){
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    const box=document.getElementById("v21GenRisultato");
-    if(box)box.innerHTML='<div class="card"><b>⛔ Calcolo bloccato</b><br>'+esc(c.msg)+'</div>';
-  }
-},true);
 document.addEventListener("change",e=>{
   if(["v21GenSpecie","v21GenMutazione","v22GenMaschioSoggetto","v22GenFemminaSoggetto"].includes(e.target?.id))setTimeout(v235ShowPrecheck,0);
 });
 </script>
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
-  try{v238RenderCoverage();v239RenderComplexRules();}catch(e){console.error("V23.9 genetics registry:",e);}
+  // Copertura e registro vengono caricati quando si apre la relativa schermata.
 });
 </script>
 <script>
@@ -13799,10 +13822,9 @@ document.addEventListener("DOMContentLoaded",()=>{
   window.v248NormalizeCarriers=function(raw){return v231CarrierTokens(raw).join("; ");};
   window.v231CarrierDisplay=function(raw){const arr=v231CarrierTokens(raw);return arr.length?arr.map(v222OrnithoName).join(", "):"—";};
   async function refreshGeneticsEverywhere(){
-    try{if(typeof V22_GEN_SUBJECTS!=="undefined")V22_GEN_SUBJECTS=await leggi("soggetti");}catch(_){}
-    try{if(typeof v21RenderPortatori==="function")await v21RenderPortatori(document.getElementById("v21PortatoriSearch")?.value||"");}catch(_){}
-    try{if(typeof v236PopulateDossier==="function")v236PopulateDossier();}catch(_){}
-    try{if(typeof v22RefreshSubjectSelectors==="function")v22RefreshSubjectSelectors();}catch(_){}
+    const section=document.getElementById("genetica");if(!section||section.classList.contains("hidden"))return;
+    if(!document.getElementById("v21GenPanel_portatori")?.classList.contains("hidden"))await v21RenderPortatori(document.getElementById("v21GeneticaSearch")?.value||"");
+    if(["scheda","calcolo"].some(name=>!document.getElementById("v21GenPanel_"+name)?.classList.contains("hidden")))await v22LoadGenSubjects();
   }
   window.v248RefreshGeneticsEverywhere=refreshGeneticsEverywhere;
   // Salvataggio soggetto con normalizzazione portatori + feedback + sincronizzazione genetica immediata.
@@ -13870,14 +13892,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   function v248PersistVisible(){if(window.__obExitAppRequested)return;const p=v248CurrentPage();if(p)salvaStatoNavigazione(p,window.__MYAGARI_AI_SOGGETTO_ID||null);}
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")v248PersistVisible();});
   window.addEventListener("pagehide",v248PersistVisible);window.addEventListener("beforeunload",v248PersistVisible);
-  // Scheda genetica: ricerca testuale + menu filtrato, adatto anche a centinaia di soggetti.
-  function installDossierSearch(){
-    const sel=document.getElementById("v236DossierSubject");if(!sel||document.getElementById("v248DossierSearch"))return;
-    const inp=document.createElement("input");inp.id="v248DossierSearch";inp.type="search";inp.className="v248-search-box";inp.placeholder=t("searchSubject");sel.insertAdjacentElement("beforebegin",inp);
-    const hint=document.createElement("div");hint.className="small";hint.textContent=t("selectSubject");inp.insertAdjacentElement("afterend",hint);
-    const rebuild=()=>{const q=String(inp.value||"").trim().toLowerCase();const old=sel.value;const arr=(typeof V22_GEN_SUBJECTS!=="undefined"&&Array.isArray(V22_GEN_SUBJECTS))?[...V22_GEN_SUBJECTS]:[];sel.innerHTML='<option value="">— Seleziona —</option>'+arr.filter(s=>!q||[s.numero,s.anno,s.rna,s.specie,s.razza,s.mutazione,s.portatore_di].some(v=>String(v||"").toLowerCase().includes(q))).sort((a,b)=>(Number(b.anno||0)-Number(a.anno||0))||String(a.numero||"").localeCompare(String(b.numero||""),undefined,{numeric:true})).map(x=>'<option value="'+esc(String(x.id))+'">'+esc(v22SubjectLabel(x))+'</option>').join("");if([...sel.options].some(o=>o.value===old))sel.value=old;};
-    inp.addEventListener("input",rebuild);
-  }
+  // Ricerca scheda e selettori fanno parte della sezione originale.
   // Risultato genetico leggibile: spiegazione principale semplice, dettagli tecnici apribili.
   window.v21RenderCalc=function(rows,rule){
     const box=document.getElementById("v21GenRisultato");if(!box)return;const total=rows.reduce((a,r)=>a+r.p,0)||1;const mut=v222OrnithoName(rule.mutation);
@@ -13922,10 +13937,9 @@ document.addEventListener("DOMContentLoaded",()=>{
   function rebindOverrides(){
     const s=$("saveSoggetto");if(s)s.onclick=$("formSoggetto")?.dataset.modificaId?salvaModificaSoggetto:salvaSoggetto;
     try{bindDeleteButtons();}catch(_){}
-    installDossierSearch();
-    if(document.getElementById("genetica")&&!document.getElementById("genetica").classList.contains("hidden"))refreshGeneticsEverywhere();
+    if(document.getElementById("genetica")&&!document.getElementById("genetica").classList.contains("hidden"))void refreshGeneticsEverywhere();
   }
-  document.addEventListener("click",e=>{if(e.target?.closest?.('[data-page="genetica"],[data-v18-page="genetica"]'))setTimeout(()=>{refreshGeneticsEverywhere();installDossierSearch();},80);});
+
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(rebindOverrides,50),{once:true});else setTimeout(rebindOverrides,50);
   setTimeout(rebindOverrides,900);
 })();
