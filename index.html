@@ -13494,7 +13494,7 @@ function v22ResolveParent(ref,sex){
 function v22RowsFor(rule,mg,fg){
   if(mg==="?"||fg==="?")return null;
   if(!v21Options(rule.inheritance,"M",rule).some(o=>o.v===mg)||!v21Options(rule.inheritance,"F",rule).some(o=>o.v===fg))return null;
-  return rule.inheritance==="LIN"?v21LineageRows(mg,fg,rule):rule.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,rule):rule.inheritance==="AAL"?v21AutosomalAlleles(mg,fg,rule):rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,rule):["SLR","SLID"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
+  return rule.inheritance==="LIN"?v21LineageRows(mg,fg,rule):rule.inheritance==="A2R"?v21AutosomalPair(mg,fg,rule):rule.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,rule):rule.inheritance==="AAL"?v21AutosomalAlleles(mg,fg,rule):rule.inheritance==="ZAL"?v21CardellinoAlleles(mg,fg):rule.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,rule):["SLR","SLID"].includes(rule.inheritance)?v21SexLinked(mg,fg,rule.inheritance):v21Autosomal(mg,fg,rule.inheritance,rule);
 }
 function v235SelectedSubject(which){
   const id=document.getElementById(which==="M"?"v22GenMaschioSoggetto":"v22GenFemminaSoggetto")?.value;
