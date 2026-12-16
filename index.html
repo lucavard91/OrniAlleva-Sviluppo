@@ -2311,11 +2311,14 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   <div class="card">
     <h3>🧪 Calcolo accoppiamento genetico</h3>
     <p class="small">Il calcolatore usa esclusivamente regole ereditarie presenti nel registro genetico verificato. Le percentuali sono probabilità teoriche mendeliane, non una garanzia sul singolo nido.</p>
-    <label>Specie / gruppo</label>
-    <input id="v21GenSpecieSearch" type="search" autocomplete="off" placeholder="Filtra specie" aria-label="Filtra specie">
+    <p class="small"><b>Come iniziare:</b> scegli specie e mutazione da studiare, poi indica i genotipi dei due genitori. Puoi simulare un incrocio senza registrare alcun soggetto.</p>
+    <label for="v21GenSpecieSearch">1. Cerca specie / gruppo</label>
+    <input id="v21GenSpecieSearch" type="search" autocomplete="off" placeholder="Es. Canarino" aria-label="Cerca specie" aria-controls="v21GenSpecieSuggestions">
+    <div id="v21GenSpecieSuggestions" hidden aria-label="Suggerimenti specie"></div>
     <select id="v21GenSpecie" aria-label="Seleziona specie"><option value="">— Seleziona specie —</option></select>
-    <label>Mutazione / carattere</label>
-    <input id="v21GenMutazioneSearch" type="search" autocomplete="off" placeholder="Filtra mutazione" aria-label="Filtra mutazione">
+    <label for="v21GenMutazioneSearch">2. Cerca mutazione / carattere</label>
+    <input id="v21GenMutazioneSearch" type="search" autocomplete="off" placeholder="Prima scegli la specie" aria-label="Cerca mutazione" aria-controls="v21GenMutazioneSuggestions" disabled>
+    <div id="v21GenMutazioneSuggestions" hidden aria-label="Suggerimenti mutazione"></div>
     <select id="v21GenMutazione" aria-label="Seleziona mutazione"><option value="">— Seleziona mutazione —</option></select>
     <p id="v21GenCatalogStatus" class="small" role="status" aria-live="polite"></p>
     <div id="v21GenRegolaInfo" class="small" style="margin:8px 0 12px"></div>
@@ -2327,13 +2330,15 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
       </div>
       <p id="v22GenSoggettiInfo" class="small">Con un soggetto registrato, il genotipo viene ricavato dai suoi dati e il menu viene bloccato. Se il genotipo non è noto, il calcolo certo non è disponibile. Per simulare un incrocio ipotetico, deseleziona il soggetto.</p><p class="small"><b>V23.4:</b> un dato marcato <b>DA VERIFICARE</b> non viene mai usato come portatore certo nel calcolo. OrniAlleva mostra anche il motivo per cui uno stato genetico è stato determinato o bloccato.</p>
     </div>
+    <h4>3. Imposta i genitori</h4>
+    <p class="small">Se non hai scelto soggetti registrati, seleziona qui gli stati genetici per simulare la coppia. Non serve salvare i riproduttori.</p>
     <div class="grid">
       <div>
-        <label>Stato genetico maschio</label>
+        <label for="v21GenMaschio">Stato genetico maschio</label>
         <select id="v21GenMaschio"></select>
       </div>
       <div>
-        <label>Stato genetico femmina</label>
+        <label for="v21GenFemmina">Stato genetico femmina</label>
         <select id="v21GenFemmina"></select>
       </div>
     </div>
@@ -13255,17 +13260,45 @@ function v21RenderCalc(rows,rule,target=null){
 }
 const v21ChoiceOptions={species:[],mutation:[]};
 function v21SearchChoices(kind,refresh=false){
-  const prefix=kind==="species"?"v21GenSpecie":"v21GenMutazione",select=document.getElementById(prefix),input=document.getElementById(prefix+"Search");
+  const prefix=kind==="species"?"v21GenSpecie":"v21GenMutazione",select=document.getElementById(prefix),input=document.getElementById(prefix+"Search"),suggestions=document.getElementById(prefix+"Suggestions");
   if(!select)return;
-  const old=select.value,q=v22Norm(input?.value||""),opts=v21ChoiceOptions[kind].filter(o=>v22Norm(o.label+" "+o.value).includes(q));
+  const old=select.value,q=v22Norm(input?.value||""),all=v21ChoiceOptions[kind],selected=all.find(o=>o.value===old);
+  const opts=all.filter(o=>v22Norm(o.label+" "+o.value).includes(q));
   select.innerHTML='<option value="">'+(opts.length?"— Seleziona "+(kind==="species"?"specie":"mutazione")+" —":"— Nessun risultato —")+'</option>'+opts.map(o=>'<option value="'+esc(o.value)+'">'+esc(o.label)+'</option>').join("");
-  if(opts.some(o=>o.value===old))select.value=old;
+  if(opts.some(o=>o.value===old)&&(!refresh||q===v22Norm(selected?.label)||q===v22Norm(selected?.value)))select.value=old;
+  if(suggestions){
+    suggestions.replaceChildren();suggestions.hidden=true;
+    if(refresh&&q&&(!select.value||q!==v22Norm(selected?.label))){
+      suggestions.hidden=false;
+      const ordered=opts.slice().sort((a,b)=>Number(v22Norm(b.label).startsWith(q))-Number(v22Norm(a.label).startsWith(q)));
+      for(const item of ordered.slice(0,8)){
+        const button=document.createElement("button");
+        button.type="button";button.className="secondary";button.textContent=item.label;
+        button.addEventListener("click",()=>{select.value=item.value;select.dispatchEvent(new Event("change",{bubbles:true}));});
+        suggestions.append(button);
+      }
+      if(!ordered.length||ordered.length>8){
+        const note=document.createElement("p");note.className="small";note.textContent=!ordered.length?"Nessun risultato. Prova un altro termine.":"Altri risultati disponibili nel menu; continua a scrivere per restringere la ricerca.";suggestions.append(note);
+      }
+    }
+  }
   if(refresh&&old!==select.value){if(kind==="species")v21RefreshGeneticMutation();else v21RefreshGeneticParents();}
 }
 function v21InitSearchChoices(){
   for(const kind of ["species","mutation"]){
-    const prefix=kind==="species"?"v21GenSpecie":"v21GenMutazione",el=document.getElementById(prefix+"Search");
-    if(!el||el.dataset.searchBound)continue;el.dataset.searchBound="1";el.addEventListener("input",()=>v21SearchChoices(kind,true));
+    const prefix=kind==="species"?"v21GenSpecie":"v21GenMutazione",el=document.getElementById(prefix+"Search"),select=document.getElementById(prefix),suggestions=document.getElementById(prefix+"Suggestions");
+    if(!el||!select||el.dataset.searchBound)continue;
+    el.dataset.searchBound="1";el.addEventListener("input",()=>v21SearchChoices(kind,true));
+    el.addEventListener("keydown",event=>{
+      if(event.key==="Escape"&&suggestions){suggestions.hidden=true;return;}
+      if(event.key==="Enter"&&suggestions&&!suggestions.hidden){const first=suggestions.querySelector("button");if(first){event.preventDefault();first.click();}}
+    });
+    select.addEventListener("change",()=>{
+      const selected=v21ChoiceOptions[kind].find(o=>o.value===select.value);
+      el.value=selected?.label||"";
+      if(suggestions){suggestions.replaceChildren();suggestions.hidden=true;}
+      v21SearchChoices(kind,false);
+    });
   }
 }
 function v21RefreshSpeciesChoices(){
@@ -13275,6 +13308,8 @@ function v21RefreshSpeciesChoices(){
 }
 function v21RefreshGeneticMutation(preserve=false){
   const sp=document.getElementById("v21GenSpecie"),mu=document.getElementById("v21GenMutazione");if(!sp||!mu)return;
+  const mutationSearch=document.getElementById("v21GenMutazioneSearch");if(mutationSearch){mutationSearch.disabled=!sp.value;mutationSearch.placeholder=sp.value?"Es. Bianco recessivo":"Prima scegli la specie";}
+  mu.disabled=!sp.value;
   const old=mu.value,rules=sp.value?V21_GENETIC_RULES.filter(r=>obSameCatalogSpecies(r.species,sp.value)):[];
   const ids=new Set(v21CatalogTaxa.filter(t=>sp.value&&obSameCatalogSpecies(t.common_name||t.scientific_name,sp.value)).map(t=>String(t.id)));
   const names=[...new Set([...rules.map(r=>r.mutation),...v21CatalogMutations.filter(m=>ids.has(String(m.taxon_id))).map(m=>v21FindRule(sp.value,m.name)?.mutation||m.name).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"it"));
@@ -13302,8 +13337,15 @@ function v21RefreshGeneticParents(){
     const result=document.getElementById("v21GenRisultato");if(result)result.textContent="";
     return;
   }
-  v21FillSelect(document.getElementById("v21GenMaschio"),v21Options(r.inheritance,"M",r));
-  v21FillSelect(document.getElementById("v21GenFemmina"),v21Options(r.inheritance,"F",r));
+  for(const [id,sex] of [["v21GenMaschio","M"],["v21GenFemmina","F"]]){
+    const options=v21Options(r.inheritance,sex,r).map(o=>{
+      if(r.inheritance!=="AR"||o.v==="?")return o;
+      const name=v222OrnithoName(r.mutation);
+      const labels={aa:name+" (mutazione espressa)",Aa:"Portatore di "+name,AA:"Non portatore di "+name+" (certo)"};
+      return {...o,t:labels[o.v]||o.t};
+    });
+    v21FillSelect(document.getElementById(id),options);
+  }
   const info=document.getElementById("v21GenRegolaInfo");
   if(info)info.innerHTML='<b>'+esc(r.mutation)+'</b> — '+esc(v221gt(v232InheritanceLabel(r.inheritance)))+(r.note?'<br>'+esc(r.note):'');
   const box=document.getElementById("v21GenRisultato"); if(box)box.innerHTML="";
