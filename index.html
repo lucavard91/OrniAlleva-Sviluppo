@@ -13323,6 +13323,17 @@ document.addEventListener("DOMContentLoaded",()=>{
     const r=v21GenRule();if(!r){show("Seleziona specie e mutazione con una regola genetica disponibile.");return;}
     const precheck=v235Precheck(r);if(!precheck.ok){show(precheck.msg);return;}
     const m=document.getElementById("v21GenMaschio")?.value,f=document.getElementById("v21GenFemmina")?.value;
+    const validateRegistered=()=>{
+      for(const [sex,value] of [["M",m],["F",f]]){
+        const subject=v235SelectedSubject(sex);
+        if(!subject)continue;
+        const actual=v22KnownGenotype(subject,r,sex);
+        if(actual==="?")return "Genotipo del soggetto registrato non determinabile con certezza. Per una simulazione ipotetica, deseleziona il soggetto e inserisci manualmente il genotipo.";
+        if(actual!==value)return "Genotipo selezionato incompatibile con il soggetto registrato. Seleziona nuovamente il soggetto.";
+      }
+      return "";
+    };
+    const registeredError=validateRegistered();if(registeredError){show(registeredError);return;}
     const known=(value,sex)=>!!value&&value!=="?"&&v21Options(r.inheritance,sex,r).some(o=>o.v===value);
     if(!known(m,"M")||!known(f,"F")){show("Seleziona lo stato genetico certo di entrambi i riproduttori. Un soggetto non mutato non è automaticamente non portatore.");return;}
     button.disabled=true;show("Verifica autorizzazione genetica…");
@@ -13331,6 +13342,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(!v21RuleAuthorized(r,permissions)){show("Calcolo non ancora autorizzato per questa mutazione. Consulta il registro delle regole.");return;}
       if(v21GenRule()!==r||document.getElementById("v21GenMaschio")?.value!==m||document.getElementById("v21GenFemmina")?.value!==f){show("Selezione modificata. Premi Calcola per verificare i nuovi dati.");return;}
       const currentCheck=v235Precheck(r);if(!currentCheck.ok){show(currentCheck.msg);return;}
+      const registeredErrorAfter=validateRegistered();if(registeredErrorAfter){show(registeredErrorAfter);return;}
       const rows=v22RowsFor(r,m,f);if(!rows){show("Combinazione non calcolabile. "+(r.note||"Combinazione genetica non documentata."));return;}
       v21RenderCalc(rows,r);
       if(box){box.setAttribute("tabindex","-1");box.scrollIntoView({behavior:"smooth",block:"start"});box.focus({preventScroll:true});}
@@ -13498,7 +13510,9 @@ function v2312GeneticsSelfTest(){
   add("Pre-controllo coppia presente", typeof v235Precheck==="function");
   add("Registro casi complessi presente", Array.isArray(V239_COMPLEX_RULES) && V239_COMPLEX_RULES.length>0);
   add("Sistema aviare ZZ/ZW documentato", document.getElementById("v2311SexLinkedRule")!==null);
-  add("Dati DA_VERIFICARE esclusi dalla certezza", String(v22KnownGenotype).includes("DA_VERIFICARE"));
+  add("Incrocio recessivo aa × AA: tutti portatori", (()=>{const rows=v21Autosomal("aa","AA","AR");return rows?.length===1&&rows[0].genotype==="Aa"&&rows[0].carrier==="Sì"&&rows[0].p===1;})());
+  add("Incrocio recessivo aa × Aa: metà mutati e metà portatori", (()=>{const rows=v21Autosomal("aa","Aa","AR");return rows?.length===2&&rows.some(x=>x.genotype==="aa"&&x.p===.5)&&rows.some(x=>x.genotype==="Aa"&&x.carrier==="Sì"&&x.p===.5);})());
+  add("Genotipo sconosciuto escluso",v21Autosomal("?","AA","AR")===null);
   add("Regole alleliche protette dal precheck", String(v235Precheck).includes("RELAZIONE_ALLELICA"));
   const failed=tests.filter(t=>!t.ok);
   const result={ok:failed.length===0,tests};
