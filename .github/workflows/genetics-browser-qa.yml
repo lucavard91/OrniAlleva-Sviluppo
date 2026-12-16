@@ -1,0 +1,83 @@
+name: Genetics browser QA (isolated)
+on:
+  push:
+    branches: ['qa/genetica-browser']
+permissions:
+  contents: read
+jobs:
+  localhost-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --ignore-scripts --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Run actual page on localhost without external data
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/ornialleva-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          cat > .qa-browser.cjs <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            try {
+              const page = await browser.newPage({ serviceWorkers: 'block' });
+              await page.route('**/*', route => {
+                const url = new URL(route.request().url());
+                return url.hostname === '127.0.0.1' ? route.continue() : route.abort();
+              });
+              await page.goto('http://127.0.0.1:8765/index.html', { waitUntil: 'domcontentloaded' });
+              const result = await page.evaluate(async () => {
+                const checks = [];
+                const verify = (name, ok) => { checks.push({name, ok: Boolean(ok)}); if (!ok) throw new Error(name); };
+                const el = id => document.getElementById(id);
+                const change = e => e.dispatchEvent(new Event('change', { bubbles: true }));
+                const option = (id, value) => { const e = el(id); e.replaceChildren(new Option(value,value)); e.value=value; };
+                const white = V21_GENETIC_RULES.find(r => r.species === 'Canarino domestico' && r.mutation === 'Bianco recessivo');
+                verify('Original rule present', white && white.inheritance === 'AR');
+                v21AuthorizedRules = async () => [{specie:'Canarino domestico',mutazione:'Bianco recessivo',previsione_autorizzata:true}];
+                V22_GEN_SUBJECTS = [
+                  {id:'qa-m',numero:'86',anno:'2026',rna:'TEST',specie:'Canarino',sesso:'Maschio',mutazione:'Bianco recessivo'},
+                  {id:'qa-f',numero:'28',anno:'2025',rna:'TEST',specie:'Canarino',sesso:'Femmina',mutazione:'Giallo intenso'}
+                ];
+                option('v21GenSpecie','Canarino domestico');
+                option('v21GenMutazione','Bianco recessivo');
+                v21RefreshGeneticParents();
+                const m = el('v22GenMaschioSoggetto'), f = el('v22GenFemminaSoggetto');
+                m.replaceChildren(new Option('',''),new Option('QA male','qa-m'));
+                f.replaceChildren(new Option('',''),new Option('QA female','qa-f'));
+                m.value='qa-m';change(m);f.value='qa-f';change(f);
+                const mg=el('v21GenMaschio'),fg=el('v21GenFemmina'),btn=el('v21GenCalcola'),out=el('v21GenRisultato');
+                verify('Registered white male auto aa', mg.value==='aa'&&mg.disabled);
+                verify('Unknown female stays unknown',fg.value==='?'&&fg.disabled);
+                btn.click();
+                verify('Unknown registered female blocked',out.textContent.includes('non determinabile'));
+                verify('No false offspring table',!out.querySelector('table'));
+                f.value='';change(f);
+                verify('Manual simulation unlocked',!fg.disabled&&fg.value==='?');
+                fg.value='AA';change(fg);btn.click();
+                for(let i=0;i<30&&btn.disabled;i++)await new Promise(r=>setTimeout(r,50));
+                verify('Manual aa x AA yields carrier offspring',out.querySelector('tbody')?.textContent.includes('Aa')&&out.querySelector('tbody')?.textContent.includes('100%'));
+                fg.value='Aa';change(fg);
+                verify('Stale result removed',!out.textContent.trim());
+                btn.click();for(let i=0;i<30&&btn.disabled;i++)await new Promise(r=>setTimeout(r,50));
+                verify('Manual aa x Aa yields two rows',out.querySelectorAll('tbody tr').length===2&&[...out.querySelectorAll('tbody tr')].every(r=>r.textContent.includes('50%')));
+                f.value='qa-f';change(f);
+                verify('Reattached unknown female clears result',fg.value==='?'&&fg.disabled&&!out.textContent.trim());
+                return checks;
+              });
+              console.log(JSON.stringify(result,null,2));
+              assert.equal(result.length,9);
+              assert.ok(result.every(x=>x.ok));
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node .qa-browser.cjs
