@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.67"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.68"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -47,10 +47,13 @@
   background: #f0f0f0;
 }
 
-.ob-gen-menu-intro{margin:8px 0 12px;padding:10px 12px;border-radius:20px;background:rgba(255,255,255,.82);color:#103e20;text-align:center;font-size:clamp(15px,3.8vw,20px);font-weight:600}
+#genetica > .page-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;margin:0 0 8px;padding:0}
+#genetica > .page-title > .ob-icon-title{flex:1 1 auto;min-width:0;margin:0;flex-wrap:nowrap!important;font-size:clamp(18px,5vw,28px);line-height:1.12}
+#genetica > .page-title > .ob-icon-title .ob-section-icon{width:44px;height:44px;flex:0 0 44px}
+.ob-gen-menu-intro{margin:6px 0 10px;padding:9px 12px;border-radius:20px;background:rgba(255,255,255,.82);color:#103e20;text-align:center;font-size:clamp(15px,3.8vw,20px);font-weight:600}
 .ob-gen-menu-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 #v21GenMenu .ob-gen-menu-entry{appearance:none;display:grid;grid-template-columns:clamp(75px,24vw,136px) minmax(0,1fr) 18px;align-items:center;gap:10px;width:100%;margin:0;padding:5px 10px 5px 5px;min-height:84px;border:2px solid #d5aa40;border-radius:19px;background:radial-gradient(ellipse at 115% 150%,#e0ad32 0%,#e0ad32 26%,transparent 27%),linear-gradient(145deg,#fff,#eeeee9);box-shadow:inset 0 0 0 2px #fff,0 3px 8px #183a2850;color:#122218;text-align:left;white-space:normal;touch-action:manipulation;cursor:pointer}
-.ob-gen-menu-art{display:block;width:100%;aspect-ratio:100/66;border-radius:13px;background-color:#0d4726;background-image:url("./genetica-icone-v341867.webp");background-repeat:no-repeat;background-size:100% 500%;background-position:0 var(--ob-gen-art-y);pointer-events:none}
+.ob-gen-menu-art{display:block;width:100%;aspect-ratio:144/100;border-radius:13px;background-color:#0d4726;background-image:url("./genetica-icone-v341868.webp");background-repeat:no-repeat;background-size:100% 500%;background-position:0 var(--ob-gen-art-y);pointer-events:none}
 .ob-gen-menu-copy{display:grid;gap:4px;min-width:0;pointer-events:none}
 .ob-gen-menu-copy strong{font-size:clamp(15px,3.9vw,22px);line-height:1.13;color:#122218;overflow-wrap:break-word}
 .ob-gen-menu-copy>span{font-size:clamp(12px,3.15vw,16px);line-height:1.25;color:#39433c;overflow-wrap:break-word}
@@ -2249,7 +2252,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   <div id="listaSoggettiGabbia"></div>
 </section>
 <section id="genetica" class="hidden">
-  <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_024_3000805ce9.jpg" alt=""> <span>Genetica e Portatori</span></h2><button type="button" class="secondary v17-close-x" data-page="home" aria-label="Chiudi e torna alla Home">✕</button></div>
+  <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_024_3000805ce9.jpg" alt=""> <span>Genetica e Portatori</span></h2></div>
 <div id="v21GenMenu">
   <p class="ob-gen-menu-intro">Scegli la funzione da utilizzare.</p>
   <div class="ob-gen-menu-list">
@@ -3100,7 +3103,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.67";
+const OB_APP_VERSION="34.18.68";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3177,7 +3180,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.67","title":"OrniAlleva Sviluppo — Nuova grafica Genetica e Portatori","notes":["Cinque icone ornitologiche personalizzate in verde e oro, ricavate dalla grafica approvata.","Nuovi riquadri interamente cliccabili, con titoli e descrizioni adattabili allo schermo.","Un unico asset WebP ottimizzato; le cinque funzioni e la logica genetica restano invariate.","Versione Sviluppo per collaudo su iPhone."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.68","title":"OrniAlleva Sviluppo — Rifinitura grafica Genetica e Portatori","notes":["Rimossa la X dalla sola sezione Genetica e Portatori; pulsante Home mantenuto e affiancato al titolo.","Cinque icone ricavate nuovamente dalla grafica originale, con inquadratura completa e risoluzione superiore.","Intestazione e spaziatura più compatte; funzioni genetiche invariate.","Versione Sviluppo per collaudo su iPhone."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -14193,6 +14196,9 @@ section:not(#home) > .v254-home-fixed{
   width:74px!important; min-width:74px!important; height:60px!important; margin:0 0 10px 0!important;
   padding:5px 6px!important; border-radius:11px!important; z-index:9998!important; line-height:1!important;
 }
+#genetica > .page-title > .v254-home-fixed{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 55px;width:55px;min-height:51px;padding:3px;margin:0;border-radius:10px;position:relative;line-height:1;touch-action:manipulation}
+#genetica > .page-title > .v254-home-fixed .v254-house{height:32px!important}
+#genetica > .page-title > .v254-home-fixed .v254-house img{width:32px!important;height:32px!important}
 .v254-home-fixed .v254-house{display:flex!important;align-items:center!important;justify-content:center!important;height:28px!important}
 .v254-home-fixed .v254-house svg{display:block!important;width:25px!important;height:25px!important}
 .v254-home-fixed .v254-label{font-size:11px!important;font-weight:800!important;margin-top:3px!important;white-space:nowrap!important}
@@ -14202,13 +14208,14 @@ section:not(#home) > .v254-home-fixed{
   function icon(){return '<img src="assets_embedded/assets_embedded/ob_asset_052_4a2de22928.jpg" alt="Home">';}
   function install(){
     document.querySelectorAll('section:not(#home)').forEach(section=>{
-      section.querySelectorAll(':scope > .v252-home-standard,:scope > .v254-home-fixed').forEach(b=>b.remove());
+      section.querySelectorAll(':scope > .v252-home-standard,:scope > .v254-home-fixed,:scope > .page-title > .v254-home-fixed').forEach(b=>b.remove());
       const b=document.createElement('button');
       b.type='button'; b.className='secondary v254-home-fixed';
       b.setAttribute('aria-label','Home'); b.title='Home';
       b.innerHTML='<span class="v254-house">'+icon()+'</span><span class="v254-label">← Home</span>';
       b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(typeof apriPagina==='function')apriPagina('home');});
-      section.insertBefore(b,section.firstElementChild);
+      const title=section.id==='genetica'?section.querySelector(':scope > .page-title'):null;
+      if(title){title.appendChild(b);}else{section.insertBefore(b,section.firstElementChild);}
     });
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
