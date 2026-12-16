@@ -98,6 +98,16 @@ module.exports = async function testCalculatorResults() {
   el('v21GenCalcola').click();await wait(()=>!el('v21GenCalcola').disabled);
   check('Advanced calculator also opens internal page',obPaginaVisibile()==='geneticaRisultato'&&el('v34PairResult').querySelector('tbody tr')?.cells[2].textContent==='Aa');
   await back();
+  v21CatalogCanaryNames=["Agata Rosso Mosaico","Agata Rosso Mosaico Tipo 1","Agata Rosso Mosaico Tipo 2","Nero Rosso Mosaico"];
+  v34PairSync();
+  phenotype('M','Agata Rosso Mosaico');phenotype('F','Agata Rosso Mosaico');
+  check('Full phenotype uses white subject-style suggestions',el('v34PairMPhenotype').hidden&&el('v34PairMSearch').parentElement.classList.contains('ob-catalog-field'));
+  reset('M');reset('F');el('v34PairMMode').value='carrier';change(el('v34PairMMode'));
+  type('v34PairMTraitSearch','satin');const satin=[...el('v34PairMTraitSuggestions').querySelectorAll('button')].find(x=>v22Norm(x.textContent)==='satine');
+  check('White Satiné carrier suggestion',satin?.classList.contains('ob-inline-suggestion'));satin.click();el('v34PairMAdd').click();
+  await calc();
+  check('Agata Satiné uses allele result, not independent factors',obPaginaVisibile()==='geneticaRisultato'&&el('v34PairResult').textContent.includes('50% — Allele Satiné')&&el('v34PairResult').textContent.includes('Rosso, mosaico e altri fattori non sono calcolati'));
+  await back();check('Full phenotype retained',el('v34PairMPhenotype').value==='Agata Rosso Mosaico'&&el('v34PairFPhenotype').value==='Agata Rosso Mosaico');reset('M');
   // All existing models still render correctly in compact and detailed modes.
   let rules=0,crosses=0,blocked=0;
   const target=document.createElement('div');
