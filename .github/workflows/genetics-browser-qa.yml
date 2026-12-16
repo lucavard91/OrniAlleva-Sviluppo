@@ -65,6 +65,30 @@ jobs:
                 manualM.value='aa';change(manualM);manualF.value='AA';change(manualF);manualBtn.click();
                 for(let i=0;i<30&&manualBtn.disabled;i++)await new Promise(r=>setTimeout(r,50));
                 verify('Manual cross renders all carriers',manualOut.querySelector('tbody tr')?.cells[2].textContent==='Aa'&&manualOut.querySelector('tbody tr')?.cells[4].textContent==='100%');
+                // Parent-first UI: visible traits, per-mutation certainty, no registered birds.
+                const parentSelect=(sex,name)=>{const input=el('v34Pair'+sex+'Search');type(input,name);const b=[...el('v34Pair'+sex+'Suggestions').querySelectorAll('button')].find(x=>x.textContent.toLowerCase()===name.toLowerCase());if(!b)throw new Error('Missing parent phenotype '+name);b.click();};
+                const addTrait=(sex,name,state)=>{const mode=el('v34Pair'+sex+'Mode');mode.value=state;change(mode);el('v34Pair'+sex+'Trait').value=name;el('v34Pair'+sex+'Add').click();};
+                const pairBtn=el('v34PairCalculate'),pairOut=el('v34PairResult');
+                const calcPair=async()=>{pairBtn.click();for(let i=0;i<30&&pairBtn.disabled;i++)await new Promise(r=>setTimeout(r,50));};
+                parentSelect('M','Bianco recessivo');parentSelect('F','Giallo intenso');
+                verify('Parent-first default is unknown for both',el('v34PairMMode').value==='unknown'&&el('v34PairFMode').value==='unknown');
+                await calcPair();
+                verify('Unknown yellow parent has both conditional outcomes',pairOut.textContent.includes('Ipotesi: giallo non portatore')&&pairOut.textContent.includes('Ipotesi: giallo portatore')&&pairOut.textContent.includes('GIALLI PORTATORI DI BIANCO RECESSIVO'));
+                addTrait('F','Bianco recessivo','carrier');await calcPair();
+                verify('Declared carrier gives only 50/50 result',!pairOut.textContent.includes('Ipotesi:')&&pairOut.textContent.includes('50%')&&pairOut.textContent.includes('BIANCHI RECESSIVI')&&pairOut.textContent.includes('GIALLI PORTATORI DI BIANCO RECESSIVO'));
+                addTrait('F','Bianco recessivo','absent');await calcPair();
+                verify('Certain absence gives 100% yellow carriers',pairOut.textContent.includes('100%')&&pairOut.textContent.includes('GIALLI PORTATORI DI BIANCO RECESSIVO')&&!pairOut.textContent.includes('50%'));
+                addTrait('F','Avorio','carrier');
+                verify('Multiple mutation facts remain separate and invalidate previous result',v34PairData.F.traits.length===2&&!pairOut.textContent.trim());
+                const femaleSnapshot=v34PairSnapshot('F','Canarino domestico');
+                verify('Explicit absence for white does not certify absence of any other mutation',v34PairGenotype(femaleSnapshot,{mutation:'Opale',inheritance:'AR'},'F').value==='?');
+                const conflict=v34PairGenotype(femaleSnapshot,{mutation:'Avorio',inheritance:'SLR'},'F');
+                verify('Female hidden sex-linked carrier rejected',!!conflict.error);
+                el('v34PairFMode').value='unknown';change(el('v34PairFMode'));
+                verify('Unknown selection clears recorded certainty',v34PairData.F.traits.length===0);
+                v21AuthorizedRules=async()=>[];await calcPair();
+                verify('Parent-first refuses unauthorized rule',!pairOut.querySelector('table')&&pairOut.textContent.includes('non autorizzata'));
+                v21AuthorizedRules=async()=>[{specie:'Canarino domestico',mutazione:'Bianco recessivo',previsione_autorizzata:true}];
                 type(muSearch,'nessun risultato xyz');
                 verify('Invalid mutation search clears old prediction',el('v21GenMutazione').value===''&&!manualOut.textContent.trim()&&muSuggestions.textContent.includes('Nessun risultato'));
                 type(spSearch,'cardell');
@@ -163,7 +187,7 @@ jobs:
                 return checks;
               });
               console.log(JSON.stringify(result,null,2));
-              assert.equal(result.length,73);
+              assert.equal(result.length,82);
               assert.ok(result.every(x=>x.ok));
             } finally { await browser.close(); }
           })().catch(e=>{console.error(e);process.exitCode=1;});
