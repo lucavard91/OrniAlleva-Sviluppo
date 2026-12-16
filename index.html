@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.66"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.67"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -46,6 +46,17 @@
 .suggerimento-item:hover {
   background: #f0f0f0;
 }
+
+.ob-gen-menu-intro{margin:8px 0 12px;padding:10px 12px;border-radius:20px;background:rgba(255,255,255,.82);color:#103e20;text-align:center;font-size:clamp(15px,3.8vw,20px);font-weight:600}
+.ob-gen-menu-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#v21GenMenu .ob-gen-menu-entry{appearance:none;display:grid;grid-template-columns:clamp(75px,24vw,136px) minmax(0,1fr) 18px;align-items:center;gap:10px;width:100%;margin:0;padding:5px 10px 5px 5px;min-height:84px;border:2px solid #d5aa40;border-radius:19px;background:radial-gradient(ellipse at 115% 150%,#e0ad32 0%,#e0ad32 26%,transparent 27%),linear-gradient(145deg,#fff,#eeeee9);box-shadow:inset 0 0 0 2px #fff,0 3px 8px #183a2850;color:#122218;text-align:left;white-space:normal;touch-action:manipulation;cursor:pointer}
+.ob-gen-menu-art{display:block;width:100%;aspect-ratio:100/66;border-radius:13px;background-color:#0d4726;background-image:url("./genetica-icone-v341867.webp");background-repeat:no-repeat;background-size:100% 500%;background-position:0 var(--ob-gen-art-y);pointer-events:none}
+.ob-gen-menu-copy{display:grid;gap:4px;min-width:0;pointer-events:none}
+.ob-gen-menu-copy strong{font-size:clamp(15px,3.9vw,22px);line-height:1.13;color:#122218;overflow-wrap:break-word}
+.ob-gen-menu-copy>span{font-size:clamp(12px,3.15vw,16px);line-height:1.25;color:#39433c;overflow-wrap:break-word}
+.ob-gen-menu-chevron{font-size:32px;font-weight:700;line-height:1;color:#154b25;text-align:center;pointer-events:none}
+#v21GenMenu .ob-gen-menu-entry:active{filter:brightness(.96)}
+
 .v21-gen-picker{position:relative;width:100%;margin-bottom:12px}
 .v21-gen-picker input{width:100%;padding-right:48px}
 .v21-gen-picker>button{position:absolute;right:3px;top:3px;bottom:3px;width:42px;padding:0;margin:0;border:0;background:transparent;color:inherit;font-size:23px;cursor:pointer}
@@ -2240,12 +2251,14 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 <section id="genetica" class="hidden">
   <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_024_3000805ce9.jpg" alt=""> <span>Genetica e Portatori</span></h2><button type="button" class="secondary v17-close-x" data-page="home" aria-label="Chiudi e torna alla Home">✕</button></div>
 <div id="v21GenMenu">
-  <div class="card"><p>Scegli la funzione da utilizzare.</p></div>
-  <div class="card"><button type="button" class="secondary" data-genetic-open="portatori">🔎 Ricerca portatori ›</button><p class="small">Cerca per numero, anno, RNA, specie e mutazione.</p></div>
-  <div class="card"><button type="button" class="secondary" data-genetic-open="scheda">🗂️ Scheda genetica soggetto ›</button><p class="small">Consulta tutti i soggetti, anche senza portatori registrati.</p></div>
-  <div class="card"><button type="button" class="secondary" data-genetic-open="genealogia">🌳 Verifica genetica dalla genealogia ›</button><p class="small">Individua portatori certi dai genitori registrati.</p></div>
-  <div class="card"><button type="button" class="secondary" data-genetic-open="calcolo">🧮 Calcolatore genetico ›</button><p class="small">Seleziona specie, mutazione e genotipi dei riproduttori.</p></div>
-  <div class="card"><button type="button" class="secondary" data-genetic-open="registro">📚 Registro delle mutazioni ›</button><p class="small">Consulta regole autorizzate, fonti e copertura.</p></div>
+  <p class="ob-gen-menu-intro">Scegli la funzione da utilizzare.</p>
+  <div class="ob-gen-menu-list">
+    <button type="button" class="ob-gen-menu-entry" data-genetic-open="portatori"><span class="ob-gen-menu-art" style="--ob-gen-art-y:0%" aria-hidden="true"></span><span class="ob-gen-menu-copy"><strong>Ricerca portatori</strong><span>Cerca per numero, anno, RNA, specie e mutazione.</span></span><span class="ob-gen-menu-chevron" aria-hidden="true">›</span></button>
+    <button type="button" class="ob-gen-menu-entry" data-genetic-open="scheda"><span class="ob-gen-menu-art" style="--ob-gen-art-y:25%" aria-hidden="true"></span><span class="ob-gen-menu-copy"><strong>Scheda genetica soggetto</strong><span>Consulta il profilo genetico completo del soggetto.</span></span><span class="ob-gen-menu-chevron" aria-hidden="true">›</span></button>
+    <button type="button" class="ob-gen-menu-entry" data-genetic-open="genealogia"><span class="ob-gen-menu-art" style="--ob-gen-art-y:50%" aria-hidden="true"></span><span class="ob-gen-menu-copy"><strong>Verifica genetica dalla genealogia</strong><span>Individua i portatori certi dai genitori registrati.</span></span><span class="ob-gen-menu-chevron" aria-hidden="true">›</span></button>
+    <button type="button" class="ob-gen-menu-entry" data-genetic-open="calcolo"><span class="ob-gen-menu-art" style="--ob-gen-art-y:75%" aria-hidden="true"></span><span class="ob-gen-menu-copy"><strong>Calcolatore genetico</strong><span>Seleziona specie, mutazione e genotipi dei riproduttori.</span></span><span class="ob-gen-menu-chevron" aria-hidden="true">›</span></button>
+    <button type="button" class="ob-gen-menu-entry" data-genetic-open="registro"><span class="ob-gen-menu-art" style="--ob-gen-art-y:100%" aria-hidden="true"></span><span class="ob-gen-menu-copy"><strong>Registro delle mutazioni</strong><span>Consulta regole di ereditarietà, fonti e copertura.</span></span><span class="ob-gen-menu-chevron" aria-hidden="true">›</span></button>
+  </div>
 </div>
 <div id="v21GenPanel_portatori" data-genetic-panel="portatori" class="hidden">
   <div class="page-title"><h3>🔎 Ricerca portatori</h3><button type="button" class="secondary" data-genetic-open="menu">← Genetica</button></div>
@@ -3087,7 +3100,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.66";
+const OB_APP_VERSION="34.18.67";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3164,7 +3177,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.66","title":"OrniAlleva Sviluppo — Genetica e Portatori","notes":["Nuova schermata Genetica e Portatori con cinque funzioni separate.","Ricerca dei soggetti per numero, RNA e anno; selettori nativi di specie, mutazione e riproduttori.","Messaggi espliciti in caso di dati mancanti, genotipi ignoti o autorizzazioni non disponibili.","Ripristinata la lettura del catalogo genetico per gli account approvati, senza accesso anonimo.","Versione di collaudo Sviluppo: 18 prove funzionali simulate superate; verifica su iPhone ancora necessaria."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.67","title":"OrniAlleva Sviluppo — Nuova grafica Genetica e Portatori","notes":["Cinque icone ornitologiche personalizzate in verde e oro, ricavate dalla grafica approvata.","Nuovi riquadri interamente cliccabili, con titoli e descrizioni adattabili allo schermo.","Un unico asset WebP ottimizzato; le cinque funzioni e la logica genetica restano invariate.","Versione Sviluppo per collaudo su iPhone."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
