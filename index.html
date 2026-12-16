@@ -4971,7 +4971,9 @@ function obStandardLabel(kind,row){
  const h=window.OB_CATALOG_HELPERS;
  if(kind==="Species")return h?h.taxLabel(row):(row.common_name||row.scientific_name||"");
  if(kind==="Breed")return h?h.breedLabel(row):(row.name||"");
- return h?h.mutLabel(row):(row.name||"");
+ const label=h?h.mutLabel(row):(row.name||"");
+ const taxon=obStandardLibrary?.taxa.get(row.taxon_id);
+ return obReadableMutationName(label,taxon?.common_name||taxon?.scientific_name||$('obStandardSpecies')?.value||"");
 }
 function obStandardNames(kind,row){
  return [obStandardLabel(kind,row),row.common_name,row.scientific_name,row.name,...(row.aliases||[])].filter(Boolean).map(obStandardNorm);
@@ -5621,7 +5623,7 @@ async function apriValutazioneAI(id){
       <div class="card">
         <h3><img class="ob-record-icon" src="assets_embedded/assets_embedded/ob_asset_005_cc38f88be0.jpg" alt=""> Valuta con AI</h3>
         <h4><img class="ob-record-icon" src="assets_embedded/assets_embedded/ob_asset_026_9256e42820.jpg" alt=""> ${esc((s.anno||"")+" / "+(s.numero||""))}</h4>
-        <p><b>Sesso:</b> ${esc(s.sesso||"-")} · <b>Razza:</b> ${esc(s.razza||"-")} · <b>Mutazione:</b> ${esc(s.mutazione||"-")}</p>
+        <p><b>Sesso:</b> ${esc(s.sesso||"-")} · <b>Razza:</b> ${esc(s.razza||"-")} · <b>Mutazione:</b> ${esc(obReadableMutationName(s.mutazione||"-",s.specie))}</p>
         ${foto}
         <div style="margin-top:16px">
           <label for="obAiMode"><b>Quale materiale vuoi far valutare?</b></label>
@@ -5957,7 +5959,7 @@ async function obV436AggiornaSoggettiCompleto(){
       <h3><img class="ob-record-icon" src="assets_embedded/assets_embedded/ob_asset_026_9256e42820.jpg" alt=""> Soggetto ${esc(s.numero||"-")} · ${esc(s.anno||"-")} · RNA ${esc(s.rna||"-")}</h3>
       <p><b>RNA:</b> ${esc(s.rna||"-")}</p><p><b>Numero:</b> ${esc(s.numero||"-")}</p><p><b>Anno:</b> ${esc(s.anno||"-")}</p>
       <p><b>Sesso:</b> ${esc(s.sesso||"-")}</p><p><b>Specie:</b> ${esc(s.specie||"-")}</p>
-      <p><b>Razza:</b> ${esc(s.razza||"-")}</p><p><b>Mutazione:</b> ${esc(s.mutazione||"-")}</p>
+      <p><b>Razza:</b> ${esc(s.razza||"-")}</p><p><b>Mutazione:</b> ${esc(obReadableMutationName(s.mutazione||"-",s.specie))}</p>
       ${s.portatore_di?`<p><b><img class="ob-record-icon" src="assets_embedded/assets_embedded/ob_asset_075_5f50b38bf6.jpg" alt=""> Portatore di:</b> ${esc(s.portatore_di)} <span class="small">(${esc(s.portatore_origine||"DICHIARATO")})</span></p>`:""}
       <p><b>Gabbia:</b> ${esc(obGabbiaDisplay(s.gabbia||"-"))}</p><p><b>Padre:</b> ${esc(s.padre||"-")} &nbsp; <b>Madre:</b> ${esc(s.madre||"-")}</p>
       <p><b>Stato:</b> ${esc(obV435StatoSoggetto(s.stato))}</p><p><b>Note:</b> ${esc(s.note||"-")}</p>
@@ -6094,7 +6096,7 @@ function obV436MostraRisultatiSoggettiCompleti(dati,opzioni={}){
     <h3><img class="ob-record-icon" src="assets_embedded/assets_embedded/ob_asset_026_9256e42820.jpg" alt=""> Soggetto ${esc(s.numero||"-")} · ${esc(s.anno||"-")} · RNA ${esc(s.rna||"-")}</h3>
     <p><b>RNA:</b> ${esc(s.rna||"-")}</p><p><b>Numero:</b> ${esc(s.numero||"-")}</p><p><b>Anno:</b> ${esc(s.anno||"-")}</p>
     <p><b>Sesso:</b> ${esc(s.sesso||"-")}</p><p><b>Specie:</b> ${esc(s.specie||"-")}</p>
-    <p><b>Razza:</b> ${esc(s.razza||"-")}</p><p><b>Mutazione:</b> ${esc(s.mutazione||"-")}</p>
+    <p><b>Razza:</b> ${esc(s.razza||"-")}</p><p><b>Mutazione:</b> ${esc(obReadableMutationName(s.mutazione||"-",s.specie))}</p>
     ${s.portatore_di?`<p><b><img class="ob-record-icon" src="assets_embedded/assets_embedded/ob_asset_075_5f50b38bf6.jpg" alt=""> Portatore di:</b> ${esc(s.portatore_di)} <span class="small">(${esc(s.portatore_origine||"DICHIARATO")})</span></p>`:""}
     <p><b>Gabbia:</b> ${esc(obGabbiaDisplay(s.gabbia||"-"))}</p><p><b>Padre:</b> ${esc(s.padre||"-")} &nbsp; <b>Madre:</b> ${esc(s.madre||"-")}</p>
     <p><b>Stato:</b> ${esc(obV435StatoSoggetto(s.stato||"-"))}</p>${s.data_uscita?`<p><b>Data uscita:</b> ${esc(obFormatDate(s.data_uscita))}</p>`:""}<p><b>Note:</b> ${esc(s.note||"-")}</p>
@@ -6216,7 +6218,7 @@ function obPairFill(sex,s,check=true){
 function obPairRenderPicker(sex,query=''){
   const box=document.getElementById('obPairPickerList');if(!box)return;const want=sex==='M'?'m':'f',q=String(query||'').trim().toLowerCase();
   const arr=obPairSubjectsCache.filter(s=>String(s.sesso||'').trim().toLowerCase().startsWith(want)).filter(s=>!q||[s.numero,s.anno,s.rna,s.mutazione,s.razza].some(v=>String(v||'').toLowerCase().includes(q)));
-  box.innerHTML=arr.length?arr.map(s=>`<button type="button" class="ob-pair-subject-row" data-ob-pair-subject="${esc(s.id)}"><b>${esc(s.numero||'-')} · ${esc(s.anno||'-')} · RNA ${esc(s.rna||'-')}</b><span>${esc(s.mutazione||s.razza||'')}</span></button>`).join(''):'<div class="empty">Nessun soggetto trovato.</div>';
+  box.innerHTML=arr.length?arr.map(s=>`<button type="button" class="ob-pair-subject-row" data-ob-pair-subject="${esc(s.id)}"><b>${esc(s.numero||'-')} · ${esc(s.anno||'-')} · RNA ${esc(s.rna||'-')}</b><span>${esc(obReadableMutationName(s.mutazione||s.razza||'',s.specie))}</span></button>`).join(''):'<div class="empty">Nessun soggetto trovato.</div>';
   box.querySelectorAll('[data-ob-pair-subject]').forEach(btn=>btn.onclick=()=>{const s=obPairSubjectsCache.find(x=>String(x.id)===String(btn.dataset.obPairSubject));if(s)obPairFill(sex,s);});
 }
 function obPairOpenPicker(sex){
@@ -7644,7 +7646,7 @@ async function mostraGenealogia(){
           ${photoSlot(x)}
           <div class="ob-gene-person-data">
             <h4>${x?esc(label(x))+historicState(x):esc(T.no||"Non registrato")}</h4>
-            ${x?`<p><b>${esc(T.rna||"RNA")}:</b> ${esc(x.rna||"-")}</p><p><b>${esc(T.mutation||"Mutazione")}:</b> ${esc(x.mutazione||"-")}</p>`:""}
+            ${x?`<p><b>${esc(T.rna||"RNA")}:</b> ${esc(x.rna||"-")}</p><p><b>${esc(T.mutation||"Mutazione")}:</b> ${esc(obReadableMutationName(x.mutazione||"-",x.specie))}</p>`:""}
             ${recordButton(x)}
           </div>
         </div>
@@ -7654,7 +7656,7 @@ async function mostraGenealogia(){
       return `<div class="ob-gene-strip-card" ${relationData(x)}>
         ${photoSlot(x)}
         <div><strong>${esc(label(x))}${historicState(x)} <span class="ob-gene-inline-sex ${sexClass(x)}">${sexSymbol(x)}</span></strong>
-        <small>${esc(T.rna||"RNA")}: ${esc(x.rna||"-")} · ${esc(x.mutazione||"-")}</small></div>
+        <small>${esc(T.rna||"RNA")}: ${esc(x.rna||"-")} · ${esc(obReadableMutationName(x.mutazione||"-",x.specie))}</small></div>
         <button type="button" class="ob-gene-small-btn" data-gene-edit-id="${esc(x.id)}">${esc(T.sheet||"Scheda")}</button>
       </div>`;
     }
@@ -7682,7 +7684,7 @@ async function mostraGenealogia(){
               <h3>${esc(label(sg))}${historicState(sg)} <span class="ob-gene-inline-sex ${sexClass(sg)}">${sexSymbol(sg)}</span></h3>
               <p><b>${esc(T.rna||"RNA")}:</b> ${esc(sg.rna||"-")}</p>
               <p><b>${esc(T.species||"Specie")}:</b> ${esc(sg.specie||"-")}</p>
-              <p><b>${esc(T.mutation||"Mutazione")}:</b> ${esc(sg.mutazione||"-")}</p>
+              <p><b>${esc(T.mutation||"Mutazione")}:</b> ${esc(obReadableMutationName(sg.mutazione||"-",sg.specie))}</p>
                <p><b>${esc(T.sex||"Sesso")}:</b> ${esc(sg.sesso||"-")} ${sexSymbol(sg)}</p>
               ${birth?`<p><b>${esc(T.birth||"Data nascita")}:</b> ${esc(typeof formatDateIT==="function"?formatDateIT(birth):birth)}</p>`:""}
               ${recordButton(sg)}
@@ -11535,7 +11537,7 @@ function v3092Meta(x){return x&&typeof x.metadata==="object"&&x.metadata?x.metad
 function v3092VariantKey(x){const m=v3092Meta(x);return v19Norm(m.variant_key||m.variant_name);}
 function v3092LabelTaxon(t){const H=window.OB_CATALOG_HELPERS;return H?H.taxLabel(t):(v19Norm(t?.common_name)||v19Norm(t?.scientific_name)||"—");}
 function v3092BreedLabel(b){const H=window.OB_CATALOG_HELPERS;return H?H.breedLabel(b):v19Norm(b?.name);}
-function v3092MutationLabel(m){const H=window.OB_CATALOG_HELPERS;return H?H.mutLabel(m):v19Norm(m?.name);}
+function v3092MutationLabel(m){const H=window.OB_CATALOG_HELPERS;const label=H?H.mutLabel(m):v19Norm(m?.name);const taxon=v19ManualCatalog.taxa.find(t=>String(t.id)===String(m?.taxon_id));return obReadableMutationName(label,taxon?.common_name||taxon?.scientific_name||"");}
 function v3092Option(value,label,selected){return '<option value="'+v19Esc(value)+'"'+(selected?' selected':'')+'>'+v19Esc(label)+'</option>';}
 async function v3092Fetch(table,select="*"){try{const q=await sb.from(table).select(select);if(q.error)throw q.error;return Array.isArray(q.data)?q.data:[];}catch(e){console.warn("OrniBreed dynamic judge "+table,e);return [];}}
 async function v3092LoadCatalog(){
@@ -11905,7 +11907,7 @@ function v233CarrierRows(items){
     '<td>'+esc(s.anno||"—")+'</td>'+
     '<td>'+esc(s.rna||"—")+'</td>'+
     '<td>'+esc(v222OrnithoName(s.specie||"—"))+(s.razza?'<br><span class="small">'+esc(s.razza)+'</span>':'')+'</td>'+
-    '<td>'+esc(v222OrnithoName(s.mutazione||"—"))+'</td>'+
+    '<td>'+esc(obReadableMutationName(s.mutazione||"—",s.specie))+'</td>'+
     '<td><b>'+esc(v231CarrierDisplay(s.portatore_di))+'</b></td>'+
     '<td>'+esc(v233OriginLabel(s.portatore_origine))+'</td>'+
   '</tr>').join("");
@@ -12934,7 +12936,7 @@ function v239RenderComplexRules(){
   const box=document.getElementById("v239ComplexBox");
   if(!box)return;
   box.innerHTML='<table class="v18-table"><thead><tr><th>Specie</th><th>Mutazione / combinazione</th><th>Ambito e limiti del calcolo</th></tr></thead><tbody>'+
-    V239_COMPLEX_RULES.map(r=>'<tr><td><b>'+esc(v222OrnithoName(r.species))+'</b></td><td>'+esc(v222OrnithoName(r.mutation))+'</td><td>'+esc(r.reason)+'</td></tr>').join("")+
+    V239_COMPLEX_RULES.map(r=>'<tr><td><b>'+esc(v222OrnithoName(r.species))+'</b></td><td>'+esc(obReadableMutationName(r.mutation,r.species))+'</td><td>'+esc(r.reason)+'</td></tr>').join("")+
     '</tbody></table>';
 }
 function v2310EngineSupport(rule){
@@ -12970,7 +12972,7 @@ async function v238RenderCoverage(){
     species.map(sp=>{
       const rr=groups[sp].slice().sort((a,b)=>String(a.mutation).localeCompare(String(b.mutation),"it"));
       return '<tr><td><b>'+esc(v222OrnithoName(sp))+'</b></td><td>'+rr.length+'</td><td>'+
-        rr.map(r=>esc(v222OrnithoName(r.mutation))+' <span class="small">('+esc(r.inheritance)+' · '+esc(v2310EngineSupport(r).label)+')</span>').join(" · ")+'</td></tr>';
+        rr.map(r=>esc(obReadableMutationName(r.mutation,r.species))+' <span class="small">('+esc(r.inheritance)+' · '+esc(v2310EngineSupport(r).label)+')</span>').join(" · ")+'</td></tr>';
     }).join("")+'</tbody></table>';
 }
 async function v232RenderRegistry(){
@@ -12999,7 +13001,7 @@ async function v232RenderRegistry(){
     '</tr></thead><tbody>'+
     rows.map(r=>'<tr>'+
       '<td><b>'+esc(v222OrnithoName(r.species))+'</b></td>'+
-      '<td>'+esc(v222OrnithoName(r.mutation))+'</td>'+
+      '<td>'+esc(obReadableMutationName(r.mutation,r.species))+'</td>'+
       '<td><b>'+esc(r.inheritance)+'</b><br><span class="small">'+esc(v232InheritanceLabel(r.inheritance))+'</span></td>'+
       '<td>'+esc(v232StatusLabel(r.status))+'</td>'+
       '<td>'+esc(r.source||"—")+'</td>'+
@@ -13401,15 +13403,22 @@ async function v34PairShowResult(summary){
   await window.apriPagina("geneticaRisultato");
   document.getElementById("v34PairResultTitle").focus({preventScroll:true});
 }
+function obNumberedBlueSpecies(species){
+  return /agapornis (fischeri|nigrigenis)|inseparabile (di )?fischer|kakariki|cyanoramphus (forbesi|novaezelandiae)|parrocchetto monaco|myiopsitta monachus/.test(v22Norm(species));
+}
 function obReadableMutationName(name,species){
   const label=String(name||""),n=v22Norm(label),sp=v22Norm(species);
-  if(obDomesticCanaryName(species)&&/mosaico\s+tipo\s+[12]$/.test(n))return label.replace(/\s+tipo\s+([12])$/i,(_,i)=>i==="1"?" — categoria femminile":" — categoria maschile");
-  if(/agapornis (fischeri|nigrigenis)|inseparabile (di )?fischer/.test(sp)&&/^blu [12]$/.test(n))return "Blu — variante genetica "+n.slice(-1)+" (da genealogia; aspetto identico)";
+  if(obDomesticCanaryName(species)&&/mosaico\s+tipo\s+[12]\b/.test(n))return label.replace(/(mosaico)\s+tipo\s+([12])\b/ig,(_,m,i)=>m+(i==="1"?" — categoria femminile":" — categoria maschile"));
+  if(obNumberedBlueSpecies(species)&&/^blu [12]$/.test(n)){
+    const identical=/agapornis (fischeri|nigrigenis)|inseparabile (di )?fischer/.test(sp);
+    return "Blu — variante genetica "+n.slice(-1)+" (da genealogia; "+(identical?"aspetto identico":"tonalità non identificata dal numero")+")";
+  }
   if(/ondulat|melopsittacus/.test(sp)){
     if(n==="faccia gialla tipo 1")return "Faccia gialla — giallo limone (mutante 1)";
     if(n==="faccia gialla tipo 2")return "Faccia gialla — giallo più intenso, possibile diffusione sul corpo (mutante 2)";
   }
   if(/roseicollis|inseparabile faccia rosa/.test(sp)&&/^(violet|viola) tipo 2$/.test(n))return "Viola americano (variante genetica 2)";
+  if(/amazzone fronte rossa|amazona autumnalis/.test(sp)&&n==="perlato (sl ino2)")return "Perlato — variante Ino recessiva legata al sesso (codice genetico Ino 2)";
   return v222OrnithoName(label);
 }
 const v34BlueUnknown="Blu — variante genetica non conosciuta";
@@ -13420,7 +13429,7 @@ function v34PairNames(){
   const C=window.OB_CATALOG||{},ids=new Set([...v21CatalogTaxa,...(C.taxa||[])].filter(t=>obSameCatalogSpecies(t.common_name||t.scientific_name,species)).map(t=>String(t.id)));
   names.push(...[...v21CatalogVariants,...(C.variants||[])].filter(v=>ids.has(String(v.taxon_id))&&v.active!==false&&["MUTATION_EXPRESSION","COMBINATION","ANCESTRAL","PHENOTYPE"].includes(String(v.variant_type||"").toUpperCase())).map(v=>v.name));
   if(obDomesticCanaryName(species))names.push("Giallo intenso","Giallo brinato","Giallo mosaico",...v21CatalogCanaryNames,...(C.canaryColors||[]));
-  if(/agapornis (fischeri|nigrigenis)|inseparabile (di )?fischer/.test(v22Norm(species))&&names.some(n=>/^blu [12]$/.test(v22Norm(n))))names.push(v34BlueUnknown);
+  if(obNumberedBlueSpecies(species)&&names.some(n=>/^blu [12]$/.test(v22Norm(n))))names.push(v34BlueUnknown);
   const unique=new Map();for(const name of ["Ancestrale",...names])if(name&&!unique.has(v22Norm(name)))unique.set(v22Norm(name),name);
   return [...unique.values()].sort((a,b)=>a.localeCompare(b,"it"));
 }
@@ -13459,7 +13468,7 @@ function v34PairRenderTraits(sex){
   box.hidden=mode.value==="unknown";
   list.replaceChildren();
   for(const trait of v34PairData[sex].traits){
-    const p=document.createElement("p");p.textContent=(trait.state==="carrier"?"Portatore di ":"Non portatore certo di ")+v222OrnithoName(trait.name)+" ";
+    const p=document.createElement("p");p.textContent=(trait.state==="carrier"?"Portatore di ":"Non portatore certo di ")+obReadableMutationName(trait.name,document.getElementById("v21GenSpecie")?.value||"")+" ";
     const b=document.createElement("button");b.type="button";b.className="secondary";b.textContent="Rimuovi";b.onclick=()=>{v34PairData[sex].traits=v34PairData[sex].traits.filter(t=>t!==trait);v34PairRenderTraits(sex);v34PairInvalidate();};p.append(b);list.append(p);
   }
 }
@@ -13518,7 +13527,7 @@ async function v34PairCalculate(){
   v34PairInvalidate();
   const species=document.getElementById("v21GenSpecie")?.value||"",male=v34PairSnapshot("M",species),female=v34PairSnapshot("F",species);
   if(!species||[male,female].some(p=>!p.subject.mutazione||!obSameCatalogSpecies(p.subject.specie,species))){status.textContent="Scegli la specie e la mutazione di entrambi i riproduttori.";return;}
-  if([male,female].some(p=>p.subject.mutazione===v34BlueUnknown)){status.textContent="Il colore Blu è selezionato, ma le varianti genetiche possono avere lo stesso aspetto. Per una previsione attendibile serve la variante confermata dalla genealogia o da dati genetici; non scegliere un numero a caso.";return;}
+  if([male,female].some(p=>p.subject.mutazione===v34BlueUnknown)){status.textContent="Il colore Blu è selezionato, ma il numero non identifica una tonalità attendibile. Per una previsione serve la variante confermata dalla genealogia o da dati genetici; non scegliere un numero a caso.";return;}
   const names=[...new Set([male.subject.mutazione,female.subject.mutazione,...male.traits.map(x=>x.name),...female.traits.map(x=>x.name)])];
   const candidates=names.map(name=>({name,rule:v21FindRule(species,name)}));
   const revision=v34PairData.revision,stillCurrent=()=>revision===v34PairData.revision&&obPaginaVisibile()==="genetica"&&!document.getElementById("v21GenPanel_calcolo").classList.contains("hidden");
@@ -13553,7 +13562,7 @@ async function v34PairCalculate(){
     if(results.length>1){const p=document.createElement("p");p.textContent="Ogni carattere è calcolato separatamente: le percentuali non vanno sommate tra caratteri diversi.";box.append(p);}
     for(const {rule,result} of results){
       const section=document.createElement("div");
-      if(results.length>1){const h=document.createElement("h3");h.textContent=v222OrnithoName(rule.mutation);section.append(h);}
+      if(results.length>1){const h=document.createElement("h3");h.textContent=obReadableMutationName(rule.mutation,species);section.append(h);}
       if(result.conditional){const p=document.createElement("p");p.textContent="Non sai se il giallo è portatore di bianco recessivo: ecco i due casi possibili.";section.append(p);}
       for(const scenario of result.scenarios){
         if(result.conditional){const h=document.createElement("h4");h.textContent=scenario.label;section.append(h);}
@@ -13730,7 +13739,7 @@ function v22KnownGenotype(subject, rule, sex){
   return "?";
 }
 function v22SubjectLabel(x){
-  return [x.numero||"—",x.anno||"—",x.rna||"—",x.specie||"",x.mutazione||""].filter(Boolean).join(" · ");
+  return [x.numero||"—",x.anno||"—",x.rna||"—",x.specie||"",obReadableMutationName(x.mutazione||"",x.specie)].filter(Boolean).join(" · ");
 }
 function v236SubjectGeneticSummary(subject){
   if(!subject)return "";
@@ -13750,7 +13759,7 @@ function v236SubjectGeneticSummary(subject){
   return '<div class="card" style="margin:0">'+
     '<div><b>'+esc(v22SubjectLabel(subject))+'</b></div>'+
     '<div class="small">Sesso: <b>'+esc(subject.sesso||"—")+'</b></div>'+
-    '<div class="small">Fenotipo / mutazione registrata: <b>'+esc(v222OrnithoName(phenotype||"—"))+'</b> '+(verifiedPhenotype?'✅ regola genetica presente':'')+'</div>'+
+    '<div class="small">Fenotipo / mutazione registrata: <b>'+esc(obReadableMutationName(phenotype||"—",subject.specie))+'</b> '+(verifiedPhenotype?'✅ regola genetica presente':'')+'</div>'+
     carrierHtml+
     '<div class="small">Padre: <b>'+esc(subject.padre||"—")+'</b> · Madre: <b>'+esc(subject.madre||"—")+'</b></div>'+
   '</div>';
@@ -13937,7 +13946,7 @@ function v237PairAudit(){
     return;
   }
   const rows=[];
-  if(rule)rows.push("Regola selezionata: <b>"+esc(v222OrnithoName(rule.mutation))+"</b> · "+esc(v232InheritanceLabel(rule.inheritance)));
+  if(rule)rows.push("Regola selezionata: <b>"+esc(obReadableMutationName(rule.mutation,rule.species))+"</b> · "+esc(v232InheritanceLabel(rule.inheritance)));
   const describe=(label,sub,sex)=>{
     if(!sub){rows.push(label+": <b>non selezionato</b>");return;}
     const g=rule?v22KnownGenotype(sub,rule,sex):"?";
@@ -14284,7 +14293,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   // Ricerca scheda e selettori fanno parte della sezione originale.
   // Risultato genetico leggibile: spiegazione principale semplice, dettagli tecnici apribili.
   window.v21RenderCalc=function(rows,rule,target=null,contextParents=null,compact=false){
-    const box=target||document.getElementById("v21GenRisultato");if(!box)return;const total=rows.reduce((a,r)=>a+r.p,0)||1;const mut=v222OrnithoName(rule.mutation);
+    const box=target||document.getElementById("v21GenRisultato");if(!box)return;const total=rows.reduce((a,r)=>a+r.p,0)||1;const mut=obReadableMutationName(rule.mutation,rule.species);
     const isCarrier=r=>r.carrier==="Portatore"||r.carrier==="Sì";
     function pct(n){return v21Pct(n/total);}
     // Presentation only: never infer other loci from a generic non-mutated phenotype.
@@ -14319,7 +14328,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         }
       }
       const named=r.carrier!=="No"&&r.carrier!=="—";
-      return (prefix+format(rule.inheritance,r.phenotype,mut,named,isCarrier(r)?mut:r.carrier)).toUpperCase();
+      return (prefix+format(rule.inheritance,obReadableMutationName(r.phenotype,rule.species),mut,named,isCarrier(r)?mut:obReadableMutationName(r.carrier,rule.species))).toUpperCase();
     }
     function desc(r){
       if(rule.inheritance==="ADL")return r.genotype==="AA"?"Esito letale al concepimento.":"Genotipo "+r.genotype+".";
@@ -16454,10 +16463,10 @@ async function obV4396HydrateSubjectThumbs(dati){
      return;
    }
    if(s.nel_cestino===true){
-     lista.innerHTML=`<button class="secondary ob-v436-back" type="button" onclick="apriPagina('genealogia')">← Torna alla genealogia</button><div class="item"><div class="ob-v442-nonpresent-info"><b>ℹ️ Soggetto non presente</b><span>Il soggetto non è attualmente presente nell'allevamento ed è recuperabile dal Cestino.</span><button type="button" class="secondary" onclick="apriPagina('cestino')">Vai al Cestino ›</button></div><h3>${esc(s.numero||'-')} · ${esc(s.anno||'-')} · RNA ${esc(s.rna||'-')}</h3><p><b>Sesso:</b> ${esc(s.sesso||'-')}</p><p><b>Specie:</b> ${esc(s.specie||'-')}</p><p><b>Razza:</b> ${esc(s.razza||'-')}</p><p><b>Mutazione:</b> ${esc(s.mutazione||'-')}</p><p><b>Gabbia storica:</b> ${esc(obGabbiaDisplay(s.gabbia))}</p><p><b>Padre:</b> ${esc(s.padre||'-')} &nbsp; <b>Madre:</b> ${esc(s.madre||'-')}</p><p><b>Stato:</b> NON PRESENTE</p><p><b>Note:</b> ${esc(s.note||'-')}</p></div>`;
+     lista.innerHTML=`<button class="secondary ob-v436-back" type="button" onclick="apriPagina('genealogia')">← Torna alla genealogia</button><div class="item"><div class="ob-v442-nonpresent-info"><b>ℹ️ Soggetto non presente</b><span>Il soggetto non è attualmente presente nell'allevamento ed è recuperabile dal Cestino.</span><button type="button" class="secondary" onclick="apriPagina('cestino')">Vai al Cestino ›</button></div><h3>${esc(s.numero||'-')} · ${esc(s.anno||'-')} · RNA ${esc(s.rna||'-')}</h3><p><b>Sesso:</b> ${esc(s.sesso||'-')}</p><p><b>Specie:</b> ${esc(s.specie||'-')}</p><p><b>Razza:</b> ${esc(s.razza||'-')}</p><p><b>Mutazione:</b> ${esc(obReadableMutationName(s.mutazione||'-',s.specie))}</p><p><b>Gabbia storica:</b> ${esc(obGabbiaDisplay(s.gabbia))}</p><p><b>Padre:</b> ${esc(s.padre||'-')} &nbsp; <b>Madre:</b> ${esc(s.madre||'-')}</p><p><b>Stato:</b> NON PRESENTE</p><p><b>Note:</b> ${esc(s.note||'-')}</p></div>`;
      return;
    }
-   lista.innerHTML=`<button class="secondary ob-v436-back" type="button" onclick="obV435MostraArchivio('${esc(obV435StatoSoggetto(s.stato))}')">← Torna all’archivio</button><div class="item"><h3>${esc(s.numero||'-')} · ${esc(s.anno||'-')} · RNA ${esc(s.rna||'-')}</h3><p><b>Sesso:</b> ${esc(s.sesso||'-')}</p><p><b>Specie:</b> ${esc(s.specie||'-')}</p><p><b>Razza:</b> ${esc(s.razza||'-')}</p><p><b>Mutazione:</b> ${esc(s.mutazione||'-')}</p><p><b>Gabbia storica:</b> ${esc(obGabbiaDisplay(s.gabbia))}</p><p><b>Padre:</b> ${esc(s.padre||'-')} &nbsp; <b>Madre:</b> ${esc(s.madre||'-')}</p><p><b>Stato:</b> ${esc(obV435StatoSoggetto(s.stato))}</p>${s.data_uscita?`<p><b>Data uscita:</b> ${esc(obFormatDate(s.data_uscita))}</p>`:''}<p><b>Note:</b> ${esc(s.note||'-')}</p><div class="actions"><button class="success" type="button" onclick="obV436RipristinaSoggetto('${esc(s.id)}')">Ripristina soggetto</button></div></div>`;
+   lista.innerHTML=`<button class="secondary ob-v436-back" type="button" onclick="obV435MostraArchivio('${esc(obV435StatoSoggetto(s.stato))}')">← Torna all’archivio</button><div class="item"><h3>${esc(s.numero||'-')} · ${esc(s.anno||'-')} · RNA ${esc(s.rna||'-')}</h3><p><b>Sesso:</b> ${esc(s.sesso||'-')}</p><p><b>Specie:</b> ${esc(s.specie||'-')}</p><p><b>Razza:</b> ${esc(s.razza||'-')}</p><p><b>Mutazione:</b> ${esc(obReadableMutationName(s.mutazione||'-',s.specie))}</p><p><b>Gabbia storica:</b> ${esc(obGabbiaDisplay(s.gabbia))}</p><p><b>Padre:</b> ${esc(s.padre||'-')} &nbsp; <b>Madre:</b> ${esc(s.madre||'-')}</p><p><b>Stato:</b> ${esc(obV435StatoSoggetto(s.stato))}</p>${s.data_uscita?`<p><b>Data uscita:</b> ${esc(obFormatDate(s.data_uscita))}</p>`:''}<p><b>Note:</b> ${esc(s.note||'-')}</p><div class="actions"><button class="success" type="button" onclick="obV436RipristinaSoggetto('${esc(s.id)}')">Ripristina soggetto</button></div></div>`;
  };
  window.obV423FormaCoppiaSuggerita=async function(numeroGabbia){
    const [gabbie,soggetti]=await Promise.all([leggi('gabbie'),leggi('soggetti')]);

@@ -117,6 +117,9 @@ module.exports = async function testCalculatorResults() {
   check('Unknown blue option available without guessing',!!unknown);unknown.click();phenotype('F','Ancestrale');
   await calc();check('Unknown blue does not yield fabricated prediction',obPaginaVisibile()==='genetica'&&el('v34PairStatus').textContent.includes('non scegliere un numero'));
   type('v21GenSpecieSearch','cana');[...el('v21GenSpecieSuggestions').querySelectorAll('button')].find(x=>x.textContent==='Canarino').click();
+  for(const species of ['Kakariki di Forbes','Kakariki fronte rossa','Parrocchetto monaco','Cyanoramphus forbesi','Myiopsitta monachus'])for(const name of ['Blu 1','Blu 2'])check('Numbered blue explained '+species+' '+name,obReadableMutationName(name,species).includes('tonalità non identificata dal numero'));
+  check('Amazona code explained',obReadableMutationName('Perlato (SL Ino2)','Amazona autumnalis').includes('recessiva legata al sesso'));
+  check('Embedded mosaic category retains other text',obReadableMutationName('Agata Rosso Mosaico Tipo 1','Canarino').includes('categoria femminile'));
   // All existing models still render correctly in compact and detailed modes.
   let rules=0,crosses=0,blocked=0;
   const target=document.createElement('div');
