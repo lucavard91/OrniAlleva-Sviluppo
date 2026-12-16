@@ -2325,7 +2325,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
         <div><label for="v22GenMaschioSearch">Cerca maschio</label><input id="v22GenMaschioSearch" type="search" placeholder="Numero, RNA, anno" autocomplete="off"><label for="v22GenMaschioSoggetto">Maschio registrato</label><select id="v22GenMaschioSoggetto"><option value="">— Seleziona —</option></select></div>
         <div><label for="v22GenFemminaSearch">Cerca femmina</label><input id="v22GenFemminaSearch" type="search" placeholder="Numero, RNA, anno" autocomplete="off"><label for="v22GenFemminaSoggetto">Femmina registrata</label><select id="v22GenFemminaSoggetto"><option value="">— Seleziona —</option></select></div>
       </div>
-      <p id="v22GenSoggettiInfo" class="small">Se OrniAlleva può determinare con certezza lo stato genetico dai dati del soggetto, compilerà automaticamente i campi sotto. In caso contrario lascerà “stato genetico non determinabile”.</p><p class="small"><b>V23.4:</b> un dato marcato <b>DA VERIFICARE</b> non viene mai usato come portatore certo nel calcolo. OrniAlleva mostra anche il motivo per cui uno stato genetico è stato determinato o bloccato.</p>
+      <p id="v22GenSoggettiInfo" class="small">Con un soggetto registrato, il genotipo viene ricavato dai suoi dati e il menu viene bloccato. Se il genotipo non è noto, il calcolo certo non è disponibile. Per simulare un incrocio ipotetico, deseleziona il soggetto.</p><p class="small"><b>V23.4:</b> un dato marcato <b>DA VERIFICARE</b> non viene mai usato come portatore certo nel calcolo. OrniAlleva mostra anche il motivo per cui uno stato genetico è stato determinato o bloccato.</p>
     </div>
     <div class="grid">
       <div>
@@ -13367,9 +13367,11 @@ function v22KnownGenotype(subject, rule, sex){
   if(rule?.requiresExplicitGenotypes||rule?.inheritance==="SLID")return "?";
   if(["ZBA","AAL","ASR","LIN"].includes(rule?.inheritance))return "?"; // Require explicit two-locus genotype; never derive phase from a phenotype name.
   if(!subject||!rule||!v22SpeciesCompatible(subject,rule))return "?";
+  if(!v22Norm(subject.sesso).startsWith(sex==="M"?"masch":"femm"))return "?";
   const affected=v21MutationMatches(rule,subject.mutazione);
   // Solo origini esplicite e certe vengono utilizzate nel calcolo.
   const carrier=v21CarrierIsCertain(subject) && [rule.mutation,...(rule.aliases||[])].some(name=>v22CarrierHas(subject,name));
+  if(affected&&carrier)return "?"; // conflicting phenotype and carrier record
   if(rule.inheritance==="AR"){
     if(affected)return "aa";
     if(carrier)return "Aa";
@@ -13433,7 +13435,7 @@ function v22RefreshSubjectSelectors(){
     const list=V22_GEN_SUBJECTS.filter(x=>v22Norm(x.sesso).startsWith(sex)&&v21SubjectMatches(x,q));
     sel.innerHTML='<option value="">'+(list.length?"— Seleziona —":"— Nessun soggetto corrispondente —")+'</option>'+list.map(x=>'<option value="'+esc(String(x.id))+'">'+esc(v22SubjectLabel(x))+'</option>').join("");
     if(list.some(x=>String(x.id)===old))sel.value=old;
-    if(old&&sel.value!==old){const target=document.getElementById(suffix==="Maschio"?"v21GenMaschio":"v21GenFemmina");if(target)target.value="?";}
+    if(old||sel.value)v22ApplyRegisteredSubject(suffix==="Maschio"?"M":"F");
   }
   v237PairAudit();
 }
@@ -13456,18 +13458,20 @@ async function v22LoadGenSubjects(){
   }
 }
 function v22ApplyRegisteredSubject(which){
-  const rule=v21GenRule(); if(!rule)return;
+  const rule=v21GenRule();
   const id=document.getElementById(which==="M"?"v22GenMaschioSoggetto":"v22GenFemminaSoggetto")?.value;
   const subject=V22_GEN_SUBJECTS.find(x=>String(x.id)===String(id));
   const target=document.getElementById(which==="M"?"v21GenMaschio":"v21GenFemmina");
   if(!target)return;
   const g=v22KnownGenotype(subject,rule,which);
+  target.disabled=Boolean(id);
   target.value=[...target.options].some(o=>o.value===g)?g:"?";
+  const result=document.getElementById("v21GenRisultato");if(result)result.textContent="";
   const info=document.getElementById("v22GenSoggettiInfo");
-  if(info&&subject){
-    const origin=String(subject.portatore_origine||"DICHIARATO").toUpperCase();
-    const carrierHere=v22CarrierHas(subject,rule.mutation);
-    const affectedHere=v22MutationIs(subject,rule.mutation);
+  if(info&&subject&&rule){
+    const origin=String(subject.portatore_origine||"").toUpperCase();
+    const carrierHere=[rule.mutation,...(rule.aliases||[])].some(name=>v22CarrierHas(subject,name));
+    const affectedHere=v21MutationMatches(rule,subject.mutazione);
     let reason="";
     if(origin==="DA_VERIFICARE" && carrierHere){
       reason="⚠️ Il soggetto è indicato come possibile portatore di "+rule.mutation+", ma l'origine è DA VERIFICARE: OrniAlleva non lo usa come certezza genetica.";
@@ -13678,8 +13682,9 @@ const v22OldRefreshParents=v21RefreshGeneticParents;
 v21RefreshGeneticParents=function(){
   v22OldRefreshParents();
   const m=document.getElementById("v22GenMaschioSoggetto"),f=document.getElementById("v22GenFemminaSoggetto");
-  if(m&&m.value)v22ApplyRegisteredSubject("M");
-  if(f&&f.value)v22ApplyRegisteredSubject("F");
+  if(m)v22ApplyRegisteredSubject("M");
+  if(f)v22ApplyRegisteredSubject("F");
+  v237PairAudit();
 };
 document.addEventListener("DOMContentLoaded",()=>{
   document.getElementById("v236DossierSubject")?.addEventListener("change",v236RenderDossier);
@@ -13690,6 +13695,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
     document.getElementById("v22GenMaschioSoggetto")?.addEventListener("change",()=>v22ApplyRegisteredSubject("M"));
   document.getElementById("v22GenFemminaSoggetto")?.addEventListener("change",()=>v22ApplyRegisteredSubject("F"));
+  ["v21GenMaschio","v21GenFemmina"].forEach(id=>document.getElementById(id)?.addEventListener("change",()=>{const result=document.getElementById("v21GenRisultato");if(result)result.textContent="";}));
   document.getElementById("v22GenAggiornaPortatori")?.addEventListener("click",v22InferCertainCarriers);
 
 });
