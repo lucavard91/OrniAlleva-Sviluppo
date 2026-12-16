@@ -120,6 +120,8 @@ module.exports = async function testCalculatorResults() {
   for(const species of ['Kakariki di Forbes','Kakariki fronte rossa','Parrocchetto monaco','Cyanoramphus forbesi','Myiopsitta monachus'])for(const name of ['Blu 1','Blu 2'])check('Numbered blue explained '+species+' '+name,obReadableMutationName(name,species).includes('tonalità non identificata dal numero'));
   check('Amazona code explained',obReadableMutationName('Perlato (SL Ino2)','Amazona autumnalis').includes('recessiva legata al sesso'));
   check('Embedded mosaic category retains other text',obReadableMutationName('Agata Rosso Mosaico Tipo 1','Canarino').includes('categoria femminile'));
+  check('FOI matches readable mosaic to its original category',obMutationDisplayMatches('Agata Rosso Mosaico — categoria femminile','Agata Rosso Mosaico Tipo 1','Canarino')&&!obMutationDisplayMatches('Agata Rosso Mosaico — categoria femminile','Agata Rosso Mosaico Tipo 2','Canarino'));
+  check('FOI matches readable blue without merging distinct alleles',obMutationDisplayMatches(obReadableMutationName('Blu 1','Agapornis fischeri'),'Blu 1','Agapornis fischeri')&&!obMutationDisplayMatches(obReadableMutationName('Blu 1','Agapornis fischeri'),'Blu 2','Agapornis fischeri'));
   // All existing models still render correctly in compact and detailed modes.
   let rules=0,crosses=0,blocked=0;
   const target=document.createElement('div');

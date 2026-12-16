@@ -5027,7 +5027,7 @@ function obStandardSuggest(kind,showAll=false){
 function obStandardMatches(v,filters){
  if(v.metadata?.display_grid){
   const taxa=new Set(obStandardTaxa().map(t=>t.id));
-  return taxa.has(v.taxon_id)&&(!filters.breed||['canarino di colore','canarini di colore',obStandardNorm(v.name)].some(n=>n.includes(filters.breed)))&&(!filters.mutation||obStandardNorm(v.name).includes(filters.mutation));
+  return taxa.has(v.taxon_id)&&(!filters.breed||['canarino di colore','canarini di colore',obStandardNorm(v.name)].some(n=>n.includes(filters.breed)))&&(!filters.mutation||[v.name,obReadableMutationName(v.name,$('obStandardSpecies')?.value||"")].some(n=>obStandardNorm(n).includes(filters.mutation)));
  }
 
  const c=obStandardLibrary,b=c.breeds.get(v.breed_id)||{},m=c.mutations.get(v.mutation_id)||{};
@@ -11565,7 +11565,7 @@ function v3092FindTaxaBySubject(s){
 }
 function v3092FindBreedAny(name,taxa=[]){const k=v3092NormKey(name);if(!k)return null;const tids=new Set(taxa.map(t=>String(t.id))),H=window.OB_CATALOG_HELPERS;const rows=tids.size?v19ManualCatalog.breeds.filter(b=>tids.has(String(b.taxon_id))):v19ManualCatalog.breeds;return rows.find(b=>v3092NormKey(H?H.breedLabel(b):b.name)===k||[b.name,...(Array.isArray(b.aliases)?b.aliases:[])].map(v3092NormKey).includes(k))||null;}
 function v3092FindBreed(taxonId,name){return v3092FindBreedAny(name,v19ManualCatalog.taxa.filter(t=>String(t.id)===String(taxonId)));}
-function v3092FindMutation(taxonId,breedId,name){const k=v3092NormKey(name);if(!taxonId||!k)return null;return v19ManualCatalog.mutations.find(m=>String(m.taxon_id)===String(taxonId)&&(!breedId||!m.breed_id||String(m.breed_id)===String(breedId))&&[m.name,...(Array.isArray(m.aliases)?m.aliases:[])].map(v3092NormKey).includes(k))||null;}
+function v3092FindMutation(taxonId,breedId,name){const k=v3092NormKey(name);if(!taxonId||!k)return null;return v19ManualCatalog.mutations.find(m=>String(m.taxon_id)===String(taxonId)&&(!breedId||!m.breed_id||String(m.breed_id)===String(breedId))&&[m.name,v3092MutationLabel(m),...(Array.isArray(m.aliases)?m.aliases:[])].map(v3092NormKey).includes(k))||null;}
 function v3092OfficialTemplate(t){
  const meta=v3092Meta(t);
  return String(t.organization_id||"").toUpperCase()==="FOI"&&String(t.status||"").toUpperCase()==="VERIFIED"&&t.official_sheet===true&&!!t.source_id&&!meta.scale_conflict;
@@ -11793,11 +11793,11 @@ async function v19EliminaScheda(id){
  }catch(e){if(token===v19JudgeRequest)v19JudgeMessage(e.message||"Eliminazione non riuscita.");}finally{v19JudgeBusy=false;}
 }
 function v3092ManualPanel(reason=""){const taxa=[...v19ManualCatalog.taxa].sort((a,b)=>v3092LabelTaxon(a).localeCompare(v3092LabelTaxon(b),"it"));return '<div class="v19-judge-note"><b>Selezione manuale scheda</b><br>Usa lo stesso catalogo della scheda soggetto. Puoi anche scrivere liberamente.</div>'+(reason?'<div class="v19-judge-note">'+v19Esc(reason)+'</div>':'')+'<div class="v19-judge-grid"><label>Specie<input id="v3092ManualTaxonText" list="v3092TaxonList" type="text" placeholder="Scrivi o scegli la specie"><datalist id="v3092TaxonList">'+[...new Set(taxa.map(v3092LabelTaxon))].map(x=>'<option value="'+v19Esc(x)+'"></option>').join('')+'</datalist></label><label>Razza<input id="v3092ManualBreedText" list="v3092BreedList" type="text" placeholder="Scrivi o scegli la razza"><datalist id="v3092BreedList"></datalist></label><label>Mutazione / varietà<input id="v3092ManualMutationText" list="v3092MutationList" type="text" placeholder="Scrivi o scegli mutazione/varietà"><datalist id="v3092MutationList"></datalist></label><label>Sesso<select id="v3092ManualSex"><option value="">— Non rilevante —</option><option value="M">Maschio</option><option value="F">Femmina</option></select></label></div><div class="v19-judge-actions"><button type="button" id="v3092ManualSearch">🔎 Cerca scheda corretta</button></div>';}
-function v3092BindManual(){const tax=$("v3092ManualTaxonText"),breed=$("v3092ManualBreedText"),mut=$("v3092ManualMutationText");if(!tax)return;const taxa=()=>v3092FindTaxaBySubject({specie:tax.value});const breedRows=()=>{const ids=new Set(taxa().map(t=>String(t.id)));return v19ManualCatalog.breeds.filter(b=>ids.has(String(b.taxon_id)));};const resolveBreed=()=>v3092FindBreedAny(breed.value,taxa());const refresh=()=>{const br=breedRows();$("v3092BreedList").innerHTML=[...new Set(br.map(v3092BreedLabel))].sort((a,b)=>a.localeCompare(b,"it")).map(x=>'<option value="'+v19Esc(x)+'"></option>').join('');const b=resolveBreed(),t=b?v19ManualCatalog.taxa.find(x=>String(x.id)===String(b.taxon_id)):taxa()[0],ms=t?v19ManualCatalog.mutations.filter(x=>String(x.taxon_id)===String(t.id)&&(!b||!x.breed_id||String(x.breed_id)===String(b.id))):[];let labels=ms.map(v3092MutationLabel);const H=window.OB_CATALOG_HELPERS;if(H&&t&&H.isCanary(t)&&typeof H.mutationItems==="function")labels=H.mutationItems();$("v3092MutationList").innerHTML=[...new Set(labels)].sort((a,b)=>a.localeCompare(b,"it")).map(x=>'<option value="'+v19Esc(x)+'"></option>').join('');};tax.addEventListener("input",refresh);breed.addEventListener("input",refresh);refresh();$("v3092ManualSearch").onclick=async()=>{
+function v3092BindManual(){const tax=$("v3092ManualTaxonText"),breed=$("v3092ManualBreedText"),mut=$("v3092ManualMutationText");if(!tax)return;const taxa=()=>v3092FindTaxaBySubject({specie:tax.value});const breedRows=()=>{const ids=new Set(taxa().map(t=>String(t.id)));return v19ManualCatalog.breeds.filter(b=>ids.has(String(b.taxon_id)));};const resolveBreed=()=>v3092FindBreedAny(breed.value,taxa());const refresh=()=>{const br=breedRows();$("v3092BreedList").innerHTML=[...new Set(br.map(v3092BreedLabel))].sort((a,b)=>a.localeCompare(b,"it")).map(x=>'<option value="'+v19Esc(x)+'"></option>').join('');const b=resolveBreed(),t=b?v19ManualCatalog.taxa.find(x=>String(x.id)===String(b.taxon_id)):taxa()[0],ms=t?v19ManualCatalog.mutations.filter(x=>String(x.taxon_id)===String(t.id)&&(!b||!x.breed_id||String(x.breed_id)===String(b.id))):[];let labels=ms.map(v3092MutationLabel);const H=window.OB_CATALOG_HELPERS;if(H&&t&&H.isCanary(t)&&typeof H.mutationItems==="function")labels=H.mutationItems().map(x=>obReadableMutationName(x,t.common_name||t.scientific_name||tax.value));$("v3092MutationList").innerHTML=[...new Set(labels)].sort((a,b)=>a.localeCompare(b,"it")).map(x=>'<option value="'+v19Esc(x)+'"></option>').join('');};tax.addEventListener("input",refresh);breed.addEventListener("input",refresh);refresh();$("v3092ManualSearch").onclick=async()=>{
  const current=v19JudgingSubject;
  if(!current)return;
  const input={specie:tax.value,razza:breed.value,mutazione:mut.value,sesso:$("v3092ManualSex")?.value};
- if(v3092NormKey(input.specie)!==v3092NormKey(current.specie)||v3092NormKey(input.razza)!==v3092NormKey(current.razza)||v3092NormKey(input.mutazione)!==v3092NormKey(v3092SubjectMutation(current))||v3092SubjectSex(input)!==v3092SubjectSex(current)){obAvviso("Per cambiare specie, razza, mutazione o sesso, modifica prima i dati del soggetto. La scheda di giudizio deve corrispondere al soggetto registrato.");return;}
+ if(v3092NormKey(input.specie)!==v3092NormKey(current.specie)||v3092NormKey(input.razza)!==v3092NormKey(current.razza)||!obMutationDisplayMatches(input.mutazione,v3092SubjectMutation(current),current.specie)||v3092SubjectSex(input)!==v3092SubjectSex(current)){obAvviso("Per cambiare specie, razza, mutazione o sesso, modifica prima i dati del soggetto. La scheda di giudizio deve corrispondere al soggetto registrato.");return;}
  const resolved=await v3092AutoResolve(current);
  if(!resolved?.template){obAvviso(resolved?.reason==="AMBIGUOUS"?"Più schede corrispondono ai dati inseriti.":"Nessuna scheda verificata disponibile per questa combinazione.");return;}
  v19JudgingRoute={...resolved,mode:"MANUAL"};v19JudgingCriteria=resolved.criteria;v19RenderSchedaGiudizio();
@@ -13405,6 +13405,10 @@ async function v34PairShowResult(summary){
 }
 function obNumberedBlueSpecies(species){
   return /agapornis (fischeri|nigrigenis)|inseparabile (di )?fischer|kakariki|cyanoramphus (forbesi|novaezelandiae)|parrocchetto monaco|myiopsitta monachus/.test(v22Norm(species));
+}
+function obMutationDisplayMatches(input,canonical,species){
+  const key=v3092NormKey(input);
+  return [canonical,obReadableMutationName(canonical,species)].some(x=>v3092NormKey(x)===key);
 }
 function obReadableMutationName(name,species){
   const label=String(name||""),n=v22Norm(label),sp=v22Norm(species);
