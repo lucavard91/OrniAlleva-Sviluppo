@@ -72,10 +72,46 @@ jobs:
                 verify('Manual aa x Aa yields two rows',out.querySelectorAll('tbody tr').length===2&&[...out.querySelectorAll('tbody tr')].every(r=>r.textContent.includes('50%')));
                 f.value='qa-f';change(f);
                 verify('Reattached unknown female clears result',fg.value==='?'&&fg.disabled&&!out.textContent.trim());
+                // Exercise the actual click handler and rendered table for each supported inheritance family.
+                m.value='';change(m);f.value='';change(f);
+                const families=[...new Set(V21_GENETIC_RULES.map(r=>r.inheritance))];
+                for(const family of families){
+                  const r=V21_GENETIC_RULES.find(x=>x.inheritance===family);
+                  option('v21GenSpecie',r.species);option('v21GenMutazione',r.mutation);
+                  v21AuthorizedRules=async()=>[{specie:r.species,mutazione:r.mutation,previsione_autorizzata:true}];
+                  v21RefreshGeneticParents();
+                  const pairs=[];
+                  for(const a of mg.options)for(const b of fg.options){
+                    const rows=v22RowsFor(r,a.value,b.value);
+                    if(rows)pairs.push({a:a.value,b:b.value,rows});
+                  }
+                  const chosen=pairs.find(x=>x.rows.length>=2)||pairs[0];
+                  verify(family+' selectable valid cross',!!chosen);
+                  mg.value=chosen.a;fg.value=chosen.b;btn.click();
+                  for(let i=0;i<30&&btn.disabled;i++)await new Promise(r=>setTimeout(r,50));
+                  const trs=[...out.querySelectorAll('tbody tr')];
+                  verify(family+' rendered genotypes',trs.length===chosen.rows.length&&chosen.rows.every((x,i)=>trs[i].cells[2].textContent===x.genotype));
+                  verify(family+' rendered probabilities',chosen.rows.every((x,i)=>trs[i].cells[4].textContent===v21Pct(x.p)));
+                  mg.value='?';change(mg);btn.click();
+                  verify(family+' unknown blocked',!out.querySelector('table'));
+                }
+                // Verify sex-dependent phenotype, lethality and provenance using independent fixed expectations.
+                const rr=V21_GENETIC_RULES.find(r=>r.species==='Canarino domestico'&&r.mutation==='Avorio');
+                const sl=v22RowsFor(rr,'ZmZm','ZW');
+                verify('SLR daughters visual sons carriers',sl.length===2&&sl.some(x=>x.sex==='Femmina'&&x.genotype==='ZmW'&&x.phenotype==='Mutata'&&x.p===.5)&&sl.some(x=>x.sex==='Maschio'&&x.genotype==='Zm/Z'&&x.carrier==='Sì'&&x.p===.5));
+                const lethal=V21_GENETIC_RULES.find(r=>r.species==='Canarino domestico'&&r.mutation==='Bianco dominante');
+                const lr=v22RowsFor(lethal,'Aa','Aa');
+                verify('ADL lethal quarter explicitly shown',lr?.some(x=>x.genotype==='AA'&&x.p===.25&&x.phenotype.includes('letale')));
+                const carrier={id:'qa-c',specie:'Canarino',sesso:'Femmina',mutazione:'Giallo intenso',portatore_di:'Bianco recessivo',portatore_origine:'DICHIARATO'};
+                verify('Declared AR carrier recognized',v22KnownGenotype(carrier,white,'F')==='Aa');
+                verify('Unverified AR carrier blocked',v22KnownGenotype({...carrier,portatore_origine:'DA_VERIFICARE'},white,'F')==='?');
+                verify('Conflicting carrier phenotype blocked',v22KnownGenotype({...carrier,mutazione:'Bianco recessivo'},white,'F')==='?');
+                verify('Wrong species blocked',v22KnownGenotype({...carrier,specie:'Cardellino'},white,'F')==='?');
+                verify('SLR female cannot be hidden carrier',v22KnownGenotype({...carrier,portatore_di:'Avorio'},rr,'F')==='?');
                 return checks;
               });
               console.log(JSON.stringify(result,null,2));
-              assert.equal(result.length,10);
+              assert.equal(result.length,61);
               assert.ok(result.every(x=>x.ok));
             } finally { await browser.close(); }
           })().catch(e=>{console.error(e);process.exitCode=1;});
