@@ -13,7 +13,7 @@ module.exports = async function testCalculatorResults() {
   v22LoadGenSubjects=async()=>true;
   V22_GEN_SUBJECTS=[];
   el('app').classList.remove('hidden');el('app').style.display='block';
-  const auth=el('auth');if(auth)auth.style.display='none';
+  for(const id of ['loginScreen','registerScreen','recoverAccountScreen','resetScreen','phoneAuthScreen'])toggle(id,false);
   const permissions=window.__qaPermissions;
   check('Permission fixture loaded',Array.isArray(permissions)&&permissions.length>500);
   v21AuthorizedRules=async()=>permissions;

@@ -43,8 +43,14 @@ jobs:
                 assert.ok(layout.visible.includes('100% — Gialli portatori di bianco recessivo'));
                 assert.ok(!layout.visible.includes('Genotipo'));
                 assert.ok(!layout.visible.includes('Ipotesi di fondo'));
+                assert.ok(await page.locator('#loginScreen').isHidden());
+                assert.ok(await page.locator('#v34PairBack').isVisible());
                 await page.screenshot({path:'result-'+width+'.png',fullPage:true});
               }
+              await page.locator('#v34PairBack').click();
+              await page.locator('#v34PairCalculate').click();
+              await page.locator('#v34PairBack').waitFor({state:'visible'});
+              assert.ok(await page.locator('#genetica').isHidden());
               fs.writeFileSync('browser-results.json',JSON.stringify(result,null,2));
               console.log(JSON.stringify({passed:result.checks.length,rules:result.rules,crosses:result.crosses,blocked:result.blocked,layouts:[390,1280]}));
             }finally{await browser.close();}
