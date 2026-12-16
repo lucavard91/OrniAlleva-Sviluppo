@@ -13233,8 +13233,8 @@ function v21LineageRows(m,f,rule){
   const rows=line.inheritance==="A2R"?v21AutosomalPair(mg,fg,line):line.inheritance==="ZBA"?v21LinkedBrunoAgata(mg,fg,line):line.inheritance==="ASR"?v21AutosomalSexLinked(mg,fg,line):["SLR","SLID"].includes(line.inheritance)?v21SexLinked(mg,fg,line.inheritance):v21Autosomal(mg,fg,line.inheritance,line);
   return rows?.map(r=>({...r,genotype:line.id+"|"+r.genotype,phenotype:line.label+": "+r.phenotype}))||null;
 }
-function v21RenderCalc(rows,rule){
-  const box=document.getElementById("v21GenRisultato"); if(!box)return;
+function v21RenderCalc(rows,rule,target=null){
+  const box=target||document.getElementById("v21GenRisultato"); if(!box)return;
   const total=rows.reduce((a,r)=>a+r.p,0)||1;
   const body=rows.map(r=>'<tr><td>'+esc(v221gt(r.sex))+'</td><td>'+esc(v221gt(r.phenotype))+'</td><td>'+esc(r.genotype)+'</td><td>'+esc(v221gt(r.carrier==="Sì"?"Portatore":r.carrier==="No"?"No":r.carrier))+'</td><td><b>'+v21Pct(r.p/total)+'</b></td></tr>').join("");
   let warn="";
@@ -13320,28 +13320,45 @@ document.addEventListener("DOMContentLoaded",()=>{
     const r=v21GenRule();if(!r){show("Seleziona specie e mutazione con una regola genetica disponibile.");return;}
     const precheck=v235Precheck(r);if(!precheck.ok){show(precheck.msg);return;}
     const m=document.getElementById("v21GenMaschio")?.value,f=document.getElementById("v21GenFemmina")?.value;
+    const selectedIds=()=>["M","F"].map(sex=>document.getElementById(sex==="M"?"v22GenMaschioSoggetto":"v22GenFemminaSoggetto")?.value||"");
+    const originalIds=selectedIds();
+    const scenarios=v22ConditionalWhiteScenarios(r,m,f);
     const validateRegistered=()=>{
       for(const [sex,value] of [["M",m],["F",f]]){
         const subject=v235SelectedSubject(sex);
         if(!subject)continue;
         const actual=v22KnownGenotype(subject,r,sex);
-        if(actual==="?")return "Genotipo del soggetto registrato non determinabile con certezza. Per una simulazione ipotetica, deseleziona il soggetto e inserisci manualmente il genotipo.";
+        if(actual==="?"&&!(value==="?"&&scenarios&&v22ConditionalWhiteScenarios(r,m,f)))return "Genotipo del soggetto registrato non determinabile con certezza. Per una simulazione ipotetica, deseleziona il soggetto e inserisci manualmente il genotipo.";
         if(actual!==value)return "Genotipo selezionato incompatibile con il soggetto registrato. Seleziona nuovamente il soggetto.";
       }
       return "";
     };
     const registeredError=validateRegistered();if(registeredError){show(registeredError);return;}
     const known=(value,sex)=>!!value&&value!=="?"&&v21Options(r.inheritance,sex,r).some(o=>o.v===value);
-    if(!known(m,"M")||!known(f,"F")){show("Seleziona lo stato genetico certo di entrambi i riproduttori. Un soggetto non mutato non è automaticamente non portatore.");return;}
+    if(!scenarios&&(!known(m,"M")||!known(f,"F"))){show("Seleziona lo stato genetico certo di entrambi i riproduttori. Un soggetto non mutato non è automaticamente non portatore.");return;}
     button.disabled=true;show("Verifica autorizzazione genetica…");
     try{
       const permissions=await v21AuthorizedRules();
       if(!v21RuleAuthorized(r,permissions)){show("Calcolo non ancora autorizzato per questa mutazione. Consulta il registro delle regole.");return;}
-      if(v21GenRule()!==r||document.getElementById("v21GenMaschio")?.value!==m||document.getElementById("v21GenFemmina")?.value!==f){show("Selezione modificata. Premi Calcola per verificare i nuovi dati.");return;}
+      if(v21GenRule()!==r||document.getElementById("v21GenMaschio")?.value!==m||document.getElementById("v21GenFemmina")?.value!==f||selectedIds().some((id,i)=>id!==originalIds[i])){show("Selezione modificata. Premi Calcola per verificare i nuovi dati.");return;}
       const currentCheck=v235Precheck(r);if(!currentCheck.ok){show(currentCheck.msg);return;}
       const registeredErrorAfter=validateRegistered();if(registeredErrorAfter){show(registeredErrorAfter);return;}
-      const rows=v22RowsFor(r,m,f);if(!rows){show("Combinazione non calcolabile. "+(r.note||"Combinazione genetica non documentata."));return;}
-      v21RenderCalc(rows,r);
+      if(scenarios){
+        const currentScenarios=v22ConditionalWhiteScenarios(r,m,f);
+        if(!currentScenarios){show("Dati genetici modificati. Premi Calcola per verificare i nuovi dati.");return;}
+        if(!box)return;
+        box.replaceChildren();
+        const heading=document.createElement("h4");heading.textContent="Scenari ipotetici — Bianco recessivo";box.append(heading);
+        const notice=document.createElement("p");notice.textContent="Genotipo del genitore giallo non determinabile con certezza. Le percentuali valgono solo all’interno di ciascuna ipotesi; non indicano la probabilità che il genitore sia portatore. Intenso/brinato e altri caratteri non calcolati.";box.append(notice);
+        for(const scenario of currentScenarios){
+          const section=document.createElement("section");section.className="card";section.dataset.geneticScenario=scenario.genotype;
+          const title=document.createElement("h4");title.textContent=scenario.genotype==="AA"?"Ipotesi 1: giallo non portatore (AA)":"Ipotesi 2: giallo portatore (Aa)";section.append(title);
+          const body=document.createElement("div");section.append(body);v21RenderCalc(scenario.rows,r,body);box.append(section);
+        }
+      }else{
+        const rows=v22RowsFor(r,m,f);if(!rows){show("Combinazione non calcolabile. "+(r.note||"Combinazione genetica non documentata."));return;}
+        v21RenderCalc(rows,r);
+      }
       if(box){box.setAttribute("tabindex","-1");box.scrollIntoView({behavior:"smooth",block:"start"});box.focus({preventScroll:true});}
     }catch(error){console.error("Calcolo genetico",error);show("Impossibile caricare le autorizzazioni genetiche. Verifica la connessione e riprova.");}
     finally{button.disabled=false;}
@@ -13491,6 +13508,16 @@ function v22ResolveParent(ref,sex){
       .some(v=>v22Norm(v)===q);
   });
   return candidates.length===1?candidates[0]:null;
+}
+// Conditional simulation only for an explicitly yellow canary and a known white partner.
+function v22ConditionalWhiteScenarios(rule,mg,fg){
+  if(!rule||rule.inheritance!=="AR"||!obDomesticCanaryName(rule.species)||v22Norm(rule.mutation)!=="bianco recessivo")return null;
+  const sex=mg==="?"&&fg==="aa"?"M":fg==="?"&&mg==="aa"?"F":null;
+  if(!sex)return null;
+  const yellow=v235SelectedSubject(sex);
+  if(!yellow||!v22SpeciesCompatible(yellow,rule)||!v22Norm(yellow.sesso).startsWith(sex==="M"?"masch":"femm")||!["giallo intenso","giallo brinato","giallo mosaico"].includes(v22Norm(yellow.mutazione))||v22KnownGenotype(yellow,rule,sex)!=="?")return null;
+  const cases=["AA","Aa"].map(genotype=>({genotype,rows:v22RowsFor(rule,sex==="M"?genotype:mg,sex==="F"?genotype:fg)}));
+  return cases.every(x=>x.rows&&x.rows.length)?cases:null;
 }
 function v22RowsFor(rule,mg,fg){
   if(mg==="?"||fg==="?")return null;
@@ -13929,8 +13956,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   window.addEventListener("pagehide",v248PersistVisible);window.addEventListener("beforeunload",v248PersistVisible);
   // Ricerca scheda e selettori fanno parte della sezione originale.
   // Risultato genetico leggibile: spiegazione principale semplice, dettagli tecnici apribili.
-  window.v21RenderCalc=function(rows,rule){
-    const box=document.getElementById("v21GenRisultato");if(!box)return;const total=rows.reduce((a,r)=>a+r.p,0)||1;const mut=v222OrnithoName(rule.mutation);
+  window.v21RenderCalc=function(rows,rule,target=null){
+    const box=target||document.getElementById("v21GenRisultato");if(!box)return;const total=rows.reduce((a,r)=>a+r.p,0)||1;const mut=v222OrnithoName(rule.mutation);
     const isCarrier=r=>r.carrier==="Portatore"||r.carrier==="Sì";
     function pct(n){return v21Pct(n/total);}
     function simpleLabel(r){
