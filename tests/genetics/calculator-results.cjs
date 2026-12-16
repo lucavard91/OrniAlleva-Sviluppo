@@ -100,11 +100,15 @@ module.exports = async function testCalculatorResults() {
   await back();
   v21CatalogCanaryNames=["Agata Rosso Mosaico","Agata Rosso Mosaico Tipo 1","Agata Rosso Mosaico Tipo 2","Nero Rosso Mosaico"];
   v34PairSync();
+  const phenIndex=v34PairSearchIndex('Canarino domestico'),phenNode=el('v34PairMPhenotype').options[1];
+  for(const q of ['a','ag','aga','agat','agata','agata r','agata ro','agata rosso']){type('v34PairMSearch',q);check('Typing reuses normalized index and stable options '+q,v34PairSearchIndex('Canarino domestico')===phenIndex&&el('v34PairMPhenotype').options[1]===phenNode);}
   phenotype('M','Agata Rosso Mosaico');phenotype('F','Agata Rosso Mosaico');
   check('Full phenotype uses white subject-style suggestions',el('v34PairMPhenotype').hidden&&el('v34PairMSearch').parentElement.classList.contains('ob-catalog-field'));
   reset('M');reset('F');el('v34PairMMode').value='carrier';change(el('v34PairMMode'));
   type('v34PairMTraitSearch','satin');const satin=[...el('v34PairMTraitSuggestions').querySelectorAll('button')].find(x=>v22Norm(x.textContent)==='satine');
-  check('White Satiné carrier suggestion',satin?.classList.contains('ob-inline-suggestion'));satin.click();el('v34PairMAdd').click();
+  check('White Satiné carrier suggestion',satin?.classList.contains('ob-inline-suggestion'));satin.click();
+  check('Selecting Satiné adds it automatically without button',v34PairData.M.traits.some(x=>v22Norm(x.name)==='satine'&&x.state==='carrier')&&el('v34PairMList').textContent.includes('Satiné')&&el('v34PairMTraitSearch').value==='');
+  type('v34PairMTraitSearch','op');await calc();check('Unconfirmed typed carrier cannot silently be ignored',obPaginaVisibile()==='genetica'&&el('v34PairStatus').textContent.includes('Seleziona il portatore'));type('v34PairMTraitSearch','');
   await calc();
   check('Agata Satiné uses allele result, not independent factors',obPaginaVisibile()==='geneticaRisultato'&&el('v34PairResult').textContent.includes('50% — Allele Satiné')&&el('v34PairResult').textContent.includes('Rosso, mosaico e altri fattori non sono calcolati'));
   await back();check('Full phenotype retained',el('v34PairMPhenotype').value==='Agata Rosso Mosaico'&&el('v34PairFPhenotype').value==='Agata Rosso Mosaico');reset('M');
