@@ -13960,33 +13960,47 @@ document.addEventListener("DOMContentLoaded",()=>{
     const box=target||document.getElementById("v21GenRisultato");if(!box)return;const total=rows.reduce((a,r)=>a+r.p,0)||1;const mut=v222OrnithoName(rule.mutation);
     const isCarrier=r=>r.carrier==="Portatore"||r.carrier==="Sì";
     function pct(n){return v21Pct(n/total);}
+    // Presentation only: never infer other loci from a generic non-mutated phenotype.
+    const italian=(typeof v1811Lingua==="undefined"||v1811Lingua==="it");
+    const parents=["M","F"].map(v235SelectedSubject);
+    const yellowBase=italian&&rule.inheritance==="AR"&&obDomesticCanaryName(rule.species)&&v22Norm(rule.mutation)==="bianco recessivo"&&parents.some(p=>p&&v22SpeciesCompatible(p,rule)&&v22Norm(p.mutazione)==="bianco recessivo")&&parents.some(p=>p&&v22SpeciesCompatible(p,rule)&&["giallo intenso","giallo brinato","giallo mosaico"].includes(v22Norm(p.mutazione)));
     function simpleLabel(r){
-      if(rule.inheritance==="ADL")return r.phenotype.toUpperCase();
-      if(rule.inheritance==="SLID")return (r.sex+" — "+r.phenotype+" — "+mut).toUpperCase();
-      if(rule.inheritance==="ID")return (r.phenotype+" — "+mut).toUpperCase();
-      if(rule.inheritance==="ZAL")return (r.sex+" — "+r.phenotype).toUpperCase();
-      if(["ZBA","AAL","ASR","LIN"].includes(rule.inheritance))return (r.sex+" — "+r.phenotype+(r.carrier!=="No"?" / portatore "+r.carrier:"")).toUpperCase();
-      if(rule.inheritance==="AR"){
-        if(r.phenotype==="Mutato")return mut.toUpperCase();
-        if(isCarrier(r))return (t("carrier")+" "+mut).toUpperCase();
-        return (t("normal")+" "+mut+" / "+t("notCarry")).toUpperCase();
+      const sex=r.sex==="Maschio"?t("males"):r.sex==="Femmina"?t("females"):"";
+      const prefix=sex?sex+" — ":"";
+      const normal=name=>italian?"Senza "+name:t("normal")+" "+name;
+      const carrier=name=>italian?"Portatori di "+name:t("carrier")+" "+name;
+      const format=(mode,phenotype,name,hasCarrier,carrierName)=>{
+        if(mode==="AR"||mode==="SLR"){
+          if(/^Mutat[oa]$/.test(phenotype))return name;
+          return hasCarrier?carrier(name):normal(name)+(italian?" (non portatori)":" / "+t("notCarry"));
+        }
+        if(mode==="AD")return /^Mutat[oa]$/.test(phenotype)?name:normal(name);
+        if(mode==="ID"||mode==="SLID")return /^Non mutat/.test(phenotype)?normal(name):name+" — "+phenotype;
+        return phenotype+(hasCarrier?" / "+carrier(carrierName||name):"");
+      };
+      if(yellowBase){
+        if(r.genotype==="aa")return "BIANCHI RECESSIVI";
+        if(r.genotype==="Aa")return "GIALLI PORTATORI DI BIANCO RECESSIVO";
+        if(r.genotype==="AA")return "GIALLI NON PORTATORI DI BIANCO RECESSIVO";
       }
-      if(rule.inheritance==="AD"){
-        if(r.genotype==="AA"&&rule.mutation==="Bianco dominante")return t("critical");
-        return r.phenotype==="Mutato"?mut.toUpperCase():(t("normal")+" "+mut).toUpperCase();
+      if(rule.inheritance==="LIN"){
+        const id=String(r.genotype).split("|")[0],line=rule.lineages?.find(l=>l.id===id);
+        if(line){
+          const phenotype=r.phenotype.startsWith(line.label+": ")?r.phenotype.slice(line.label.length+2):r.phenotype;
+          const named=r.carrier!=="No"&&r.carrier!=="—";
+          return (prefix+format(line.inheritance,phenotype,line.label,named,isCarrier(r)?line.label:r.carrier)).toUpperCase();
+        }
       }
-      if(r.sex==="Maschio"&&isCarrier(r))return (t("males")+" — "+t("carriers")+" "+mut).toUpperCase();
-      if(r.sex==="Maschio"&&r.phenotype==="Mutato")return (t("males")+" — "+mut).toUpperCase();
-      if(r.sex==="Femmina"&&r.phenotype==="Mutata")return (t("females")+" — "+mut).toUpperCase();
-      return ((r.sex==="Maschio"?t("males"):r.sex==="Femmina"?t("females"):r.sex)+" — "+t("normal")+" "+mut).toUpperCase();
+      const named=r.carrier!=="No"&&r.carrier!=="—";
+      return (prefix+format(rule.inheritance,r.phenotype,mut,named,isCarrier(r)?mut:r.carrier)).toUpperCase();
     }
     function desc(r){
       if(rule.inheritance==="ADL")return r.genotype==="AA"?"Esito letale al concepimento.":"Genotipo "+r.genotype+".";
       if(rule.inheritance==="SLID")return "Genotipo "+r.genotype+". Il fattore è espresso anche nel maschio eterozigote; la femmina ha un solo cromosoma Z.";
       if(rule.inheritance==="ID")return "Genotipo "+r.genotype+": "+r.phenotype.toLowerCase()+" per "+mut+". Nessuna previsione di altri fattori.";
       if(rule.inheritance==="ZAL")return "Genotipo "+r.genotype+(r.carrier!=="No"?"; secondo allele: "+r.carrier:"")+". Solo il locus selezionato.";
-      if(["ZBA","AAL","ASR","LIN"].includes(rule.inheritance))return "Genotipo "+r.genotype+". "+(r.carrier!=="No"?"Portatore di "+r.carrier+".":"Nessun allele recessivo nascosto nel modello selezionato.");
-      if(rule.inheritance==="AR"){if(r.phenotype==="Mutato")return t("manifest");if(isCarrier(r))return t("hidden");return t("notCarry");}
+      if(["ZBA","AAL","ASR","A2R","LIN"].includes(rule.inheritance))return "Genotipo "+r.genotype+". "+(r.carrier!=="No"&&r.carrier!=="—"?(isCarrier(r)?"Portatore della mutazione della linea selezionata.":"Portatore di "+r.carrier+"."):"Nessun allele recessivo nascosto indicato dal modello selezionato.");
+      if(rule.inheritance==="AR"){if(yellowBase)return "Ipotesi di fondo lipocromico giallo; intenso/brinato e altri caratteri non calcolati.";if(r.phenotype==="Mutato")return t("manifest");if(isCarrier(r))return t("hidden");return t("notCarry");}
       if(rule.inheritance==="AD"){if(r.genotype==="AA"&&rule.mutation==="Bianco dominante")return t("criticalDesc");return r.phenotype==="Mutato"?t("manifest"):t("notCarry");}
       if(isCarrier(r))return t("hidden");return /Mutat/.test(r.phenotype)?t("manifest"):t("notCarry");
     }
