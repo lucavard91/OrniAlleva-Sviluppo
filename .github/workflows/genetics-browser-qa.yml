@@ -116,21 +116,24 @@ jobs:
                 verify('Wrong species blocked',v22KnownGenotype({...carrier,specie:'Cardellino'},white,'F')==='?');
                 verify('SLR female cannot be hidden carrier',v22KnownGenotype({...carrier,portatore_di:'Avorio'},rr,'F')==='?');
                 // Audit the simple renderer and the technical table for every registry entry and supported cross.
-                let ruleCount=0,crossCount=0;
+                let ruleCount=0,crossCount=0,attemptCount=0,blockedCount=0;
                 const auditTarget=document.createElement('div');
                 for(const rule of V21_GENETIC_RULES){
                   let count=0;
                   for(const a of v21Options(rule.inheritance,'M',rule))for(const b of v21Options(rule.inheritance,'F',rule)){
+                    attemptCount++;
                     const rows=v22RowsFor(rule,a.v,b.v);
-                    if(!rows)continue;
+                    if(!rows){blockedCount++;continue;}
+                    if(rows.some(x=>!Number.isFinite(x.p)||x.p<=0||x.p>1)||Math.abs(rows.reduce((sum,x)=>sum+x.p,0)-1)>1e-9)throw new Error('Invalid probability distribution: '+rule.species+' '+rule.mutation);
                     v21RenderCalc(rows,rule,auditTarget);
                     const labels=[...auditTarget.querySelectorAll('.v248-result-row b')], table=[...auditTarget.querySelectorAll('tbody tr')];
                     if(labels.length!==rows.length||table.length!==rows.length||rows.some((x,i)=>!labels[i].textContent.trim()||(/\b(?:undefined|null|NaN)\b/i.test(labels[i].textContent))||table[i].cells[2].textContent!==x.genotype||table[i].cells[4].textContent!==v21Pct(x.p)))throw new Error('Render mismatch: '+JSON.stringify({species:rule.species,mutation:rule.mutation,m:a.v,f:b.v,rows,labels:labels.map(e=>e.textContent),table:table.map(e=>[...e.cells].map(c=>c.textContent))}));
                     count++;crossCount++;
                   }
-                  if(count)ruleCount++;
+                  if(!count)throw new Error('No supported cross for '+rule.species+' '+rule.mutation);
+                  ruleCount++;
                 }
-                verify('Full registry renderer audit: '+ruleCount+' rules, '+crossCount+' valid crosses',ruleCount>0&&crossCount>9000);
+                verify('Full registry renderer audit: '+ruleCount+' rules, '+crossCount+' valid crosses, '+blockedCount+' blocked, '+attemptCount+' attempted',ruleCount===V21_GENETIC_RULES.length&&ruleCount===559&&crossCount===5350&&attemptCount===crossCount+blockedCount);
                 return checks;
               });
               console.log(JSON.stringify(result,null,2));
