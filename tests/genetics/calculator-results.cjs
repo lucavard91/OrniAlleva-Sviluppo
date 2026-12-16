@@ -108,6 +108,15 @@ module.exports = async function testCalculatorResults() {
   await calc();
   check('Agata Satiné uses allele result, not independent factors',obPaginaVisibile()==='geneticaRisultato'&&el('v34PairResult').textContent.includes('50% — Allele Satiné')&&el('v34PairResult').textContent.includes('Rosso, mosaico e altri fattori non sono calcolati'));
   await back();check('Full phenotype retained',el('v34PairMPhenotype').value==='Agata Rosso Mosaico'&&el('v34PairFPhenotype').value==='Agata Rosso Mosaico');reset('M');
+  check('Mosaic categories readable without bare numbers',obReadableMutationName('Agata Rosso Mosaico Tipo 1','Canarino domestico').includes('categoria femminile')&&obReadableMutationName('Agata Rosso Mosaico Tipo 2','Canarino domestico').includes('categoria maschile'));
+  check('Blue variants do not invent a color distinction',obReadableMutationName('Blu 1','Agapornis fischeri').includes('aspetto identico')&&obReadableMutationName('Blu 2','Agapornis fischeri').includes('aspetto identico'));
+  check('Yellowface has visible explanation',obReadableMutationName('Faccia Gialla Tipo 1','Ondulato di colore').includes('giallo limone'));
+  type('v21GenSpecieSearch','Agapornis fischeri');
+  [...el('v21GenSpecieSuggestions').querySelectorAll('button')].find(x=>x.textContent==='Agapornis fischeri').click();
+  type('v34PairMSearch','blu');const unknown=[...el('v34PairMSuggestions').querySelectorAll('button')].find(x=>x.textContent===v34BlueUnknown);
+  check('Unknown blue option available without guessing',!!unknown);unknown.click();phenotype('F','Ancestrale');
+  await calc();check('Unknown blue does not yield fabricated prediction',obPaginaVisibile()==='genetica'&&el('v34PairStatus').textContent.includes('non scegliere un numero'));
+  type('v21GenSpecieSearch','cana');[...el('v21GenSpecieSuggestions').querySelectorAll('button')].find(x=>x.textContent==='Canarino').click();
   // All existing models still render correctly in compact and detailed modes.
   let rules=0,crosses=0,blocked=0;
   const target=document.createElement('div');

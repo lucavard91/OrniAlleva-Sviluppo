@@ -9027,8 +9027,8 @@ box.innerHTML = `
     const values=[$id("s_razza")?.value,$id("s_mutazione")?.value].filter(Boolean);
     const sex=norm($id("s_sesso")?.value||""),mutation=norm($id("s_mutazione")?.value||"");
     if(selectedTaxa().some(isCanary)&&mutation.includes("mosaico")){
-      if(sex==="femmina")values.push("Tipo 1");
-      else if(sex==="maschio")values.push("Tipo 2");
+      if(sex==="femmina")values.push("Categoria femminile");
+      else if(sex==="maschio")values.push("Categoria maschile");
     }
     el.textContent=values.length?"Denominazione: "+values.join(" · "):"";
   };
@@ -9106,7 +9106,7 @@ box.innerHTML = `
       input.focus({preventScroll:true});
     };
     rows.forEach(label=>{
-      const b=document.createElement("button");b.type="button";b.className="ob-inline-suggestion";b.textContent=type==="specie"?speciesDisplayLabel(label):label;
+      const b=document.createElement("button");b.type="button";b.className="ob-inline-suggestion";b.textContent=type==="specie"?speciesDisplayLabel(label):type==="mutazione"?obReadableMutationName(label,$id("s_specie")?.value||""):label;
       let tx=0,ty=0,moved=false;
       b.addEventListener("touchstart",e=>{const t=e.touches&&e.touches[0];if(t){tx=t.clientX;ty=t.clientY;moved=false}},{passive:true});
       b.addEventListener("touchmove",e=>{const t=e.touches&&e.touches[0];if(t&&Math.hypot(t.clientX-tx,t.clientY-ty)>10)moved=true},{passive:true});
@@ -9179,7 +9179,7 @@ box.innerHTML = `
     if(type)return "Variante "+type+" del catalogo: il significato genetico dipende dalla specie selezionata. La distinzione tra linea maschile e femminile viene indicata soltanto quando documentata.";
     return "";
   };
-  const render=()=>{if(!list)return;const q=norm(search?.value||"");const rank=x=>{const n=norm(x);return n===q?0:n.startsWith(q)?1:obMatchCommonName(x,q)?2:3};const data=dataFor(currentType).filter(x=>searchable(x,q)).sort((a,b)=>q?rank(a)-rank(b)||a.localeCompare(b,"it"):a.localeCompare(b,"it"));list.innerHTML="";data.forEach(label=>{const b=document.createElement("button");b.type="button";b.className="ob-catalog-item";b.textContent=currentType==="specie"?speciesDisplayLabel(label):label;const explanation=mutationExplanation(label);if(explanation){const small=document.createElement("span");small.className="ob-catalog-scientific";small.textContent=explanation;b.appendChild(small)}b.addEventListener("click",()=>pick(label));list.appendChild(b)});empty?.classList.toggle("hidden",data.length!==0)};
+  const render=()=>{if(!list)return;const q=norm(search?.value||"");const rank=x=>{const n=norm(x);return n===q?0:n.startsWith(q)?1:obMatchCommonName(x,q)?2:3};const data=dataFor(currentType).filter(x=>searchable(x,q)).sort((a,b)=>q?rank(a)-rank(b)||a.localeCompare(b,"it"):a.localeCompare(b,"it"));list.innerHTML="";data.forEach(label=>{const b=document.createElement("button");b.type="button";b.className="ob-catalog-item";b.textContent=currentType==="specie"?speciesDisplayLabel(label):currentType==="mutazione"?obReadableMutationName(label,$id("s_specie")?.value||""):label;const explanation=mutationExplanation(label);if(explanation){const small=document.createElement("span");small.className="ob-catalog-scientific";small.textContent=explanation;b.appendChild(small)}b.addEventListener("click",()=>pick(label));list.appendChild(b)});empty?.classList.toggle("hidden",data.length!==0)};
   const close=()=>{if(!dialog||dialog.classList.contains("hidden"))return;document.activeElement===search&&search.blur();dialog.classList.add("hidden");document.body.classList.remove("ob-catalog-locked");document.documentElement.style.overflow="";document.body.style.overflow="";window.scrollTo(0,savedScroll);currentInput=null;currentType="";if(search)search.value=""};
   const pick=label=>{if(!currentInput)return;currentInput.value=label;currentInput.dispatchEvent(new Event("change",{bubbles:true}));if(currentType==="specie"){$id("s_razza").value="";$id("s_mutazione").value="";updateCategory()}else if(currentType==="razza"){$id("s_mutazione").value=""}close()};
   const open=type=>{
@@ -13380,7 +13380,7 @@ function v21RefreshGeneticMutation(preserve=false){
   const ruleNames=new Map();
   for(const rule of rules)for(const name of [rule.mutation,...(rule.aliases||[])]){const key=v22Norm(name);if(!ruleNames.has(key))ruleNames.set(key,rule.mutation);}
   const names=[...new Set([...rules.map(r=>r.mutation),...v21CatalogMutations.filter(m=>ids.has(String(m.taxon_id))).map(m=>ruleNames.get(v22Norm(m.name))||m.name).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"it"));
-  v21ChoiceOptions.mutation=names.map(value=>({value,label:v222OrnithoName(value)}));
+  v21ChoiceOptions.mutation=names.map(value=>({value,label:obReadableMutationName(value,species)}));
   if(preserve!==true){mu.value="";const search=document.getElementById("v21GenMutazioneSearch");if(search)search.value="";}
   v21SearchChoices("mutation",false);
   if(preserve===true&&[...mu.options].some(o=>o.value===old))mu.value=old;
@@ -13401,6 +13401,18 @@ async function v34PairShowResult(summary){
   await window.apriPagina("geneticaRisultato");
   document.getElementById("v34PairResultTitle").focus({preventScroll:true});
 }
+function obReadableMutationName(name,species){
+  const label=String(name||""),n=v22Norm(label),sp=v22Norm(species);
+  if(obDomesticCanaryName(species)&&/mosaico\s+tipo\s+[12]$/.test(n))return label.replace(/\s+tipo\s+([12])$/i,(_,i)=>i==="1"?" — categoria femminile":" — categoria maschile");
+  if(/agapornis (fischeri|nigrigenis)|inseparabile (di )?fischer/.test(sp)&&/^blu [12]$/.test(n))return "Blu — variante genetica "+n.slice(-1)+" (da genealogia; aspetto identico)";
+  if(/ondulat|melopsittacus/.test(sp)){
+    if(n==="faccia gialla tipo 1")return "Faccia gialla — giallo limone (mutante 1)";
+    if(n==="faccia gialla tipo 2")return "Faccia gialla — giallo più intenso, possibile diffusione sul corpo (mutante 2)";
+  }
+  if(/roseicollis|inseparabile faccia rosa/.test(sp)&&/^(violet|viola) tipo 2$/.test(n))return "Viola americano (variante genetica 2)";
+  return v222OrnithoName(label);
+}
+const v34BlueUnknown="Blu — variante genetica non conosciuta";
 function v34PairNames(){
   const species=document.getElementById("v21GenSpecie")?.value||"";
   if(!species)return [];
@@ -13408,26 +13420,28 @@ function v34PairNames(){
   const C=window.OB_CATALOG||{},ids=new Set([...v21CatalogTaxa,...(C.taxa||[])].filter(t=>obSameCatalogSpecies(t.common_name||t.scientific_name,species)).map(t=>String(t.id)));
   names.push(...[...v21CatalogVariants,...(C.variants||[])].filter(v=>ids.has(String(v.taxon_id))&&v.active!==false&&["MUTATION_EXPRESSION","COMBINATION","ANCESTRAL","PHENOTYPE"].includes(String(v.variant_type||"").toUpperCase())).map(v=>v.name));
   if(obDomesticCanaryName(species))names.push("Giallo intenso","Giallo brinato","Giallo mosaico",...v21CatalogCanaryNames,...(C.canaryColors||[]));
+  if(/agapornis (fischeri|nigrigenis)|inseparabile (di )?fischer/.test(v22Norm(species))&&names.some(n=>/^blu [12]$/.test(v22Norm(n))))names.push(v34BlueUnknown);
   const unique=new Map();for(const name of ["Ancestrale",...names])if(name&&!unique.has(v22Norm(name)))unique.set(v22Norm(name),name);
   return [...unique.values()].sort((a,b)=>a.localeCompare(b,"it"));
 }
 function v34PairChoices(sex,trait=false,show=false,allNames=false){
   const field=trait?"Trait":"Phenotype",prefix=trait?"Trait":"",search=v34PairEl(sex,prefix+"Search"),select=v34PairEl(sex,field),box=v34PairEl(sex,prefix+"Suggestions");
   if(!search||!select||!box)return;
+  const species=document.getElementById("v21GenSpecie")?.value||"",label=x=>obReadableMutationName(x,species);
   const names=trait?v21ChoiceOptions.mutation.map(o=>o.value).filter(x=>x!=="Ancestrale"&&x!==v34PairEl(sex,"Phenotype").value):v34PairNames();
   const signature=JSON.stringify(names),old=select.value;
-  if(select.dataset.names!==signature){select.replaceChildren(new Option("— Scegli mutazione —",""),...names.map(x=>new Option(v222OrnithoName(x),x)));if(names.includes(old))select.value=old;select.dataset.names=signature;}
+  if(select.dataset.names!==signature){select.replaceChildren(new Option("— Scegli mutazione —",""),...names.map(x=>new Option(label(x),x)));if(names.includes(old))select.value=old;select.dataset.names=signature;}
   const hide=()=>{box.replaceChildren();box.hidden=true;box.classList.add("hidden");search.setAttribute("aria-expanded","false");};
   const q=v22Norm(search.value);
-  if(show&&!allNames&&select.value&&q!==v22Norm(select.value)&&q!==v22Norm(v222OrnithoName(select.value)))select.value="";
-  if(!show){hide();if(select.value)search.value=v222OrnithoName(select.value);return;}
+  if(show&&!allNames&&select.value&&q!==v22Norm(select.value)&&q!==v22Norm(label(select.value)))select.value="";
+  if(!show){hide();if(select.value)search.value=label(select.value);return;}
   if(!allNames&&!q){hide();return;}
-  const rank=x=>{const n=v22Norm(x);return n===q?0:n.startsWith(q)?1:n.includes(q)||q.split(/\s+/).every(w=>n.split(/\s+/).some(t=>t.startsWith(w)))?2:3;};
-  const rows=allNames?names:names.filter(x=>rank(x)<3).sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,"it")).slice(0,12);
+  const rank=x=>{const n=v22Norm(x+" "+label(x));if(v22Norm(x)===q||v22Norm(label(x))===q)return 0;return n===q?0:n.startsWith(q)?1:n.includes(q)||q.split(/\s+/).every(w=>n.split(/\s+/).some(t=>t.startsWith(w)))?2:3;};
+  const rows=allNames?names:names.filter(x=>rank(x)<3).sort((a,b)=>Number(b===v34BlueUnknown)-Number(a===v34BlueUnknown)||rank(a)-rank(b)||a.localeCompare(b,"it")).slice(0,12);
   box.replaceChildren();
   for(const name of rows){
-    const b=document.createElement("button");b.type="button";b.className="ob-inline-suggestion";b.textContent=v222OrnithoName(name);
-    const choose=()=>{search.value=v222OrnithoName(name);select.value=name;hide();select.dispatchEvent(new Event("change",{bubbles:true}));};
+    const b=document.createElement("button");b.type="button";b.className="ob-inline-suggestion";b.textContent=label(name);
+    const choose=()=>{search.value=label(name);select.value=name;hide();select.dispatchEvent(new Event("change",{bubbles:true}));};
     let tx=0,ty=0,moved=false;b.addEventListener("touchstart",e=>{const t=e.touches[0];if(t){tx=t.clientX;ty=t.clientY;moved=false;}},{passive:true});
     b.addEventListener("touchmove",e=>{const t=e.touches[0];if(t&&Math.hypot(t.clientX-tx,t.clientY-ty)>10)moved=true;},{passive:true});
     b.addEventListener("touchend",e=>{if(!moved){e.preventDefault();choose();}},{passive:false});b.addEventListener("click",choose);box.append(b);
@@ -13504,6 +13518,7 @@ async function v34PairCalculate(){
   v34PairInvalidate();
   const species=document.getElementById("v21GenSpecie")?.value||"",male=v34PairSnapshot("M",species),female=v34PairSnapshot("F",species);
   if(!species||[male,female].some(p=>!p.subject.mutazione||!obSameCatalogSpecies(p.subject.specie,species))){status.textContent="Scegli la specie e la mutazione di entrambi i riproduttori.";return;}
+  if([male,female].some(p=>p.subject.mutazione===v34BlueUnknown)){status.textContent="Il colore Blu è selezionato, ma le varianti genetiche possono avere lo stesso aspetto. Per una previsione attendibile serve la variante confermata dalla genealogia o da dati genetici; non scegliere un numero a caso.";return;}
   const names=[...new Set([male.subject.mutazione,female.subject.mutazione,...male.traits.map(x=>x.name),...female.traits.map(x=>x.name)])];
   const candidates=names.map(name=>({name,rule:v21FindRule(species,name)}));
   const revision=v34PairData.revision,stillCurrent=()=>revision===v34PairData.revision&&obPaginaVisibile()==="genetica"&&!document.getElementById("v21GenPanel_calcolo").classList.contains("hidden");
@@ -13561,7 +13576,7 @@ function v34PairInit(){
     const search=v34PairEl(sex,"Search"),select=v34PairEl(sex,"Phenotype"),mode=v34PairEl(sex,"Mode");
     if(!search||!select||!mode)return;
     search.addEventListener("input",()=>{v34PairChoices(sex,false,true);v34PairInvalidate();});
-    select.addEventListener("change",()=>{search.value=v222OrnithoName(select.value);v34PairFill(sex);v34PairInvalidate();});
+    select.addEventListener("change",()=>{search.value=obReadableMutationName(select.value,document.getElementById("v21GenSpecie")?.value||"");v34PairFill(sex);v34PairInvalidate();});
     for(const isTrait of [false,true]){
       const p=isTrait?"Trait":"",input=v34PairEl(sex,p+"Search"),box=v34PairEl(sex,p+"Suggestions"),open=v34PairEl(sex,p+"Open");
       if(isTrait)input.addEventListener("input",()=>v34PairChoices(sex,true,true));
