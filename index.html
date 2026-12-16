@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.72"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.73"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2310,10 +2310,13 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   <div class="page-title"><h3>🧮 Calcolatore genetico</h3><button type="button" class="secondary" data-genetic-open="menu">← Genetica</button></div>
   <div class="card">
     <p>Scegli la specie e i due riproduttori, poi premi <b>Calcola prole</b>.</p>
-    <label for="v21GenSpecieSearch">1. Cerca specie / gruppo</label>
-    <input id="v21GenSpecieSearch" type="search" autocomplete="off" placeholder="Es. Canarino" aria-label="Cerca specie" aria-controls="v21GenSpecieSuggestions">
-    <div id="v21GenSpecieSuggestions" hidden aria-label="Suggerimenti specie"></div>
-    <select id="v21GenSpecie" aria-label="Seleziona specie"><option value="">— Seleziona specie —</option></select>
+    <label for="v21GenSpecieSearch">1. Specie</label>
+    <div class="ob-catalog-field">
+      <input id="v21GenSpecieSearch" type="text" autocomplete="off" placeholder="Scrivi o seleziona specie" aria-label="Cerca specie" aria-controls="v21GenSpecieSuggestions" aria-expanded="false">
+      <div id="v21GenSpecieSuggestions" class="ob-inline-suggestions hidden" hidden aria-label="Suggerimenti specie"></div>
+      <button id="v21GenSpecieOpen" type="button" class="ob-catalog-open" aria-label="Apri elenco specie">›</button>
+    </div>
+    <select id="v21GenSpecie" hidden class="hidden" aria-hidden="true" tabindex="-1"><option value="">— Seleziona specie —</option></select>
     <details id="v34PairRegistered" class="card" style="margin:10px 0">
       <summary>Usa i miei soggetti registrati</summary>
       <div class="grid">
@@ -3122,7 +3125,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.72";
+const OB_APP_VERSION="34.18.73";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3199,7 +3202,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.72","title":"OrniAlleva Sviluppo — Risultato accoppiamento semplice","notes":["Calcola prole apre una pagina interna con la coppia e percentuali leggibili.","Modifica coppia ritorna ai riproduttori mantenendo le scelte.","Portatori sconosciuti: due scenari separati per bianco recessivo e giallo.","Dettagli tecnici apribili; nessuna modifica ai dati degli allevamenti o alle regole autorizzate."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.73","title":"OrniAlleva Sviluppo — Ricerca specie nel calcolatore","notes":["Campo specie con suggerimenti bianchi nello stile di Soggetti.","Selezione ottimizzata con riutilizzo delle corrispondenze del catalogo.","Nessuna modifica alle regole genetiche o ai dati degli allevamenti."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -13019,7 +13022,8 @@ function v21MutationMatches(rule,name){
   return [rule.mutation,...(rule.aliases||[])].some(value=>v22Norm(value)===key);
 }
 function v21FindRule(species,mutation){
-  return V21_GENETIC_RULES.find(rule=>obSameCatalogSpecies(rule.species,species)&&v21MutationMatches(rule,mutation));
+  if(!species||!mutation)return undefined;
+  return V21_GENETIC_RULES.find(rule=>v21MutationMatches(rule,mutation)&&obSameCatalogSpecies(rule.species,species));
 }
 function v21GenRule(){
   return v21FindRule(document.getElementById("v21GenSpecie")?.value,document.getElementById("v21GenMutazione")?.value);
@@ -13274,7 +13278,42 @@ function v21RenderCalc(rows,rule,target=null){
     '<p class="small">'+esc(v221gt("Le percentuali descrivono probabilità genetiche teoriche su un numero elevato di nati; una singola covata può avere proporzioni differenti."))+'</p>';
 }
 const v21ChoiceOptions={species:[],mutation:[]};
+let v21SpeciesOptionsBuilt=null;
+function v21SpeciesHints(show=false,allNames=false){
+  const select=document.getElementById("v21GenSpecie"),input=document.getElementById("v21GenSpecieSearch"),box=document.getElementById("v21GenSpecieSuggestions");
+  if(!select||!input||!box)return;
+  const all=v21ChoiceOptions.species;
+  if(v21SpeciesOptionsBuilt!==all){
+    const old=select.value;
+    select.replaceChildren(new Option("— Seleziona specie —",""),...all.map(o=>new Option(o.label,o.value)));
+    if(all.some(o=>o.value===old))select.value=old;
+    v21SpeciesOptionsBuilt=all;
+  }
+  const q=v22Norm(input.value),selected=all.find(o=>o.value===select.value);
+  const hide=()=>{box.replaceChildren();box.hidden=true;box.classList.add("hidden");input.setAttribute("aria-expanded","false");};
+  if(!show){hide();return;}
+  if(!allNames&&selected&&q!==v22Norm(selected.label)&&q!==v22Norm(selected.value)){
+    select.value="";
+    v21RefreshGeneticMutation();
+  }
+  if(!allNames&&!q){hide();return;}
+  const rank=o=>{const label=v22Norm(o.label),key=v22Norm(o.value);if(label===q||key===q)return 0;if(label.startsWith(q)||key.startsWith(q))return 1;if(label.includes(q)||key.includes(q)||q.split(/\s+/).every(w=>(label+" "+key).split(/\s+/).some(t=>t.startsWith(w))))return 2;return 3;};
+  const rows=allNames?all:all.filter(o=>rank(o)<3).sort((a,b)=>rank(a)-rank(b)||a.label.localeCompare(b.label,"it")).slice(0,12);
+  box.replaceChildren();
+  for(const item of rows){
+    const b=document.createElement("button");b.type="button";b.className="ob-inline-suggestion";b.textContent=item.label;
+    const choose=()=>{const changed=select.value!==item.value;input.value=item.label;hide();if(changed){select.value=item.value;select.dispatchEvent(new Event("change",{bubbles:true}));}};
+    let tx=0,ty=0,moved=false;
+    b.addEventListener("touchstart",e=>{const t=e.touches[0];if(t){tx=t.clientX;ty=t.clientY;moved=false;}},{passive:true});
+    b.addEventListener("touchmove",e=>{const t=e.touches[0];if(t&&Math.hypot(t.clientX-tx,t.clientY-ty)>10)moved=true;},{passive:true});
+    b.addEventListener("touchend",e=>{if(!moved){e.preventDefault();choose();}},{passive:false});
+    b.addEventListener("click",choose);
+    box.append(b);
+  }
+  box.hidden=!rows.length;box.classList.toggle("hidden",!rows.length);input.setAttribute("aria-expanded",String(!!rows.length));
+}
 function v21SearchChoices(kind,refresh=false){
+  if(kind==="species"){v21SpeciesHints(refresh);return;}
   const prefix=kind==="species"?"v21GenSpecie":"v21GenMutazione",select=document.getElementById(prefix),input=document.getElementById(prefix+"Search"),suggestions=document.getElementById(prefix+"Suggestions");
   if(!select)return;
   const old=select.value,q=v22Norm(input?.value||""),all=v21ChoiceOptions[kind],selected=all.find(o=>o.value===old);
@@ -13304,8 +13343,13 @@ function v21InitSearchChoices(){
     const prefix=kind==="species"?"v21GenSpecie":"v21GenMutazione",el=document.getElementById(prefix+"Search"),select=document.getElementById(prefix),suggestions=document.getElementById(prefix+"Suggestions");
     if(!el||!select||el.dataset.searchBound)continue;
     el.dataset.searchBound="1";el.addEventListener("input",()=>v21SearchChoices(kind,true));
+    if(kind==="species"){
+      const open=document.getElementById("v21GenSpecieOpen");
+      open?.addEventListener("click",()=>{if(!suggestions.hidden)v21SpeciesHints(false);else v21SpeciesHints(true,true);});
+      document.addEventListener("pointerdown",event=>{if(!el.parentElement.contains(event.target))v21SpeciesHints(false);});
+    }
     el.addEventListener("keydown",event=>{
-      if(event.key==="Escape"&&suggestions){suggestions.hidden=true;return;}
+      if(event.key==="Escape"&&suggestions){if(kind==="species")v21SpeciesHints(false);else suggestions.hidden=true;return;}
       if(event.key==="Enter"&&suggestions&&!suggestions.hidden){const first=suggestions.querySelector("button");if(first){event.preventDefault();first.click();}}
     });
     select.addEventListener("change",()=>{
@@ -13325,9 +13369,13 @@ function v21RefreshGeneticMutation(preserve=false){
   const sp=document.getElementById("v21GenSpecie"),mu=document.getElementById("v21GenMutazione");if(!sp||!mu)return;
   const mutationSearch=document.getElementById("v21GenMutazioneSearch");if(mutationSearch){mutationSearch.disabled=!sp.value;mutationSearch.placeholder=sp.value?"Es. Bianco recessivo":"Prima scegli la specie";}
   mu.disabled=!sp.value;
-  const old=mu.value,rules=sp.value?V21_GENETIC_RULES.filter(r=>obSameCatalogSpecies(r.species,sp.value)):[];
-  const ids=new Set(v21CatalogTaxa.filter(t=>sp.value&&obSameCatalogSpecies(t.common_name||t.scientific_name,sp.value)).map(t=>String(t.id)));
-  const names=[...new Set([...rules.map(r=>r.mutation),...v21CatalogMutations.filter(m=>ids.has(String(m.taxon_id))).map(m=>v21FindRule(sp.value,m.name)?.mutation||m.name).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"it"));
+  const old=mu.value,species=sp.value,matchCache=new Map();
+  const matches=name=>{if(!species)return false;if(!matchCache.has(name))matchCache.set(name,obSameCatalogSpecies(name,species));return matchCache.get(name);};
+  const rules=species?V21_GENETIC_RULES.filter(r=>matches(r.species)):[];
+  const ids=new Set(v21CatalogTaxa.filter(t=>matches(t.common_name||t.scientific_name)).map(t=>String(t.id)));
+  const ruleNames=new Map();
+  for(const rule of rules)for(const name of [rule.mutation,...(rule.aliases||[])]){const key=v22Norm(name);if(!ruleNames.has(key))ruleNames.set(key,rule.mutation);}
+  const names=[...new Set([...rules.map(r=>r.mutation),...v21CatalogMutations.filter(m=>ids.has(String(m.taxon_id))).map(m=>ruleNames.get(v22Norm(m.name))||m.name).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"it"));
   v21ChoiceOptions.mutation=names.map(value=>({value,label:v222OrnithoName(value)}));
   if(preserve!==true){mu.value="";const search=document.getElementById("v21GenMutazioneSearch");if(search)search.value="";}
   v21SearchChoices("mutation",false);
