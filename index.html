@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.65"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.66"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2350,7 +2350,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
     </details>
   </div>
   <div class="card">
-    <details>
+    <details open>
       <summary style="cursor:pointer;padding:8px 0;font-weight:700;font-size:1.12em">📚 Registro genetico verificato — tocca per consultare</summary>
     <p class="small">Qui puoi vedere quali regole OrniAlleva è autorizzato a usare nei calcoli. Se una mutazione non è presente nel registro, il programma non deve inventarne l'ereditarietà.</p>
     <div class="grid">
@@ -3087,7 +3087,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.65";
+const OB_APP_VERSION="34.18.66";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3164,7 +3164,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.65","title":"OrniAlleva Sviluppo — Standard FOI, guida pratica","notes":["Nuova lettura degli standard: taglia, caratteristiche ideali, difetti, esclusioni e consigli di selezione.","213 descrizioni integrate nel catalogo durante questa fase; 59 su 160 schede catalogate hanno tutti i criteri registrati descritti.","Schede di giudizio consultabili separatamente; fonti ed edizioni indicate quando disponibili.","Collaudo iniziale: restano descrizioni, immagini e verifiche documentali da completare."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.66","title":"OrniAlleva Sviluppo — Genetica e Portatori","notes":["Nuova schermata Genetica e Portatori con cinque funzioni separate.","Ricerca dei soggetti per numero, RNA e anno; selettori nativi di specie, mutazione e riproduttori.","Messaggi espliciti in caso di dati mancanti, genotipi ignoti o autorizzazioni non disponibili.","Ripristinata la lettura del catalogo genetico per gli account approvati, senza accesso anonimo.","Versione di collaudo Sviluppo: 18 prove funzionali simulate superate; verifica su iPhone ancora necessaria."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
