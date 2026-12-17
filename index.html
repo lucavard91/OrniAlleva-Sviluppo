@@ -4845,6 +4845,20 @@ async function mostraApp(){
       const paginaCorrente=[...document.querySelectorAll("#app > .container > section")].find(el=>!el.classList.contains("hidden")&&getComputedStyle(el).display!=="none");
       if(!paginaCorrente)await ripristinaUltimaSchermata();
     }
+    // Collegamento dalla scheda utente in Amministrazione, consumato una sola volta.
+    let adminChatRequest=null;
+    try{
+      const raw=sessionStorage.getItem("ob_admin_direct_chat");
+      sessionStorage.removeItem("ob_admin_direct_chat");
+      if(raw)adminChatRequest=JSON.parse(raw);
+    }catch(_){}
+    if(adminChatRequest&&!window.__obGuestMode&&obRuoloAdminValido(profilo.ruolo)&&adminChatRequest.actor===u.id&&adminChatRequest.recipient!==u.id&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(adminChatRequest.recipient||"")){
+      try{
+        await apriPagina("obChat");
+        obChatShowMenu();
+        await obChatRoom("direct",null,null,adminChatRequest.recipient,String(adminChatRequest.title||"Chat privata").slice(0,150));
+      }catch(e){obChatError(e.message||"Impossibile aprire la chat privata.");}
+    }
     obAppLoadedUserId=sessionUser?.id||null;
     if(!window.__obGuestMode){
       obV3415AvviaAggiornamenti();
