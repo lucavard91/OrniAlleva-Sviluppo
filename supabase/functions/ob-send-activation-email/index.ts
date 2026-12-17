@@ -23,7 +23,7 @@ Deno.serve(async (req)=>{
     const {data:{user:caller},error:authError}=await publicClient.auth.getUser(token);
     if(authError||!caller||caller.is_anonymous)return reply({ok:false,error:"Accesso richiesto"},401);
     const {data:actor,error:actorError}=await admin.from("profili_utenti").select("attivo,approvato_at,sospeso_at,ruolo").eq("user_id",caller.id).maybeSingle();
-    if(actorError||!actor?.attivo||!actor.approvato_at||actor.sospeso_at||!roles.has(actor.ruolo))return reply({ok:false,error:"Operazione riservata agli amministratori"},403);
+    if(actorError||!actor?.attivo||(!actor.approvato_at&&actor.ruolo!=="proprietario")||actor.sospeso_at||!roles.has(actor.ruolo))return reply({ok:false,error:"Operazione riservata agli amministratori"},403);
     const body=await req.json().catch(()=>null);
     const id=typeof body?.user_id==="string"?body.user_id:"";
     if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))return reply({ok:false,error:"Account non valido"},400);
