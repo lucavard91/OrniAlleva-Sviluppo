@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.76"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.77"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3125,7 +3125,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.76";
+const OB_APP_VERSION="34.18.77";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3202,7 +3202,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.76","title":"OrniAlleva Sviluppo — Portatori visibili e risultati semplici","notes":["Il portatore scelto rimane nella casella bianca; tastiera chiusa dopo la selezione.","Possibilità di aggiungere o rimuovere altri portatori esplicitamente.","Risultato Agata/Satiné espresso con parole semplici e limiti del calcolo dichiarati."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.77","title":"OrniAlleva Sviluppo — Ereditarietà legata al sesso e Blu","notes":["Riconoscimento automatico delle femmine ancestrali per le regole recessive legate al sesso.","Scenari alternativi per portatori ancestrali sconosciuti nelle regole recessive supportate.","Previsione generale della serie Blu con variante non conosciuta nei modelli allelici autorizzati compatibili."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -13534,7 +13534,7 @@ function v34PairGenotype(parent,rule,sex){
   const facts=parent.traits.filter(x=>v21MutationMatches(rule,x.name)),carrier=facts.some(x=>x.state==="carrier"),absent=facts.some(x=>x.state==="absent");
   if((expressed&&(carrier||absent))||(carrier&&absent)||(rule.inheritance==="SLR"&&sex==="F"&&carrier))return {error:"Dati genetici incompatibili per questo genitore."};
   if(rule.inheritance==="AR")return {value:expressed?"aa":carrier?"Aa":absent?"AA":"?"};
-  if(rule.inheritance==="SLR")return {value:sex==="M"?(expressed?"ZmZm":carrier?"ZmZ":absent?"ZZ":"?"):(expressed?"ZmW":absent?"ZW":"?")};
+  if(rule.inheritance==="SLR")return {value:sex==="M"?(expressed?"ZmZm":carrier?"ZmZ":absent?"ZZ":"?"):(expressed?"ZmW":(absent||v22Norm(parent.subject.mutazione)==="ancestrale")?"ZW":"?")};
   return {value:"?"};
 }
 function v34PairCross(rule,male,female){
@@ -13551,10 +13551,64 @@ function v34PairCross(rule,male,female){
     const unknown=m.value==="?"&&f.value==="aa"&&yellow(male)?"M":f.value==="?"&&m.value==="aa"&&yellow(female)?"F":"";
     if(unknown){
       const scenarios=["AA","Aa"].map(g=>({label:g==="AA"?"Se il giallo non è portatore":"Se il giallo è portatore",rows:v22RowsFor(rule,unknown==="M"?g:m.value,unknown==="F"?g:f.value)}));
-      if(scenarios.every(x=>x.rows))return {scenarios,conditional:true};
+      if(scenarios.every(x=>x.rows))return {scenarios,conditional:true,conditionalNote:"Non sai se il giallo è portatore di bianco recessivo: ecco i due casi possibili."};
     }
   }
+  // Only a declared ancestral phenotype allows these simple, single-locus alternatives.
+  const ancestral=p=>v22Norm(p.subject.mutazione)==="ancestrale";
+  const unknown=m.value==="?"&&f.value!=="?"&&ancestral(male)?"M":f.value==="?"&&m.value!=="?"&&ancestral(female)?"F":"";
+  if(unknown&&(rule.inheritance==="AR"||(rule.inheritance==="SLR"&&unknown==="M"))){
+    const possibilities=rule.inheritance==="AR"?["AA","Aa"]:["ZZ","ZmZ"];
+    const parent=unknown==="M"?"il maschio":"la femmina";
+    const scenarios=possibilities.map((g,i)=>({label:"Se "+parent+(i===0?" non è portatore di ":" è portatore di ")+obReadableMutationName(rule.mutation,rule.species),rows:v22RowsFor(rule,unknown==="M"?g:m.value,unknown==="F"?g:f.value)}));
+    if(scenarios.every(x=>x.rows))return {scenarios,conditional:true};
+  }
   return {error:"Genotipo non conosciuto: indica i portatori certi o usa il calcolo avanzato per simulare ipotesi."};
+}
+// General blue family projection: only authorized, matching two-allele models.
+// The exact offspring variant is not inferred from the visible blue phenotype.
+function v34PairBlueFamily(species,male,female,permissions){
+  const blue=p=>p.subject.mutazione===v34BlueUnknown;
+  const ancestral=p=>v22Norm(p.subject.mutazione)==="ancestrale";
+  if(!((blue(male)&&ancestral(female))||(blue(female)&&ancestral(male))))return null;
+  const rules=["Blu 1","Blu 2"].map(name=>v21FindRule(species,name));
+  if(!rules.every(r=>r&&r.inheritance==="AAL"&&v21RuleAuthorized(r,permissions)&&JSON.stringify(r.alleles)===JSON.stringify(["WT","blue1","blue2"])&&r.phenotypes?.["WT/blue1"]==="Ancestrale"&&r.phenotypes?.["WT/blue2"]==="Ancestrale"&&r.phenotypes?.["blue1/blue1"]==="Blu 1"&&r.phenotypes?.["blue2/blue2"]==="Blu 2"&&r.phenotypes?.["blue1/blue2"]==="Parblue (Blue1Blue2)"&&r.blockedParentGenotypes?.includes("blue1/blue2")))return null;
+  const isMaleBlue=blue(male),mutated=isMaleBlue?male:female,normal=isMaleBlue?female:male;
+  if(mutated.traits.length||normal.traits.some(t=>!rules.some(r=>v21MutationMatches(r,t.name))||!["carrier","absent"].includes(t.state)))return null;
+  const facts=rules.map(r=>normal.traits.filter(t=>v21MutationMatches(r,t.name)));
+  if(facts.some(f=>f.some(t=>t.state==="carrier")&&f.some(t=>t.state==="absent")))return null;
+  const normalGenotypes=["WT/WT","WT/blue1","WT/blue2"].filter(g=>facts.every((f,i)=>f.every(t=>(g==="WT/blue"+(i+1))===(t.state==="carrier"))));
+  if(!normalGenotypes.length)return null;
+  const scenarios=[];
+  for(const [group,genotypes] of [["normal",normalGenotypes.filter(g=>g==="WT/WT")],["carrier",normalGenotypes.filter(g=>g!=="WT/WT")]]){
+    if(!genotypes.length)continue;
+    let projected=null;
+    for(const b of ["blue1/blue1","blue2/blue2"])for(const n of genotypes){
+      const rows=v22RowsFor(rules[0],isMaleBlue?b:n,isMaleBlue?n:b);
+      if(!rows)return null;
+      const carrier=rows.filter(r=>r.phenotype==="Ancestrale"&&["blue1","blue2"].includes(r.carrier)).reduce((sum,r)=>sum+r.p,0);
+      const colored=rows.filter(r=>["Blu 1","Blu 2","Parblue (Blue1Blue2)"].includes(r.phenotype)).reduce((sum,r)=>sum+r.p,0);
+      if(Math.abs(carrier+colored-1)>1e-9)return null;
+      if(projected&&(projected.carrier!==carrier||projected.colored!==colored))return null;
+      projected={carrier,colored};
+    }
+    const parent=isMaleBlue?"la femmina":"il maschio";
+    scenarios.push({label:"Se "+parent+(group==="normal"?" non è portatore di Blu":" è portatore di Blu"),...projected});
+  }
+  return {scenarios,conditional:scenarios.length>1};
+}
+function v34PairRenderBlueFamily(box,result){
+  if(result.conditional){const p=document.createElement("p");p.textContent="Non si conosce lo stato di portatore del soggetto ancestrale. Ecco i due casi possibili.";box.append(p);}
+  for(const scenario of result.scenarios){
+    if(result.conditional){const h=document.createElement("h4");h.textContent=scenario.label;box.append(h);}
+    const rows=document.createElement("div");rows.className="v248-simple-result";
+    for(const [prob,label] of [[scenario.carrier,"Ancestrali portatori di Blu"],[scenario.colored,"Blu o Parblue, secondo la variante"]]){
+      if(!prob)continue;
+      const row=document.createElement("div"),b=document.createElement("b");row.className="v248-result-row";b.textContent=v21Pct(prob)+" — "+label;row.append(b);rows.append(row);
+    }
+    box.append(rows);
+  }
+  const note=document.createElement("p");note.className="small";note.textContent="Percentuali teoriche per la serie Blu, valide per maschi e femmine. La variante genetica precisa non è conosciuta; non si determina la tonalità né si calcolano Aqua, Sapphire o altri fattori.";box.append(note);
 }
 async function v34PairCalculate(){
   const box=document.getElementById("v34PairResult"),status=document.getElementById("v34PairStatus"),btn=document.getElementById("v34PairCalculate");
@@ -13565,13 +13619,19 @@ async function v34PairCalculate(){
   if(["M","F"].some(sex=>!v235SelectedSubject(sex)&&v34PairEl(sex,"Mode").value!=="unknown"&&(()=>{const data=v34PairData[sex],typed=v34PairEl(sex,"TraitSearch").value.trim();return !!typed&&!(data.traits.some(t=>t.name===data.activeTrait&&t.state===v34PairEl(sex,"Mode").value)&&v34PairEl(sex,"Trait").value===data.activeTrait&&v22Norm(typed)===v22Norm(obReadableMutationName(data.activeTrait,species)));})())){
     status.textContent="Seleziona il portatore dall’elenco dei suggerimenti, oppure rimuovi il portatore che non vuoi indicare.";return;
   }
-  if([male,female].some(p=>p.subject.mutazione===v34BlueUnknown)){status.textContent="Il colore Blu è selezionato, ma il numero non identifica una tonalità attendibile. Per una previsione serve la variante confermata dalla genealogia o da dati genetici; non scegliere un numero a caso.";return;}
+  const unknownBlue=[male,female].some(p=>p.subject.mutazione===v34BlueUnknown);
   const names=[...new Set([male.subject.mutazione,female.subject.mutazione,...male.traits.map(x=>x.name),...female.traits.map(x=>x.name)])];
   const candidates=names.map(name=>({name,rule:v21FindRule(species,name)}));
   const revision=v34PairData.revision,stillCurrent=()=>revision===v34PairData.revision&&obPaginaVisibile()==="genetica"&&!document.getElementById("v21GenPanel_calcolo").classList.contains("hidden");
   btn.disabled=true;status.textContent="Calcolo in corso…";
   try{
     const permissions=await v21AuthorizedRules();if(!stillCurrent())return;
+    if(unknownBlue){
+      const blueResult=v34PairBlueFamily(species,male,female,permissions);
+      if(!blueResult){status.textContent="Per questa coppia Blu serve la variante genetica confermata o un modello autorizzato. Non scegliere un numero a caso.";return;}
+      status.replaceChildren();v34PairRenderBlueFamily(box,blueResult);
+      await v34PairShowResult("♂ "+male.subject.mutazione+" × ♀ "+female.subject.mutazione);return;
+    }
     const context=[male.subject,female.subject],seen=new Set(),results=[],unavailable=[];
     const agateMosaic=p=>/^agata rosso mosaico(?: tipo [12])?$/.test(v22Norm(p.subject.mutazione));
     const satineCarrier=male.traits.some(t=>t.state==="carrier"&&v22Norm(t.name)==="satine");
@@ -13601,7 +13661,7 @@ async function v34PairCalculate(){
     for(const {rule,result} of results){
       const section=document.createElement("div");
       if(results.length>1){const h=document.createElement("h3");h.textContent=obReadableMutationName(rule.mutation,species);section.append(h);}
-      if(result.conditional){const p=document.createElement("p");p.textContent="Non sai se il giallo è portatore di bianco recessivo: ecco i due casi possibili.";section.append(p);}
+      if(result.conditional){const p=document.createElement("p");p.textContent=result.conditionalNote||"Lo stato di portatore non è conosciuto: ecco i casi possibili, senza attribuire probabilità alle ipotesi.";section.append(p);}
       for(const scenario of result.scenarios){
         if(result.conditional){const h=document.createElement("h4");h.textContent=scenario.label;section.append(h);}
         const out=document.createElement("div");section.append(out);v21RenderCalc(scenario.rows,rule,out,context,true);
