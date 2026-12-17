@@ -3952,7 +3952,7 @@ const OB_CHAT_MEDIA_BUCKET="ob-chat-publications",OB_CHAT_ATTACH_BUCKET="ob-chat
 const OB_CHAT_ATTACH_TYPES={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/heic":"heic","image/heif":"heif","video/mp4":"mp4","video/quicktime":"mov","video/webm":"webm","application/pdf":"pdf"};
 let obChatAttachment=null,obChatSending=false,obChatSelectedMessage=null,obChatReplyValue="",obChatSearchValue="",obChatMediaOnly=false,obChatMutating=false;
 let obChatUnreadBySender=new Map(),obChatUnreadOwner=null,obChatUnreadBusy=false,obChatUnreadRevision=0;
-function obChatUnreadTotal(){return [...obChatUnreadBySender.values()].reduce((a,b)=>a+b,0);}
+function obChatUnreadTotal(){return obChatUnreadOwner===sessionUser?.id?[...obChatUnreadBySender.values()].reduce((a,b)=>a+b,0):0;}
 function obChatUnreadReset(){obChatUnreadRevision++;obChatUnreadOwner=null;obChatUnreadBySender=new Map();obChatPaintUnread();}
 function obChatPaintUnread(){
  const total=obChatUnreadTotal(),text=total>99?"99+":String(total);
@@ -3983,7 +3983,7 @@ async function obChatMarkConversationRead(t,rows){
  if(error){console.warn("Lettura chat non registrata",error);return;}
  await obChatRefreshUnread();
 }
-async function obChatOpenUnread(){chiudiNotifichePersonali();await apriPagina("obChat");obChatShowMenu();await obChatChoose("direct");}
+async function obChatOpenUnread(){chiudiNotifichePersonali();await apriPagina("obChat");if($("obChat")?.classList.contains("hidden"))return;obChatShowMenu();await obChatChoose("direct");}
 function obStampaRiservata(){return !!window.__obGuestMode||profilo?.prova_gratuita===true||profilo?.prova_gratuita==="true";}
 function obConsentiStampa(){if(!obStampaRiservata())return true;obAvviso("🔒 Registri, stampe e PDF sono disponibili dopo la prova gratuita con un abbonamento attivo.");return false;}
 function obAggiornaAccessoStampa(){
@@ -4904,12 +4904,12 @@ async function mostraApp(){
       sessionStorage.removeItem("ob_admin_direct_chat");
       if(raw)adminChatRequest=JSON.parse(raw);
     }catch(_){}
-    if(adminChatRequest&&!window.__obGuestMode&&obRuoloAdminValido(profilo.ruolo)&&adminChatRequest.actor===u.id&&adminChatRequest.recipient!==u.id&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(adminChatRequest.recipient||"")){
+    if(adminChatRequest&&!window.__obGuestMode&&obRuoloAdminValido(profilo.ruolo)&&adminChatRequest.actor===u.id&&(adminChatRequest.inbox===true||(adminChatRequest.recipient!==u.id&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(adminChatRequest.recipient||"")))){
       try{
         await apriPagina("obChat");
         if($("obChat").classList.contains("hidden"))throw new Error("Accesso alla chat non disponibile.");
         obChatShowMenu();
-        await obChatRoom("direct",null,null,adminChatRequest.recipient,String(adminChatRequest.title||"Chat privata").slice(0,150));
+        if(adminChatRequest.inbox===true)await obChatChoose("direct");else await obChatRoom("direct",null,null,adminChatRequest.recipient,String(adminChatRequest.title||"Chat privata").slice(0,150));
       }catch(e){obChatError(e.message||"Impossibile aprire la chat privata.");}
     }
     obAppLoadedUserId=sessionUser?.id||null;
