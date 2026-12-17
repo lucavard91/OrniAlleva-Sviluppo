@@ -1,0 +1,15 @@
+name: Reset selettivo QA
+on:
+  push:
+    branches: ['reset-selettivo-341880']
+permissions:
+  contents: read
+jobs:
+  reset-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/reset-allevamento.cjs && node tests/reset-archivi.cjs

@@ -2993,7 +2993,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_017_2f2c4643da.jpg" alt=""><span>Reset / Elimina allevamento</span></h2></div>
   <button class="secondary back" data-page="impostazioni">← Impostazioni</button>
   <div class="card"><h3>Reset solo stagioni</h3><p>Elimina tutte le stagioni, coppie, covate e relativi promemoria dell’allevamento selezionato.</p><p><strong>Conserva tutti i soggetti, compresi i pulli già registrati</strong>, foto, genealogie, gabbie e dati non riproduttivi.</p><button type="button" class="secondary ob-action-reset" onclick="resetAllevamento('stagioni')">Reset solo stagioni</button></div>
-  <div class="card"><h3>Reset completo</h3><p>Elimina tutti i dati dell’allevamento selezionato, compresi soggetti, pulli, foto e contabilità. Account, profilo, abbonamento e altri allevamenti restano invariati.</p><button type="button" class="danger ob-action-reset" onclick="resetAllevamento('completo')">Reset completo allevamento</button></div>
+  <div class="card"><h3>Reset selettivo archivi</h3><p>Scegli esattamente quali archivi azzerare. Tutti i soggetti, comprese le registrazioni dei pulli, le foto, le genealogie e le schede individuali restano conservati.</p><button type="button" class="secondary ob-action-reset" onclick="obScegliResetArchivi()">Scegli archivi da azzerare</button></div><div class="card"><h3>Reset completo</h3><p>Elimina tutti i dati dell’allevamento selezionato, compresi soggetti, pulli, foto e contabilità. Account, profilo, abbonamento e altri allevamenti restano invariati.</p><button type="button" class="danger ob-action-reset" onclick="resetAllevamento('completo')">Reset completo allevamento</button></div>
   <div class="card"><h3>Elimina allevamento</h3><p>Rimuove anche l’allevamento dall’elenco. L’allevamento principale resta protetto dall’eliminazione definitiva.</p><button type="button" class="danger ob-action-remove" onclick="eliminaAllevamentoSecondario(window.__v1813ListaAllevamenti||[])">Elimina allevamento definitivamente</button></div>
 </section>
 <section id="impostazioni_info" class="hidden ob-setting-page">
@@ -8709,12 +8709,50 @@ function obScegliResetAllevamento(){
   obPairCloseModal('obResetAllevamentoScelta');
   const modal=document.createElement('div');modal.id='obResetAllevamentoScelta';modal.className='ob-pair-modal';
   modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','obResetSceltaTitolo');
-  modal.innerHTML=`<div class="ob-pair-dialog"><h3 id="obResetSceltaTitolo">Cosa vuoi azzerare?</h3><p>Allevamento: <b>${esc(allevamentoAttivo?.nome||'allevamento attivo')}</b></p><div class="card"><h4>Solo stagioni e riproduzione</h4><p>Elimina tutte le stagioni, coppie, covate e relativi promemoria. Conserva tutti i soggetti, compresi i pulli già registrati, foto, genealogie e gabbie.</p><button type="button" class="secondary" data-reset-mode="stagioni">Reset solo stagioni</button></div><div class="card"><h4>Allevamento completo</h4><p>Elimina tutti i dati dell’allevamento selezionato, compresi soggetti e pulli. Conserva account, profilo e abbonamento.</p><button type="button" class="danger" data-reset-mode="completo">Reset completo</button></div><button type="button" class="secondary" data-reset-cancel>Annulla</button></div>`;
+  modal.innerHTML=`<div class="ob-pair-dialog"><h3 id="obResetSceltaTitolo">Cosa vuoi azzerare?</h3><p>Allevamento: <b>${esc(allevamentoAttivo?.nome||'allevamento attivo')}</b></p><div class="card"><h4>Solo stagioni e riproduzione</h4><p>Elimina tutte le stagioni, coppie, covate e relativi promemoria. Conserva tutti i soggetti, compresi i pulli già registrati, foto, genealogie e gabbie.</p><button type="button" class="secondary" data-reset-mode="stagioni">Reset solo stagioni</button></div><div class="card"><h4>Reset selettivo archivi</h4><p>Conserva tutti i soggetti e scegli quali archivi eliminare.</p><button type="button" class="secondary" data-reset-archives>Seleziona archivi</button></div><div class="card"><h4>Allevamento completo</h4><p>Elimina tutti i dati dell’allevamento selezionato, compresi soggetti e pulli. Conserva account, profilo e abbonamento.</p><button type="button" class="danger" data-reset-mode="completo">Reset completo</button></div><button type="button" class="secondary" data-reset-cancel>Annulla</button></div>`;
   document.body.appendChild(modal);
   modal.querySelector('[data-reset-cancel]').onclick=()=>modal.remove();
+  modal.querySelector('[data-reset-archives]').onclick=()=>{modal.remove();obScegliResetArchivi();};
   modal.querySelectorAll('[data-reset-mode]').forEach(b=>b.onclick=()=>{modal.remove();void resetAllevamento(b.dataset.resetMode);});
   modal.onkeydown=e=>{if(e.key==='Escape')modal.remove();};
   modal.querySelector('[data-reset-cancel]').focus();
+}
+const obResetArchiviOpzioni=Object.freeze({stagioni:'Stagioni, coppie e covate (anche archiviate)',alimentazione:'Archivio alimentazione',salute:'Archivio salute',contabilita:'Contabilità',contatti_allevatori:'Contatti allevatori'});
+function obScegliResetArchivi(){
+  if(window.__obGuestMode && window.obGuestLocal?.isLocalDemo){obAvviso('Il reset selettivo degli archivi è disponibile con un account registrato.');return;}
+  if(obResetInCorso)return;
+  obPairCloseModal('obResetArchiviScelta');
+  const modal=document.createElement('div');
+  modal.id='obResetArchiviScelta';modal.className='ob-pair-modal';
+  modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','obResetArchiviTitolo');
+  const aid=String(allevamentoAttivo?.id||''),uid=String(sessionUser?.id||'');
+  modal.innerHTML='<div class="ob-pair-dialog"><h3 id="obResetArchiviTitolo">Quali archivi vuoi eliminare?</h3><p>Allevamento: <b>'+esc(allevamentoAttivo?.nome||'allevamento attivo')+'</b></p><p>Seleziona soltanto gli archivi da eliminare. Tutti i soggetti, pulli, foto, genealogie, schede di giudizio, gabbie e anellini restano conservati. Il calendario non riproduttivo non viene azzerato.</p>'+Object.entries(obResetArchiviOpzioni).map(([key,label])=>'<label class="card"><input type="checkbox" data-reset-archive="'+key+'"> '+esc(label)+'</label>').join('')+'<button type="button" class="danger" data-reset-archive-confirm disabled>Azzerare archivi selezionati</button><button type="button" class="secondary" data-reset-archive-cancel>Annulla</button></div>';
+  document.body.appendChild(modal);
+  const chosen=()=>Array.from(modal.querySelectorAll('[data-reset-archive]:checked')).map(x=>x.dataset.resetArchive);
+  const confirm=modal.querySelector('[data-reset-archive-confirm]');
+  modal.querySelectorAll('[data-reset-archive]').forEach(x=>x.onchange=()=>{confirm.disabled=!chosen().length;});
+  modal.querySelector('[data-reset-archive-cancel]').onclick=()=>modal.remove();
+  modal.onkeydown=e=>{if(e.key==='Escape')modal.remove();};
+  confirm.onclick=()=>{const archivi=chosen();modal.remove();void obResetArchivi(archivi,aid,uid);};
+  modal.querySelector('[data-reset-archive-cancel]').focus();
+}
+async function obResetArchivi(archivi,aid,uid){
+  if(obResetInCorso)return;
+  obResetInCorso=true;
+  try{
+    if(!Array.isArray(archivi)||!archivi.length||archivi.some(k=>!Object.hasOwn(obResetArchiviOpzioni,k)))throw new Error('Selezione archivi non valida.');
+    if(!aid||!uid||String(allevamentoAttivo?.id)!==aid||String(sessionUser?.id)!==uid)throw new Error('Allevamento o account cambiato. Ripeti la scelta.');
+    const elenco=archivi.map(k=>obResetArchiviOpzioni[k]).join(', ');
+    if(!await obConferma('Eliminare definitivamente: '+elenco+'? Tutti i soggetti e gli archivi non selezionati restano conservati.','Reset selettivo'))return;
+    if(await obRichiediTesto('Per confermare digita esattamente: RESET ARCHIVI')!=='RESET ARCHIVI'){obAvviso('Reset annullato. Nessun dato modificato.');return;}
+    if(String(allevamentoAttivo?.id)!==aid||String(sessionUser?.id)!==uid)throw new Error('Allevamento o account cambiato. Ripeti la scelta.');
+    const {data,error}=await sb.rpc('ob_reset_archivi',{p_allevamento_id:aid,p_archivi:archivi});
+    if(error)throw error;
+    if(!data||String(data.allevamento_id)!==aid)throw new Error('Risposta del reset non valida.');
+    if(data.reset_stagioni){try{obPulisciDatiLocaliReset(aid,uid,'stagioni',data.reset_stagioni);}catch(e){console.warn('Pulizia locale reset archivi',e);}}
+    obAvviso('Archivi selezionati azzerati. Soggetti e archivi non selezionati conservati.');
+    if(String(allevamentoAttivo?.id)===aid&&String(sessionUser?.id)===uid)await apriPagina('home');
+  }catch(e){errore(e);}finally{obResetInCorso=false;}
 }
 function obPulisciDatiLocaliReset(aid,uid,modalita,risultato){
   const completo=modalita==='completo';
