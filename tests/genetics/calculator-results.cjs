@@ -127,6 +127,15 @@ module.exports = async function testCalculatorResults() {
   check('Embedded mosaic category retains other text',obReadableMutationName('Agata Rosso Mosaico Tipo 1','Canarino').includes('categoria femminile'));
   check('FOI matches readable mosaic to its original category',obMutationDisplayMatches('Agata Rosso Mosaico — categoria femminile','Agata Rosso Mosaico Tipo 1','Canarino')&&!obMutationDisplayMatches('Agata Rosso Mosaico — categoria femminile','Agata Rosso Mosaico Tipo 2','Canarino'));
   check('FOI matches readable blue without merging distinct alleles',obMutationDisplayMatches(obReadableMutationName('Blu 1','Agapornis fischeri'),'Blu 1','Agapornis fischeri')&&!obMutationDisplayMatches(obReadableMutationName('Blu 1','Agapornis fischeri'),'Blu 2','Agapornis fischeri'));
+  const chooseSpecies=(q,label)=>{type('v21GenSpecieSearch',q);const b=[...el('v21GenSpecieSuggestions').querySelectorAll('button')].find(b=>b.textContent===label);check('Species selectable '+label,!!b);b.click();};
+  chooseSpecies('cardellino','Cardellino');phenotype('M','Bruno');phenotype('F','Ancestrale');
+  await calc();check('Ancestral female needs no hidden SLR carrier declaration',obPaginaVisibile()==='geneticaRisultato'&&labels().includes('50% — Maschi — portatori di bruno')&&labels().includes('50% — Femmine — bruno'));await back();
+  check('Unknown autosomal carrier stays unknown',v34PairGenotype(v34PairSnapshot('F','Cardellino'),{mutation:'Opale',inheritance:'AR'},'F').value==='?');
+  chooseSpecies('gould','Diamante di Gould');phenotype('M','Blu');phenotype('F','Ancestrale');trait('F','Blu','carrier');await calc();
+  check('Gould recessive result and carrier in summary',labels().includes('50% — Blu')&&labels().includes('50% — Portatori di blu')&&el('v34PairSummary').textContent.includes('portatrice di Blu'));await back();
+  chooseSpecies('roseicollis','Agapornis roseicollis');phenotype('M','Ancestrale');trait('M','Opalino','carrier');phenotype('F','Opalino');await calc();
+  check('Opaline sex-linked result grouped and carrier summary',labels().length===4&&labels().slice(0,2).every(x=>x.startsWith('25% — Maschi'))&&labels().slice(2).every(x=>x.startsWith('25% — Femmine'))&&el('v34PairSummary').textContent.includes('portatore di Opalino')&&el('v34PairResult').textContent.includes('Percentuali sul totale'));await back();
+  chooseSpecies('cana','Canarino');
   // All existing models still render correctly in compact and detailed modes.
   let rules=0,crosses=0,blocked=0;
   const target=document.createElement('div');

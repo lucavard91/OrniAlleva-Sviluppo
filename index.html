@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.76"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.77"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3125,7 +3125,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.76";
+const OB_APP_VERSION="34.18.77";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3202,7 +3202,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.76","title":"OrniAlleva Sviluppo — Portatori visibili e risultati semplici","notes":["Il portatore scelto rimane nella casella bianca; tastiera chiusa dopo la selezione.","Possibilità di aggiungere o rimuovere altri portatori esplicitamente.","Risultato Agata/Satiné espresso con parole semplici e limiti del calcolo dichiarati."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.77","title":"OrniAlleva Sviluppo — Calcolo sesso-legato e riepilogo coppia","notes":["Femmina ancestrale: riconoscimento automatico per i modelli recessivi legati al sesso compatibili.","Riepilogo della coppia con portatori dichiarati.","Risultati ordinati per sesso e percentuali sul totale chiarite."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -13534,7 +13534,7 @@ function v34PairGenotype(parent,rule,sex){
   const facts=parent.traits.filter(x=>v21MutationMatches(rule,x.name)),carrier=facts.some(x=>x.state==="carrier"),absent=facts.some(x=>x.state==="absent");
   if((expressed&&(carrier||absent))||(carrier&&absent)||(rule.inheritance==="SLR"&&sex==="F"&&carrier))return {error:"Dati genetici incompatibili per questo genitore."};
   if(rule.inheritance==="AR")return {value:expressed?"aa":carrier?"Aa":absent?"AA":"?"};
-  if(rule.inheritance==="SLR")return {value:sex==="M"?(expressed?"ZmZm":carrier?"ZmZ":absent?"ZZ":"?"):(expressed?"ZmW":absent?"ZW":"?")};
+  if(rule.inheritance==="SLR")return {value:sex==="M"?(expressed?"ZmZm":carrier?"ZmZ":absent?"ZZ":"?"):(expressed?"ZmW":absent||v22Norm(parent.subject.mutazione)==="ancestrale"?"ZW":"?")};
   return {value:"?"};
 }
 function v34PairCross(rule,male,female){
@@ -13555,6 +13555,13 @@ function v34PairCross(rule,male,female){
     }
   }
   return {error:"Genotipo non conosciuto: indica i portatori certi o usa il calcolo avanzato per simulare ipotesi."};
+}
+function v34PairReadableParent(parent,species){
+  const label=obReadableMutationName(parent.subject.mutazione,species);
+  const carriers=parent.traits.filter(t=>t.state==="carrier").map(t=>obReadableMutationName(t.name,species));
+  const absent=parent.traits.filter(t=>t.state==="absent").map(t=>obReadableMutationName(t.name,species));
+  const feminine=v22Norm(parent.subject.sesso)==="femmina"||v22Norm(parent.subject.sesso)==="f";
+  return label+(carriers.length?" "+(feminine?"portatrice":"portatore")+" di "+carriers.join(", "):"")+(absent.length?" (non "+(feminine?"portatrice":"portatore")+" di "+absent.join(", ")+")":"");
 }
 async function v34PairCalculate(){
   const box=document.getElementById("v34PairResult"),status=document.getElementById("v34PairStatus"),btn=document.getElementById("v34PairCalculate");
@@ -13614,7 +13621,7 @@ async function v34PairCalculate(){
       for(const item of unavailable){const explanation=document.createElement("p");explanation.textContent=v222OrnithoName(item.name)+": "+item.error;details.append(explanation);}
       box.append(details);
     }
-    await v34PairShowResult("♂ "+v222OrnithoName(male.subject.mutazione)+" × ♀ "+v222OrnithoName(female.subject.mutazione));
+    await v34PairShowResult("♂ "+v34PairReadableParent(male,species)+" × ♀ "+v34PairReadableParent(female,species));
   }catch(error){if(stillCurrent())status.textContent="Impossibile completare il calcolo. Verifica la connessione e riprova.";}
   finally{btn.disabled=false;if(status.textContent==="Calcolo in corso…")status.textContent="";}
 }
@@ -14351,7 +14358,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       const format=(mode,phenotype,name,hasCarrier,carrierName)=>{
         if(mode==="AR"||mode==="SLR"){
           if(/^Mutat[oa]$/.test(phenotype))return name;
-          return hasCarrier?carrier(name):normal(name)+(italian?" (non portatori)":" / "+t("notCarry"));
+          return hasCarrier?carrier(name):normal(name)+(italian?(mode==="SLR"&&r.sex==="Femmina"?"":" (non portatori)"):" / "+t("notCarry"));
         }
         if(mode==="AD")return /^Mutat[oa]$/.test(phenotype)?name:normal(name);
         if(mode==="ID"||mode==="SLID")return /^Non mutat/.test(phenotype)?normal(name):name+" — "+phenotype;
@@ -14384,7 +14391,8 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(isCarrier(r))return t("hidden");return /Mutat/.test(r.phenotype)?t("manifest"):t("notCarry");
     }
     const snapshot=window.__obGuestMode?'<p class="small">Prova locale: regole verificate al '+esc(window.OB_GUEST_CATALOG_STATIC?.geneticSnapshotDate||'data non disponibile')+'.</p>':'';
-    const simple=rows.map(r=>{
+    const displayRows=compact&&rows.every(r=>r.sex==="Maschio"||r.sex==="Femmina")?[...rows].sort((a,b)=>(a.sex==="Maschio"?0:1)-(b.sex==="Maschio"?0:1)):rows;
+    const simple=displayRows.map(r=>{
       const label=simpleLabel(r),readable=compact?label.charAt(0)+label.slice(1).toLocaleLowerCase("it"):label;
       return '<div class="v248-result-row"><b>'+pct(r.p)+' — '+esc(readable)+'</b>'+(compact?'':'<div class="small">'+esc(desc(r))+'</div>')+'</div>';
     }).join("");
@@ -14392,7 +14400,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     let warn="";if(rule.mutation==="Bianco dominante"&&rows.some(r=>r.genotype==="AA"&&r.p>0)){warn='<div class="card" style="margin-top:10px"><b>⚠️ '+esc(t("critical")+": "+t("criticalDesc"))+'</b></div>';}
     if(compact){
       const explanations=rows.map(r=>'<p class="small">'+esc(desc(r))+'</p>').join("");
-      box.innerHTML='<div class="v248-simple-result">'+simple+'</div>'+warn+'<details class="v248-tech"><summary>Dettagli del calcolo</summary>'+explanations+(rule.note?'<p class="small">'+esc(rule.note)+'</p>':'')+snapshot+'<div class="v18-table-wrap"><table class="v18-table"><thead><tr><th>Sesso</th><th>Fenotipo</th><th>Genotipo</th><th>Portatore</th><th>Probabilità</th></tr></thead><tbody>'+tech+'</tbody></table></div><p class="small">Fonte: '+esc(rule.source||"Registro genetico")+'</p></details>';
+      box.innerHTML='<div class="v248-simple-result">'+simple+'</div>'+warn+(displayRows.every(r=>r.sex==="Maschio"||r.sex==="Femmina")?'<p class="small">Percentuali sul totale dei piccoli, maschi e femmine insieme.</p>':'')+'<details class="v248-tech"><summary>Dettagli del calcolo</summary>'+explanations+(rule.note?'<p class="small">'+esc(rule.note)+'</p>':'')+snapshot+'<div class="v18-table-wrap"><table class="v18-table"><thead><tr><th>Sesso</th><th>Fenotipo</th><th>Genotipo</th><th>Portatore</th><th>Probabilità</th></tr></thead><tbody>'+tech+'</tbody></table></div><p class="small">Fonte: '+esc(rule.source||"Registro genetico")+'</p></details>';
       return;
     }
     box.innerHTML='<h4>'+esc(t("simple"))+' — '+esc(mut.toUpperCase())+'</h4><div class="v248-simple-result">'+simple+'</div>'+warn+'<p class="small">'+esc(t("probNote"))+'</p>'+(rule.note?'<p class="small">'+esc(rule.note)+'</p>':'')+snapshot+'<details class="v248-tech"><summary><b>'+esc(t("technical"))+'</b></summary><div class="v18-table-wrap"><table class="v18-table"><thead><tr><th>'+esc(v221gt("Sesso"))+'</th><th>'+esc(v221gt("Fenotipo"))+'</th><th>'+esc(v221gt("Genotipo"))+'</th><th>'+esc(v221gt("Portatore"))+'</th><th>'+esc(v221gt("Probabilità"))+'</th></tr></thead><tbody>'+tech+'</tbody></table></div><p class="small"><b>'+esc(v221gt("Regola"))+':</b> '+esc(v232InheritanceLabel(rule.inheritance))+' · <b>'+esc(v221gt("Fonte"))+':</b> '+esc(rule.source)+' · <b>'+esc(v221gt("Stato"))+':</b> '+esc(rule.status)+'</p></details>';
