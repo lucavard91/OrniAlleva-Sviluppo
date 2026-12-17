@@ -47,7 +47,7 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin && !["cdn.jsdelivr.net","cdnjs.cloudflare.com"].includes(url.hostname)) return;
   if (req.mode === "navigate") {
     // Admin is a separate HTML page: never replace it with the cached Home.
-    if (url.pathname.endsWith("/admin.html")) {
+    if (url.pathname.endsWith("/admin.html") || url.pathname.endsWith("/confirm.html")) {
       event.respondWith(fetch(req, {cache:"no-store"}));
       return;
     }

@@ -32,11 +32,12 @@ p{font-size:15px;line-height:1.55;margin:8px 0}.email{font-weight:700;word-break
   <section class="body">
     <div id="loading"><div class="spinner"></div><h1>Conferma in corso…</h1><p>Stiamo verificando il tuo indirizzo email.</p></div>
     <div id="success" class="hidden">
-      <div class="ok">✓</div><h1>Email confermata</h1>
+      <div class="ok">✓</div><h1 id="successTitle">Email confermata</h1>
       <p>Grazie! Il tuo indirizzo email è stato confermato.</p>
       <p id="emailLine" class="email hidden"></p>
-      <p>La tua registrazione è stata inviata all’amministratore di OrniAlleva.</p>
-      <p>Riceverai un’email quando il tuo account sarà stato approvato e sarà pronto per l’uso.</p>
+      <p id="activationStatus">La tua registrazione è in attesa di approvazione.</p>
+      <p id="activationHint">Riceverai un’email quando il tuo account sarà stato approvato.</p>
+      <a id="openApp" class="btn hidden" href="index.html">Accedi a OrniAlleva</a>
       <div id="support" class="support hidden">
         <h2>Hai bisogno di assistenza?</h2>
         <p>Se la tua richiesta non viene elaborata, puoi contattare l’amministratore OrniAlleva.</p>
@@ -54,8 +55,8 @@ p{font-size:15px;line-height:1.55;margin:8px 0}.email{font-weight:700;word-break
   <div class="foot">OrniAlleva · Assistenza e registrazioni</div>
 </main>
 <script>
-const SUPABASE_URL="https://mddsmqwfufzebahemxcn.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInJlZiI6Im1kZHNtcXdmdWZ6ZWJhaGVteGNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzOTMyMTksImV4cCI6MjEwMTk2OTIxOX0.UXzR227VZ1EBwq4fuGapZQen3ekGvGIzezfvJZbXojY";
+const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{detectSessionInUrl:true,persistSession:false}});
 const $=id=>document.getElementById(id);
 const show=id=>$(id)?.classList.remove("hidden"), hide=id=>$(id)?.classList.add("hidden");
@@ -89,7 +90,13 @@ async function init(){
       await new Promise(r=>setTimeout(r,450));
       ({data:{session}}=await sb.auth.getSession());
     }
-    const email=session?.user?.email||"";
+    if(!session?.user?.id)throw new Error("Il collegamento non è valido oppure è scaduto.");
+    const {data:{user},error:verifiedError}=await sb.auth.getUser();
+    if(verifiedError||!user?.email_confirmed_at)throw new Error("Non è stato possibile verificare il collegamento.");
+    const email=user.email||"";
+    const {data:profile,error:profileError}=await sb.from("profili_utenti").select("attivo,approvato_at,sospeso_at").eq("user_id",user.id).maybeSingle();
+    if(profileError)throw new Error("Non è stato possibile controllare lo stato dell’account. Riprova.");
+    if(profile?.attivo&&profile.approvato_at&&!profile.sospeso_at){$("successTitle").textContent="Account attivato!";$("activationStatus").textContent="La tua registrazione a OrniAlleva è stata approvata.";$("activationHint").textContent="Puoi accedere con le credenziali scelte durante la registrazione. Non serve confermare nuovamente l’email.";show("openApp");}
     if(email){$("emailLine").textContent=email;show("emailLine")}
     hide("loading");show("success");
     await loadSupport(email);
