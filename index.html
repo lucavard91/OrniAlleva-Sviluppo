@@ -3996,14 +3996,33 @@ function obAggiornaAccessoStampa(){
 function obChatError(message){const e=$("obChatError");if(e)e.textContent=message||"";}
 function obChatShowMenu(){obChatClosePost();obChatResetComposer();obChatResetHistory();obChatLoadSeq++;toggle("obChatPersonActions",false);obChatTarget=null;toggle("obChatMenu",true);toggle("obChatRooms",false);toggle("obChatConversation",false);obChatError("");}
 function obChatOpen(){apriPagina("obChat");obChatShowMenu();}
+async function obChatDirectIdentity(id){
+ const uid=sessionUser?.id;
+ if(!id||!uid||id===uid)return {name:"Chat privata",email:""};
+ if(obRuoloAdminValido(profilo?.ruolo)){
+  const {data,error}=await sb.from("profili_utenti").select("nome,cognome,email").eq("user_id",id).maybeSingle();
+  if(uid!==sessionUser?.id)return {name:"Chat privata",email:""};
+  if(!error&&data)return {name:[data.nome,data.cognome].filter(Boolean).join(" ")||data.email||"Allevatore",email:data.email||""};
+ }
+ const {data}=await sb.rpc("ob_chat_public_identity",{p_user_id:id});
+ if(uid!==sessionUser?.id)return {name:"Chat privata",email:""};
+ return {name:[data?.[0]?.nome,data?.[0]?.cognome].filter(Boolean).join(" ")||"Chat privata",email:""};
+}
 async function obChatRoom(kind,groupCode=null,taxonId=null,recipientId=null,title="Conversazione"){
  try{
   const me=await utenteCorrente();
   if(kind==="direct"&&recipientId===me.id){obChatError("Non puoi scrivere a te stesso.");return;}
   obChatClosePost();obChatResetComposer();obChatResetHistory();obChatLoadSeq++;obChatTarget={kind,groupCode,taxonId,recipientId,me:me.id};
   toggle("obChatPublicTools",kind==="general");toggle("obChatAttach",kind==="general"||kind==="direct");$("obChatFilter").value="";$("obChatMessages").replaceChildren();
-  $("obChatTitle").textContent=title;
+  const target=obChatTarget;
+  $("obChatTitle").textContent=kind==="direct"?"Chat privata":title;
   toggle("obChatMenu",false);toggle("obChatRooms",false);toggle("obChatConversation",true);
+  if(kind==="direct"){
+   const identity=await obChatDirectIdentity(recipientId);
+   if(obChatTarget!==target||sessionUser?.id!==me.id)return;
+   $("obChatTitle").textContent=identity.name;
+   if(identity.email&&identity.email!==identity.name){const email=document.createElement("small");email.textContent=identity.email;$("obChatTitle").append(document.createElement("br"),email);}
+  }
   await obChatLoad();
  }catch(e){obChatError(e.message||"Impossibile aprire la chat.");}
 }
@@ -4219,7 +4238,7 @@ async function obChatChoose(kind){
    search.addEventListener("input",render);render();
   }else if(kind==="direct"){
    const me=await utenteCorrente();
-   const {data,error}=await sb.from("ob_chat_visible_messages").select("sender_id,recipient_id,body,created_at").eq("room_kind","direct").is("deleted_at",null).order("created_at",{ascending:false}).limit(150);
+   const {data,error}=await sb.from("ob_chat_visible_messages").select("sender_id,recipient_id,body,created_at").eq("room_kind","direct").or("sender_id.eq."+me.id+",recipient_id.eq."+me.id).is("deleted_at",null).order("created_at",{ascending:false}).limit(150);
    if(error)throw error;
    await obChatRefreshUnread();
    const recent=new Map();
@@ -4230,15 +4249,17 @@ async function obChatChoose(kind){
    }
    if(!recent.size){const p=document.createElement("p");p.textContent="Non hai ancora conversazioni private.";rooms.append(p);}
    for(const [id,m] of recent){
-    const {data:profiles}=await sb.rpc("ob_chat_public_identity",{p_user_id:id});
-    const profile=profiles?.[0];
-    const name=[profile?.nome,profile?.cognome].filter(Boolean).join(" ")||"Allevatore";
+    const identity=await obChatDirectIdentity(id);
+    if(sessionUser?.id!==me.id)return;
+    const name=identity.name;
     const btn=document.createElement("button");btn.type="button";
     const title=document.createElement("strong");title.textContent=name;
     const preview=document.createElement("small");preview.textContent=(m.sender_id===me.id?"Tu: ":"")+(m.body||"").slice(0,90);
     const when=document.createElement("small");when.textContent=new Date(m.created_at).toLocaleString("it-IT");
     const unread=document.createElement("strong");unread.dataset.obChatUnreadPerson=id;unread.style.color="#b91c1c";unread.textContent=obChatUnreadBySender.get(id)?" • "+obChatUnreadBySender.get(id)+" non letti":"";
-    btn.append(title,unread,document.createElement("br"),preview,document.createElement("br"),when);
+    btn.append(title,unread,document.createElement("br"));
+    if(identity.email&&identity.email!==name){const email=document.createElement("small");email.textContent=identity.email;btn.append(email,document.createElement("br"));}
+    btn.append(preview,document.createElement("br"),when);
     btn.addEventListener("click",()=>obChatRoom("direct",null,null,id,name));
     rooms.append(btn);
    }
