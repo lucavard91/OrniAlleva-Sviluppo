@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.77"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.78"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3125,7 +3125,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.77";
+const OB_APP_VERSION="34.18.78";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3202,7 +3202,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.77","title":"OrniAlleva Sviluppo — Ereditarietà legata al sesso e Blu","notes":["Riconoscimento automatico delle femmine ancestrali per le regole recessive legate al sesso.","Scenari alternativi per portatori ancestrali sconosciuti nelle regole recessive supportate.","Previsione generale della serie Blu con variante non conosciuta nei modelli allelici autorizzati compatibili."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.78","title":"OrniAlleva Sviluppo — Fenotipi e risultati più chiari","notes":["Ancestrale identificato come fenotipo originario nel selettore del canarino.","Risultati recessivi con fenotipo esplicito quando il contesto permette di identificarlo, senza dedurre altri caratteri.","Diciture portatrice al femminile e risultati senza codici genetici nella vista semplice."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -13412,6 +13412,7 @@ function obMutationDisplayMatches(input,canonical,species){
 }
 function obReadableMutationName(name,species){
   const label=String(name||""),n=v22Norm(label),sp=v22Norm(species);
+  if(obDomesticCanaryName(species)&&n==="ancestrale")return "Ancestrale — fenotipo originario";
   if(obDomesticCanaryName(species)&&/mosaico\s+tipo\s+[12]\b/.test(n))return label.replace(/(mosaico)\s+tipo\s+([12])\b/ig,(_,m,i)=>m+(i==="1"?" — categoria femminile":" — categoria maschile"));
   if(obNumberedBlueSpecies(species)&&/^blu [12]$/.test(n)){
     const identical=/agapornis (fischeri|nigrigenis)|inseparabile (di )?fischer/.test(sp);
@@ -13559,8 +13560,8 @@ function v34PairCross(rule,male,female){
   const unknown=m.value==="?"&&f.value!=="?"&&ancestral(male)?"M":f.value==="?"&&m.value!=="?"&&ancestral(female)?"F":"";
   if(unknown&&(rule.inheritance==="AR"||(rule.inheritance==="SLR"&&unknown==="M"))){
     const possibilities=rule.inheritance==="AR"?["AA","Aa"]:["ZZ","ZmZ"];
-    const parent=unknown==="M"?"il maschio":"la femmina";
-    const scenarios=possibilities.map((g,i)=>({label:"Se "+parent+(i===0?" non è portatore di ":" è portatore di ")+obReadableMutationName(rule.mutation,rule.species),rows:v22RowsFor(rule,unknown==="M"?g:m.value,unknown==="F"?g:f.value)}));
+    const parent=unknown==="M"?"il maschio":"la femmina",carrierWord=unknown==="M"?"portatore":"portatrice";
+    const scenarios=possibilities.map((g,i)=>({label:"Se "+parent+(i===0?" non è ":" è ")+carrierWord+" di "+obReadableMutationName(rule.mutation,rule.species),rows:v22RowsFor(rule,unknown==="M"?g:m.value,unknown==="F"?g:f.value)}));
     if(scenarios.every(x=>x.rows))return {scenarios,conditional:true};
   }
   return {error:"Genotipo non conosciuto: indica i portatori certi o usa il calcolo avanzato per simulare ipotesi."};
@@ -13592,8 +13593,8 @@ function v34PairBlueFamily(species,male,female,permissions){
       if(projected&&(projected.carrier!==carrier||projected.colored!==colored))return null;
       projected={carrier,colored};
     }
-    const parent=isMaleBlue?"la femmina":"il maschio";
-    scenarios.push({label:"Se "+parent+(group==="normal"?" non è portatore di Blu":" è portatore di Blu"),...projected});
+    const parent=isMaleBlue?"la femmina":"il maschio",carrierWord=isMaleBlue?"portatrice":"portatore";
+    scenarios.push({label:"Se "+parent+(group==="normal"?" non è ":" è ")+carrierWord+" di Blu",...projected});
   }
   return {scenarios,conditional:scenarios.length>1};
 }
@@ -14403,6 +14404,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     const italian=(typeof v1811Lingua==="undefined"||v1811Lingua==="it");
     const parents=contextParents||["M","F"].map(v235SelectedSubject);
     const yellowBase=italian&&rule.inheritance==="AR"&&obDomesticCanaryName(rule.species)&&v22Norm(rule.mutation)==="bianco recessivo"&&parents.some(p=>p&&v22SpeciesCompatible(p,rule)&&v22Norm(p.mutazione)==="bianco recessivo")&&parents.some(p=>p&&v22SpeciesCompatible(p,rule)&&["giallo intenso","giallo brinato","giallo mosaico"].includes(v22Norm(p.mutazione)));
+    const ancestralContext=compact&&italian&&parents.length===2&&parents.some(p=>v22Norm(p?.mutazione)==="ancestrale")&&parents.every(p=>v22Norm(p?.mutazione)==="ancestrale"||v21MutationMatches(rule,p?.mutazione));
     function simpleLabel(r){
       const sex=r.sex==="Maschio"?t("males"):r.sex==="Femmina"?t("females"):"";
       const prefix=sex?sex+" — ":"";
@@ -14421,6 +14423,13 @@ document.addEventListener("DOMContentLoaded",()=>{
         if(r.genotype==="aa")return "BIANCHI RECESSIVI";
         if(r.genotype==="Aa")return "GIALLI PORTATORI DI BIANCO RECESSIVO";
         if(r.genotype==="AA")return "GIALLI NON PORTATORI DI BIANCO RECESSIVO";
+      }
+      if(ancestralContext&&["AR","SLR"].includes(rule.inheritance)){
+        const affected=/^Mutat[oa]$/.test(r.phenotype);
+        if(affected)return (sex?sex+" ":"")+mut;
+        const base=sex?sex+" ancestrali":"Ancestrali";
+        if(isCarrier(r))return base+" portatori di "+mut;
+        return base+(r.sex==="Femmina"&&rule.inheritance==="SLR"?"":" non portatori di "+mut);
       }
       if(rule.inheritance==="LIN"){
         const id=String(r.genotype).split("|")[0],line=rule.lineages?.find(l=>l.id===id);
@@ -14445,13 +14454,13 @@ document.addEventListener("DOMContentLoaded",()=>{
     }
     const snapshot=window.__obGuestMode?'<p class="small">Prova locale: regole verificate al '+esc(window.OB_GUEST_CATALOG_STATIC?.geneticSnapshotDate||'data non disponibile')+'.</p>':'';
     const simple=rows.map(r=>{
-      const label=simpleLabel(r),readable=compact?label.charAt(0)+label.slice(1).toLocaleLowerCase("it"):label;
+      const label=simpleLabel(r),readable=compact?(ancestralContext&&["AR","SLR"].includes(rule.inheritance)?label:label.charAt(0)+label.slice(1).toLocaleLowerCase("it")):label;
       return '<div class="v248-result-row"><b>'+pct(r.p)+' — '+esc(readable)+'</b>'+(compact?'':'<div class="small">'+esc(desc(r))+'</div>')+'</div>';
     }).join("");
     const tech=rows.map(r=>'<tr><td>'+esc(v221gt(r.sex))+'</td><td>'+esc(v221gt(r.phenotype))+'</td><td>'+esc(r.genotype)+'</td><td>'+esc(v221gt(isCarrier(r)?"Portatore":r.carrier==="No"?"No":r.carrier))+'</td><td><b>'+pct(r.p)+'</b></td></tr>').join("");
     let warn="";if(rule.mutation==="Bianco dominante"&&rows.some(r=>r.genotype==="AA"&&r.p>0)){warn='<div class="card" style="margin-top:10px"><b>⚠️ '+esc(t("critical")+": "+t("criticalDesc"))+'</b></div>';}
     if(compact){
-      const explanations=rows.map(r=>'<p class="small">'+esc(desc(r))+'</p>').join("");
+      const explanations=(ancestralContext&&["AR","SLR"].includes(rule.inheritance)?'<p class="small">Ancestrale indica il tipo normale rispetto alla mutazione calcolata; gli altri caratteri del piumaggio non sono previsti.</p>':"")+rows.map(r=>'<p class="small">'+esc(desc(r))+'</p>').join("");
       box.innerHTML='<div class="v248-simple-result">'+simple+'</div>'+warn+'<details class="v248-tech"><summary>Dettagli del calcolo</summary>'+explanations+(rule.note?'<p class="small">'+esc(rule.note)+'</p>':'')+snapshot+'<div class="v18-table-wrap"><table class="v18-table"><thead><tr><th>Sesso</th><th>Fenotipo</th><th>Genotipo</th><th>Portatore</th><th>Probabilità</th></tr></thead><tbody>'+tech+'</tbody></table></div><p class="small">Fonte: '+esc(rule.source||"Registro genetico")+'</p></details>';
       return;
     }
