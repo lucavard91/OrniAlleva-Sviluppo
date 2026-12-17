@@ -121,6 +121,7 @@ module.exports = async function testCalculatorResults() {
   type('v34PairMSearch','blu');const unknown=[...el('v34PairMSuggestions').querySelectorAll('button')].find(x=>x.textContent===v34BlueUnknown);
   check('Unknown blue option available without guessing',!!unknown);unknown.click();phenotype('F','Ancestrale');
   await calc();check('Unknown blue yields conditional family outcomes',obPaginaVisibile()==='geneticaRisultato'&&labels().includes('100% — Ancestrali portatori di Blu')&&labels().includes('50% — Ancestrali portatori di Blu')&&labels().includes('50% — Blu o Parblue, secondo la variante')&&el('v34PairResult').textContent.includes('variante genetica precisa non è conosciuta'));
+  check("Female conditional wording is feminine",el("v34PairResult").textContent.includes("Se la femmina è portatrice di Blu"));
   await back();
   trait('F','Blu 1','carrier');await calc();check('Known blue carrier yields only one family scenario',obPaginaVisibile()==='geneticaRisultato'&&labels().length===2&&labels().every(x=>x.startsWith('50%')));
   await back();reset('F');
@@ -129,8 +130,10 @@ module.exports = async function testCalculatorResults() {
   type('v21GenSpecieSearch','cardell');[...el('v21GenSpecieSuggestions').querySelectorAll('button')].find(x=>x.textContent==='Cardellino').click();
   phenotype('M','Bruno');phenotype('F','Ancestrale');await calc();
   check('Bruno male x ancestral female resolves sex-linked genotype automatically',obPaginaVisibile()==='geneticaRisultato'&&labels().length===2&&labels().every(x=>x.startsWith('50%'))&&labels().some(x=>/maschi.*portatori di bruno/i.test(x))&&labels().some(x=>/femmine.*bruno/i.test(x)));
+  check("Readable Bruno carrier and phenotype labels",labels().includes("50% — Maschi ancestrali portatori di Bruno")&&labels().includes("50% — Femmine Bruno"));
   await back();phenotype('M','Ancestrale');phenotype('F','Bruno');await calc();
   check('Unknown ancestral male carrier yields conditional sex-linked scenarios',obPaginaVisibile()==='geneticaRisultato'&&el('v34PairResult').textContent.includes('Se il maschio non è portatore di Bruno')&&el('v34PairResult').textContent.includes('Se il maschio è portatore di Bruno'));
+  check("Unaffected daughters use ancestral phenotype",labels().includes("50% — Femmine ancestrali")&&labels().includes("25% — Femmine ancestrali"));
   await back();
   for(const rule of V21_GENETIC_RULES.filter(r=>r.inheritance==='SLR')){
     const p={subject:{mutazione:'Ancestrale'},traits:[]};
