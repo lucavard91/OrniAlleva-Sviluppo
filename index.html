@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.79"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.80"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -1065,7 +1065,7 @@ button.ob-action-home::before,.back[data-page="home"]::before{background-image:u
 .ob-account-access{margin-top:3px;color:#17633e;font-weight:700}
 .ob-account-warning{color:#9a3412}
 .ob-account-plan{margin-top:5px;color:#596273}
-#userNotificationBadge,#adminNotificationBadge,#v19DrawerNotifBadge{display:none}
+#userNotificationBadge,#adminNotificationBadge,#obChatUnreadBadge,#v19DrawerNotifBadge{display:none}
 </style>
 <style id="ob-v2623-native">
 .ob-v2623-heading{display:flex;align-items:center;gap:10px}
@@ -1700,6 +1700,9 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
 #obChatMessages .ob-chat-attachment-link{display:block;margin:6px 0;color:#174b36;font-weight:600}
 #obChatBody{resize:vertical}
 #btnObChat img{width:100%;height:100%;object-fit:contain}
+#obChatUnreadBadge{display:none;align-items:center;justify-content:center;background:#dc2626;color:white;border-radius:50%;font-weight:bold}
+.ob-trial-print-locked [aria-disabled="true"][data-page],.ob-trial-print-locked [aria-disabled="true"][data-v18-page],.ob-trial-print-locked #v189DrawerMateriale{opacity:.65}
+@media print{html.ob-trial-print-locked body{display:none!important}}
 
 </style></head>
 <body>
@@ -1839,7 +1842,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   </div>
   <div class="ob-v263727-actions-wrap">
     <div class="v1820-home-actions">
-        <button id="btnObChat" class="secondary ob-photo-action" type="button" title="Chat OrniAlleva" aria-label="Chat OrniAlleva"><img src="a_highly_detailed_glossy_app_icon_style_illustrat.png?v=20261112-chat-new" alt=""><span class="ob-v263727-label">Chat</span></button>
+        <button id="btnObChat" class="secondary ob-photo-action" type="button" title="Chat OrniAlleva" aria-label="Chat OrniAlleva"><img src="a_highly_detailed_glossy_app_icon_style_illustrat.png?v=20261112-chat-new" alt=""><span class="ob-v263727-label">Chat</span><span id="obChatUnreadBadge" aria-hidden="true"></span></button>
         <button id="btnUserNotifications" class="secondary ob-photo-action" type="button" title="Notifiche personali" aria-label="Notifiche personali"><img src="03_icon_notifiche.png?v=263731" alt=""><span id="userNotificationBadge"></span></button>
         <button id="btnAdminNotifications" class="secondary hidden ob-photo-action" type="button" title="Amministrazione" aria-label="Amministrazione"><img src="04_icon_notifiche_admin.png?v=263731" alt=""><span id="adminNotificationBadge" aria-label="Richieste amministrative in attesa"></span></button>
         <button id="btnLogout" class="secondary"><img src="05_icon_esci.png?v=263731" alt=""><span class="ob-v263727-label">Esci</span></button>
@@ -1919,7 +1922,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
       <button id="btnUserNotificationsClear" class="secondary" type="button"><img src="assets_embedded/assets_embedded/ob_asset_057_4095d8160e.jpg" alt="" class="v3034-trash-icon"><span>Svuota notifiche</span></button>
     </div>
   </div>
-  <div id="userNotificationsList"></div>
+  <button type="button" id="obChatUnreadQuick" class="secondary" hidden style="display:none;width:100%;margin-bottom:8px"></button><div id="userNotificationsList"></div>
 </div>
 <div class="container">
 <section id="obChat" class="hidden">
@@ -2838,7 +2841,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
       </div>
     </div>
   </div>
-  <div id="v1812NotificheArchivio"></div>
+  <button type="button" id="obChatUnreadNotice" class="secondary" hidden style="display:none;width:100%;margin-bottom:8px"></button><div id="v1812NotificheArchivio"></div>
 </section>
 <div id="v1812NotifModal" class="v1812-notif-modal" aria-hidden="true">
   <div class="v1812-notif-card">
@@ -3125,7 +3128,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.79";
+const OB_APP_VERSION="34.18.80";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3202,7 +3205,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.79","title":"OrniAlleva Sviluppo — Messaggi privati e genetica","notes":["Messaggio privato dalla scheda utente in Amministrazione.","Ricerca specie e fenotipi più fluida; selezione dei portatori visibile.","Risultati genetici semplificati, fenotipo ancestrale e diciture portatrice al femminile.","Nessuna modifica ai dati degli allevamenti o alle associazioni genetiche autorizzate."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.80","title":"OrniAlleva Sviluppo — Notifiche chat e prova gratuita","notes":["Contatore dei messaggi privati non letti per tutti gli utenti, amministratori inclusi.","Avvisi nella sezione Notifiche e conversazioni non lette evidenziate.","Registri, report, materiale di stampa e PDF bloccati durante la prova gratuita."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -3948,6 +3951,48 @@ let obChatTarget=null,obChatRefreshTimer=null,obChatEditing=null,obChatPosting=f
 const OB_CHAT_MEDIA_BUCKET="ob-chat-publications",OB_CHAT_ATTACH_BUCKET="ob-chat-attachments";
 const OB_CHAT_ATTACH_TYPES={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/heic":"heic","image/heif":"heif","video/mp4":"mp4","video/quicktime":"mov","video/webm":"webm","application/pdf":"pdf"};
 let obChatAttachment=null,obChatSending=false,obChatSelectedMessage=null,obChatReplyValue="",obChatSearchValue="",obChatMediaOnly=false,obChatMutating=false;
+let obChatUnreadBySender=new Map(),obChatUnreadOwner=null,obChatUnreadBusy=false,obChatUnreadRevision=0;
+function obChatUnreadTotal(){return [...obChatUnreadBySender.values()].reduce((a,b)=>a+b,0);}
+function obChatUnreadReset(){obChatUnreadRevision++;obChatUnreadOwner=null;obChatUnreadBySender=new Map();obChatPaintUnread();}
+function obChatPaintUnread(){
+ const total=obChatUnreadTotal(),text=total>99?"99+":String(total);
+ const badge=$("obChatUnreadBadge");if(badge){badge.textContent=text;badge.style.display=total?"inline-flex":"none";}
+ const chat=$("btnObChat");if(chat)chat.setAttribute("aria-label",total?"Chat OrniAlleva, "+total+" messaggi non letti":"Chat OrniAlleva");
+ const direct=$("obChatMenu")?.querySelector('[data-ob-chat-kind="direct"]');if(direct)direct.textContent="✉️ Messaggi privati"+(total?" ("+total+")":"");
+ for(const id of ["obChatUnreadNotice","obChatUnreadQuick"]){const el=$(id);if(el){el.textContent="💬 "+total+(total===1?" nuovo messaggio privato":" nuovi messaggi privati")+" — Apri chat";el.hidden=!total;el.style.display=total?"block":"none";}}
+ document.querySelectorAll("[data-ob-chat-unread-person]").forEach(el=>{const count=obChatUnreadBySender.get(el.dataset.obChatUnreadPerson)||0;el.textContent=count?" • "+count+" non letti":"";});
+}
+async function obChatRefreshUnread(){
+ const uid=sessionUser?.id;
+ if(!uid||window.__obGuestMode||$("app")?.classList.contains("hidden")){if(obChatUnreadOwner)obChatUnreadReset();return;}
+ if(obChatUnreadOwner!==uid){obChatUnreadReset();obChatUnreadOwner=uid;}
+ if(obChatUnreadBusy)return;
+ const revision=obChatUnreadRevision;obChatUnreadBusy=true;
+ try{
+  const {data,error}=await sb.from("ob_chat_unread_counts").select("sender_id,unread_count");
+  if(error)throw error;
+  if(revision!==obChatUnreadRevision||uid!==sessionUser?.id)return;
+  obChatUnreadBySender=new Map((data||[]).map(x=>[x.sender_id,Number(x.unread_count)||0]));obChatPaintUnread();aggiornaUINotifichePersonali();
+ }catch(e){console.warn("Conteggio chat non disponibile",e);}finally{obChatUnreadBusy=false;}
+}
+async function obChatMarkConversationRead(t,rows){
+ if(t.kind!=="direct"||document.hidden||t!==obChatTarget||sessionUser?.id!==t.me||$("obChat")?.classList.contains("hidden")||$("obChatConversation")?.classList.contains("hidden")||obChatSearchValue||obChatMediaOnly)return;
+ const latest=rows.find(m=>m.sender_id===t.recipientId&&m.recipient_id===t.me);
+ if(!latest)return;
+ const {error}=await sb.rpc("ob_chat_mark_read",{p_sender:t.recipientId,p_through:latest.created_at});
+ if(error){console.warn("Lettura chat non registrata",error);return;}
+ await obChatRefreshUnread();
+}
+async function obChatOpenUnread(){chiudiNotifichePersonali();await apriPagina("obChat");obChatShowMenu();await obChatChoose("direct");}
+function obStampaRiservata(){return !!window.__obGuestMode||profilo?.prova_gratuita===true||profilo?.prova_gratuita==="true";}
+function obConsentiStampa(){if(!obStampaRiservata())return true;obAvviso("🔒 Registri, stampe e PDF sono disponibili dopo la prova gratuita con un abbonamento attivo.");return false;}
+function obAggiornaAccessoStampa(){
+ const blocked=obStampaRiservata();
+ document.documentElement.classList.toggle("ob-trial-print-locked",blocked);
+ for(const el of document.querySelectorAll('[data-page="registro"],[data-page="report"],[data-page="materiale_allevamento"],[data-v18-page="registro"],[data-v18-page="report"],#v189DrawerMateriale')){
+  if(blocked){el.setAttribute("aria-disabled","true");el.title="Riservato agli abbonati";}else{el.removeAttribute("aria-disabled");el.removeAttribute("title");}
+ }
+}
 function obChatError(message){const e=$("obChatError");if(e)e.textContent=message||"";}
 function obChatShowMenu(){obChatClosePost();obChatResetComposer();obChatResetHistory();obChatLoadSeq++;toggle("obChatPersonActions",false);obChatTarget=null;toggle("obChatMenu",true);toggle("obChatRooms",false);toggle("obChatConversation",false);obChatError("");}
 function obChatOpen(){apriPagina("obChat");obChatShowMenu();}
@@ -3996,7 +4041,7 @@ async function obChatLoad(){
   div.append(date);
   fragment.append(div);
  }
- if(seq===obChatLoadSeq&&t===obChatTarget){list.replaceChildren(fragment);list.scrollTop=nearBottom?list.scrollHeight:oldScroll;}
+ if(seq===obChatLoadSeq&&t===obChatTarget){list.replaceChildren(fragment);list.scrollTop=nearBottom?list.scrollHeight:oldScroll;await obChatMarkConversationRead(t,data||[]);}
 }
 function obChatCloseMessageActions(){obChatSelectedMessage=null;toggle("obChatMessageActions",false);}
 function obChatClearReply(){obChatReplyValue="";$("obChatReplyText").textContent="";toggle("obChatReplyPreview",false);}
@@ -4176,6 +4221,7 @@ async function obChatChoose(kind){
    const me=await utenteCorrente();
    const {data,error}=await sb.from("ob_chat_visible_messages").select("sender_id,recipient_id,body,created_at").eq("room_kind","direct").is("deleted_at",null).order("created_at",{ascending:false}).limit(150);
    if(error)throw error;
+   await obChatRefreshUnread();
    const recent=new Map();
    for(const m of data||[]){
     if(m.sender_id!==me.id&&m.recipient_id!==me.id)continue;
@@ -4191,7 +4237,8 @@ async function obChatChoose(kind){
     const title=document.createElement("strong");title.textContent=name;
     const preview=document.createElement("small");preview.textContent=(m.sender_id===me.id?"Tu: ":"")+(m.body||"").slice(0,90);
     const when=document.createElement("small");when.textContent=new Date(m.created_at).toLocaleString("it-IT");
-    btn.append(title,document.createElement("br"),preview,document.createElement("br"),when);
+    const unread=document.createElement("strong");unread.dataset.obChatUnreadPerson=id;unread.style.color="#b91c1c";unread.textContent=obChatUnreadBySender.get(id)?" • "+obChatUnreadBySender.get(id)+" non letti":"";
+    btn.append(title,unread,document.createElement("br"),preview,document.createElement("br"),when);
     btn.addEventListener("click",()=>obChatRoom("direct",null,null,id,name));
     rooms.append(btn);
    }
@@ -4224,6 +4271,10 @@ async function obChatAgendaPerson(){
  $("obAgendaSpecie").value=obChatSelectedProfile?.specie||"";
 }
 function obChatInit(){
+ $("obChatUnreadQuick")?.addEventListener("click",()=>void obChatOpenUnread());
+ $("obChatUnreadNotice")?.addEventListener("click",()=>void obChatOpenUnread());
+ setInterval(()=>{if(!document.hidden)void obChatRefreshUnread();},15000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)void obChatRefreshUnread();});
  $("obChatHistoryMenu").addEventListener("click",()=>{const show=$("obChatHistoryActions").classList.contains("hidden");toggle("obChatHistoryActions",show);$("obChatHistoryMenu").setAttribute("aria-expanded",String(show));});
  $("obChatFind").addEventListener("click",()=>{toggle("obChatHistoryActions",false);$("obChatHistoryMenu").setAttribute("aria-expanded","false");toggle("obChatSearchPanel",true);$("obChatSearch").focus();});
  const search=()=>{obChatSearchValue=$("obChatSearch").value.trim();obChatLoad().catch(e=>obChatError(e.message));};
@@ -4273,6 +4324,7 @@ function obChatInit(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",obChatInit,{once:true});else obChatInit();
 
 async function apriPagina(nome,opzioni={}){
+  if(["registro","report","materiale_allevamento"].includes(nome)&&!obConsentiStampa())return;
   if(nome==="geneticaRisultato"&&!v34PairData.resultReady)nome="genetica";
   if(nome==="aiValutazione"&&!OB_AI_ENABLED)nome="soggetti";
   if(nome==="admin"){ window.location.assign(new URL("./admin.html?v=ornialleva-admin-341879",window.location.href).href); return; }
@@ -4861,6 +4913,7 @@ async function mostraApp(){
       }catch(e){obChatError(e.message||"Impossibile aprire la chat privata.");}
     }
     obAppLoadedUserId=sessionUser?.id||null;
+    obAggiornaAccessoStampa();void obChatRefreshUnread();
     if(!window.__obGuestMode){
       obV3415AvviaAggiornamenti();
       void obV34181CaricaCronologiaRemota();
@@ -8339,7 +8392,7 @@ function salvaNotifichePersonaliLocali(){
 }
 function aggiornaUINotifichePersonali(){
   const badge=$("userNotificationBadge"),list=$("userNotificationsList");
-  const nonLette=notifichePersonali.filter(n=>!n.letta).length;
+  const nonLette=notifichePersonali.filter(n=>!n.letta).length+obChatUnreadTotal();
   // Il badge non usa mai il conteggio locale finché Supabase non ha confermato lo stato reale.
   if(badge){badge.textContent=notifichePersonaliSincronizzate?String(nonLette):"";badge.style.display=notifichePersonaliSincronizzate&&nonLette>0?"inline-flex":"none";}
   const drawerBadge=$("v19DrawerNotifBadge");
@@ -9403,7 +9456,7 @@ const OB_STAY_SIGNED_KEY="ornialleva_stay_signed_in_v1";
 function obStaySignedIn(){try{return localStorage.getItem(OB_STAY_SIGNED_KEY)==="1";}catch(_){return false;}}
 function obSetStaySignedIn(yes){try{if(yes)localStorage.setItem(OB_STAY_SIGNED_KEY,"1");else localStorage.removeItem(OB_STAY_SIGNED_KEY);}catch(_){}}
 function obV2630SegnaRuntimeAutenticato(){try{sessionStorage.setItem(OB_V2630_RUNTIME_AUTH_KEY,"1");}catch(_){}}
-function obV2630AzzeraRuntimeAutenticato(){obAppLoadedUserId=null;try{sessionStorage.removeItem(OB_V2630_RUNTIME_AUTH_KEY);}catch(_){}}
+function obV2630AzzeraRuntimeAutenticato(){obChatUnreadReset();obAppLoadedUserId=null;try{sessionStorage.removeItem(OB_V2630_RUNTIME_AUTH_KEY);}catch(_){}}
 function obV2630PulisciNavigazionePrecedente(){try{const remove=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("myagari_nav_state_"))remove.push(k);}remove.forEach(k=>localStorage.removeItem(k));}catch(e){console.warn("Pulizia navigazione precedente non disponibile",e);}}
 async function obV2630RichiediLoginSuNuovaApertura(){
   let obRefPartner="";
@@ -10708,6 +10761,7 @@ function v185DocumentoHtml(titolo,html){
   return `<header class="ob-report-head"><div class="ob-report-brand"><b>OrniAlleva</b><span>ALLEVAMENTO UCCELLI</span></div><div class="ob-report-title"><strong>${esc(titolo)}</strong><small>Smart Aviculture Management</small></div><div class="ob-report-meta"><span><b>Allevatore:</b> ${esc(nome)}</span><span><b>Allevamento:</b> ${esc(allevamento)}</span><span><b>RNA:</b> ${esc(rna)}</span><span><b>Anno:</b> ${esc(anno)}</span></div></header>${html}`;
 }
 function v185ApriDocumento(titolo,html,orientamento="portrait"){
+  if(!obConsentiStampa())return;
   const origine=obPaginaVisibile();
   v185DocumentoCorrente={titolo,html,orientamento,origine};
   const modal=$("v185DocModal"),preview=$("v185DocPreview"),title=$("v185DocTitle"),back=$("v185DocClose");
@@ -10738,6 +10792,7 @@ function v185PrintCss(orientamento="portrait"){
   return `body{font-family:Arial,sans-serif;padding:8mm;color:#17372e;background:#fff}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #9aab9f;padding:5px;text-align:left;vertical-align:top}th{background:#14513f;color:#fff;font-weight:700}tbody tr:nth-child(even){background:#f5f8f5}.v18-metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.v18-metric{border:1px solid #c7d2ca;padding:10px;border-radius:8px;background:#f8faf8}.v18-metric b{display:block;font-size:20px;color:#14513f}.card{margin:12px 0}.owner-head{display:none!important}.blank td{height:28px}.blank-lg td{height:40px}.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.meta-box{border:1px solid #b8c5bd;min-height:32px;padding:7px;border-radius:7px}.section-title{margin-top:18px;margin-bottom:7px;font-size:16px;font-weight:bold;color:#14513f}.ob-report-head{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:1px solid #c7a448;border-radius:12px;padding:10px 12px;margin:0 0 14px;background:linear-gradient(90deg,#eff6f0,#fffaf0)}.ob-report-brand{display:flex;flex-direction:column;line-height:1}.ob-report-brand b{font-size:20px;color:#14513f}.ob-report-brand span{font-size:9px;letter-spacing:2px;color:#a77d20;margin-top:3px}.ob-report-title{display:flex;flex-direction:column;text-align:center}.ob-report-title strong{font-size:19px;color:#17372e}.ob-report-title small{font-size:9px;color:#6f7c75;margin-top:3px}.ob-report-meta{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:9px;max-width:290px}.ob-report-meta b{color:#14513f}@page{size:A4 ${orientamento};margin:7mm}`;
 }
 function obStampaDentroApp(titolo,contenuto,css,formato="A4 portrait",approvato=false){
+  if(!obConsentiStampa())return;
   // La pagina di stampa resta nella PWA: la X torna alla schermata precedente.
   document.getElementById("obPrintInApp")?.remove();
   document.getElementById("obPrintInAppStyle")?.remove();
@@ -10796,6 +10851,7 @@ function obStampaDentroApp(titolo,contenuto,css,formato="A4 portrait",approvato=
   overlay.scrollTop=0;
 }
 function v185StampaDocumentoCorrente(){
+  if(!obConsentiStampa())return;
   const d=v185DocumentoCorrente;
   if(!d?.titolo)return;
   if(d.approvedType){v263Print(d.titolo,d.approvedType);return;}
@@ -10866,6 +10922,7 @@ function obV34186PagineStatistiche(canvas,dom,opzioni){
  return out;
 }
 async function obV34184SalvaPdfDaElemento(holder,opzioni){
+  if(!obConsentiStampa())return;
  if(typeof html2pdf!=="function")throw new Error("Il modulo PDF non è disponibile.");
  if(typeof window.html2canvas!=="function")throw new Error("Motore di acquisizione PDF non disponibile: verifica la connessione e ricarica.");
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
@@ -10912,6 +10969,7 @@ async function obV34184SalvaPdfDaElemento(holder,opzioni){
  }finally{iframe?.remove();}
 }
 async function v185ScaricaPdf(titolo,html,orientamento="portrait"){
+  if(!obConsentiStampa())return;
  if(typeof html2pdf!=="function"){obAvviso("Il modulo PDF non è disponibile. Controlla la connessione.");return;}
  let holder=null;
  if(window.v248OpShow)window.v248OpShow("Preparazione PDF…");
@@ -10939,12 +10997,14 @@ async function v185ScaricaPdf(titolo,html,orientamento="portrait"){
  }finally{holder?.remove();}
 }
 async function v185ScaricaDocumentoCorrente(){
+  if(!obConsentiStampa())return;
   const d=v185DocumentoCorrente;
   if(!d?.titolo)return;
   if(d.approvedType){await v263Pdf(d.titolo,d.approvedType);return;}
   await v185ScaricaPdf(d.titolo,d.html,d.orientamento);
 }
 async function v18PrintDoc(titolo,html,orientamento="portrait"){
+  if(!obConsentiStampa())return;
   v185ApriDocumento(titolo,html,orientamento);
 }
 function v183RigheVuote(cols,righe=12,classe="blank"){return Array.from({length:righe},()=>`<tr class="${classe}">${Array.from({length:cols},()=>"<td>&nbsp;</td>").join("")}</tr>`).join("");}
@@ -11192,6 +11252,7 @@ function v1810RegistroAllevamentoHtml(){
   </div>`;
 }
 function v1810Stampa(titolo,html,formato){
+  if(!obConsentiStampa())return;
   const w=window.open("","_blank");
   if(!w){obAvviso("Il browser non ha aperto la finestra di stampa.");return;}
   const compatto=formato==="10x15";
@@ -11206,6 +11267,7 @@ function v1810Stampa(titolo,html,formato){
   setTimeout(()=>w.print(),250);
 }
 async function v1810Pdf(titolo,html,formato){
+  if(!obConsentiStampa())return;
   try{
     if(typeof html2pdf!=="function"){obAvviso("Il modulo PDF non è disponibile.");return;}
     const compatto=formato==="10x15";
@@ -11284,12 +11346,14 @@ function v186RegistroHtml(verticale=false){
   </div>`;
 }
 function v186StampaDiretta(titolo,html,orientamento="portrait",formato="A4"){
+  if(!obConsentiStampa())return;
   v185DocumentoCorrente={titolo,html,orientamento,formato};
   const size=formato==="15x10"?"150mm 100mm":"A4 "+orientamento;
   const css=v185PrintCss(orientamento).replace(/@page\{[^}]*\}/,"");
   obStampaDentroApp(titolo,v185DocumentoHtml(titolo,html),css,size);
 }
 async function v186PdfFormato(titolo,html,orientamento="portrait",formato="A4"){
+  if(!obConsentiStampa())return;
   if(formato!=="15x10")return v185ScaricaPdf(titolo,html,orientamento);
   try{
     if(typeof html2pdf!=="function"){obAvviso("Il modulo PDF non è disponibile.");return;}
@@ -12245,6 +12309,7 @@ function v222ManualMarkup(){
  return '<h1>Manuale d’uso — OrniAlleva</h1><h2>Indice</h2><ol>'+toc+'</ol>'+body;
 }
 function v222PrintManual(){
+  if(!obConsentiStampa())return;
  // Anteprima interna: non apre schede esterne e permette sempre di tornare alla Guida.
  document.getElementById("obManualPreview")?.remove();
  const dialog=document.createElement("div");
@@ -12269,6 +12334,7 @@ function v222PrintManual(){
  dialog.querySelector("#obManualClose").focus();
 }
 async function v222SaveManualPDF(){
+  if(!obConsentiStampa())return;
  // Stesso principio dei registri: si esporta il contenuto visibile nell'anteprima.
  let preview=document.getElementById("obManualPreview");
  if(!preview){
@@ -14793,6 +14859,7 @@ function v263FitFields(root){
 
 }
 function v263OpenPreview(titolo,tipo){
+  if(!obConsentiStampa())return;
   const orientamento=tipo==="cova"?"portrait":"landscape";
   v185DocumentoCorrente={titolo,html:v263ApprovedSheet(tipo),orientamento,origine:"materiale_allevamento",approvedType:tipo};
   const modal=$("v185DocModal"),preview=$("v185DocPreview"),title=$("v185DocTitle"),back=$("v185DocClose");
@@ -14835,11 +14902,13 @@ function v263RimuoviPrintRoot(){
   document.getElementById("obApprovedPrintStyle")?.remove();
 }
 function v263Print(titolo,tipo){
+  if(!obConsentiStampa())return;
   const cova=tipo==="cova";
   const size="A4 "+(cova?"portrait":"landscape");
   obStampaDentroApp(titolo,v263ApprovedSheet(tipo),v263ApprovedCss(tipo,"print"),size,true);
 }
 async function v263Pdf(titolo,tipo){
+  if(!obConsentiStampa())return;
  if(typeof html2pdf!=="function"){obAvviso("Il modulo PDF non è disponibile.");return;}
  let holder=null;
  if(window.v248OpShow)window.v248OpShow("Preparazione PDF…");
@@ -16092,7 +16161,7 @@ table{max-width:100%}
 }
 .ob-v263727-label{display:none!important}
 
-#userNotificationBadge,#adminNotificationBadge{
+#userNotificationBadge,#adminNotificationBadge,#obChatUnreadBadge{
   position:absolute!important;top:-8px!important;right:-8px!important;
   width:26px!important;min-width:26px!important;height:26px!important;padding:0!important;
   align-items:center!important;justify-content:center!important;text-align:center!important;
@@ -16101,7 +16170,7 @@ table{max-width:100%}
   border:2px solid #fff!important;z-index:20!important;box-sizing:border-box!important
 }
 @media(max-width:600px){
-  #userNotificationBadge,#adminNotificationBadge{
+  #userNotificationBadge,#adminNotificationBadge,#obChatUnreadBadge{
     top:-4px!important;right:-4px!important;width:18px!important;min-width:18px!important;height:18px!important;
     font-size:10px!important
   }
