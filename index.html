@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.78"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.79"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3125,7 +3125,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.78";
+const OB_APP_VERSION="34.18.79";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3202,7 +3202,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.78","title":"OrniAlleva Sviluppo — Fenotipi e risultati più chiari","notes":["Ancestrale identificato come fenotipo originario nel selettore del canarino.","Risultati recessivi con fenotipo esplicito quando il contesto permette di identificarlo, senza dedurre altri caratteri.","Diciture portatrice al femminile e risultati senza codici genetici nella vista semplice."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.79","title":"OrniAlleva Sviluppo — Messaggi privati e genetica","notes":["Messaggio privato dalla scheda utente in Amministrazione.","Ricerca specie e fenotipi più fluida; selezione dei portatori visibile.","Risultati genetici semplificati, fenotipo ancestrale e diciture portatrice al femminile.","Nessuna modifica ai dati degli allevamenti o alle associazioni genetiche autorizzate."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -4275,7 +4275,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 async function apriPagina(nome,opzioni={}){
   if(nome==="geneticaRisultato"&&!v34PairData.resultReady)nome="genetica";
   if(nome==="aiValutazione"&&!OB_AI_ENABLED)nome="soggetti";
-  if(nome==="admin"){ window.location.assign(new URL("./admin.html?v=ornialleva-admin-rewrite-20261029",window.location.href).href); return; }
+  if(nome==="admin"){ window.location.assign(new URL("./admin.html?v=ornialleva-admin-341879",window.location.href).href); return; }
   const precedente=obPaginaVisibile();
   if(!opzioni.daCronologia&&precedente&&precedente!==nome){
     obNavHistory.push({pagina:precedente,scroll:window.scrollY||0});
@@ -4855,6 +4855,7 @@ async function mostraApp(){
     if(adminChatRequest&&!window.__obGuestMode&&obRuoloAdminValido(profilo.ruolo)&&adminChatRequest.actor===u.id&&adminChatRequest.recipient!==u.id&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(adminChatRequest.recipient||"")){
       try{
         await apriPagina("obChat");
+        if($("obChat").classList.contains("hidden"))throw new Error("Accesso alla chat non disponibile.");
         obChatShowMenu();
         await obChatRoom("direct",null,null,adminChatRequest.recipient,String(adminChatRequest.title||"Chat privata").slice(0,150));
       }catch(e){obChatError(e.message||"Impossibile aprire la chat privata.");}
@@ -9657,7 +9658,7 @@ function obV2626ApplicaVisibilitaAdmin(){
       // V26.29: il nodo della campanella viene rimosso/reinserito in base al ruolo.
       // Ricolleghiamo sempre il click quando torna visibile, così l'apertura Admin
       // resta affidabile anche dopo bootstrap, cambio stato o ripristino DOM.
-      obAdminBellNode.onclick=()=>{ window.location.assign(new URL("./admin.html?v=ornialleva-admin-rewrite-20261029",window.location.href).href); };
+      obAdminBellNode.onclick=()=>{ window.location.assign(new URL("./admin.html?v=ornialleva-admin-341879",window.location.href).href); };
     }
   }else{
     if(obAdminMenuNode?.parentNode)obAdminMenuNode.remove();
