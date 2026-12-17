@@ -5,7 +5,7 @@ grant select on ob_arch_test to authenticated;
 do $$begin if not exists(select from ob_arch_test) then raise exception 'Fixture account unavailable';end if;end$$;
 insert into public.allevamenti(id,user_id,nome) select farm,uid,'TEST archive rollback' from ob_arch_test union all select other_farm,uid,'TEST other rollback' from ob_arch_test;
 insert into public.soggetti(user_id,allevamento_id,nome) select uid,farm,'Fixture' from ob_arch_test;
-insert into public.contabilita(user_id,allevamento_id,data,tipo,importo) select uid,farm,'2098-01-01','uscita',1 from ob_arch_test union all select uid,other_farm,'2098-01-01','uscita',1 from ob_arch_test;
+insert into public.contabilita(user_id,allevamento_id,data,tipo,importo) select uid,farm,date '2098-01-01','uscita',1 from ob_arch_test union all select uid,other_farm,date '2098-01-01','uscita',1 from ob_arch_test;
 insert into public.contatti_allevatori(user_id,allevamento_id,nome) select uid,farm,'Fixture contact' from ob_arch_test;
 select set_config('request.jwt.claims',jsonb_build_object('sub',uid,'role','authenticated','is_anonymous',false)::text,true) from ob_arch_test;
 set local role authenticated;
