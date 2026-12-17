@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.83"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.84"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3128,7 +3128,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.83";
+const OB_APP_VERSION="34.18.84";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3205,7 +3205,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.83","title":"OrniAlleva Sviluppo — Identità chat private","notes":["Nome ed email del destinatario riservati all’amministratore.","Alias Amministratore OrniAlleva nelle chat.","Riconoscimento dei destinatari anche senza risposta."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.84","title":"OrniAlleva — Identità chat private","notes":["Nelle chat private gli amministratori vengono identificati come Amministratore.","L’amministratore vede nome, cognome e indirizzo email di registrazione degli utenti.","Le email non sono mostrate agli altri allevatori. Restano le protezioni di stampa e notifiche."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -3998,16 +3998,14 @@ function obChatShowMenu(){obChatClosePost();obChatResetComposer();obChatResetHis
 function obChatOpen(){apriPagina("obChat");obChatShowMenu();}
 async function obChatDirectIdentity(id){
  const uid=sessionUser?.id;
- if(!id||!uid||id===uid)return {name:"Chat privata",email:""};
- if(obRuoloAdminValido(profilo?.ruolo)){
-  const {data,error}=await sb.from("profili_utenti").select("nome,cognome,email").eq("user_id",id).maybeSingle();
-  if(uid!==sessionUser?.id)return {name:"Chat privata",email:""};
-  if(!error&&data)return {name:[data.nome,data.cognome].filter(Boolean).join(" ")||data.email||"Allevatore",email:data.email||""};
- }
- const {data}=await sb.rpc("ob_chat_public_identity",{p_user_id:id});
- if(uid!==sessionUser?.id)return {name:"Chat privata",email:""};
- return {name:[data?.[0]?.nome,data?.[0]?.cognome].filter(Boolean).join(" ")||"Chat privata",email:""};
+ const fallback={name:"Chat privata",email:"",isAdmin:false};
+ if(!id||!uid||id===uid)return fallback;
+ const {data,error}=await sb.rpc("ob_chat_direct_identity",{p_user_id:id});
+ if(uid!==sessionUser?.id||error||!data?.[0])return fallback;
+ const row=data[0];
+ return {name:row.display_name||"Chat privata",email:obRuoloAdminValido(profilo?.ruolo)?(row.email||""):"",isAdmin:row.is_admin===true};
 }
+function obChatDirectAuthor(m,t,identity,admin){return m.sender_id===t.me?(admin?"Amministratore":"Tu"):(identity?.name||"Chat privata");}
 async function obChatRoom(kind,groupCode=null,taxonId=null,recipientId=null,title="Conversazione"){
  try{
   const me=await utenteCorrente();
@@ -4020,7 +4018,7 @@ async function obChatRoom(kind,groupCode=null,taxonId=null,recipientId=null,titl
   if(kind==="direct"){
    const identity=await obChatDirectIdentity(recipientId);
    if(obChatTarget!==target||sessionUser?.id!==me.id)return;
-   $("obChatTitle").textContent=identity.name;
+   $("obChatTitle").textContent=identity.isAdmin?"🛡 "+identity.name:identity.name;
    if(identity.email&&identity.email!==identity.name){const email=document.createElement("small");email.textContent=identity.email;$("obChatTitle").append(document.createElement("br"),email);}
   }
   await obChatLoad();
@@ -4041,10 +4039,12 @@ async function obChatLoad(){
  if(seq!==obChatLoadSeq||t!==obChatTarget)return;
  const list=$("obChatMessages"),fragment=document.createDocumentFragment(),nearBottom=list.scrollHeight-list.scrollTop-list.clientHeight<80,oldScroll=list.scrollTop;
  const identities=new Map();
- await Promise.all([...new Set((data||[]).map(m=>m.sender_id).filter(id=>id!==t.me))].map(async id=>{const {data:profile}=await sb.rpc("ob_chat_public_identity",{p_user_id:id});if(profile?.[0])identities.set(id,profile[0]);}));
+ const directIdentity=t.kind==="direct"?await obChatDirectIdentity(t.recipientId):null;
+ if(t.kind!=="direct")await Promise.all([...new Set((data||[]).map(m=>m.sender_id).filter(id=>id!==t.me))].map(async id=>{const {data:profile}=await sb.rpc("ob_chat_public_identity",{p_user_id:id});if(profile?.[0])identities.set(id,profile[0]);}));
+ if(seq!==obChatLoadSeq||t!==obChatTarget||sessionUser?.id!==t.me)return;
  for(const m of (data||[]).slice().reverse()){
   const div=document.createElement("div");div.className="ob-chat-line"+(m.sender_id===t.me?" ob-chat-mine":"");
-  const who=document.createElement("button");who.type="button";who.className="ob-chat-author";who.textContent=m.sender_id===t.me?"Tu":([identities.get(m.sender_id)?.nome,identities.get(m.sender_id)?.cognome].filter(Boolean).join(" ")||"Allevatore");who.disabled=m.sender_id===t.me;who.dataset.obChatPerson=m.sender_id;who.title="Apri azioni allevatore";
+  const who=document.createElement("button");who.type="button";who.className="ob-chat-author";who.textContent=t.kind==="direct"?obChatDirectAuthor(m,t,directIdentity,obRuoloAdminValido(profilo?.ruolo)):(m.sender_id===t.me?"Tu":([identities.get(m.sender_id)?.nome,identities.get(m.sender_id)?.cognome].filter(Boolean).join(" ")||"Allevatore"));who.disabled=m.sender_id===t.me;who.dataset.obChatPerson=m.sender_id;who.title="Apri azioni allevatore";
   const body=document.createElement("div");body.textContent=m.body;
   const date=document.createElement("small");date.textContent=new Date(m.created_at).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
   const options=document.createElement("button");options.type="button";options.className="ob-chat-message-options";options.textContent="⋮";options.setAttribute("aria-label","Azioni messaggio");options.addEventListener("click",()=>obChatSelectMessage(m,t));div.append(options,who);
@@ -4253,8 +4253,8 @@ async function obChatChoose(kind){
     if(sessionUser?.id!==me.id)return;
     const name=identity.name;
     const btn=document.createElement("button");btn.type="button";
-    const title=document.createElement("strong");title.textContent=name;
-    const preview=document.createElement("small");preview.textContent=(m.sender_id===me.id?"Tu: ":"")+(m.body||"").slice(0,90);
+    const title=document.createElement("strong");title.textContent=identity.isAdmin?"🛡 "+name:name;
+    const preview=document.createElement("small");preview.textContent=(m.sender_id===me.id?(obRuoloAdminValido(profilo?.ruolo)?"Amministratore: ":"Tu: "):"")+(m.body||"").slice(0,90);
     const when=document.createElement("small");when.textContent=new Date(m.created_at).toLocaleString("it-IT");
     const unread=document.createElement("strong");unread.dataset.obChatUnreadPerson=id;unread.style.color="#b91c1c";unread.textContent=obChatUnreadBySender.get(id)?" • "+obChatUnreadBySender.get(id)+" non letti":"";
     btn.append(title,unread,document.createElement("br"));
