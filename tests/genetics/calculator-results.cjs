@@ -120,7 +120,23 @@ module.exports = async function testCalculatorResults() {
   [...el('v21GenSpecieSuggestions').querySelectorAll('button')].find(x=>x.textContent==='Agapornis fischeri').click();
   type('v34PairMSearch','blu');const unknown=[...el('v34PairMSuggestions').querySelectorAll('button')].find(x=>x.textContent===v34BlueUnknown);
   check('Unknown blue option available without guessing',!!unknown);unknown.click();phenotype('F','Ancestrale');
-  await calc();check('Unknown blue does not yield fabricated prediction',obPaginaVisibile()==='genetica'&&el('v34PairStatus').textContent.includes('non scegliere un numero'));
+  await calc();check('Unknown blue yields conditional family outcomes',obPaginaVisibile()==='geneticaRisultato'&&labels().includes('100% — Ancestrali portatori di Blu')&&labels().includes('50% — Ancestrali portatori di Blu')&&labels().includes('50% — Blu o Parblue, secondo la variante')&&el('v34PairResult').textContent.includes('variante genetica precisa non è conosciuta'));
+  await back();
+  trait('F','Blu 1','carrier');await calc();check('Known blue carrier yields only one family scenario',obPaginaVisibile()==='geneticaRisultato'&&labels().length===2&&labels().every(x=>x.startsWith('50%')));
+  await back();reset('F');
+  v21AuthorizedRules=async()=>[];await calc();check('Unknown blue cannot bypass authorization',obPaginaVisibile()==='genetica'&&!labels().length);v21AuthorizedRules=async()=>permissions;
+  phenotype('F',v34BlueUnknown);await calc();check('Unverified blue x blue stays blocked',obPaginaVisibile()==='genetica'&&!labels().length);
+  type('v21GenSpecieSearch','cardell');[...el('v21GenSpecieSuggestions').querySelectorAll('button')].find(x=>x.textContent==='Cardellino').click();
+  phenotype('M','Bruno');phenotype('F','Ancestrale');await calc();
+  check('Bruno male x ancestral female resolves sex-linked genotype automatically',obPaginaVisibile()==='geneticaRisultato'&&labels().length===2&&labels().every(x=>x.startsWith('50%'))&&labels().some(x=>/maschi.*portatori di bruno/i.test(x))&&labels().some(x=>/femmine.*bruno/i.test(x)));
+  await back();phenotype('M','Ancestrale');phenotype('F','Bruno');await calc();
+  check('Unknown ancestral male carrier yields conditional sex-linked scenarios',obPaginaVisibile()==='geneticaRisultato'&&el('v34PairResult').textContent.includes('Se il maschio non è portatore di Bruno')&&el('v34PairResult').textContent.includes('Se il maschio è portatore di Bruno'));
+  await back();
+  for(const rule of V21_GENETIC_RULES.filter(r=>r.inheritance==='SLR')){
+    const p={subject:{mutazione:'Ancestrale'},traits:[]};
+    check('Ancestral female has no hidden Z allele '+rule.species+' '+rule.mutation,v34PairGenotype(p,rule,'F').value==='ZW');
+    check('Ancestral male remains unknown '+rule.species+' '+rule.mutation,v34PairGenotype(p,rule,'M').value==='?');
+  }
   type('v21GenSpecieSearch','cana');[...el('v21GenSpecieSuggestions').querySelectorAll('button')].find(x=>x.textContent==='Canarino').click();
   for(const species of ['Kakariki di Forbes','Kakariki fronte rossa','Parrocchetto monaco','Cyanoramphus forbesi','Myiopsitta monachus'])for(const name of ['Blu 1','Blu 2'])check('Numbered blue explained '+species+' '+name,obReadableMutationName(name,species).includes('tonalità non identificata dal numero'));
   check('Amazona code explained',obReadableMutationName('Perlato (SL Ino2)','Amazona autumnalis').includes('recessiva legata al sesso'));
