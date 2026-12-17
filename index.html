@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.75"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.76"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3125,7 +3125,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.75";
+const OB_APP_VERSION="34.18.76";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3202,7 +3202,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.75","title":"OrniAlleva Sviluppo — Ricerca rapida e portatori automatici","notes":["Indice dei fenotipi preparato una volta per specie; ricerca senza ricaricare il catalogo ad ogni lettera.","Portatori aggiunti automaticamente al tocco del suggerimento.","Avviso se un portatore è stato digitato ma non selezionato."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.76","title":"OrniAlleva Sviluppo — Portatori visibili e risultati semplici","notes":["Il portatore scelto rimane nella casella bianca; tastiera chiusa dopo la selezione.","Possibilità di aggiungere o rimuovere altri portatori esplicitamente.","Risultato Agata/Satiné espresso con parole semplici e limiti del calcolo dichiarati."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -13482,13 +13482,28 @@ function v34PairFill(sex,show=false){
   for(const suffix of ["Search","Phenotype","Open","Trait","TraitSearch","TraitOpen","Mode","Add"]){const el=v34PairEl(sex,suffix);if(el)el.disabled=!available;}
 }
 function v34PairRenderTraits(sex){
-  const list=v34PairEl(sex,"List"),mode=v34PairEl(sex,"Mode"),box=v34PairEl(sex,"TraitBox");
-  if(!list||!mode||!box)return;
+  const list=v34PairEl(sex,"List"),mode=v34PairEl(sex,"Mode"),box=v34PairEl(sex,"TraitBox"),input=v34PairEl(sex,"TraitSearch"),select=v34PairEl(sex,"Trait");
+  if(!list||!mode||!box||!input||!select)return;
   box.hidden=mode.value==="unknown";
   list.replaceChildren();
-  for(const trait of v34PairData[sex].traits){
-    const p=document.createElement("p");p.textContent=(trait.state==="carrier"?"Portatore di ":"Non portatore certo di ")+obReadableMutationName(trait.name,document.getElementById("v21GenSpecie")?.value||"")+" ";
-    const b=document.createElement("button");b.type="button";b.className="secondary";b.textContent="Rimuovi";b.onclick=()=>{v34PairData[sex].traits=v34PairData[sex].traits.filter(t=>t!==trait);v34PairRenderTraits(sex);v34PairInvalidate();};p.append(b);list.append(p);
+  const data=v34PairData[sex],species=document.getElementById("v21GenSpecie")?.value||"";
+  const active=data.traits.find(t=>t.name===data.activeTrait);
+  const remove=trait=>{
+    data.traits=data.traits.filter(t=>t!==trait);
+    if(data.activeTrait===trait.name){data.activeTrait="";input.value="";select.value="";}
+    v34PairRenderTraits(sex);v34PairInvalidate();
+  };
+  for(const trait of data.traits){
+    if(trait===active)continue;
+    const row=document.createElement("div"),label=document.createElement("label"),value=document.createElement("input"),button=document.createElement("button");
+    label.textContent=trait.state==="carrier"?"Portatore di":"Non portatore certo di";
+    value.type="text";value.readOnly=true;value.value=obReadableMutationName(trait.name,species);value.setAttribute("aria-label",label.textContent);
+    button.type="button";button.className="secondary";button.textContent="Rimuovi";button.onclick=()=>remove(trait);
+    row.append(label,value,button);list.append(row);
+  }
+  if(active){
+    const button=document.createElement("button");button.type="button";button.className="secondary";button.textContent="Rimuovi";button.onclick=()=>remove(active);list.append(button);
+    const more=document.createElement("button");more.type="button";more.className="secondary";more.textContent="+ Aggiungi un’altra mutazione";more.onclick=()=>{data.activeTrait="";input.value="";select.value="";v34PairRenderTraits(sex);v34PairChoices(sex,true,true,true);v34PairInvalidate();};list.append(more);
   }
 }
 function v34PairSync(){
@@ -13497,7 +13512,7 @@ function v34PairSync(){
   if(species!==v34PairData.species){
     v34PairData.species=species;
     for(const sex of ["M","F"]){
-      v34PairData[sex].traits=[];
+      v34PairData[sex].traits=[];v34PairData[sex].activeTrait="";
       const search=v34PairEl(sex,"Search"),select=v34PairEl(sex,"Phenotype"),mode=v34PairEl(sex,"Mode");if(search)search.value="";if(select)select.value="";if(mode)mode.value="unknown";const ts=v34PairEl(sex,"TraitSearch"),tr=v34PairEl(sex,"Trait");if(ts)ts.value="";if(tr)tr.value="";
     }
     v34PairInvalidate();
@@ -13547,8 +13562,8 @@ async function v34PairCalculate(){
   v34PairInvalidate();
   const species=document.getElementById("v21GenSpecie")?.value||"",male=v34PairSnapshot("M",species),female=v34PairSnapshot("F",species);
   if(!species||[male,female].some(p=>!p.subject.mutazione||!obSameCatalogSpecies(p.subject.specie,species))){status.textContent="Scegli la specie e la mutazione di entrambi i riproduttori.";return;}
-  if(["M","F"].some(sex=>!v235SelectedSubject(sex)&&v34PairEl(sex,"Mode").value!=="unknown"&&v34PairEl(sex,"TraitSearch").value.trim())){
-    status.textContent="Seleziona il portatore dall’elenco dei suggerimenti oppure cancella il testo rimasto nel campo. La mutazione selezionata viene aggiunta automaticamente.";return;
+  if(["M","F"].some(sex=>!v235SelectedSubject(sex)&&v34PairEl(sex,"Mode").value!=="unknown"&&(()=>{const data=v34PairData[sex],typed=v34PairEl(sex,"TraitSearch").value.trim();return !!typed&&!(data.traits.some(t=>t.name===data.activeTrait&&t.state===v34PairEl(sex,"Mode").value)&&v34PairEl(sex,"Trait").value===data.activeTrait&&v22Norm(typed)===v22Norm(obReadableMutationName(data.activeTrait,species)));})())){
+    status.textContent="Seleziona il portatore dall’elenco dei suggerimenti, oppure rimuovi il portatore che non vuoi indicare.";return;
   }
   if([male,female].some(p=>p.subject.mutazione===v34BlueUnknown)){status.textContent="Il colore Blu è selezionato, ma il numero non identifica una tonalità attendibile. Per una previsione serve la variante confermata dalla genealogia o da dati genetici; non scegliere un numero a caso.";return;}
   const names=[...new Set([male.subject.mutazione,female.subject.mutazione,...male.traits.map(x=>x.name),...female.traits.map(x=>x.name)])];
@@ -13563,11 +13578,11 @@ async function v34PairCalculate(){
     const agataRule=v21FindRule(species,"Agata"),satineRule=v21FindRule(species,"Satiné");
     if(obDomesticCanaryName(species)&&agateMosaic(male)&&agateMosaic(female)&&satineCarrier&&male.traits.length===1&&female.traits.length===0&&agataRule&&satineRule&&v21RuleAuthorized(agataRule,permissions)&&v21RuleAuthorized(satineRule,permissions)){
       const h=document.createElement("h3");h.textContent="Trasmissione Agata / Satiné";box.append(h);
-      for(const [sex,values] of [["Maschi",["50% — Agata senza allele Satiné","50% — Agata portatori di Satiné"]],["Femmine",["50% — Allele Agata","50% — Allele Satiné"]]]){
+      for(const [sex,values] of [["Maschi",["50% — Agata non portatori di Satiné","50% — Agata portatori di Satiné"]],["Femmine",["50% — Agata","50% — Con mutazione Satiné"]]]){
         const heading=document.createElement("h4");heading.textContent=sex;box.append(heading);
         for(const value of values){const p=document.createElement("p");p.textContent=value;box.append(p);}
       }
-      const note=document.createElement("p");note.className="small";note.textContent="Percentuali teoriche all’interno di ciascun sesso. Agata e Satiné sono alleli dello stesso locus; il disegno Satiné tipico dipende anche dal fattore Bruno. Rosso, mosaico e altri fattori non sono calcolati. Non è una previsione del fenotipo completo.";box.append(note);
+      const note=document.createElement("p");note.className="small";note.textContent="Percentuali riferite separatamente ai maschi e alle femmine. Il disegno preciso delle femmine con mutazione Satiné dipende anche dal fattore Bruno. Rosso, mosaico e altri fattori non sono calcolati.";box.append(note);
       await v34PairShowResult("♂ "+male.subject.mutazione+" portatore di Satiné × ♀ "+female.subject.mutazione);return;
     }
     const agataSatinMix=obDomesticCanaryName(species)&&names.some(n=>/^agata(?: |$)/.test(v22Norm(n)))&&names.some(n=>/^satine(?: |$)/.test(v22Norm(n)));
@@ -13611,17 +13626,20 @@ function v34PairInit(){
     select.addEventListener("change",()=>{search.value=obReadableMutationName(select.value,document.getElementById("v21GenSpecie")?.value||"");v34PairFill(sex);v34PairInvalidate();});
     for(const isTrait of [false,true]){
       const p=isTrait?"Trait":"",input=v34PairEl(sex,p+"Search"),box=v34PairEl(sex,p+"Suggestions"),open=v34PairEl(sex,p+"Open");
-      if(isTrait)input.addEventListener("input",()=>v34PairChoices(sex,true,true));
+      if(isTrait)input.addEventListener("input",()=>{v34PairChoices(sex,true,true);v34PairInvalidate();});
       open.addEventListener("click",()=>v34PairChoices(sex,isTrait,box.hidden,box.hidden));
       input.addEventListener("keydown",e=>{if(e.key==="Escape")v34PairChoices(sex,isTrait);if(e.key==="Enter"&&!box.hidden&&box.querySelector("button")){e.preventDefault();box.querySelector("button").click();}});
       document.addEventListener("pointerdown",e=>{if(!input.parentElement.contains(e.target)&&!box.hidden)v34PairChoices(sex,isTrait);});
     }
-    mode.addEventListener("change",()=>{if(mode.value==="unknown")v34PairData[sex].traits=[];v34PairEl(sex,"Trait").value="";v34PairEl(sex,"TraitSearch").value="";v34PairChoices(sex,true);v34PairRenderTraits(sex);v34PairInvalidate();});
+    mode.addEventListener("change",()=>{if(mode.value==="unknown")v34PairData[sex].traits=[];v34PairData[sex].activeTrait="";v34PairEl(sex,"Trait").value="";v34PairEl(sex,"TraitSearch").value="";v34PairChoices(sex,true);v34PairRenderTraits(sex);v34PairInvalidate();});
     const addTrait=()=>{
       const name=v34PairEl(sex,"Trait").value,state=mode.value;
       if(!name||!["carrier","absent"].includes(state))return;
-      v34PairData[sex].traits=v34PairData[sex].traits.filter(x=>v22Norm(x.name)!==v22Norm(name));
-      v34PairData[sex].traits.push({name,state});v34PairEl(sex,"Trait").value="";v34PairEl(sex,"TraitSearch").value="";v34PairChoices(sex,true);v34PairRenderTraits(sex);v34PairInvalidate();
+      const data=v34PairData[sex];
+      data.traits=data.traits.filter(x=>v22Norm(x.name)!==v22Norm(name)&&x.name!==data.activeTrait);
+      data.traits.push({name,state});data.activeTrait=name;
+      v34PairEl(sex,"Trait").value=name;v34PairEl(sex,"TraitSearch").value=obReadableMutationName(name,document.getElementById("v21GenSpecie")?.value||"");
+      v34PairChoices(sex,true);v34PairEl(sex,"TraitSearch").blur();v34PairRenderTraits(sex);v34PairInvalidate();
     };
     v34PairEl(sex,"Trait").addEventListener("change",addTrait);
     v34PairEl(sex,"Add").addEventListener("click",addTrait);
