@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.90"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.91"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3128,7 +3128,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.90";
+const OB_APP_VERSION="34.18.91";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3205,7 +3205,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.90","title":"OrniAlleva — Rubino: ricombinazione stimata","notes":["Rubino Roseicollis: 8 incroci aggiuntivi con fase certa, ricombinazione teorica stimata al 30%.","40 incroci Rubino supportati, altri modelli ZBA invariati. 197 asserzioni del motore superate.","570 associazioni autorizzate su 685: ampliamento del motore, non una nuova associazione."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.91","title":"OrniAlleva — Genetica Misty del Conuro ventre marrone","notes":["Misty (Pyrrhura frontalis): dominanza incompleta autosomica per genotipi certi, con 8 incroci teorici supportati.","Esclusi doppio fattore × doppio fattore, altri fattori e stime di vitalità.","Verifiche automatiche sul motore autosomico originale; collaudo iPhone non effettuato."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -12474,6 +12474,7 @@ const V239_COMPLEX_RULES = [
   {species:"Cardellino",mutation:"Mascherato",reason:"Recessiva sesso-legata ma con relazioni alleliche documentate con Agata e Lutino; modello allelico con genotipi espliciti; altri fattori esclusi.",engine:"AMBITO_LIMITATO"},
 ];
 const V21_GENETIC_RULES = [
+  {"species":"Conuro ventre marrone","mutation":"Misty","inheritance":"ID","aliases":[],"requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","source":"KBOF — Internationale standaard Pyrrhura 2017, p. 15, https://www2.kbofonline.be/website_media/Standaardeisen/Parkieten/2017_Internationale__Standaard__pyrrhura_versie_1_0.pdf#page=15 ; https://www.pyrrhuras.net/en/blog/maroon-bellied-conure/the-fallow-a-wonderful-mutation-of-the-pyrrhura-frontalis","note":"Solo fattore Misty identificato nella linea documentata di Pyrrhura frontalis, con genotipi certi. Dominanza incompleta autosomica; calcola le dosi teoriche al concepimento, non vitalità o tonalità. Esclusi fattore Scuro, Viola e combinazioni; accoppiamento doppio fattore × doppio fattore non supportato per prudenza.","excludedParentTraits":["fattore scuro","dark factor","violet","viola","fallow","turchese","turquoise"],"supportedCrosses":[["aa","aa"],["aa","Aa"],["aa","AA"],["Aa","aa"],["Aa","Aa"],["Aa","AA"],["AA","aa"],["AA","Aa"]]},
   {"species":"Agapornis roseicollis","mutation":"Rubino","inheritance":"ZBA","aliases":["Opalino-Ino","Opaline-Ino"],"source":"Dirk Van den Abeele, BVA magazine December 2022, pp. 165–166 — https://fliphtml5.com/qwzzh/zqxi/20221201/ (Rubino is opaline–SL ino crossing-over; approximate 30% recombination)","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Rubino è Opalino-Ino, due loci recessivi sul cromosoma Z. Genotipi e fase certi obbligatori. Nei maschi doppi eterozigoti, stima teorica di ricombinazione circa 30% (Van den Abeele, BVA 2022): 35% per ciascun gamete parentale, 15% per ciascun ricombinante. Non è una frequenza garantita; altri alleli e combinazioni esclusi.","locusNames":["Opalino","Ino"],"haplotypeNames":{"BA":"Ancestrale","bA":"Opalino","Ba":"Ino","ba":"Rubino (Opalino-Ino)"},"excludedParentTraits":["pallid","pale","cannella","cinnamon","aqua","turchese","turquoise","blu","blue"],"recombinationRate":0.3},
   {"species":"Forpus xanthopterygius","mutation":"Blu","inheritance":"LIN","aliases":[],"source":"Rainer Erhart, Der Blaue Blauflügelsperlingspapagei, AZ-AGZ Farben/Genetik — https://az-agz-farben-genetik.jimdofree.com/blauflsp-blau/","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo linea storica di allevamento Balaban/Erhart con genotipi documentati, inclusi gli ancestrali; il resoconto descrive prole blu da femmina blu e maschio portatore, nonché da due portatori. Non certifica purezza sottospecifica, identità molecolare o compatibilità con altre linee blu.","excludedParentTraits":["ino","lutino","albino","misty","fallow","cannella","cinnamon","turchese","turquoise","aqua"],"lineages":[{"id":"balaban_erhart_blue","label":"Blu, linea Balaban/Erhart identificata","inheritance":"AR"}]},
   {"species":"Ondulato di colore","mutation":"Manto Negro","inheritance":"AD","aliases":["Black Mantle"],"source":"Emerson J. Prates, Portugal Ornitológico, Jan–Mar 2025, pp. 16–20, https://cdnc.heyzine.com/files/uploaded/5a59c867057094e327fab759a1800605db2745b3.pdf#page=17","requiresExplicitGenotypes":true,"status":"VERIFICATA_AMBITO_LIMITATO","note":"Solo linea brasiliana documentata e genotipi certi. Dominanza autosomica riportata da incroci in entrambi i sessi; penetranza e distinzione SF/DF non definitivamente stabilite. Modello teorico condizionale per eterozigote certo × ancestrale e reciproco; nessuna previsione per due mutati, omozigoti, vitalità o tonalità.","excludedParentTraits":["blackface","faccia nera","blackwing","ala nera","antracite","anthracite","coal face","opalino","opaline"],"supportedCrosses":[["aa","aa"],["Aa","aa"],["aa","Aa"]]},
