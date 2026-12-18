@@ -1,0 +1,54 @@
+{
+  "confirmation": {
+    "file": "confirm-signup.html",
+    "subject": "OrniAlleva – Richiesta di registrazione ricevuta"
+  },
+  "recovery": {
+    "file": "reset-password.html",
+    "subject": "OrniAlleva – Reimposta la password"
+  },
+  "invite": {
+    "file": "invite.html",
+    "subject": "OrniAlleva – Invito a OrniAlleva"
+  },
+  "magic_link": {
+    "file": "magic-link.html",
+    "subject": "OrniAlleva – Il tuo collegamento di accesso"
+  },
+  "email_change": {
+    "file": "change-email.html",
+    "subject": "OrniAlleva – Conferma la modifica dell’indirizzo email"
+  },
+  "reauthentication": {
+    "file": "reauthentication.html",
+    "subject": "OrniAlleva – Il tuo codice di verifica"
+  },
+  "password_changed_notification": {
+    "file": "password-changed.html",
+    "subject": "OrniAlleva – Password modificata"
+  },
+  "email_changed_notification": {
+    "file": "email-changed.html",
+    "subject": "OrniAlleva – Indirizzo email modificato"
+  },
+  "phone_changed_notification": {
+    "file": "phone-changed.html",
+    "subject": "OrniAlleva – Numero di telefono modificato"
+  },
+  "identity_linked_notification": {
+    "file": "identity-linked.html",
+    "subject": "OrniAlleva – Metodo di accesso collegato"
+  },
+  "identity_unlinked_notification": {
+    "file": "identity-unlinked.html",
+    "subject": "OrniAlleva – Metodo di accesso rimosso"
+  },
+  "mfa_factor_enrolled_notification": {
+    "file": "mfa-added.html",
+    "subject": "OrniAlleva – Metodo di verifica aggiunto"
+  },
+  "mfa_factor_unenrolled_notification": {
+    "file": "mfa-removed.html",
+    "subject": "OrniAlleva – Metodo di verifica rimosso"
+  }
+}

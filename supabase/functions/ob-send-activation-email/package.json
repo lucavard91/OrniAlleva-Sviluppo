@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "dependencies": {
+    "@supabase/supabase-js": "2.49.4",
+    "nodemailer": "10.6.7"
+  }
+}

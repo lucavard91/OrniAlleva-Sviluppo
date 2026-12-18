@@ -11,7 +11,7 @@ assert(confirm.includes('if(!session?.user?.id)throw'));
 assert(confirm.includes('user?.email_confirmed_at'));
 assert(confirm.includes('profile?.attivo&&profile.approvato_at&&!profile.sospeso_at'));
 assert(sw.includes('url.pathname.endsWith("/confirm.html")'));
-assert(edge.includes('shouldCreateUser:false'));
+assert(!edge.includes('signInWithOtp'));
 assert(edge.includes('admin.auth.admin.getUserById(id)'));
 assert(edge.includes('roles.has(actor.ruolo)'));
 console.log('PASS activation email integration syntax and safety wiring');
