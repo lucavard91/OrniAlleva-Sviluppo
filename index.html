@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.91"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.92"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2372,7 +2372,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
     <details>
       <summary style="cursor:pointer;padding:8px 0;font-weight:700;font-size:1.12em">📊 Copertura del motore genetico — tocca per vedere le regole</summary>
     <p class="small">Mostra quali specie e mutazioni dispongono già di una regola verificata utilizzabile dal calcolatore. Una mutazione assente dal registro non viene calcolata per supposizione.</p><p class="small">Le regole genetiche storiche restano tracciate alla fonte utilizzata; la loro presenza nel motore non equivale automaticamente a una regola espositiva FOI vigente.</p><p class="small"><b>Regole complesse:</b> Isabella nel canarino usa un modello Bruno + Agata con genotipi espliciti; i maschi doppi eterozigoti restano bloccati. Ogni modello ha un ambito specifico di validazione.</p><p class="small"><b>Combinazioni:</b> anche quando due mutazioni sono entrambe verificate (es. Bruno + Pastello nel Ciuffolotto), il motore attuale le calcola singolarmente e non trasforma la combinazione in un falso locus unico.</p>
-    <div id="v238CoverageSummary" class="small" style="margin:8px 0"></div><div class="small" style="margin:6px 0"><b>Supportata</b> = calcolo disponibile per il singolo carattere. <b>Solo stesso carattere</b> = relazione allelica nota: incroci tra alleli differenti restano esclusi finché non sarà attivo il modello allelico.</div>
+    <div id="v239ManagementSummary" class="small" role="status" aria-live="polite">Copertura complessiva in attesa di verifica.</div><div id="v238CoverageSummary" class="small" style="margin:8px 0"></div><div class="small" style="margin:6px 0"><b>Supportata</b> = calcolo disponibile per il singolo carattere. <b>Solo stesso carattere</b> = relazione allelica nota: incroci tra alleli differenti restano esclusi finché non sarà attivo il modello allelico.</div>
     <div id="v238CoverageBox" class="v18-table-wrap"></div>
     <details style="margin-top:12px">
       <summary><b>🛑 Regole genetiche note ma non ancora calcolabili</b></summary>
@@ -3128,7 +3128,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.91";
+const OB_APP_VERSION="34.18.92";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3205,7 +3205,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.91","title":"OrniAlleva — Genetica Misty del Conuro ventre marrone","notes":["Misty (Pyrrhura frontalis): dominanza incompleta autosomica per genotipi certi, con 8 incroci teorici supportati.","Esclusi doppio fattore × doppio fattore, altri fattori e stime di vitalità.","Verifiche automatiche sul motore autosomico originale; collaudo iPhone non effettuato."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.92","title":"OrniAlleva — Copertura genetica distinta","notes":["Due contatori dinamici: associazioni calcolabili e gestione complessiva documentata.","Mottle di Neophema pulchella e splendida: caratteri multifattoriali non calcolabili senza un modello specifico; nessuna nuova previsione autorizzata.","Il registro mostra il motivo e la fonte; dati degli allevatori invariati."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -13107,7 +13107,32 @@ function v2310EngineSupport(rule){
   if(["AR","AD","ADL","ID","SLR","SLID"].includes(String(rule?.inheritance||""))) return {code:"FULL_SIMPLE",label:"Supportata"};
   return {code:"BLOCKED",label:"Non calcolabile"};
 }
+function v239ManagementCounts(catalog,classified){
+  const active=new Map();
+  for(const row of catalog||[])if(row.mutation_id&&row.stato_catalogo!=="SUPERSEDED")active.set(row.mutation_id,row);
+  const records=new Map((classified||[]).filter(x=>x.metadata?.genetic_management_v1?.state==="NON_CALCOLABILE"&&x.metadata.genetic_management_v1.calculation_enabled===false&&x.metadata.genetic_management_v1.source).map(x=>[x.id,x.metadata.genetic_management_v1]));
+  const available=[...active.values()].filter(x=>x.previsione_autorizzata===true);
+  const excluded=[...active.values()].filter(x=>x.previsione_autorizzata===false&&records.has(x.mutation_id)).map(x=>({...x,management:records.get(x.mutation_id)}));
+  return {total:active.size,available:available.length,excluded,managed:available.length+excluded.length,pending:active.size-available.length-excluded.length};
+}
+async function v239RenderManagement(){
+  const box=document.getElementById("v239ManagementSummary");
+  if(!box)return;
+  box.textContent="Caricamento copertura complessiva…";
+  try{
+    const read=async(make)=>{const rows=[];for(let offset=0;;offset+=500){const r=await make().range(offset,offset+499);if(r.error)throw r.error;const page=r.data||[];rows.push(...page);if(page.length<500)return rows;}};
+    const [catalog,classified]=await Promise.all([
+      read(()=>sb.from("ob_app_genetic_catalog_v1").select("mutation_id,specie,mutazione,stato_catalogo,previsione_autorizzata").neq("stato_catalogo","SUPERSEDED").not("mutation_id","is",null).order("mutation_id")),
+      read(()=>sb.from("ob_mutations").select("id,metadata").contains("metadata",{genetic_management_v1:{state:"NON_CALCOLABILE",calculation_enabled:false}}).order("id"))
+    ]);
+    const c=v239ManagementCounts(catalog,classified);
+    if(!c.total)throw Error("Catalogo vuoto");
+    const pct=n=>(100*n/c.total).toLocaleString("it-IT",{maximumFractionDigits:2})+"%";
+    box.innerHTML="<p><b>Calcolabili:</b> "+c.available+" / "+c.total+" ("+pct(c.available)+")</p><p><b>Gestione complessiva:</b> "+c.managed+" / "+c.total+" ("+pct(c.managed)+")</p><p>Non calcolabili documentate: "+c.excluded.length+" · Ancora da risolvere: "+c.pending+"</p><p>Le voci non calcolabili non aumentano il contatore delle previsioni genetiche.</p>"+c.excluded.map(r=>"<p><b>"+esc(r.specie)+" — "+esc(r.mutazione)+"</b><br>"+esc(r.management.reason_it)+"<br>Fonte: "+esc(r.management.source)+"</p>").join("");
+  }catch(e){console.warn("Copertura complessiva genetica",e);box.textContent="Copertura complessiva non disponibile: dati non verificati. Riprova riaprendo il registro.";}
+}
 async function v238RenderCoverage(){
+  v239RenderManagement();
   const box=document.getElementById("v238CoverageBox");
   const sum=document.getElementById("v238CoverageSummary");
   if(!box)return;
