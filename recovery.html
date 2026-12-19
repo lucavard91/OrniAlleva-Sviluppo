@@ -31,7 +31,7 @@ history.replaceState(null,"",location.pathname);
 <button id="save" type="submit">Salva nuova password</button>
 </form>
 <form id="request" hidden><label for="email">Indirizzo e-mail</label><input id="email" type="email" autocomplete="email" required><button id="send" type="submit">Richiedi un nuovo collegamento</button></form>
-<form id="otp" hidden><label for="otpEmail">Indirizzo e-mail del tuo account</label><input id="otpEmail" type="email" autocomplete="email" required><label for="otpCode">Codice di sicurezza ricevuto per e-mail</label><input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button id="otpVerify" type="submit">Verifica codice</button></form><button id="useCode" type="button" hidden>Ho già ricevuto il codice</button><button id="newRequest" type="button" hidden>Richiedi un nuovo codice</button>
+<form id="otp" hidden><label for="otpEmail">Indirizzo e-mail del tuo account</label><input id="otpEmail" type="email" autocomplete="email" required><label for="otpCode">Codice di sicurezza ricevuto per e-mail</label><input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required><button id="otpVerify" type="submit">Verifica codice</button></form><button id="useCode" type="button" hidden>Ho già ricevuto il codice</button><button id="newRequest" type="button" hidden>Richiedi un nuovo codice</button>
 <p id="status" class="status" role="status" aria-live="polite"></p>
 <p class="muted" id="hint">Per sicurezza usa soltanto il collegamento dell'ultima richiesta ricevuta.</p>
 <a class="back" href="index.html">Torna a OrniAlleva</a>
@@ -71,7 +71,7 @@ function openReset(){
 }
 function codeMode(){
  show("verify",false);show("request",false);show("useCode",false);show("otp",true);show("newRequest",true);
- $("heading").textContent="Verifica codice di sicurezza";$("intro").textContent="Inserisci l'indirizzo e-mail e il codice a 6 cifre dell'ultimo messaggio ricevuto.";
+ $("heading").textContent="Verifica codice di sicurezza";$("intro").textContent="Inserisci l'indirizzo e-mail e il codice di sicurezza dell'ultimo messaggio ricevuto.";
  if($("email").value)$("otpEmail").value=$("email").value;
  $("otpCode").value="";say("");
 }
@@ -79,7 +79,7 @@ $("useCode").addEventListener("click",codeMode);
 $("newRequest").addEventListener("click",()=>{if($("otpEmail").value)$("email").value=$("otpEmail").value;requestMode("Richiedi un nuovo messaggio di recupero.");say("");});
 $("otp").addEventListener("submit",async e=>{
  e.preventDefault();const email=$("otpEmail").value.trim(),code=$("otpCode").value.trim();
- if(!/^[0-9]{6}$/.test(code)){say("Inserisci il codice a 6 cifre.");return;}
+ if(!/^[0-9]{6,10}$/.test(code)){say("Inserisci il codice di sicurezza.");return;}
  $("otpVerify").disabled=true;say("Verifica in corso…",true);
  try{
  const result=await sb.auth.verifyOtp({email,token:code,type:"recovery"});
