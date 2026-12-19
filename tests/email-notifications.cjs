@@ -50,6 +50,8 @@ function handlerHarness(overrides = {}) {
   let handler;
   const sent = [], queried = [], smtpOptions = [];
   let closed = 0;
+  let delivery = overrides.delivery ? { ...overrides.delivery } : null;
+  let deliveryAttempts = 0;
   const env = {
     SUPABASE_URL: 'https://pystaqeovjgbfmraaxnl.supabase.co',
     SUPABASE_ANON_KEY: 'test-public', SUPABASE_SERVICE_ROLE_KEY: 'test-private',
@@ -61,6 +63,37 @@ function handlerHarness(overrides = {}) {
   const recipient = { email: 'recipient@example.com', email_confirmed_at: '2026-12-17T09:00:00Z', ...(overrides.recipient || {}) };
   const adminClient = {
     from(table) {
+      if (table === 'ob_activation_email_deliveries') {
+        return {
+          upsert(row, options) {
+            assert.equal(options.ignoreDuplicates, true);
+            assert.equal(options.onConflict, 'user_id,approved_at');
+            assert.equal(row.user_id, targetId);
+            assert.equal(row.approved_at, target.approvato_at);
+            return { async select() {
+              if (overrides.claimError) return { data: null, error: true };
+              if (delivery) return { data: [], error: null };
+              delivery = { ...row };
+              deliveryAttempts++;
+              return { data: [{ attempt_id: row.attempt_id }], error: null };
+            } };
+          },
+          select() {
+            return { eq() { return { eq() { return { async single() { return { data: delivery, error: null }; } }; } }; } };
+          },
+          update(row) {
+            const filters = {};
+            const chain = { eq(key, value) { filters[key] = value; return chain; }, async select() {
+              if (!delivery || Object.entries(filters).some(([k,v]) => delivery[k] !== v)) return { data: [], error: null };
+              if (overrides.finishError && row.status !== 'sending') return { data: null, error: true };
+              if (row.status === 'sending') deliveryAttempts++;
+              Object.assign(delivery, row);
+              return { data: [{ ...delivery }], error: null };
+            } };
+            return chain;
+          },
+        };
+      }
       assert.equal(table, 'profili_utenti');
       return { select(fields) { return { eq(column, id) {
         assert.equal(column, 'user_id'); queried.push({ id, fields });
@@ -70,7 +103,7 @@ function handlerHarness(overrides = {}) {
     auth: { admin: { async getUserById(id) { assert.equal(id, targetId); return { data: { user: recipient }, error: null }; } } },
   };
   const sandbox = vm.createContext({
-    Response, Request, AbortSignal,
+    Response, Request, AbortSignal, crypto: require('node:crypto').webcrypto,
     console: { warn() {}, error() {} },
     Deno: { env: { get: key => env[key] }, serve: fn => { handler = fn; } },
     createClient: (_url, key) => key === 'test-public' ? { auth: { getUser: async () => ({ data: { user: { id: 'caller', is_anonymous: false, ...(overrides.caller || {}) } }, error: overrides.authError || null }) } } : adminClient,
@@ -85,8 +118,8 @@ function handlerHarness(overrides = {}) {
       return { async sendMail(payload) { sent.push(payload); if (overrides.networkError) throw new Error('test failure'); return { accepted: overrides.smtpRejected ? [] : [recipient.email] }; }, close() { closed++; } };
     } },
   });
-  vm.runInContext(edge.replace(/^import .*;\n/gm, '').replace('body: Record<string,unknown>', 'body'), sandbox);
-  return { sent, queried, smtpOptions, get closed() { return closed; }, call: async (method = 'POST', body = { user_id: targetId }, token = 'test-session') => {
+  vm.runInContext(edge.replace(/^import .*;\n/gm, '').replace('body: Record<string,unknown>', 'body').replace('status:string','status'), sandbox);
+  return { sent, queried, smtpOptions, get delivery() { return delivery; }, get deliveryAttempts() { return deliveryAttempts; }, get closed() { return closed; }, call: async (method = 'POST', body = { user_id: targetId }, token = 'test-session') => {
     const headers = { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) };
     const response = await handler(new Request('https://example.com/function', { method, headers, ...(['GET', 'OPTIONS'].includes(method) ? {} : { body: JSON.stringify(body) }) }));
     return { status: response.status, data: response.status === 204 ? null : await response.json() };
@@ -137,5 +170,32 @@ function handlerHarness(overrides = {}) {
     assert.equal((await harness.call()).data.ok, false);
     if (harness.sent.length) assert.equal(harness.closed, 1);
   }
-  console.log('PASS: 13 modelli; recupero e verifica; durata e date; autorizzazioni; destinatario; Resend e Gmail simulati; errori e chiusura SMTP.');
+  harness = handlerHarness({ env: gmail });
+  assert.equal((await harness.call()).data.delivery, 'accepted_by_provider');
+  assert.equal((await harness.call()).data.delivery, 'already_sent');
+  assert.equal(harness.sent.length, 1);
+  assert.equal(harness.delivery.status, 'sent');
+  harness = handlerHarness({ env: gmail });
+  const parallel = await Promise.all([harness.call(), harness.call()]);
+  assert.equal(harness.sent.length, 1);
+  assert.equal(harness.deliveryAttempts, 1);
+  assert(parallel.some(r => r.data.delivery === 'accepted_by_provider'));
+  assert(parallel.some(r => ['blocked', 'already_sent'].includes(r.data.delivery)));
+  harness = handlerHarness({ env: gmail, networkError: true });
+  assert.equal((await harness.call()).data.delivery, 'blocked');
+  assert.equal(harness.delivery.status, 'uncertain');
+  assert.equal((await harness.call()).data.delivery, 'blocked');
+  assert.equal(harness.sent.length, 1);
+  harness = handlerHarness({ env: gmail, smtpRejected: true });
+  assert.equal((await harness.call()).data.delivery, 'failed');
+  assert.equal((await harness.call()).data.delivery, 'failed');
+  assert.equal(harness.deliveryAttempts, 2);
+  harness = handlerHarness({ env: gmail, finishError: true });
+  assert.equal((await harness.call()).data.delivery, 'blocked');
+  assert.equal((await harness.call()).data.delivery, 'blocked');
+  assert.equal(harness.sent.length, 1);
+  harness = handlerHarness({ env: gmail, claimError: true });
+  assert.equal((await harness.call()).status, 503);
+  assert.equal(harness.sent.length, 0);
+  console.log('PASS: 13 modelli; recupero e verifica; durata e date; autorizzazioni; destinatario; Resend e Gmail simulati; errori e chiusura SMTP; duplicati, concorrenza, retry e invio incerto.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
