@@ -20,7 +20,14 @@ p{font-size:15px;line-height:1.55;margin:8px 0}.email{font-weight:700;word-break
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:14px;background:#128c4a;color:#fff;text-decoration:none;font-weight:800;font-size:15px;box-shadow:0 7px 18px rgba(18,140,74,.22)}
 .btn.secondary{background:#075442}.hidden{display:none!important}.error{color:#9d2d2d}.foot{padding:0 25px 22px;text-align:center;color:#75867f;font-size:11px}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="referrer" content="no-referrer">
+<script>
+const obConfirmQuery=new URLSearchParams(location.search);
+const obConfirmHash=new URLSearchParams(location.hash.slice(1));
+window.addEventListener("hashchange",()=>{if(new URLSearchParams(location.hash.slice(1)).has("token_hash"))location.reload();});
+history.replaceState(null,"",location.pathname);
+</script>
+<script src="./vendor/supabase.js"></script>
 </head>
 <body>
 <main class="card">
@@ -31,6 +38,7 @@ p{font-size:15px;line-height:1.55;margin:8px 0}.email{font-weight:700;word-break
   </header>
   <section class="body">
     <div id="loading"><div class="spinner"></div><h1>Conferma in corso…</h1><p>Stiamo verificando il tuo indirizzo email.</p></div>
+    <div id="verify" class="hidden"><h1>Conferma il tuo indirizzo email</h1><p>Premi il pulsante per completare la verifica della registrazione.</p><button id="verifyBtn" class="btn" type="button">Conferma email</button></div>
     <div id="success" class="hidden">
       <div class="ok">✓</div><h1 id="successTitle">Email confermata</h1>
       <p>Grazie! Il tuo indirizzo email è stato confermato.</p>
@@ -48,7 +56,8 @@ p{font-size:15px;line-height:1.55;margin:8px 0}.email{font-weight:700;word-break
     <div id="failure" class="hidden">
       <div class="ok error">!</div><h1>Conferma non completata</h1>
       <p id="failureText">Il collegamento non è valido oppure è scaduto.</p>
-      <p class="muted">Puoi tornare a OrniAlleva e richiedere una nuova conferma.</p>
+      <p class="muted">Puoi richiedere un nuovo collegamento senza registrarti di nuovo.</p>
+      <form id="resendForm"><label for="resendEmail">Indirizzo email</label><p><input id="resendEmail" type="email" autocomplete="email" required style="width:100%;padding:12px;border:1px solid #aebfb4;border-radius:10px;font-size:16px"></p><button id="resendBtn" type="submit" class="btn">Invia nuova conferma</button><p id="resendStatus" role="status" aria-live="polite"></p></form>
       <a class="btn secondary" href="index.html">Torna a OrniAlleva</a>
     </div>
   </section>
@@ -57,7 +66,7 @@ p{font-size:15px;line-height:1.55;margin:8px 0}.email{font-weight:700;word-break
 <script>
 const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{detectSessionInUrl:true,persistSession:false}});
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{detectSessionInUrl:false,persistSession:false,autoRefreshToken:false,storageKey:"ornialleva-confirm-isolated"}});
 const $=id=>document.getElementById(id);
 const show=id=>$(id)?.classList.remove("hidden"), hide=id=>$(id)?.classList.add("hidden");
 
@@ -79,12 +88,21 @@ async function loadSupport(email){
 }
 async function init(){
   try{
-    const qs=new URLSearchParams(location.search);
-    if(qs.get("error")||qs.get("error_description"))throw new Error(qs.get("error_description")||"Link non valido");
-    if(qs.get("code")){
+    const qs=obConfirmQuery, hash=obConfirmHash;
+    if(qs.get("error")||hash.get("error")||hash.get("error_code"))throw new Error("Il collegamento non è valido oppure è scaduto.");
+    const token=hash.get("token_hash");
+    if(token){
+      hide("loading");show("verify");
+      await new Promise(resolve=>{$("verifyBtn").onclick=()=>{$("verifyBtn").disabled=true;hide("verify");show("loading");resolve();};});
+      const {error}=await sb.auth.verifyOtp({token_hash:token,type:"email"});
+      if(error)throw new Error("Il collegamento non è valido oppure è scaduto.");
+    }else if(hash.get("type")==="signup"&&hash.get("access_token")&&hash.get("refresh_token")){
+      const {error}=await sb.auth.setSession({access_token:hash.get("access_token"),refresh_token:hash.get("refresh_token")});
+      if(error)throw new Error("Il collegamento non è valido oppure è scaduto.");
+    }else if(qs.get("code")){
       const {error}=await sb.auth.exchangeCodeForSession(qs.get("code"));
-      if(error)throw error;
-    }
+      if(error)throw new Error("Il collegamento non è valido oppure è scaduto.");
+    }else throw new Error("Richiedi un nuovo collegamento di conferma.");
     let {data:{session}}=await sb.auth.getSession();
     if(!session){
       await new Promise(r=>setTimeout(r,450));
@@ -95,17 +113,26 @@ async function init(){
     if(verifiedError||!user?.email_confirmed_at)throw new Error("Non è stato possibile verificare il collegamento.");
     const email=user.email||"";
     const {data:profile,error:profileError}=await sb.from("profili_utenti").select("attivo,approvato_at,sospeso_at").eq("user_id",user.id).maybeSingle();
-    if(profileError)throw new Error("Non è stato possibile controllare lo stato dell’account. Riprova.");
+    if(profileError||!profile){$("activationStatus").textContent="Il tuo indirizzo è confermato.";$("activationHint").textContent="Non è stato possibile verificare lo stato di approvazione. Attendi la comunicazione dell’amministratore.";}
     if(profile?.attivo&&profile.approvato_at&&!profile.sospeso_at){$("successTitle").textContent="Account attivato!";$("activationStatus").textContent="La tua registrazione a OrniAlleva è stata approvata.";$("activationHint").textContent="Puoi accedere con le credenziali scelte durante la registrazione. Non serve confermare nuovamente l’email.";show("openApp");}
     if(email){$("emailLine").textContent=email;show("emailLine")}
     hide("loading");show("success");
-    await loadSupport(email);
-    try{await sb.auth.signOut({scope:"local"})}catch(_){}
+    try{await loadSupport(email);}finally{try{await sb.auth.signOut({scope:"local"})}catch(_){}}
   }catch(e){
-    console.error(e);hide("loading");show("failure");
-    if(e?.message)$("failureText").textContent=e.message;
+    hide("loading");hide("verify");show("failure");
+    $("failureText").textContent="Non è stato possibile completare la verifica. Richiedi un nuovo collegamento.";
+    try{await sb.auth.signOut({scope:"local"})}catch(_){}
   }
 }
+$("resendForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("resendBtn").disabled=true;$("resendStatus").textContent="Invio in corso…";
+  try{
+    const {error}=await sb.auth.resend({type:"signup",email:$("resendEmail").value.trim(),options:{emailRedirectTo:new URL("confirm.html",location.href).href}});
+    if(error)throw error;
+    $("resendStatus").textContent="Se la registrazione è in attesa di conferma, riceverai una nuova email.";
+  }catch(e){$("resendStatus").textContent=e?.status===429?"Attendi prima di riprovare.":"Invio non riuscito. Riprova tra poco.";}
+  finally{$("resendBtn").disabled=false;}
+});
 init();
 </script>
 </body></html>
