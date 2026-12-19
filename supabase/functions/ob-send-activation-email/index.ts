@@ -63,29 +63,65 @@ Deno.serve(async (req)=>{
       throw error;
     }
     const provider=Deno.env.get("ORNIALLEVA_EMAIL_PROVIDER")||"resend";
-    if(provider==="gmail"){
-      const gmailUser=Deno.env.get("GMAIL_USER")||"";
-      const gmailPassword=Deno.env.get("GMAIL_APP_PASSWORD")||"";
-      if(!/^[^\s<>@]+@gmail\.com$/i.test(gmailUser)||!gmailPassword)return reply({ok:false,error:"Servizio email non configurato"},503);
-      const transport=nodemailer.createTransport({
-        host:"smtp.gmail.com",port:465,secure:true,
-        auth:{user:gmailUser,pass:gmailPassword},
-        connectionTimeout:15000,greetingTimeout:10000,socketTimeout:20000,
-        disableFileAccess:true,disableUrlAccess:true,logger:false,debug:false,
-      });
-      try{
-        const receipt=await transport.sendMail({from:{name:"OrniAlleva",address:gmailUser},to:recipientEmail,...message});
-        if(!receipt.accepted?.some(address=>String(address).toLowerCase()===recipientEmail.toLowerCase()))return reply({ok:false,error:"Invio non riuscito. Controlla il servizio email e riprova."},502);
-      }finally{transport.close();}
-      return reply({ok:true,delivery:"accepted_by_provider"});
-    }
-    if(provider!=="resend")return reply({ok:false,error:"Servizio email non configurato"},503);
+    const gmailUser=Deno.env.get("GMAIL_USER")||"";
+    const gmailPassword=Deno.env.get("GMAIL_APP_PASSWORD")||"";
     const mailKey=Deno.env.get("RESEND_API_KEY");
     const from=Deno.env.get("ORNIALLEVA_EMAIL_FROM");
-    if(!mailKey||!from)return reply({ok:false,error:"Servizio email non configurato"},503);
-    const send=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+mailKey,"Content-Type":"application/json","Idempotency-Key":"ornialleva-activation/"+id+"/"+target.approvato_at},body:JSON.stringify({from,to:[user.email],...message}),signal:AbortSignal.timeout(15000)});
-    const receipt=await send.json().catch(()=>null);
-    if(!send.ok||!receipt?.id){console.warn("Activation notice rejected",send.status);return reply({ok:false,error:"Invio non riuscito. Controlla il servizio email e riprova."},502);}
-    return reply({ok:true,delivery:"accepted_by_provider"});
+    if(provider==="gmail"){
+      if(!/^[^\s<>@]+@gmail\.com$/i.test(gmailUser)||!gmailPassword)return reply({ok:false,error:"Servizio email non configurato"},503);
+    }else if(provider!=="resend"||!mailKey||!from)return reply({ok:false,error:"Servizio email non configurato"},503);
+
+    // The database primary key makes the reservation atomic even across concurrent requests.
+    const table=admin.from("ob_activation_email_deliveries");
+    const approved_at=target.approvato_at;
+    const attempt_id=crypto.randomUUID();
+    const claim={user_id:id,approved_at,status:"sending",attempt_id,updated_at:new Date().toISOString()};
+    const {data:inserted,error:claimError}=await table.upsert(claim,{onConflict:"user_id,approved_at",ignoreDuplicates:true}).select("attempt_id");
+    if(claimError)return reply({ok:false,error:"Registro invii non disponibile"},503);
+    let acquired=inserted?.some(row=>row.attempt_id===attempt_id);
+    if(!acquired){
+      const {data:existing,error:readError}=await admin.from("ob_activation_email_deliveries").select("status").eq("user_id",id).eq("approved_at",approved_at).single();
+      if(readError||!existing)return reply({ok:false,error:"Registro invii non disponibile"},503);
+      if(existing.status==="sent")return reply({ok:true,delivery:"already_sent"});
+      if(existing.status==="failed"){
+        const {data:retried,error:retryError}=await admin.from("ob_activation_email_deliveries").update({status:"sending",attempt_id,updated_at:new Date().toISOString()}).eq("user_id",id).eq("approved_at",approved_at).eq("status","failed").select("attempt_id");
+        if(retryError)return reply({ok:false,error:"Registro invii non disponibile"},503);
+        acquired=retried?.some(row=>row.attempt_id===attempt_id);
+      }
+      if(!acquired)return reply({ok:false,delivery:"blocked",error:"Invio in corso o esito da verificare. Controlla la posta prima di riprovare."});
+    }
+    const finish=async(status:string)=>{
+      const {data,error}=await admin.from("ob_activation_email_deliveries").update({status,updated_at:new Date().toISOString()}).eq("user_id",id).eq("approved_at",approved_at).eq("attempt_id",attempt_id).eq("status","sending").select("status");
+      return !error&&data?.length===1;
+    };
+    let outcome="uncertain";
+    try{
+      // Recheck current approval before contacting the provider.
+      const {data:current,error:currentError}=await admin.from("profili_utenti").select("attivo,approvato_at,sospeso_at,ruolo").eq("user_id",id).maybeSingle();
+      if(currentError||!current?.attivo||current.sospeso_at||roles.has(current.ruolo)||new Date(current.approvato_at).getTime()!==new Date(approved_at).getTime()){
+        outcome="failed";
+      }else if(provider==="gmail"){
+        const transport=nodemailer.createTransport({
+          host:"smtp.gmail.com",port:465,secure:true,auth:{user:gmailUser,pass:gmailPassword},
+          connectionTimeout:15000,greetingTimeout:10000,socketTimeout:20000,disableFileAccess:true,disableUrlAccess:true,logger:false,debug:false,
+        });
+        try{
+          const receipt=await transport.sendMail({from:{name:"OrniAlleva",address:gmailUser},to:recipientEmail,...message});
+          outcome=receipt.accepted?.some(address=>String(address).toLowerCase()===recipientEmail.toLowerCase())?"sent":"failed";
+        }catch(e){
+          // An explicit SMTP rejection is safe to retry; ambiguous network failures are not.
+          const code=Number(e?.responseCode);
+          outcome=(code>=400&&code<600)||e?.code==="EAUTH"?"failed":"uncertain";
+        }finally{transport.close();}
+      }else{
+        const send=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+mailKey,"Content-Type":"application/json","Idempotency-Key":"ornialleva-activation/"+id+"/"+approved_at},body:JSON.stringify({from,to:[recipientEmail],...message}),signal:AbortSignal.timeout(15000)});
+        const receipt=await send.json().catch(()=>null);
+        outcome=send.ok&&receipt?.id?"sent":send.status>=400&&send.status<500&&send.status!==408&&send.status!==409?"failed":"uncertain";
+      }
+    }catch(_){outcome="uncertain";}
+    const stored=await finish(outcome);
+    if(outcome==="sent"&&stored)return reply({ok:true,delivery:"accepted_by_provider"});
+    if(outcome==="failed"&&stored)return reply({ok:false,delivery:"failed",error:"Invio rifiutato. Controlla il servizio email e riprova."});
+    return reply({ok:false,delivery:"blocked",error:"Esito non verificato. Controlla la posta: un nuovo invio è bloccato per evitare duplicati."});
   }catch(e){console.error("Activation mail error",e instanceof Error?e.name:"unknown");return reply({ok:false,error:"Invio non riuscito"},500);}
 });
