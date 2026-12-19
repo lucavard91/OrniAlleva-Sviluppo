@@ -6,7 +6,7 @@ const edge = fs.readFileSync('supabase/functions/ob-send-activation-email/index.
 const admin = fs.readFileSync('admin.html', 'utf8');
 const index = fs.readFileSync('index.html', 'utf8');
 const manifest = JSON.parse(fs.readFileSync('docs/email/templates.json', 'utf8'));
-for (const file of ['index.html', 'admin.html', 'confirm.html']) {
+for (const file of ['index.html', 'admin.html', 'confirm.html', 'recovery.html']) {
   for (const match of fs.readFileSync(file, 'utf8').matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
     if (match[1].trim()) new vm.Script(match[1]);
   }
