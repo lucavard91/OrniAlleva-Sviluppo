@@ -10,6 +10,8 @@
 <script>
 const obRecoveryHash=new URLSearchParams(location.hash.slice(1));
 const obRecoveryQuery=new URLSearchParams(location.search);
+// A new email can open in the same tab by changing only the fragment.
+window.addEventListener("hashchange",()=>{if(new URLSearchParams(location.hash.slice(1)).has("token_hash")||new URLSearchParams(location.hash.slice(1)).has("access_token"))location.reload();});
 history.replaceState(null,"",location.pathname);
 </script>
 <style>
@@ -29,6 +31,7 @@ history.replaceState(null,"",location.pathname);
 <button id="save" type="submit">Salva nuova password</button>
 </form>
 <form id="request" hidden><label for="email">Indirizzo e-mail</label><input id="email" type="email" autocomplete="email" required><button id="send" type="submit">Richiedi un nuovo collegamento</button></form>
+<form id="otp" hidden><label for="otpEmail">Indirizzo e-mail del tuo account</label><input id="otpEmail" type="email" autocomplete="email" required><label for="otpCode">Codice di sicurezza ricevuto per e-mail</label><input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button id="otpVerify" type="submit">Verifica codice</button></form><button id="useCode" type="button" hidden>Ho già ricevuto il codice</button><button id="newRequest" type="button" hidden>Richiedi un nuovo codice</button>
 <p id="status" class="status" role="status" aria-live="polite"></p>
 <p class="muted" id="hint">Per sicurezza usa soltanto il collegamento dell'ultima richiesta ricevuta.</p>
 <a class="back" href="index.html">Torna a OrniAlleva</a>
@@ -50,17 +53,43 @@ function newRedirect(){
  return base+"?request="+ref;
 }
 function requestMode(message){
- verified=false;show("verify",false);show("reset",false);show("request",true);
+ verified=false;show("verify",false);show("reset",false);show("otp",false);show("newRequest",false);show("request",true);show("useCode",true);
  $("heading").textContent="Richiedi un nuovo collegamento";$("intro").textContent=message;
 }
-if(!window.supabase){requestMode("Connessione non disponibile. Ricarica la pagina e riprova.");$("send").disabled=true;return;}
+if(!window.supabase){requestMode("Connessione non disponibile. Ricarica la pagina e riprova.");$("send").disabled=true;$("useCode").disabled=true;return;}
 const sb=supabase.createClient("https://pystaqeovjgbfmraaxnl.supabase.co","sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv",{auth:{detectSessionInUrl:false,persistSession:false,autoRefreshToken:false,storageKey:"ornialleva-recovery-isolated"}});
 if(hash.get("error")||hash.get("error_code")||query.get("error")||query.get("error_code")||(!token&&!legacy)){
  requestMode("Il collegamento è scaduto, già utilizzato oppure non valido. Puoi richiederne uno nuovo qui.");
 }else{
  $("intro").textContent="Premi Continua per verificare la richiesta in modo sicuro.";
- show("verify",true);
+ show("verify",true);show("useCode",true);
 }
+function openReset(){
+ verified=true;show("verify",false);show("request",false);show("otp",false);show("useCode",false);show("newRequest",false);show("reset",true);
+ $("otpCode").value="";$("heading").textContent="Reimposta password";$("intro").textContent="Scegli una nuova password per il tuo account.";say("");
+ $("save").disabled=false;$("password").focus();
+}
+function codeMode(){
+ show("verify",false);show("request",false);show("useCode",false);show("otp",true);show("newRequest",true);
+ $("heading").textContent="Verifica codice di sicurezza";$("intro").textContent="Inserisci l'indirizzo e-mail e il codice a 6 cifre dell'ultimo messaggio ricevuto.";
+ if($("email").value)$("otpEmail").value=$("email").value;
+ $("otpCode").value="";say("");
+}
+$("useCode").addEventListener("click",codeMode);
+$("newRequest").addEventListener("click",()=>{if($("otpEmail").value)$("email").value=$("otpEmail").value;requestMode("Richiedi un nuovo messaggio di recupero.");say("");});
+$("otp").addEventListener("submit",async e=>{
+ e.preventDefault();const email=$("otpEmail").value.trim(),code=$("otpCode").value.trim();
+ if(!/^[0-9]{6}$/.test(code)){say("Inserisci il codice a 6 cifre.");return;}
+ $("otpVerify").disabled=true;say("Verifica in corso…",true);
+ try{
+ const result=await sb.auth.verifyOtp({email,token:code,type:"recovery"});
+ if(result.error||!result.data?.session)throw result.error||new Error("session_missing");
+ const check=await sb.auth.getUser();
+ if(check.error||!check.data?.user)throw check.error||new Error("session_missing");
+ openReset();
+ }catch(e){say(e?.status===429?"Troppe richieste. Riprova tra poco.":e?.name==="AuthRetryableFetchError"?"Connessione non disponibile. Riprova.":"Codice non valido o scaduto. Usa l'ultima e-mail o richiedi un nuovo codice.");}
+ finally{$("otpVerify").disabled=false;}
+});
 $("verifyBtn").addEventListener("click",async()=>{
  $("verifyBtn").disabled=true;say("Verifica in corso…",true);
  try{
@@ -68,9 +97,7 @@ $("verifyBtn").addEventListener("click",async()=>{
  if(result.error||!result.data?.session)throw result.error||new Error("session_missing");
  const check=await sb.auth.getUser();
  if(check.error||!check.data?.user)throw check.error||new Error("session_missing");
- verified=true;show("verify",false);show("reset",true);
- $("heading").textContent="Reimposta password";$("intro").textContent="Scegli una nuova password per il tuo account.";say("");
- $("password").focus();
+ openReset();
  }catch(e){
  if(e?.status===0||e?.name==="AuthRetryableFetchError"){say("Connessione non disponibile. Riprova.");$("verifyBtn").disabled=false;return;}
  requestMode("Il collegamento non è più valido. Richiedine uno nuovo per continuare.");say("");
@@ -100,7 +127,7 @@ $("request").addEventListener("submit",async e=>{
  try{
  const {error}=await sb.auth.resetPasswordForEmail($("email").value.trim(),{redirectTo:newRedirect()});
  if(error)throw error;
- say("Se l'indirizzo è registrato, riceverai una nuova e-mail. Apri soltanto il messaggio più recente.",true);
+ codeMode();say("Se l’indirizzo è registrato, riceverai una nuova e-mail. Inserisci il codice del messaggio più recente.",true);
  }catch(e){say(e?.status===429?"Attendi almeno un minuto prima di richiedere un altro collegamento.":"Invio non riuscito. Riprova tra poco.");}
  finally{$("send").disabled=false;}
 });
