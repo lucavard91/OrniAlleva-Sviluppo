@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Recupero password · OrniAlleva</title>
+<meta name="theme-color" content="#063c31">
+<script>
+const obRecoveryHash=new URLSearchParams(location.hash.slice(1));
+const obRecoveryQuery=new URLSearchParams(location.search);
+history.replaceState(null,"",location.pathname);
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;background:#eef4ef;color:#17352b;font:16px Arial,Helvetica,sans-serif}.card{width:min(480px,100%);background:#fff;border:1px solid #d9e5dc;border-radius:22px;overflow:hidden;box-shadow:0 12px 40px #063c3120}.head{background:#063c31;color:#fff;text-align:center;padding:25px;border-bottom:3px solid #c99a45}.head img{width:90px;height:90px;border-radius:50%}.head strong{display:block;font:italic bold 30px Georgia,serif;margin:8px}.head small{color:#e6f3e8}.body{padding:24px}h1{font-size:23px;margin:0 0 12px}p{line-height:1.55}label{display:block;font-weight:bold;margin:14px 0 6px}input{width:100%;border:1px solid #aebfb4;border-radius:10px;padding:12px;font-size:16px}button,a.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:#315d40;color:white;font-size:16px;font-weight:bold;text-align:center;text-decoration:none;margin-top:16px;cursor:pointer}button:disabled{opacity:.55;cursor:default}a.back{display:block;text-align:center;margin-top:20px;color:#315d40}.status{min-height:1.5em;color:#9d2d2d}.status.ok{color:#315d40}[hidden]{display:none!important}.muted{font-size:14px;color:#61736b}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+</head>
+<body><main class="card">
+<header class="head"><img src="icon-512.png" alt="Logo OrniAlleva"><strong>OrniAlleva</strong><small>Il tuo allevamento, sempre con te</small></header>
+<section class="body">
+<h1 id="heading">Recupero password</h1>
+<p id="intro">Verifica del collegamento.</p>
+<div id="verify" hidden><button id="verifyBtn" type="button">Continua per reimpostare la password</button></div>
+<form id="reset" hidden>
+<label for="password">Nuova password</label><input id="password" type="password" autocomplete="new-password" minlength="6" required>
+<label for="repeat">Conferma nuova password</label><input id="repeat" type="password" autocomplete="new-password" minlength="6" required>
+<button id="save" type="submit">Salva nuova password</button>
+</form>
+<form id="request" hidden><label for="email">Indirizzo e-mail</label><input id="email" type="email" autocomplete="email" required><button id="send" type="submit">Richiedi un nuovo collegamento</button></form>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<p class="muted" id="hint">Per sicurezza usa soltanto il collegamento dell'ultima richiesta ricevuta.</p>
+<a class="back" href="index.html">Torna a OrniAlleva</a>
+</section></main>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+const $=id=>document.getElementById(id);
+const show=(id,on)=>{$(id).hidden=!on};
+const say=(t,ok=false)=>{$("status").textContent=t;$("status").classList.toggle("ok",ok)};
+const hash=obRecoveryHash,query=obRecoveryQuery;
+const token=hash.get("token_hash")||"";
+const legacy=hash.get("type")==="recovery"&&hash.get("access_token")&&hash.get("refresh_token");
+let verified=false;
+const base=new URL("recovery.html",location.href).href;
+function newRedirect(){
+ const stamp=new Date().toISOString().replace(/[-:]/g,"").replace("T","-").slice(0,15);
+ const bytes=crypto.getRandomValues(new Uint8Array(2));
+ const ref=stamp+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+ return base+"?request="+ref;
+}
+function requestMode(message){
+ verified=false;show("verify",false);show("reset",false);show("request",true);
+ $("heading").textContent="Richiedi un nuovo collegamento";$("intro").textContent=message;
+}
+if(!window.supabase){requestMode("Connessione non disponibile. Ricarica la pagina e riprova.");$("send").disabled=true;return;}
+const sb=supabase.createClient("https://pystaqeovjgbfmraaxnl.supabase.co","sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv",{auth:{detectSessionInUrl:false,persistSession:false,autoRefreshToken:false,storageKey:"ornialleva-recovery-isolated"}});
+if(hash.get("error")||hash.get("error_code")||query.get("error")||query.get("error_code")||(!token&&!legacy)){
+ requestMode("Il collegamento è scaduto, già utilizzato oppure non valido. Puoi richiederne uno nuovo qui.");
+}else{
+ $("intro").textContent="Premi Continua per verificare la richiesta in modo sicuro.";
+ show("verify",true);
+}
+$("verifyBtn").addEventListener("click",async()=>{
+ $("verifyBtn").disabled=true;say("Verifica in corso…",true);
+ try{
+ const result=token?await sb.auth.verifyOtp({token_hash:token,type:"recovery"}):await sb.auth.setSession({access_token:hash.get("access_token"),refresh_token:hash.get("refresh_token")});
+ if(result.error||!result.data?.session)throw result.error||new Error("session_missing");
+ const check=await sb.auth.getUser();
+ if(check.error||!check.data?.user)throw check.error||new Error("session_missing");
+ verified=true;show("verify",false);show("reset",true);
+ $("heading").textContent="Reimposta password";$("intro").textContent="Scegli una nuova password per il tuo account.";say("");
+ $("password").focus();
+ }catch(e){
+ if(e?.status===0||e?.name==="AuthRetryableFetchError"){say("Connessione non disponibile. Riprova.");$("verifyBtn").disabled=false;return;}
+ requestMode("Il collegamento non è più valido. Richiedine uno nuovo per continuare.");say("");
+ }
+});
+$("reset").addEventListener("submit",async e=>{
+ e.preventDefault();if(!verified)return;
+ const p=$("password").value,c=$("repeat").value;
+ if(p.length<6){say("La password deve contenere almeno 6 caratteri.");return;}
+ if(p!==c){say("Le due password non coincidono.");return;}
+ $("save").disabled=true;say("Salvataggio in corso…",true);
+ try{
+ const {error}=await sb.auth.updateUser({password:p});
+ if(error)throw error;
+ verified=false;$("reset").reset();show("reset",false);
+ $("heading").textContent="Password aggiornata";$("intro").textContent="Ora puoi accedere a OrniAlleva con la nuova password.";
+ $("hint").hidden=true;say("Modifica completata.",true);
+ try{await sb.auth.signOut({scope:"global"});}catch(_){}
+ }catch(e){
+ $("save").disabled=false;
+ if(e?.status===401||e?.status===403||e?.code==="session_expired"||e?.code==="session_not_found"){requestMode("La sessione è scaduta. Richiedi un nuovo collegamento.");say("");return;}
+ say(e?.code==="same_password"?"Scegli una password diversa dalla precedente.":e?.code==="weak_password"?"Scegli una password più sicura.":"Non è stato possibile aggiornare la password. Riprova.");
+ }
+});
+$("request").addEventListener("submit",async e=>{
+ e.preventDefault();$("send").disabled=true;say("Invio in corso…",true);
+ try{
+ const {error}=await sb.auth.resetPasswordForEmail($("email").value.trim(),{redirectTo:newRedirect()});
+ if(error)throw error;
+ say("Se l'indirizzo è registrato, riceverai una nuova e-mail. Apri soltanto il messaggio più recente.",true);
+ }catch(e){say(e?.status===429?"Attendi almeno un minuto prima di richiedere un altro collegamento.":"Invio non riuscito. Riprova tra poco.");}
+ finally{$("send").disabled=false;}
+});
+});
+</script>
+</body></html>
