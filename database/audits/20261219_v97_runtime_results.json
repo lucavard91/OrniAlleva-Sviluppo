@@ -1,0 +1,195 @@
+{
+  "parsedScripts": 37,
+  "positiveCases": 18,
+  "negativeCases": 46,
+  "summary": [
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Faccia Arancio",
+      "positive": 9,
+      "negative": 16
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "positive": 9,
+      "negative": 30
+    }
+  ],
+  "records": [
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Faccia Arancio",
+      "male": "AA",
+      "female": "AA",
+      "expected": [
+        "Maschi e femmine|Non mutato|AA|No|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Faccia Arancio",
+      "male": "AA",
+      "female": "Aa",
+      "expected": [
+        "Maschi e femmine|Non mutato|AA|No|50%",
+        "Maschi e femmine|Non mutato|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Faccia Arancio",
+      "male": "AA",
+      "female": "aa",
+      "expected": [
+        "Maschi e femmine|Non mutato|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Faccia Arancio",
+      "male": "Aa",
+      "female": "AA",
+      "expected": [
+        "Maschi e femmine|Non mutato|AA|No|50%",
+        "Maschi e femmine|Non mutato|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Faccia Arancio",
+      "male": "Aa",
+      "female": "Aa",
+      "expected": [
+        "Maschi e femmine|Mutato|aa|No|25%",
+        "Maschi e femmine|Non mutato|AA|No|25%",
+        "Maschi e femmine|Non mutato|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Faccia Arancio",
+      "male": "Aa",
+      "female": "aa",
+      "expected": [
+        "Maschi e femmine|Mutato|aa|No|50%",
+        "Maschi e femmine|Non mutato|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Faccia Arancio",
+      "male": "aa",
+      "female": "AA",
+      "expected": [
+        "Maschi e femmine|Non mutato|Aa|Portatore|100%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Faccia Arancio",
+      "male": "aa",
+      "female": "Aa",
+      "expected": [
+        "Maschi e femmine|Mutato|aa|No|50%",
+        "Maschi e femmine|Non mutato|Aa|Portatore|50%"
+      ]
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Faccia Arancio",
+      "male": "aa",
+      "female": "aa",
+      "expected": [
+        "Maschi e femmine|Mutato|aa|No|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/WT",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/WT",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/WT",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|50%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/WT|No|25%",
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue1|No|25%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "WT/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue1",
+      "female": "WT/WT",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|100%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue1",
+      "female": "WT/blue1",
+      "expected": [
+        "Maschi e femmine|Ancestrale|WT/blue1|blue1|50%",
+        "Maschi e femmine|Blu|blue1/blue1|No|50%"
+      ]
+    },
+    {
+      "species": "Parrocchetto petto rosso",
+      "mutation": "Blu",
+      "male": "blue1/blue1",
+      "female": "blue1/blue1",
+      "expected": [
+        "Maschi e femmine|Blu|blue1/blue1|No|100%"
+      ]
+    }
+  ]
+}

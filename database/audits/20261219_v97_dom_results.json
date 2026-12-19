@@ -1,0 +1,279 @@
+{
+  "checks": [
+    {
+      "name": "Species suggestion: Agapornis fischeri",
+      "ok": true
+    },
+    {
+      "name": "Mutation suggestion: Agapornis fischeri Faccia Arancio",
+      "ok": true
+    },
+    {
+      "name": "Source limitation visible: Faccia Arancio",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Agapornis fischeri AA|AA",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities AA|AA",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits AA|AA",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Agapornis fischeri AA|Aa",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities AA|Aa",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits AA|Aa",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Agapornis fischeri AA|aa",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities AA|aa",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits AA|aa",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Agapornis fischeri Aa|AA",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities Aa|AA",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits Aa|AA",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Agapornis fischeri Aa|Aa",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities Aa|Aa",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits Aa|Aa",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Agapornis fischeri Aa|aa",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities Aa|aa",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits Aa|aa",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Agapornis fischeri aa|AA",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities aa|AA",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits aa|AA",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Agapornis fischeri aa|Aa",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities aa|Aa",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits aa|Aa",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Agapornis fischeri aa|aa",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities aa|aa",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits aa|aa",
+      "ok": true
+    },
+    {
+      "name": "Unknown parent blocked in DOM Faccia Arancio",
+      "ok": true
+    },
+    {
+      "name": "Denied permission blocks DOM route Faccia Arancio",
+      "ok": true
+    },
+    {
+      "name": "Species suggestion: Parrocchetto petto rosso",
+      "ok": true
+    },
+    {
+      "name": "Mutation suggestion: Parrocchetto petto rosso Blu",
+      "ok": true
+    },
+    {
+      "name": "Source limitation visible: Blu",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Parrocchetto petto rosso AA|AA",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities AA|AA",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits AA|AA",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Parrocchetto petto rosso AA|Aa",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities AA|Aa",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits AA|Aa",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Parrocchetto petto rosso AA|aa",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities AA|aa",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits AA|aa",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Parrocchetto petto rosso Aa|AA",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities Aa|AA",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits Aa|AA",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Parrocchetto petto rosso Aa|Aa",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities Aa|Aa",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits Aa|Aa",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Parrocchetto petto rosso Aa|aa",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities Aa|aa",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits Aa|aa",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Parrocchetto petto rosso aa|AA",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities aa|AA",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits aa|AA",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Parrocchetto petto rosso aa|Aa",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities aa|Aa",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits aa|Aa",
+      "ok": true
+    },
+    {
+      "name": "Actual result route Parrocchetto petto rosso aa|aa",
+      "ok": true
+    },
+    {
+      "name": "Rendered probabilities aa|aa",
+      "ok": true
+    },
+    {
+      "name": "Result includes source and limits aa|aa",
+      "ok": true
+    },
+    {
+      "name": "Unknown parent blocked in DOM Blu",
+      "ok": true
+    },
+    {
+      "name": "Denied permission blocks DOM route Blu",
+      "ok": true
+    },
+    {
+      "name": "Unconfirmed alleles absent Maschio",
+      "ok": true
+    },
+    {
+      "name": "Unconfirmed alleles absent Femmina",
+      "ok": true
+    },
+    {
+      "name": "All rules exercised",
+      "ok": true
+    }
+  ],
+  "routes": 18,
+  "negatives": 4,
+  "rules": 579,
+  "crosses": 5472,
+  "blocked": 4489,
+  "scope": "Full app DOM with simulated permissions; no external resources, no database writes, no browser layout assertion",
+  "startupErrors": []
+}
