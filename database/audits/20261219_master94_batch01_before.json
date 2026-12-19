@@ -1,0 +1,182 @@
+[
+  {
+    "id": "0ff54270-3db9-4bb6-b075-1992a87218e6",
+    "status": "PARTIAL",
+    "inheritance_mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "metadata_hash": "d4eb2bce79bdb0a5ff5734f1a80a7256"
+  },
+  {
+    "id": "21a5ce30-8757-4534-ace6-83289012f51c",
+    "status": "PARTIAL",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "8d3b832ddcb4688eb666de2117f5c155"
+  },
+  {
+    "id": "24d95f17-5fd4-416b-bfbb-5df440fe4614",
+    "status": "VERIFIED",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "394dc13f15a3eed8fe1413d9de43b6e7"
+  },
+  {
+    "id": "35981d61-79a5-40db-9744-36d7c6fa0a1e",
+    "status": "PARTIAL",
+    "inheritance_mode": null,
+    "metadata_hash": "196e650ecefb2ba95b2abead37fec9db"
+  },
+  {
+    "id": "380bac22-f1d7-4f56-a664-6ba7e7da1a54",
+    "status": "VERIFIED",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "e98f5ca693d5cfdb94faf37bdff49ccb"
+  },
+  {
+    "id": "39453183-c4e2-404e-8016-e6f288085f46",
+    "status": "PARTIAL",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "8e5069ae33ce3f219e01c7a1122ac392"
+  },
+  {
+    "id": "45b2c318-9fb8-464d-8b03-fefcb45cc03b",
+    "status": "PARTIAL",
+    "inheritance_mode": "SEX_LINKED_RECESSIVE",
+    "metadata_hash": "de87e354f95b4c2cfd05310b536ce84e"
+  },
+  {
+    "id": "49bfb75d-d912-4569-9f33-1795c270b6e0",
+    "status": "VERIFIED",
+    "inheritance_mode": null,
+    "metadata_hash": "2ea55be32fa1dfa6465b9b9d1ffe8216"
+  },
+  {
+    "id": "59a5cba1-6b9b-48bf-bdd2-9d9b9ddffa27",
+    "status": "VERIFIED",
+    "inheritance_mode": "SEX_LINKED_RECESSIVE",
+    "metadata_hash": "473029fc9a44ad4ee767636180eec248"
+  },
+  {
+    "id": "5d19e212-8d11-446b-9079-013d1dc3abea",
+    "status": "VERIFIED",
+    "inheritance_mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "metadata_hash": "c4401754e8271e07762273d153b70631"
+  },
+  {
+    "id": "75e7fc34-09fd-4293-9fbc-650dbee06417",
+    "status": "PARTIAL",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "d39b1200a10eff1f5ddc8aecf63b6807"
+  },
+  {
+    "id": "7f94dc79-328a-4a29-a7db-9a6df8d32519",
+    "status": "PARTIAL",
+    "inheritance_mode": "SEX_LINKED_RECESSIVE",
+    "metadata_hash": "60558e21b30067c58b198e165f3ebec7"
+  },
+  {
+    "id": "89bbef52-4eb7-4c7e-95ff-c32c623f34db",
+    "status": "PARTIAL",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "ee800937aa30c642f2de0aec5fd3e1e1"
+  },
+  {
+    "id": "9f10d1fb-a87d-4f1b-a026-019392c613a0",
+    "status": "VERIFIED",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "f93c0f4d3774bf3190120821ac93f44c"
+  },
+  {
+    "id": "9f504605-b13a-4aaf-bd86-26a8870565b3",
+    "status": "PARTIAL",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "4e040ba9d80f9392879d83e90f304046"
+  },
+  {
+    "id": "a9091706-79d8-48af-86c8-62b98ba6c72c",
+    "status": "VERIFIED",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "f4a6cc43e596fb1a9d92e86b9ba19e74"
+  },
+  {
+    "id": "ab517deb-8fcf-4c42-bb6b-d2aa3c5fb992",
+    "status": "PARTIAL",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "2f164a70b9c49cbf3608abb9ad077407"
+  },
+  {
+    "id": "ae173406-5c11-4a4e-93c6-11281ebe7912",
+    "status": "PARTIAL",
+    "inheritance_mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "metadata_hash": "92076bd39eda290e828cabec73a36f61"
+  },
+  {
+    "id": "b7878fc0-e381-4d63-93fc-df552e27ed10",
+    "status": "PARTIAL",
+    "inheritance_mode": null,
+    "metadata_hash": "c32b25db51c5e1fad9937ed714742a40"
+  },
+  {
+    "id": "bf771cf4-86eb-48f6-8d09-a7347cfcaa78",
+    "status": "PARTIAL",
+    "inheritance_mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "metadata_hash": "99a8c9950c4fda197bd280df2434dc49"
+  },
+  {
+    "id": "ce8320fa-ba5c-41ee-8f2b-0c584f0c8038",
+    "status": "PARTIAL",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "f46d43360f0b2243411a23aab6405677"
+  },
+  {
+    "id": "d2c9e54c-5246-4edf-9521-21cf0e5e93dc",
+    "status": "PARTIAL",
+    "inheritance_mode": "AUTOSOMAL_DOMINANT",
+    "metadata_hash": "c3401761e58807bc1334cba3ad26887c"
+  },
+  {
+    "id": "d61f5bf2-a4ba-4922-86a1-84ea2e05000a",
+    "status": "VERIFIED",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "90830da6530114d0107174a341ddec46"
+  },
+  {
+    "id": "d7d4a5c3-98bc-4b10-94d9-835c6c9e282e",
+    "status": "VERIFIED",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "95786e8ca837a450e8ea99c0b31520a8"
+  },
+  {
+    "id": "db9e460c-9a66-41b0-b706-9849c0c6d6fb",
+    "status": "PARTIAL",
+    "inheritance_mode": "SEX_LINKED_RECESSIVE",
+    "metadata_hash": "3c197a2b545394bf0d0b0737bfdb2a69"
+  },
+  {
+    "id": "e6929a36-dff7-43e2-bc8a-cabdf8e36a1b",
+    "status": "VERIFIED",
+    "inheritance_mode": null,
+    "metadata_hash": "5f6510730696d216a3f233644b461e95"
+  },
+  {
+    "id": "e6bef3e4-d463-4d7b-b35d-a365ffa4b774",
+    "status": "PARTIAL",
+    "inheritance_mode": "AUTOSOMAL_RECESSIVE",
+    "metadata_hash": "f1da32873940f25116c47454c71a77b5"
+  },
+  {
+    "id": "e7c65ed5-2254-450b-b10d-fdc0766665e9",
+    "status": "PARTIAL",
+    "inheritance_mode": null,
+    "metadata_hash": "a99158f2a4959a24d9621a46837609ec"
+  },
+  {
+    "id": "ed595e02-a3f1-4433-aed9-dba475cc0696",
+    "status": "VERIFIED",
+    "inheritance_mode": "AUTOSOMAL_INCOMPLETE_DOMINANT",
+    "metadata_hash": "5d1eafbc9b643d7bf67d3386b4b47b9c"
+  },
+  {
+    "id": "f0314071-3d6f-4d41-9885-af209136df9b",
+    "status": "PARTIAL",
+    "inheritance_mode": null,
+    "metadata_hash": "1e2409752b3e58832934306c3d40ffaf"
+  }
+]

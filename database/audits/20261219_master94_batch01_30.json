@@ -1,0 +1,484 @@
+[
+  {
+    "mutation_id": "0ff54270-3db9-4bb6-b075-1992a87218e6",
+    "species": "Psittacula eupatria",
+    "mutation": "Fattore Scuro",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "La fonte ammette incertezza fra Darkgreen e Violet Green.",
+    "next_evidence": "Documentazione della linea identificata e segregazioni specifiche in P. eupatria.",
+    "sources": [
+      "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm",
+      "https://www.neornilab.be/it/analisi/psittacula-eupatria-parrocchetto-alessandrino"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "d7d4a5c3-98bc-4b10-94d9-835c6c9e282e",
+    "species": "Neophema elegans",
+    "mutation": "Blu",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "La voce non è convalidata dalle sezioni specifiche Elegante consultate. Modelli dello Splendido non trasferibili automaticamente.",
+    "next_evidence": "Fonte primaria successiva che documenti presenza e trasmissione in N. elegans.",
+    "sources": [
+      "https://www.neophemastudiegroep.com/de-neophemasoorten/elegantparkiet",
+      "https://www.ornithologies.fr/html/telecharger/pdf/standards/perrucheelegante.pdf",
+      "https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": "PARTIAL"
+  },
+  {
+    "mutation_id": "45b2c318-9fb8-464d-8b03-fefcb45cc03b",
+    "species": "Kakariki di Forbes",
+    "mutation": "Ino Sesso-Legato",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "FOI 2015 distingue Forbesi ancestrale dalle mutazioni di novaezelandiae. Nessuna prova specifica acquisita per questa voce.",
+    "next_evidence": "Documentazione di linea C. forbesi identificata e segregazione della mutazione, senza trasferire dati da novaezelandiae.",
+    "sources": [
+      "https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Cyanoramphus_2015",
+      "https://www.nzbirdsonline.org.nz/species/forbes-parakeet"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "e6929a36-dff7-43e2-bc8a-cabdf8e36a1b",
+    "species": "Neophema petrophila",
+    "mutation": "Cannella",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "NSG riferisce mutazioni probabilmente fallow/cinnamon, senza descrizione della loro ereditarietà.",
+    "next_evidence": "Resoconto originale della linea australiana, identificazione e incroci.",
+    "sources": [
+      "https://www.neophemastudiegroep.com/de-neophemasoorten/rotsparkiet"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "89bbef52-4eb7-4c7e-95ff-c32c623f34db",
+    "species": "Kakariki di Forbes",
+    "mutation": "Turchese",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "FOI 2015 distingue Forbesi ancestrale dalle mutazioni di novaezelandiae. Nessuna prova specifica acquisita per questa voce.",
+    "next_evidence": "Documentazione di linea C. forbesi identificata e segregazione della mutazione, senza trasferire dati da novaezelandiae.",
+    "sources": [
+      "https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Cyanoramphus_2015",
+      "https://www.nzbirdsonline.org.nz/species/forbes-parakeet"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "9f504605-b13a-4aaf-bd86-26a8870565b3",
+    "species": "Kakariki di Forbes",
+    "mutation": "Pezzato Recessivo",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "FOI 2015 distingue Forbesi ancestrale dalle mutazioni di novaezelandiae. Nessuna prova specifica acquisita per questa voce.",
+    "next_evidence": "Documentazione di linea C. forbesi identificata e segregazione della mutazione, senza trasferire dati da novaezelandiae.",
+    "sources": [
+      "https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Cyanoramphus_2015",
+      "https://www.nzbirdsonline.org.nz/species/forbes-parakeet"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "ab517deb-8fcf-4c42-bb6b-d2aa3c5fb992",
+    "species": "Kakariki di Forbes",
+    "mutation": "Chiaro a Occhi Scuri",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "FOI 2015 distingue Forbesi ancestrale dalle mutazioni di novaezelandiae. Nessuna prova specifica acquisita per questa voce.",
+    "next_evidence": "Documentazione di linea C. forbesi identificata e segregazione della mutazione, senza trasferire dati da novaezelandiae.",
+    "sources": [
+      "https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Cyanoramphus_2015",
+      "https://www.nzbirdsonline.org.nz/species/forbes-parakeet"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "ae173406-5c11-4a4e-93c6-11281ebe7912",
+    "species": "Kakariki di Forbes",
+    "mutation": "Edged Dominante",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "FOI 2015 distingue Forbesi ancestrale dalle mutazioni di novaezelandiae. Nessuna prova specifica acquisita per questa voce.",
+    "next_evidence": "Documentazione di linea C. forbesi identificata e segregazione della mutazione, senza trasferire dati da novaezelandiae.",
+    "sources": [
+      "https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Cyanoramphus_2015",
+      "https://www.nzbirdsonline.org.nz/species/forbes-parakeet"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "21a5ce30-8757-4534-ace6-83289012f51c",
+    "species": "Kakariki di Forbes",
+    "mutation": "Ino Autosomico",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "FOI 2015 distingue Forbesi ancestrale dalle mutazioni di novaezelandiae. Nessuna prova specifica acquisita per questa voce.",
+    "next_evidence": "Documentazione di linea C. forbesi identificata e segregazione della mutazione, senza trasferire dati da novaezelandiae.",
+    "sources": [
+      "https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Cyanoramphus_2015",
+      "https://www.nzbirdsonline.org.nz/species/forbes-parakeet"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "24d95f17-5fd4-416b-bfbb-5df440fe4614",
+    "species": "Neophema elegans",
+    "mutation": "Turchese",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "La voce non è convalidata dalle sezioni specifiche Elegante consultate. Modelli dello Splendido non trasferibili automaticamente.",
+    "next_evidence": "Fonte primaria successiva che documenti presenza e trasmissione in N. elegans.",
+    "sources": [
+      "https://www.neophemastudiegroep.com/de-neophemasoorten/elegantparkiet",
+      "https://www.ornithologies.fr/html/telecharger/pdf/standards/perrucheelegante.pdf",
+      "https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": "PARTIAL"
+  },
+  {
+    "mutation_id": "db9e460c-9a66-41b0-b706-9849c0c6d6fb",
+    "species": "Psittacula eupatria",
+    "mutation": "Opalino",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "Nessuna fonte primaria specifica acquisita per il modello Opalino; le liste secondarie non bastano.",
+    "next_evidence": "Documentazione della linea identificata e segregazioni specifiche in P. eupatria.",
+    "sources": [
+      "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm",
+      "https://www.neornilab.be/it/analisi/psittacula-eupatria-parrocchetto-alessandrino"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "75e7fc34-09fd-4293-9fbc-650dbee06417",
+    "species": "Kakariki di Forbes",
+    "mutation": "Fallow Pallido",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "FOI 2015 distingue Forbesi ancestrale dalle mutazioni di novaezelandiae. Nessuna prova specifica acquisita per questa voce.",
+    "next_evidence": "Documentazione di linea C. forbesi identificata e segregazione della mutazione, senza trasferire dati da novaezelandiae.",
+    "sources": [
+      "https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Cyanoramphus_2015",
+      "https://www.nzbirdsonline.org.nz/species/forbes-parakeet"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "7f94dc79-328a-4a29-a7db-9a6df8d32519",
+    "species": "Kakariki di Forbes",
+    "mutation": "Cinnamon",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "FOI 2015 distingue Forbesi ancestrale dalle mutazioni di novaezelandiae. Nessuna prova specifica acquisita per questa voce.",
+    "next_evidence": "Documentazione di linea C. forbesi identificata e segregazione della mutazione, senza trasferire dati da novaezelandiae.",
+    "sources": [
+      "https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Cyanoramphus_2015",
+      "https://www.nzbirdsonline.org.nz/species/forbes-parakeet"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "bf771cf4-86eb-48f6-8d09-a7347cfcaa78",
+    "species": "Kakariki di Forbes",
+    "mutation": "Spangle",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "FOI 2015 distingue Forbesi ancestrale dalle mutazioni di novaezelandiae. Nessuna prova specifica acquisita per questa voce.",
+    "next_evidence": "Documentazione di linea C. forbesi identificata e segregazione della mutazione, senza trasferire dati da novaezelandiae.",
+    "sources": [
+      "https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Cyanoramphus_2015",
+      "https://www.nzbirdsonline.org.nz/species/forbes-parakeet"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "ce8320fa-ba5c-41ee-8f2b-0c584f0c8038",
+    "species": "Kakariki di Forbes",
+    "mutation": "Blu 1",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "FOI 2015 distingue Forbesi ancestrale dalle mutazioni di novaezelandiae. Nessuna prova specifica acquisita per questa voce.",
+    "next_evidence": "Documentazione di linea C. forbesi identificata e segregazione della mutazione, senza trasferire dati da novaezelandiae.",
+    "sources": [
+      "https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Cyanoramphus_2015",
+      "https://www.nzbirdsonline.org.nz/species/forbes-parakeet"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "35981d61-79a5-40db-9744-36d7c6fa0a1e",
+    "species": "Neophema elegans",
+    "mutation": "Viola",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "La voce non è convalidata dalle sezioni specifiche Elegante consultate. Modelli dello Splendido non trasferibili automaticamente.",
+    "next_evidence": "Fonte primaria successiva che documenti presenza e trasmissione in N. elegans.",
+    "sources": [
+      "https://www.neophemastudiegroep.com/de-neophemasoorten/elegantparkiet",
+      "https://www.ornithologies.fr/html/telecharger/pdf/standards/perrucheelegante.pdf",
+      "https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "39453183-c4e2-404e-8016-e6f288085f46",
+    "species": "Psittacula eupatria",
+    "mutation": "Pezzato Recessivo",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "NeorniLab elenca recessive pied1 come ricerca in corso: non basta a validare tutti gli incroci.",
+    "next_evidence": "Documentazione della linea identificata e segregazioni specifiche in P. eupatria.",
+    "sources": [
+      "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm",
+      "https://www.neornilab.be/it/analisi/psittacula-eupatria-parrocchetto-alessandrino"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "380bac22-f1d7-4f56-a664-6ba7e7da1a54",
+    "species": "Forpus passerinus",
+    "mutation": "Fallow",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "Lo standard specifico consultato descrive Misty; non convalida questa mutazione né il suo modello.",
+    "next_evidence": "Dati originali di questa mutazione in F. passerinus, senza trasferire dati da coelestis.",
+    "sources": [
+      "https://www.nbvv.nl/wp-content/uploads/forpus-dwergpapegaaien-overige-soorten-2008-2020-1.pdf",
+      "https://www.forpus.it/MutazioniAltreSpecie.html"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "49bfb75d-d912-4569-9f33-1795c270b6e0",
+    "species": "Neophema petrophila",
+    "mutation": "Fallow",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "NSG riferisce mutazioni probabilmente fallow/cinnamon, senza descrizione della loro ereditarietà.",
+    "next_evidence": "Resoconto originale della linea australiana, identificazione e incroci.",
+    "sources": [
+      "https://www.neophemastudiegroep.com/de-neophemasoorten/rotsparkiet"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "59a5cba1-6b9b-48bf-bdd2-9d9b9ddffa27",
+    "species": "Neophema elegans",
+    "mutation": "Opalino",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "La voce non è convalidata dalle sezioni specifiche Elegante consultate. Modelli dello Splendido non trasferibili automaticamente.",
+    "next_evidence": "Fonte primaria successiva che documenti presenza e trasmissione in N. elegans.",
+    "sources": [
+      "https://www.neophemastudiegroep.com/de-neophemasoorten/elegantparkiet",
+      "https://www.ornithologies.fr/html/telecharger/pdf/standards/perrucheelegante.pdf",
+      "https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "5d19e212-8d11-446b-9079-013d1dc3abea",
+    "species": "Forpus passerinus",
+    "mutation": "Fattore Scuro",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "Martin e allevatore riportano Dark; NBvV descrive Misty. Identità della linea e relazione tra nomi da chiarire.",
+    "next_evidence": "Conferma di linea Dark distinta da Misty e documentazione dei fattori.",
+    "sources": [
+      "https://www.nbvv.nl/wp-content/uploads/forpus-dwergpapegaaien-overige-soorten-2008-2020-1.pdf",
+      "https://www.forpus.it/MutazioniAltreSpecie.html",
+      "https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "9f10d1fb-a87d-4f1b-a026-019392c613a0",
+    "species": "Forpus passerinus",
+    "mutation": "Ino",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "Lo standard specifico consultato descrive Misty; non convalida questa mutazione né il suo modello.",
+    "next_evidence": "Dati originali di questa mutazione in F. passerinus, senza trasferire dati da coelestis.",
+    "sources": [
+      "https://www.nbvv.nl/wp-content/uploads/forpus-dwergpapegaaien-overige-soorten-2008-2020-1.pdf",
+      "https://www.forpus.it/MutazioniAltreSpecie.html"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "a9091706-79d8-48af-86c8-62b98ba6c72c",
+    "species": "Neopsephotus bourkii",
+    "mutation": "Faded",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "ABAP indica Faded recessivo; permane il conflitto di nomenclatura/trasmissione registrato nella revisione precedente.",
+    "next_evidence": "Riconciliare la linea australiana con la descrizione sesso-legata, prima di assegnare un modello unico.",
+    "sources": [
+      "https://www.abap.be/la-perruche-de-bourkes/",
+      "https://www.ornithologies.fr/html/telecharger/pdf/standards/thesepsittacides.pdf"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "b7878fc0-e381-4d63-93fc-df552e27ed10",
+    "species": "Neophema pulchella",
+    "mutation": "Petto Arancio",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "Petto Arancio è descritto nello Splendido; la conferma specifica per pulchella non è stata trovata.",
+    "next_evidence": "Distinguere mutazione da selezione del colore e documentare trasmissione in pulchella.",
+    "sources": [
+      "https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "d2c9e54c-5246-4edf-9521-21cf0e5e93dc",
+    "species": "Psittacula eupatria",
+    "mutation": "Pezzato Dominante",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "La fonte distingue pezzature ereditarie e modificazioni, ma non assegna un modello dominante verificato.",
+    "next_evidence": "Documentazione della linea identificata e segregazioni specifiche in P. eupatria.",
+    "sources": [
+      "https://www.psittacula-world.com/EN/Mutations/P-eupatria.htm",
+      "https://www.neornilab.be/it/analisi/psittacula-eupatria-parrocchetto-alessandrino"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "d61f5bf2-a4ba-4922-86a1-84ea2e05000a",
+    "species": "Forpus passerinus",
+    "mutation": "Blu",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "Lo standard specifico consultato descrive Misty; non convalida questa mutazione né il suo modello.",
+    "next_evidence": "Dati originali di questa mutazione in F. passerinus, senza trasferire dati da coelestis.",
+    "sources": [
+      "https://www.nbvv.nl/wp-content/uploads/forpus-dwergpapegaaien-overige-soorten-2008-2020-1.pdf",
+      "https://www.forpus.it/MutazioniAltreSpecie.html"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "e7c65ed5-2254-450b-b10d-fdc0766665e9",
+    "species": "Neopsephotus bourkii",
+    "mutation": "Dun Fallow",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "KBOF colloca Dun Fallow nello Splendido; i tipi fallow di Bourke non identificano questa voce.",
+    "next_evidence": "Fonte specifica Bourke Dun Fallow, distinta da Pale Fallow e fallow non tipizzato.",
+    "sources": [
+      "https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf",
+      "https://www.abap.be/la-perruche-de-bourkes/"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "ed595e02-a3f1-4433-aed9-dba475cc0696",
+    "species": "Neophema splendida",
+    "mutation": "Fattore Scuro",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "KBOF segnala scambio con Viola: gli incroci citati non producevano il doppio fattore scuro atteso.",
+    "next_evidence": "Prova successiva di vera linea scura, distinta da Viola.",
+    "sources": [
+      "https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "f0314071-3d6f-4d41-9885-af209136df9b",
+    "species": "Neophema elegans",
+    "mutation": "Pallid",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "La voce non è convalidata dalle sezioni specifiche Elegante consultate. Modelli dello Splendido non trasferibili automaticamente.",
+    "next_evidence": "Fonte primaria successiva che documenti presenza e trasmissione in N. elegans.",
+    "sources": [
+      "https://www.neophemastudiegroep.com/de-neophemasoorten/elegantparkiet",
+      "https://www.ornithologies.fr/html/telecharger/pdf/standards/perrucheelegante.pdf",
+      "https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  },
+  {
+    "mutation_id": "e6bef3e4-d463-4d7b-b35d-a365ffa4b774",
+    "species": "Kakariki di Forbes",
+    "mutation": "Blu 2",
+    "state": "REVIEWED_STILL_PENDING",
+    "calculation_enabled": false,
+    "reason": "FOI 2015 distingue Forbesi ancestrale dalle mutazioni di novaezelandiae. Nessuna prova specifica acquisita per questa voce.",
+    "next_evidence": "Documentazione di linea C. forbesi identificata e segregazione della mutazione, senza trasferire dati da novaezelandiae.",
+    "sources": [
+      "https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Cyanoramphus_2015",
+      "https://www.nzbirdsonline.org.nz/species/forbes-parakeet"
+    ],
+    "review_date": "2026-12-19",
+    "batch": "MASTER94_BATCH01_30",
+    "catalog_status_correction": null
+  }
+]
