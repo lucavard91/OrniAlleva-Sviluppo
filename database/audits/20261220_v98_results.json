@@ -1,0 +1,119 @@
+{
+  "release": "34.18.98",
+  "project": "Sviluppo",
+  "active": 685,
+  "enabled_before": 575,
+  "enabled_after": 587,
+  "newly_calculable": 12,
+  "new_transmission_only": 3,
+  "previous_batch30_enabled": [
+    "Forpus passerinus / Fattore Scuro",
+    "Neopsephotus bourkii / Faded"
+  ],
+  "excluded": 16,
+  "unresolved": 82,
+  "unexpected_authorization_changes": 0,
+  "approved_profile_database_counts": {
+    "permissions": 587,
+    "active": 685,
+    "available": 587,
+    "excluded": 16
+  },
+  "test_scope": "jsdom, rete disabilitata. Autorizzazioni e contatori riprodotti dai dati di Sviluppo. Nessun test su dispositivo fisico.",
+  "targeted": {
+    "summary": [
+      {
+        "species": "Cardellino",
+        "mutation": "Pezzato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Organetto",
+        "mutation": "Perlato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Pappagallo cenerino",
+        "mutation": "Cinnamon",
+        "routes": 6,
+        "blocked": 3
+      },
+      {
+        "species": "Caique testa nera",
+        "mutation": "Parblue",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Lori arcobaleno",
+        "mutation": "Parblue",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Neopsephotus bourkii",
+        "mutation": "Faded",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Forpus passerinus",
+        "mutation": "Fattore Scuro",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis roseicollis",
+        "mutation": "Violet Tipo 2",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Diamante di Gould",
+        "mutation": "Fallow",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Amazzone fronte blu",
+        "mutation": "Parblue Acquamarina",
+        "routes": 17,
+        "blocked": 11
+      },
+      {
+        "species": "Parrocchetto petto rosso",
+        "mutation": "Aqua",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Diamante di Coloria",
+        "mutation": "Lutino",
+        "routes": 6,
+        "blocked": 3
+      }
+    ],
+    "routes": 110,
+    "blocked": 44,
+    "counters": [
+      "587 / 685",
+      "Di cui 3",
+      "603 / 685",
+      "documentate: 16",
+      "da risolvere: 82"
+    ],
+    "permissionSource": "database replay"
+  },
+  "full_regression": {
+    "checks": 67,
+    "routes": 18,
+    "negatives": 4,
+    "rules": 591,
+    "crosses": 5582,
+    "blocked": 4583,
+    "scope": "Full app DOM with simulated permissions; no external resources, no database writes, no browser layout assertion",
+    "startupErrors": []
+  }
+}

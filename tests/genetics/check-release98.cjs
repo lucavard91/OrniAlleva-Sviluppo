@@ -1,0 +1,130 @@
+// Run from the repository root with jsdom available. No writes or external calls.
+// Independent probability fixtures and real DOM controls. Pass a JSON array from
+// ob_global_genetic_safety_v1 as argv[2] to replay server permissions after release.
+const fs=require('node:fs'), assert=require('node:assert/strict');
+const {JSDOM,VirtualConsole}=require('jsdom');
+const html=fs.readFileSync('index.html','utf8');
+const errors=[],vc=new VirtualConsole();
+vc.on('jsdomError',e=>{if(!e.message.includes('Could not parse CSS stylesheet')) errors.push(e.message)});
+const dom=new JSDOM(html,{url:'https://qa.invalid/',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){
+  w.alert=()=>{};w.confirm=()=>false;w.scrollTo=()=>{};w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});
+  w.HTMLElement.prototype.scrollIntoView=()=>{};w.fetch=async()=>{throw Error('Network disabled for QA')};
+}});
+const targets=[
+ ['Cardellino','Pezzato','ID'],['Organetto','Perlato','AR'],['Pappagallo cenerino','Cinnamon','SLR'],
+ ['Caique testa nera','Parblue','AR'],['Lori arcobaleno','Parblue','AR'],['Neopsephotus bourkii','Faded','AR'],
+ ['Forpus passerinus','Fattore Scuro','ID'],['Agapornis roseicollis','Violet Tipo 2','ID'],['Diamante di Gould','Fallow','AR'],
+ ['Amazzone fronte blu','Parblue Acquamarina','AAL'],['Parrocchetto petto rosso','Aqua','AAL'],['Diamante di Coloria','Lutino','ZTX']
+];
+const replay=process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2],'utf8')):targets.map(([specie,mutazione])=>({specie,mutazione,previsione_autorizzata:true}));
+// Optional argv[3] holds approved, active rows {s:species,m:mutation,a:authorized,e:excluded}.
+const snapshot=process.argv[3]?JSON.parse(fs.readFileSync(process.argv[3],'utf8')):null;
+async function exercise(targets,permissions,snapshot){
+ const el=id=>document.getElementById(id);
+ const change=(e,val,event='change')=>{e.value=val;e.dispatchEvent(new Event(event,{bubbles:true}))};
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const settle=async test=>{for(let i=0;i<100&&!test();i++)await new Promise(r=>setTimeout(r,10));check(test(),'Timed out')};
+ const click=async id=>{el(id).click();await settle(()=>!el(id).disabled)};
+ accessoValido=()=>true;leggi=async()=>[];v21LoadCatalogChoices=async()=>false;v22LoadGenSubjects=async()=>true;V22_GEN_SUBJECTS=[];
+ el('app').classList.remove('hidden');el('app').style.display='block';
+ for(const id of ['loginScreen','registerScreen','recoverAccountScreen','resetScreen','phoneAuthScreen'])toggle(id,false);
+ v21AuthorizedRules=async()=>permissions;
+ await apriPagina('genetica');v21OpenGeneticPanel('calcolo',true);
+ const autosomal=[
+   [[100,0,0],[50,50,0],[0,100,0]],[[50,50,0],[25,50,25],[0,50,50]],[[0,100,0],[0,50,50],[0,0,100]]
+ ];
+ const sexLinked=[
+   [[50,0,0,50,0],[0,50,0,50,0]],[[25,25,0,25,25],[0,25,25,25,25]],[[0,50,0,0,50],[0,0,50,0,50]]
+ ];
+ const result=el('v34PairResult'),mg=el('v21GenMaschio'),fg=el('v21GenFemmina'),advanced=el('v34PairAdvanced');
+ const select=(key,term,display=term)=>{
+   change(el(key+'Search'),term,'input');
+   const btn=[...el(key+'Suggestions').querySelectorAll('button')].find(x=>x.textContent===display);
+   check(btn,'No suggestion: '+key+' '+term+' ('+el(key+'Suggestions').textContent+')');btn.click();
+ };
+ const summary=[];
+ for(const [species,mutation,model] of targets){
+   const tag=species+' '+mutation,rule=v21FindRule(species,mutation);
+   check(rule?.inheritance===model&&rule.requiresExplicitGenotypes,tag+' rule');
+   check(v21RuleAuthorized(rule,permissions),tag+' denied in snapshot');
+   for(const sex of ['M','F'])check(v22KnownGenotype({specie:species,mutazione:mutation,portatore_di:mutation},rule,sex)==='?',tag+' unsafe inference');
+   const display=obReadableMutationName(mutation,species);
+   advanced.open=false;select('v21GenSpecie',species);
+   select('v34PairM',mutation,display);select('v34PairF','Ancestrale');
+   await click('v34PairCalculate');
+   check(advanced.open&&v21GenRule()===rule&&mg.value==='?'&&fg.value==='?',tag+' preselection '+el('v34PairStatus').textContent);
+   check(el('v21GenRegolaInfo').textContent.includes(rule.note),tag+' scope missing');
+   const z=model==='ZTX'||model==='SLR',aal=model==='AAL';
+   const blueVariants=species==='Amazzone fronte blu'?['blue3','blue4']:['blue2'];
+   const male=z?['ZZ','ZmZ','ZmZm']:aal?['WT/WT',...blueVariants.flatMap(a=>['WT/'+a,a+'/'+a])]:['AA','Aa','aa'];
+   const female=z?['ZW','ZmW']:male;
+   for(const [field,expected] of [[mg,male],[fg,female]]){
+     const opts=[...field.options].map(o=>o.value).sort();
+     check(JSON.stringify(opts)===JSON.stringify(['?',...expected].sort()),tag+' unexpected genotype '+opts);
+   }
+   let routes=0,blocked=0;
+   async function run(m,f,expected){
+     change(mg,m);change(fg,f);await click('v21GenCalcola');
+     const msg=el('v21GenRisultato').textContent;
+     if(!expected){check(obPaginaVisibile()==='genetica'&&msg&&result.querySelectorAll('tbody tr').length===0,tag+' must reject '+m+' x '+f+' '+msg);blocked++;return;}
+     check(obPaginaVisibile()==='geneticaRisultato',tag+' route '+m+' x '+f+' '+msg);
+     const trs=[...result.querySelectorAll('tbody tr')];
+     const actual=trs.map(tr=>tr.cells[2].textContent+'='+tr.cells[4].textContent).sort().join(' ');
+     check(expected===actual,tag+' probabilities '+m+' x '+f+': '+actual+' expected '+expected);
+     const simple=result.querySelector('.v248-simple-result').textContent;
+     check(result.textContent.includes(rule.note)&&result.textContent.includes(rule.source)&&!/(NaN|undefined)/.test(simple),tag+' missing fields');
+     for(const tr of trs){
+       const [sex,phenotype,g,carrier]=[...tr.cells].map(x=>x.textContent);
+       if(z)check(sex===(g.endsWith('W')?'Femmina':'Maschio'),tag+' sex');
+       if(model==='AR'||model==='SLR'){
+         check((carrier==='Portatore')===(g==='Aa'||g==='Zm/Z'),tag+' carrier '+g);
+         check(/^Mutat/.test(phenotype)===['aa','ZmW','Zm/Zm'].includes(g),tag+' affected '+g);
+       }
+       if(model==='ID')check(phenotype===({aa:'Non mutato',Aa:'Singolo fattore',AA:'Doppio fattore'})[g]&&carrier==='—',tag+' dosage');
+       if(species==='Cardellino'&&g==='Aa')check(simple.includes('GOLA BIANCA'),tag+' single factor label');
+       if(model==='ZTX')check(carrier==='—'&&!/PORTATOR|MUTAT[OA]/.test(simple)&&phenotype.startsWith(['Nessuna','Una','Due'][(g.match(/Zm/g)||[]).length]),tag+' unwarranted phenotype');
+       if(aal)check(carrier===(g.startsWith('WT/blue')?g.split('/')[1]:'No')&&!/ACQUAMARINA|AQUA/.test(simple),tag+' allele');
+     }
+     el('v34PairBack').click();await settle(()=>obPaginaVisibile()==='genetica');routes++;
+   }
+   for(const m of male)for(const f of female){
+     const vars=new Set([m,f].flatMap(g=>g.match(/blue\d/g)||[]));
+     if(vars.size>1){await run(m,f,null);continue;}
+     const a=[...vars][0]||blueVariants[0];
+     const codes=z?['Z/Z','Zm/Z','Zm/Zm','ZW','ZmW']:aal?['WT/WT','WT/'+a,a+'/'+a]:male;
+     const weights=z?sexLinked[male.indexOf(m)][female.indexOf(f)]:autosomal[codes.indexOf(m)][codes.indexOf(f)];
+     const expected=codes.flatMap((g,i)=>weights[i]?[g+'='+weights[i]+'%']:[]).sort().join(' ');
+     await run(m,f,expected);
+   }
+   await run('?',female[0],null);await run(male[0],'?',null);
+   check(!v22RowsFor(rule,'invalid',female[0])&&!v22RowsFor(rule,male[0],'invalid'),tag+' invalid codes');
+   v21AuthorizedRules=async()=>permissions.filter(p=>p.specie!==species||p.mutazione!==mutation);
+   await run(male[0],female[0],null);
+   v21AuthorizedRules=async()=>permissions;
+   summary.push({species,mutation,routes,blocked});
+ }
+ let counters;
+ if(snapshot){
+   const catalog=snapshot.map((x,i)=>({mutation_id:String(i+1),specie:x.s,mutazione:x.m,previsione_autorizzata:x.a}));
+   const classified=catalog.filter((x,i)=>snapshot[i].e).map(x=>({id:x.mutation_id,metadata:{genetic_management_v1:{state:'NON_CALCOLABILE',calculation_enabled:false,source:'test'}}}));
+   const original=sb;
+   try{
+     sb={from(name){
+       const rows=name==='ob_mutations'?classified:catalog;
+       return {select(){return this},neq(){return this},not(){return this},contains(){return this},order(){return this},range(a,b){return {data:rows.slice(a,b+1)}}};
+     }};
+     await v239RenderManagement();
+     const body=el('v239ManagementSummary').textContent;
+     const fields=['587 / 685','Di cui 3','603 / 685','documentate: 16','da risolvere: 82'];
+     check(fields.every(f=>body.includes(f)),'Coverage mismatch '+body.slice(0,250));
+     counters=fields;
+   }finally{sb=original}
+ }
+ return {summary,routes:summary.reduce((n,x)=>n+x.routes,0),blocked:summary.reduce((n,x)=>n+x.blocked,0),counters};
+}
+(async()=>{
+ await new Promise(resolve=>dom.window.addEventListener('load',resolve,{once:true}));
+ const result=await dom.window.eval('('+exercise.toString()+')('+JSON.stringify(targets)+','+JSON.stringify(replay)+','+JSON.stringify(snapshot)+')');
+ assert.deepEqual(errors,[]);
+ console.log(JSON.stringify({...result,permissionSource:process.argv[2]?'database replay':'fixture'}));
+})().catch(err=>{console.error(err);process.exitCode=1}).finally(()=>dom.window.close());

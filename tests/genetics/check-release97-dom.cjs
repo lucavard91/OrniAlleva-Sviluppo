@@ -61,13 +61,13 @@ async function applicationTest(){
   }
   rules++;
  }
- check('All rules exercised',rules===579);
+ check('All rules exercised, including the original registry',rules===V21_GENETIC_RULES.length&&rules>=579);
  return {checks,routes,negatives,rules,crosses,blocked,scope:'Full app DOM with simulated permissions; no external resources, no database writes, no browser layout assertion'};
 }
 (async()=>{
  await new Promise(r=>dom.window.addEventListener('load',r,{once:true}));
  const result=await dom.window.eval('('+applicationTest.toString()+')()');
  assert.deepEqual(errors,[]);
- fs.writeFileSync(path.join(root,'database/audits/20261219_v97_dom_results.json'),JSON.stringify({...result,startupErrors:errors},null,2)+'\n');
+ if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify({...result,startupErrors:errors},null,2)+'\n');
  console.log(JSON.stringify({...result,checks:result.checks.length,startupErrors:errors}));
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>dom.window.close());
