@@ -1,5 +1,5 @@
 // Run from the repository root with jsdom available. No writes or external calls.
-// Releases 98 and 99. Independent probability fixtures and real DOM controls. Pass a JSON array from
+// Releases 98, 99 and 101. Independent probability fixtures and real DOM controls. Pass a JSON array from
 // ob_global_genetic_safety_v1 as argv[2] to replay server permissions after release.
 const fs=require('node:fs'), assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
@@ -11,6 +11,16 @@ const dom=new JSDOM(html,{url:'https://qa.invalid/',runScripts:'dangerously',pre
   w.HTMLElement.prototype.scrollIntoView=()=>{};w.fetch=async()=>{throw Error('Network disabled for QA')};
 }});
 const targets=[
+ ["Rosella occidentale","Diluito","AR",false],
+ ["Agapornis taranta","Becco Arancione","AR",false],
+ ["Ciuffolotto","Satinet","ZTX",false],
+ ["Forpus conspicillatus","Fattore Scuro","ID",true],
+ ["Forpus xanthopterygius","Ino","ZTX",false],
+ ["Agapornis lilianae","Pale","AD",true],
+ ["Parrocchetto Regina","Pezzato","AR",true],
+ ["Parrocchetto Regina","Chiaro a Occhi Scuri","AR",true],
+ ["Pappagallo della mulga","Grigio Dominante","AD",true],
+ ["Psittacula eupatria","Opalino","ZTX",false],
  ["Parrocchetto Regina","Turchese","AR",false],
  ["Agapornis roseicollis","Quartz","AR",false],
  ["Agapornis roseicollis","Snowy","AD",false],
@@ -65,6 +75,10 @@ async function exercise(targets,permissions,snapshot){
    await click('v34PairCalculate');
    check(advanced.open&&v21GenRule()===rule&&mg.value==='?'&&fg.value==='?',tag+' preselection '+el('v34PairStatus').textContent);
    check(el('v21GenRegolaInfo').textContent.includes(rule.note),tag+' scope missing');
+   const confirmation=el('v21GenConfirmLineage');
+   if(rule.lineageCheck){
+     check(confirmation&&!confirmation.checked&&el('v21GenRegolaInfo').textContent.includes(rule.lineageCheck),tag+' explicit lineage');
+   }else check(!confirmation,tag+' unexpected lineage requirement');
    const z=model==='ZTX'||model==='SLR',aal=model==='AAL';
    const blueVariants=species==='Amazzone fronte blu'?['blue3','blue4']:['blue2'];
    const male=z?['ZZ','ZmZ','ZmZm']:aal?['WT/WT',...blueVariants.flatMap(a=>['WT/'+a,a+'/'+a])]:['AA','Aa','aa'];
@@ -101,10 +115,21 @@ async function exercise(targets,permissions,snapshot){
        }
        if(!dosage&&model==='ID')check(phenotype===({aa:'Non mutato',Aa:'Singolo fattore',AA:'Doppio fattore'})[g]&&carrier==='—',tag+' dosage');
        if(species==='Cardellino'&&g==='Aa')check(simple.includes('GOLA BIANCA'),tag+' single factor label');
+       if(model==='ZTX')check(simple.includes(rule.scopeLabel.toUpperCase())&&(!/LUTINO/.test(simple)||/LUTINO/.test(rule.scopeLabel.toUpperCase())),tag+' wrong Z label');
        if(model==='ZTX')check(carrier==='—'&&!/PORTATOR|MUTAT[OA]/.test(simple)&&phenotype.startsWith(['Nessuna','Una','Due'][(g.match(/Zm/g)||[]).length]),tag+' unwarranted phenotype');
        if(aal)check(carrier===(g.startsWith('WT/blue')?g.split('/')[1]:'No')&&!/ACQUAMARINA|AQUA/.test(simple),tag+' allele');
      }
      el('v34PairBack').click();await settle(()=>obPaginaVisibile()==='genetica');routes++;
+   }
+   if(rule.lineageCheck){
+     await run(male[0],female[0],null);
+     check(el('v21GenRisultato').textContent.includes('Conferma la linea'),tag+' lineage not checked');
+     confirmation.click();
+     v21AuthorizedRules=async()=>{confirmation.click();return permissions};
+     await run(male[0],female[0],null);
+     check(el('v21GenRisultato').textContent.includes('Selezione modificata'),tag+' stale confirmation');
+     v21AuthorizedRules=async()=>permissions;
+     confirmation.click();
    }
    for(const m of male)for(const f of female){
      const vars=new Set([m,f].flatMap(g=>g.match(/blue\d/g)||[]));
@@ -134,7 +159,7 @@ async function exercise(targets,permissions,snapshot){
      }};
      await v239RenderManagement();
      const body=el('v239ManagementSummary').textContent;
-     const fields=['597 / 685','Di cui 8','613 / 685','documentate: 16','da risolvere: 72'];
+     const fields=['607 / 685','Di cui 16','623 / 685','documentate: 16','da risolvere: 62'];
      check(fields.every(f=>body.includes(f)),'Coverage mismatch '+body.slice(0,250));
      counters=fields;
    }finally{sb=original}
