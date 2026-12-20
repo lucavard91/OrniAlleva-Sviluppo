@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.99"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.100"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3129,7 +3129,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.99";
+const OB_APP_VERSION="34.18.100";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3206,7 +3206,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.99","title":"OrniAlleva Sviluppo — 10 ulteriori calcoli genetici","notes":["Roseicollis Quartz e Snowy, Fischer Grigio GR, Personatus Cannella Cin e Parrocchetto Regina Turchese, solo per linee identificate.","Il calcolo del Ciuffato Cr per Lilianae e Personatus e di tre fattori del Parrocchetto Alessandrino mostra le copie trasmesse con genotipi noti.","Sono disponibili 597 calcoli su 685 associazioni attive, di cui 8 di sola trasmissione. Restano 72 da risolvere e 16 non calcolabili documentate."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.100","title":"OrniAlleva Sviluppo — Scelta della variante genetica","notes":["Per otto diciture ambigue puoi aprire una regola già disponibile se conosci la variante esatta dei genitori.","La scelta è manuale e apre due campi vuoti. Le schede dei soggetti restano invariate.","Dopo le 22 nuove abilitazioni delle versioni 98 e 99, restano disponibili 597 calcoli su 685 associazioni attive. I suggerimenti non aumentano il conteggio."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -13183,7 +13183,7 @@ async function v238RenderCoverage(){
     (groups[sp]||(groups[sp]=[])).push(r);
   });
   const species=Object.keys(groups).sort((a,b)=>a.localeCompare(b,"it"));
-  if(sum)sum.innerHTML="<b>"+species.length+"</b> specie · <b>"+authorized.length+"</b> regole abilitate al calcolo, nei rispettivi ambiti verificati";
+  if(sum)sum.innerHTML="<b>"+species.length+"</b> specie · <b>"+authorized.length+"</b> regole distinte. Alcune regole coprono più voci del catalogo.";
   box.innerHTML='<table class="v18-table"><thead><tr><th>Specie</th><th>Regole disponibili</th><th>Mutazioni / caratteri</th></tr></thead><tbody>'+
     species.map(sp=>{
       const rr=groups[sp].slice().sort((a,b)=>String(a.mutation).localeCompare(String(b.mutation),"it"));
@@ -13850,6 +13850,50 @@ function v34PairRenderBlueFamily(box,result){
   }
   const note=document.createElement("p");note.className="small";note.textContent="Percentuali teoriche per la serie Blu, valide per maschi e femmine. La variante genetica precisa non è conosciuta; non si determina la tonalità né si calcolano Aqua, Sapphire o altri fattori.";box.append(note);
 }
+// Ambiguous labels never become aliases or permissions. Each choice starts a separate manual cross.
+const v34VariantGuides=[
+  {"species":"Agapornis roseicollis","labels":["Blu"],"choices":["Aqua","Turchese"],"note":"Nel Roseicollis la dicitura Blu può indicare il colore visibile. Non identifica da sola la variante genetica.","source":"https://www.nbvv.nl/wp-content/uploads/Agapornis-roseicollis-deel-1-2008-2024-1.pdf#page=20"},
+  {"species":"Bolborhynchus lineola","labels":["Cannella"],"choices":["Grigio Ala"],"note":"Una linea belga chiamata in passato Cannella è stata identificata come Grigio Ala. Le due diciture non sono equivalenti per tutte le linee.","source":"https://az-agz-farben-genetik.jimdofree.com/katharin-graufl/"},
+  {"species":"Neophema splendida","labels":["Fattore Scuro"],"choices":["Viola"],"note":"Nello Splendido il fattore Viola può dare l’impressione di un verde scuro. Il colore visibile non permette di distinguere i due fattori.","source":"https://www.kbof.be/uploads/Standaardeisen/Internationale_standaard_neophema-versie_KBOF_2014.pdf#page=11"},
+  {"species":"Pyrrhura molinae","labels":["Fattore Scuro"],"choices":["Viola"],"note":"In una linea di Pyrrhura molinae ritenuta inizialmente Scuro, le prove di allevamento hanno indicato Viola. Serve la conferma della tua linea.","source":"https://www.pyrrhuras.net/en/blog/green-cheecked-conure/new-violet-mutation-in-the-green-cheeked-conure"},
+  {"species":"Parrocchetto monaco","labels":["Blu 1","Blu 2"],"choices":["Blu","Aqua","Turchese"],"note":"Nel Monaco il numero accanto a Blu non permette di scegliere fra Blu, Aqua e Turchese. Usa solo la variante identificata nella tua linea.","source":"https://www.quakerparakeets.net/genetic-basics-1"},
+  {"species":"Kakariki fronte rossa","labels":["Blu 1","Blu 2"],"choices":["Aqua","Turchese"],"note":"Per il Kakariki fronte rossa i numeri 1 e 2 non identificano con certezza Aqua e Turchese. Mantieni il genotipo sconosciuto se hai solo il numero.","source":"https://www.nbvv.nl/wp-content/uploads/Kakariki-2014-2024-1.pdf#page=11"}
+];
+function v34VariantGuide(species,mutation){
+  return v34VariantGuides.find(x=>x.labels.includes(mutation)&&obSameCatalogSpecies(species,x.species));
+}
+function v34OpenManualRule(rule,status){
+  const select=document.getElementById("v21GenMutazione"),search=document.getElementById("v21GenMutazioneSearch"),panel=document.getElementById("v34PairAdvanced");
+  if(!select||!search||!panel||v235SelectedSubject("M")||v235SelectedSubject("F"))return false;
+  const species=document.getElementById("v21GenSpecie")?.value;
+  if(!rule||v21FindRule(species,rule.mutation)!==rule||!v21ChoiceOptions.mutation.some(o=>o.value===rule.mutation))return false;
+  search.value="";
+  v21SearchChoices("mutation",false);
+  select.value=rule.mutation;
+  select.dispatchEvent(new Event("change",{bubbles:true}));
+  if(v21GenRule()!==rule)return false;
+  for(const id of ["v21GenMaschio","v21GenFemmina"])document.getElementById(id).value="?";
+  panel.open=true;
+  status.textContent="Per "+(rule.scopeLabel||obReadableMutationName(rule.mutation,species))+" servono i genotipi certi. Seleziona qui sotto lo stato di ciascun genitore.";
+  status.scrollIntoView({block:"nearest"});
+  return true;
+}
+function v34SuggestVariant(guide,permissions,status,stillCurrent){
+  const choices=guide.choices.map(name=>v21FindRule(guide.species,name))
+    .filter(rule=>rule&&v21RuleAuthorized(rule,permissions)&&v21ChoiceOptions.mutation.some(o=>o.value===rule.mutation));
+  status.textContent=guide.note;
+  if(!choices.length)return;
+  status.append(" Apri il calcolo separato solo se conosci la variante. Se hai dubbi, lascia la scelta in sospeso.");
+  for(const rule of choices){
+    const button=document.createElement("button");
+    button.type="button";button.className="secondary";
+    button.textContent="Apri "+obReadableMutationName(rule.mutation,guide.species);
+    button.addEventListener("click",()=>{
+      if(status.contains(button)&&stillCurrent())v34OpenManualRule(rule,status);
+    });
+    status.append(document.createElement("br"),button);
+  }
+}
 async function v34PairCalculate(){
   const box=document.getElementById("v34PairResult"),status=document.getElementById("v34PairStatus"),btn=document.getElementById("v34PairCalculate");
   if(!box||!status||!btn||btn.disabled)return;
@@ -13896,18 +13940,12 @@ async function v34PairCalculate(){
     if(!results.length){
       // Reuse the authorized single-trait form. Never infer a line or a genotype from a colour.
       const scoped=[...seen].filter(r=>r?.scopeLabel&&r.requiresExplicitGenotypes);
-      if(seen.size===1&&scoped.length===1&&v21RuleAuthorized(scoped[0],permissions)&&!v235SelectedSubject("M")&&!v235SelectedSubject("F")){
-        const r=scoped[0],select=document.getElementById("v21GenMutazione");
-        const search=document.getElementById("v21GenMutazioneSearch"),panel=document.getElementById("v34PairAdvanced");
-        if(select&&search&&panel&&v21ChoiceOptions.mutation.some(o=>o.value===r.mutation)){
-          search.value="";
-          v21SearchChoices("mutation",false);
-          select.value=r.mutation;
-          select.dispatchEvent(new Event("change",{bubbles:true}));
-          panel.open=true;
-          status.textContent="Per "+r.scopeLabel+" servono i genotipi certi. Seleziona qui sotto lo stato di ciascun genitore.";
-          status.scrollIntoView({block:"nearest"});
-          return;
+      if(seen.size===1&&scoped.length===1&&v21RuleAuthorized(scoped[0],permissions)&&v34OpenManualRule(scoped[0],status))return;
+      if(seen.size===1&&!male.traits.length&&!female.traits.length&&!v235SelectedSubject("M")&&!v235SelectedSubject("F")){
+        const label=[...seen][0];
+        if(typeof label==="string"){
+          const guide=v34VariantGuide(species,names.find(name=>v22Norm(name)===label));
+          if(guide){v34SuggestVariant(guide,permissions,status,stillCurrent);return;}
         }
       }
       status.textContent="Non è ancora possibile calcolare questa coppia. "+(unavailable.map(x=>v222OrnithoName(x.name)+": "+x.error).join(" ")||"Scegli almeno una mutazione conosciuta.");
@@ -13978,7 +14016,8 @@ function v21RefreshGeneticParents(){
       "ala grigia":"Nel canarino Nero Pastello l’effetto Ali Grigie dipende anche da geni modificatori. La FOI descrive il carattere a pag. 13–14 dei Criteri di giudizio 2024. La probabilità del fenotipo nella prole resta indeterminata.",
       "mogano":"I canarini Mogano e Opale studiati condividono una variante di MLPH. Il contributo dei modificatori resta da definire, quindi il fenotipo Mogano non ha una percentuale verificata (Bovo et al., DOI 10.1111/age.13331)."
     };
-    if(info)info.textContent=!specie?"Seleziona prima una specie.":!mutation?"Seleziona la mutazione da calcolare.":(obDomesticCanaryName(specie)&&canaryNotes[mutation])||"Mutazione presente nel catalogo; calcolo non disponibile finché il motore non supporta una regola verificata.";
+    const guide=v34VariantGuide(specie,document.getElementById("v21GenMutazione")?.value);
+    if(info)info.textContent=guide?guide.note+" Per scegliere una variante confermata usa Calcola prole con i due genitori inseriti manualmente.":!specie?"Seleziona prima una specie.":!mutation?"Seleziona la mutazione da calcolare.":(obDomesticCanaryName(specie)&&canaryNotes[mutation])||"Mutazione presente nel catalogo; calcolo non disponibile finché il motore non supporta una regola verificata.";
     for(const id of ["v21GenMaschio","v21GenFemmina"]){
       const select=document.getElementById(id);
       if(select)select.innerHTML='<option value="?">— Seleziona prima la mutazione —</option>';
