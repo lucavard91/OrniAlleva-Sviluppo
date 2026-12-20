@@ -1,0 +1,188 @@
+{
+  "release": "34.18.99",
+  "project": "Sviluppo",
+  "active": 685,
+  "enabled_before": 587,
+  "enabled_after": 597,
+  "newly_calculable": 10,
+  "new_transmission_only": 5,
+  "total_transmission_only": 8,
+  "previous_batch30_enabled_indices": [
+    1,
+    17,
+    21,
+    23,
+    25
+  ],
+  "excluded": 16,
+  "unresolved": 72,
+  "unexpected_authorization_changes": 0,
+  "approved_profile_database_counts": {
+    "permissions": 597,
+    "active": 685,
+    "available": 597,
+    "excluded": 16
+  },
+  "catalog_map": {
+    "authorized": 595,
+    "unbound": [],
+    "alias_matches": 21
+  },
+  "test_scope": "jsdom con permessi letti dalla vista di Sviluppo nel contesto di un profilo approvato. Le prime 10 voci della lista sono della 34.18.99, le altre 12 della 34.18.98. Nessun test su dispositivo fisico.",
+  "targeted": {
+    "summary": [
+      {
+        "species": "Parrocchetto Regina",
+        "mutation": "Turchese",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis roseicollis",
+        "mutation": "Quartz",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis roseicollis",
+        "mutation": "Snowy",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis fischeri",
+        "mutation": "Grigio",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis personatus",
+        "mutation": "Cannella",
+        "routes": 6,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis lilianae",
+        "mutation": "Ciuffato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis personatus",
+        "mutation": "Ciuffato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Psittacula eupatria",
+        "mutation": "Fattore Scuro",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Psittacula eupatria",
+        "mutation": "Pezzato Dominante",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Psittacula eupatria",
+        "mutation": "Pezzato Recessivo",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Cardellino",
+        "mutation": "Pezzato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Organetto",
+        "mutation": "Perlato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Pappagallo cenerino",
+        "mutation": "Cinnamon",
+        "routes": 6,
+        "blocked": 3
+      },
+      {
+        "species": "Caique testa nera",
+        "mutation": "Parblue",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Lori arcobaleno",
+        "mutation": "Parblue",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Neopsephotus bourkii",
+        "mutation": "Faded",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Forpus passerinus",
+        "mutation": "Fattore Scuro",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis roseicollis",
+        "mutation": "Violet Tipo 2",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Diamante di Gould",
+        "mutation": "Fallow",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Amazzone fronte blu",
+        "mutation": "Parblue Acquamarina",
+        "routes": 17,
+        "blocked": 11
+      },
+      {
+        "species": "Parrocchetto petto rosso",
+        "mutation": "Aqua",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Diamante di Coloria",
+        "mutation": "Lutino",
+        "routes": 6,
+        "blocked": 3
+      }
+    ],
+    "routes": 197,
+    "blocked": 74,
+    "counters": [
+      "597 / 685",
+      "Di cui 8",
+      "613 / 685",
+      "documentate: 16",
+      "da risolvere: 72"
+    ],
+    "permissionSource": "database replay"
+  },
+  "full_regression": {
+    "checks": 67,
+    "routes": 18,
+    "negatives": 4,
+    "rules": 601,
+    "crosses": 5669,
+    "blocked": 4652,
+    "scope": "Full app DOM with simulated permissions; no external resources, no database writes, no browser layout assertion",
+    "startupErrors": []
+  }
+}

@@ -1,5 +1,5 @@
 // Run from the repository root with jsdom available. No writes or external calls.
-// Independent probability fixtures and real DOM controls. Pass a JSON array from
+// Releases 98 and 99. Independent probability fixtures and real DOM controls. Pass a JSON array from
 // ob_global_genetic_safety_v1 as argv[2] to replay server permissions after release.
 const fs=require('node:fs'), assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
@@ -11,6 +11,17 @@ const dom=new JSDOM(html,{url:'https://qa.invalid/',runScripts:'dangerously',pre
   w.HTMLElement.prototype.scrollIntoView=()=>{};w.fetch=async()=>{throw Error('Network disabled for QA')};
 }});
 const targets=[
+ ["Parrocchetto Regina","Turchese","AR",false],
+ ["Agapornis roseicollis","Quartz","AR",false],
+ ["Agapornis roseicollis","Snowy","AD",false],
+ ["Agapornis fischeri","Grigio","AD",false],
+ ["Agapornis personatus","Cannella","SLR",false],
+ ["Agapornis lilianae","Ciuffato","ID",true],
+ ["Agapornis personatus","Ciuffato","ID",true],
+ ["Psittacula eupatria","Fattore Scuro","ID",true],
+ ["Psittacula eupatria","Pezzato Dominante","AD",true],
+ ["Psittacula eupatria","Pezzato Recessivo","AR",true],
+
  ['Cardellino','Pezzato','ID'],['Organetto','Perlato','AR'],['Pappagallo cenerino','Cinnamon','SLR'],
  ['Caique testa nera','Parblue','AR'],['Lori arcobaleno','Parblue','AR'],['Neopsephotus bourkii','Faded','AR'],
  ['Forpus passerinus','Fattore Scuro','ID'],['Agapornis roseicollis','Violet Tipo 2','ID'],['Diamante di Gould','Fallow','AR'],
@@ -43,7 +54,7 @@ async function exercise(targets,permissions,snapshot){
    check(btn,'No suggestion: '+key+' '+term+' ('+el(key+'Suggestions').textContent+')');btn.click();
  };
  const summary=[];
- for(const [species,mutation,model] of targets){
+ for(const [species,mutation,model,dosage] of targets){
    const tag=species+' '+mutation,rule=v21FindRule(species,mutation);
    check(rule?.inheritance===model&&rule.requiresExplicitGenotypes,tag+' rule');
    check(v21RuleAuthorized(rule,permissions),tag+' denied in snapshot');
@@ -76,11 +87,19 @@ async function exercise(targets,permissions,snapshot){
      for(const tr of trs){
        const [sex,phenotype,g,carrier]=[...tr.cells].map(x=>x.textContent);
        if(z)check(sex===(g.endsWith('W')?'Femmina':'Maschio'),tag+' sex');
-       if(model==='AR'||model==='SLR'){
+       if(dosage){
+         const count=g==='Aa'?1:Number((model==='AR'?g==='aa':g==='AA'))*2;
+         check(phenotype.startsWith(['Nessuna copia','Una copia','Due copie'][count])&&carrier==='—',tag+' dosage and no carrier');
+         check(!/PORTATOR|MUTAT[OA]/.test(simple)&&simple.includes(phenotype.toUpperCase()),tag+' dosage only');
+         check(v21Autosomal(m,f,model,{...rule,doseLabels:null})===null,tag+' fail closed');
+       }else if(model==='AD'){
+         check(phenotype===(g==='aa'?'Non mutato':'Mutato')&&carrier==='—',tag+' dominant');
+         if(g!=='aa')check(simple.includes(g==='Aa'?'ETEROZIGOTE':'OMOZIGOTE'),tag+' dominant zygosity');
+       }else if(model==='AR'||model==='SLR'){
          check((carrier==='Portatore')===(g==='Aa'||g==='Zm/Z'),tag+' carrier '+g);
          check(/^Mutat/.test(phenotype)===['aa','ZmW','Zm/Zm'].includes(g),tag+' affected '+g);
        }
-       if(model==='ID')check(phenotype===({aa:'Non mutato',Aa:'Singolo fattore',AA:'Doppio fattore'})[g]&&carrier==='—',tag+' dosage');
+       if(!dosage&&model==='ID')check(phenotype===({aa:'Non mutato',Aa:'Singolo fattore',AA:'Doppio fattore'})[g]&&carrier==='—',tag+' dosage');
        if(species==='Cardellino'&&g==='Aa')check(simple.includes('GOLA BIANCA'),tag+' single factor label');
        if(model==='ZTX')check(carrier==='—'&&!/PORTATOR|MUTAT[OA]/.test(simple)&&phenotype.startsWith(['Nessuna','Una','Due'][(g.match(/Zm/g)||[]).length]),tag+' unwarranted phenotype');
        if(aal)check(carrier===(g.startsWith('WT/blue')?g.split('/')[1]:'No')&&!/ACQUAMARINA|AQUA/.test(simple),tag+' allele');
@@ -115,7 +134,7 @@ async function exercise(targets,permissions,snapshot){
      }};
      await v239RenderManagement();
      const body=el('v239ManagementSummary').textContent;
-     const fields=['587 / 685','Di cui 3','603 / 685','documentate: 16','da risolvere: 82'];
+     const fields=['597 / 685','Di cui 8','613 / 685','documentate: 16','da risolvere: 72'];
      check(fields.every(f=>body.includes(f)),'Coverage mismatch '+body.slice(0,250));
      counters=fields;
    }finally{sb=original}
