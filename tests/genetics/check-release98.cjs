@@ -1,5 +1,5 @@
 // Run from the repository root with jsdom available. No writes or external calls.
-// Releases 98, 99 and 101. Independent probability fixtures and real DOM controls. Pass a JSON array from
+// Releases 98, 99, 101 and 102. Independent probability fixtures and real DOM controls. Pass a JSON array from
 // ob_global_genetic_safety_v1 as argv[2] to replay server permissions after release.
 const fs=require('node:fs'), assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
@@ -11,6 +11,12 @@ const dom=new JSDOM(html,{url:'https://qa.invalid/',runScripts:'dangerously',pre
   w.HTMLElement.prototype.scrollIntoView=()=>{};w.fetch=async()=>{throw Error('Network disabled for QA')};
 }});
 const targets=[
+ ["Agapornis pullarius","Aqua","AR",true],
+ ["Agapornis pullarius","Fattore Scuro","ID",true],
+ ["Agapornis pullarius","Bronze Fallow","AR",true],
+ ["Agapornis pullarius","Diluito","AR",true],
+ ["Agapornis pullarius","Pale Fallow","AR",true],
+ ["Forpus coelestis","Viola","ID",true],
  ["Rosella occidentale","Diluito","AR",false],
  ["Agapornis taranta","Becco Arancione","AR",false],
  ["Ciuffolotto","Satinet","ZTX",false],
@@ -159,7 +165,7 @@ async function exercise(targets,permissions,snapshot){
      }};
      await v239RenderManagement();
      const body=el('v239ManagementSummary').textContent;
-     const fields=['607 / 685','Di cui 16','623 / 685','documentate: 16','da risolvere: 62'];
+     const fields=['613 / 685','Di cui 22','629 / 685','documentate: 16','da risolvere: 56'];
      check(fields.every(f=>body.includes(f)),'Coverage mismatch '+body.slice(0,250));
      counters=fields;
    }finally{sb=original}

@@ -1,0 +1,327 @@
+{
+  "release": "34.18.102",
+  "project": "Sviluppo",
+  "active": 685,
+  "enabled_before": 607,
+  "enabled_after": 613,
+  "newly_calculable": 6,
+  "new_transmission_only": 6,
+  "total_transmission_only": 22,
+  "previous_batch30_enabled_indices": [
+    1,
+    11,
+    17,
+    21,
+    23,
+    25
+  ],
+  "excluded": 16,
+  "unresolved": 56,
+  "unexpected_authorization_changes": 0,
+  "approved_profile_database_counts": {
+    "permissions": 613,
+    "active": 685,
+    "available": 613,
+    "excluded": 16
+  },
+  "catalog_map": {
+    "authorized": 611,
+    "unbound": [],
+    "alias_matches": 21,
+    "description": "Voci con nome diverso dal modello corrispondente. Nessuna autorizzazione priva di regola."
+  },
+  "test_scope": "Prove in jsdom con i permessi di Sviluppo letti per un profilo approvato. Le prime 6 associazioni sono nuove, le 10 successive della versione 101. Il collaudo generale usa permessi simulati.",
+  "targeted": {
+    "summary": [
+      {
+        "species": "Agapornis pullarius",
+        "mutation": "Aqua",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Agapornis pullarius",
+        "mutation": "Fattore Scuro",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Agapornis pullarius",
+        "mutation": "Bronze Fallow",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Agapornis pullarius",
+        "mutation": "Diluito",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Agapornis pullarius",
+        "mutation": "Pale Fallow",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Forpus coelestis",
+        "mutation": "Viola",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Rosella occidentale",
+        "mutation": "Diluito",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Agapornis taranta",
+        "mutation": "Becco Arancione",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Ciuffolotto",
+        "mutation": "Satinet",
+        "routes": 6,
+        "blocked": 5
+      },
+      {
+        "species": "Forpus conspicillatus",
+        "mutation": "Fattore Scuro",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Forpus xanthopterygius",
+        "mutation": "Ino",
+        "routes": 6,
+        "blocked": 5
+      },
+      {
+        "species": "Agapornis lilianae",
+        "mutation": "Pale",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Parrocchetto Regina",
+        "mutation": "Pezzato",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Parrocchetto Regina",
+        "mutation": "Chiaro a Occhi Scuri",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Pappagallo della mulga",
+        "mutation": "Grigio Dominante",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Psittacula eupatria",
+        "mutation": "Opalino",
+        "routes": 6,
+        "blocked": 5
+      },
+      {
+        "species": "Parrocchetto Regina",
+        "mutation": "Turchese",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis roseicollis",
+        "mutation": "Quartz",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis roseicollis",
+        "mutation": "Snowy",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis fischeri",
+        "mutation": "Grigio",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis personatus",
+        "mutation": "Cannella",
+        "routes": 6,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis lilianae",
+        "mutation": "Ciuffato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis personatus",
+        "mutation": "Ciuffato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Psittacula eupatria",
+        "mutation": "Fattore Scuro",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Psittacula eupatria",
+        "mutation": "Pezzato Dominante",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Psittacula eupatria",
+        "mutation": "Pezzato Recessivo",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Cardellino",
+        "mutation": "Pezzato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Organetto",
+        "mutation": "Perlato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Pappagallo cenerino",
+        "mutation": "Cinnamon",
+        "routes": 6,
+        "blocked": 3
+      },
+      {
+        "species": "Caique testa nera",
+        "mutation": "Parblue",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Lori arcobaleno",
+        "mutation": "Parblue",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Neopsephotus bourkii",
+        "mutation": "Faded",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Forpus passerinus",
+        "mutation": "Fattore Scuro",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis roseicollis",
+        "mutation": "Violet Tipo 2",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Diamante di Gould",
+        "mutation": "Fallow",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Amazzone fronte blu",
+        "mutation": "Parblue Acquamarina",
+        "routes": 17,
+        "blocked": 11
+      },
+      {
+        "species": "Parrocchetto petto rosso",
+        "mutation": "Aqua",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Diamante di Coloria",
+        "mutation": "Lutino",
+        "routes": 6,
+        "blocked": 3
+      }
+    ],
+    "routes": 332,
+    "blocked": 154,
+    "counters": [
+      "613 / 685",
+      "Di cui 22",
+      "629 / 685",
+      "documentate: 16",
+      "da risolvere: 56"
+    ],
+    "permissionSource": "database replay"
+  },
+  "all_models": {
+    "checks": 67,
+    "routes": 18,
+    "negatives": 4,
+    "rules": 617,
+    "crosses": 5804,
+    "blocked": 4761,
+    "scope": "Full app DOM with simulated permissions; no external resources, no database writes, no browser layout assertion",
+    "startupErrors": []
+  },
+  "pending": {
+    "REVISIONE_OBBLIGATORIA": 9,
+    "EREDITARIETA_MANCANTE": 29,
+    "CATALOGO_DA_VALIDARE": 18
+  },
+  "guides": {
+    "labels": 10,
+    "opened": 18,
+    "revoked": 18,
+    "stale": 10,
+    "unselected": 18,
+    "source": "database replay"
+  },
+  "chromium": {
+    "version": 149,
+    "locale": "it-IT",
+    "catalog": "replay",
+    "physical_device": false,
+    "results": [
+      {
+        "width": 390,
+        "calculations": 16,
+        "missing_confirmation": 16,
+        "page_errors": 0
+      },
+      {
+        "width": 1280,
+        "calculations": 16,
+        "missing_confirmation": 16,
+        "page_errors": 0
+      }
+    ],
+    "catalog_and_reference_checks": {
+      "checks": 440,
+      "rules": 617,
+      "crosses": 5804,
+      "blocked": 4761
+    },
+    "targeted_matches_jsdom": true,
+    "guided_choices_match_jsdom": true
+  }
+}

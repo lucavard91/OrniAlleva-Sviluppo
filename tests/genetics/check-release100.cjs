@@ -12,6 +12,8 @@ const dom=new JSDOM(html,{url:'https://qa.invalid/',runScripts:'dangerously',pre
 }});
 
 const choices=[
+  ["Parrocchetto Regina","Occhio Nero Giallo",["Chiaro a Occhi Scuri","Edged Dominante"]],
+  ["Parrocchetto di Barraband","Isabel",["Cannella"]],
   ["Agapornis roseicollis","Blu",["Aqua","Turchese"]],
   ["Bolborhynchus lineola","Cannella",["Grigio Ala"]],
   ["Neophema splendida","Fattore Scuro",["Viola"]],
@@ -40,7 +42,7 @@ async function exercise(cases,snapshot){
    check(btn,'No suggestion: '+key+' '+term+' ('+el(key+'Suggestions').textContent+')');btn.click();
  };
  let opened=0,revoked=0,stale=0,unselected=0;
- check(obV3415VersioneNuova("34.18.100","34.18.99"),"version");
+ check(obV3415VersioneNuova("34.18.100","34.18.99")&&obV3415VersioneNuova("34.18.102","34.18.101"),"version");
  for(const [species,mutation,targets] of cases){
    const label=species+" "+mutation;
    check(!v21FindRule(species,mutation)&&!perms.some(p=>p.specie===species&&p.mutazione===mutation),label+" mistaken alias");
@@ -63,10 +65,16 @@ async function exercise(cases,snapshot){
      await click('v21GenCalcola');
      check(obPaginaVisibile()==='genetica'&&!el('v34PairResult').querySelector('tr'),label+' missing input');unselected++;
      const mode=v21GenRule().inheritance;
-     change(mg,mode==='SLID'?'ZmZ':'Aa');change(fg,mode==='SLID'?'ZW':mode==='AR'?'AA':'aa');
+     if(v21GenRule().lineageCheck){
+       const confirmation=el('v21GenConfirmLineage');
+       check(confirmation&&!confirmation.checked,label+' lineage is not preselected');
+       confirmation.click();
+     }
+     const zLinked=['SLID','SLR'].includes(mode);
+     change(mg,zLinked?'ZmZ':'Aa');change(fg,zLinked?'ZW':mode==='AR'?'AA':'aa');
      await click('v21GenCalcola');
      const rows=[...el('v34PairResult').querySelectorAll('tbody tr')].map(tr=>tr.cells[4].textContent).sort().join(' ');
-     check(obPaginaVisibile()==='geneticaRisultato'&&rows===(mode==='SLID'?'25% 25% 25% 25%':'50% 50%'),label+' '+name+' '+mode+' '+rows+' '+el('v21GenRisultato').textContent);opened++;
+     check(obPaginaVisibile()==='geneticaRisultato'&&rows===(zLinked?'25% 25% 25% 25%':'50% 50%'),label+' '+name+' '+mode+' '+rows+' '+el('v21GenRisultato').textContent);opened++;
      el('v34PairBack').click();await settle(()=>obPaginaVisibile()==='genetica');
      v21AuthorizedRules=async()=>perms.filter(p=>p.specie!==species||p.mutazione!==name);
      await click('v21GenCalcola');
