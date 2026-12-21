@@ -14,8 +14,8 @@ const dom=new JSDOM(html,{url:'https://qa.invalid/',runScripts:'dangerously',pre
 const choices=[
   ["Parrocchetto Regina","Occhio Nero Giallo",["Chiaro a Occhi Scuri","Edged Dominante"]],
   ["Parrocchetto di Barraband","Isabel",["Cannella"]],
-  ["Agapornis roseicollis","Blu",["Aqua","Turchese"]],
-  ["Bolborhynchus lineola","Cannella",["Grigio Ala"]],
+  ["Agapornis roseicollis","Blu",["Aqua","Turchese","Blu"]],
+  ["Bolborhynchus lineola","Cannella",["Grigio Ala","Cannella"]],
   ["Neophema splendida","Fattore Scuro",["Viola"]],
   ["Pyrrhura molinae","Fattore Scuro",["Viola"]],
   ...["Blu 1","Blu 2"].flatMap(m=>[["Parrocchetto monaco",m,["Blu","Aqua","Turchese"]],["Kakariki fronte rossa",m,["Aqua","Turchese"]]])
@@ -42,10 +42,13 @@ async function exercise(cases,snapshot){
    check(btn,'No suggestion: '+key+' '+term+' ('+el(key+'Suggestions').textContent+')');btn.click();
  };
  let opened=0,revoked=0,stale=0,unselected=0;
- check(obV3415VersioneNuova("34.18.100","34.18.99")&&obV3415VersioneNuova("34.18.102","34.18.101"),"version");
+ check(obV3415VersioneNuova("34.18.100","34.18.99")&&obV3415VersioneNuova("34.18.103","34.18.102"),"version");
  for(const [species,mutation,targets] of cases){
    const label=species+" "+mutation;
-   check(!v21FindRule(species,mutation)&&!perms.some(p=>p.specie===species&&p.mutazione===mutation),label+" mistaken alias");
+   if(targets.includes(mutation)){
+     const restricted=v21FindRule(species,mutation);
+     check(restricted?.transmissionOnly&&restricted.requiresExplicitGenotypes&&restricted.lineageCheck,label+' conditional rule');
+   }else check(!v21FindRule(species,mutation)&&!perms.some(p=>p.specie===species&&p.mutazione===mutation),label+" mistaken alias");
    select('v21GenSpecie',species);
    const choose=()=>select('v34PairM',mutation,obReadableMutationName(mutation,species));
    choose();select('v34PairF','Ancestrale');
@@ -70,7 +73,7 @@ async function exercise(cases,snapshot){
        check(confirmation&&!confirmation.checked,label+' lineage is not preselected');
        confirmation.click();
      }
-     const zLinked=['SLID','SLR'].includes(mode);
+     const zLinked=['SLID','SLR','ZTX'].includes(mode);
      change(mg,zLinked?'ZmZ':'Aa');change(fg,zLinked?'ZW':mode==='AR'?'AA':'aa');
      await click('v21GenCalcola');
      const rows=[...el('v34PairResult').querySelectorAll('tbody tr')].map(tr=>tr.cells[4].textContent).sort().join(' ');

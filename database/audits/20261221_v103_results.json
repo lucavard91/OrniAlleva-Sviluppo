@@ -1,0 +1,392 @@
+{
+  "project": "Sviluppo",
+  "release": "34.18.103",
+  "active": 685,
+  "enabled_before": 613,
+  "enabled_after": 625,
+  "total_transmission_only": 34,
+  "new_transmission_only": 12,
+  "new_phenotype_rules": 0,
+  "excluded": 19,
+  "new_exclusions": 3,
+  "unresolved": 41,
+  "pending": {
+    "REVISIONE_OBBLIGATORIA": 8,
+    "EREDITARIETA_MANCANTE": 17,
+    "CATALOGO_DA_VALIDARE": 16
+  },
+  "newly_enabled_among_original_94": 50,
+  "previous_batch30_enabled_indices": [
+    1,
+    2,
+    4,
+    11,
+    16,
+    17,
+    19,
+    21,
+    23,
+    25
+  ],
+  "unchanged_previous_permissions": 613,
+  "reviewed": 56,
+  "approved_account_snapshot": {
+    "permissions": 625,
+    "catalog": 685,
+    "unmapped_permissions": 0,
+    "alias_matches": 21,
+    "distinct_authorized_rules": 623
+  },
+  "test_scope": "Local Chromium, database permissions replayed. No real breeders or birds. Verification covers conditional transmission arithmetic and UI, not species occurrence or phenotype.",
+  "new_models": {
+    "routes": 111,
+    "blocked": 90
+  },
+  "permission_replay": {
+    "summary": [
+      {
+        "species": "Agapornis roseicollis",
+        "mutation": "Blu",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Amadina fasciata",
+        "mutation": "Grigio",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Amazzone nuca gialla",
+        "mutation": "Cinnamon-like",
+        "routes": 15,
+        "blocked": 20
+      },
+      {
+        "species": "Amazzone nuca gialla",
+        "mutation": "Lutino (NSL Ino)",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Bolborhynchus lineola",
+        "mutation": "Cannella",
+        "routes": 6,
+        "blocked": 5
+      },
+      {
+        "species": "Fanello",
+        "mutation": "Agata",
+        "routes": 15,
+        "blocked": 20
+      },
+      {
+        "species": "Neophema elegans",
+        "mutation": "Viola",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Neophema petrophila",
+        "mutation": "Cannella",
+        "routes": 6,
+        "blocked": 5
+      },
+      {
+        "species": "Neophema petrophila",
+        "mutation": "Fallow",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Rosella cremisi",
+        "mutation": "Opalino",
+        "routes": 6,
+        "blocked": 5
+      },
+      {
+        "species": "Kakariki fronte rossa",
+        "mutation": "Ino Autosomico",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Neophema elegans",
+        "mutation": "Blu",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Agapornis pullarius",
+        "mutation": "Aqua",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Agapornis pullarius",
+        "mutation": "Fattore Scuro",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Agapornis pullarius",
+        "mutation": "Bronze Fallow",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Agapornis pullarius",
+        "mutation": "Diluito",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Agapornis pullarius",
+        "mutation": "Pale Fallow",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Forpus coelestis",
+        "mutation": "Viola",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Rosella occidentale",
+        "mutation": "Diluito",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Agapornis taranta",
+        "mutation": "Becco Arancione",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Ciuffolotto",
+        "mutation": "Satinet",
+        "routes": 6,
+        "blocked": 5
+      },
+      {
+        "species": "Forpus conspicillatus",
+        "mutation": "Fattore Scuro",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Forpus xanthopterygius",
+        "mutation": "Ino",
+        "routes": 6,
+        "blocked": 5
+      },
+      {
+        "species": "Agapornis lilianae",
+        "mutation": "Pale",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Parrocchetto Regina",
+        "mutation": "Pezzato",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Parrocchetto Regina",
+        "mutation": "Chiaro a Occhi Scuri",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Pappagallo della mulga",
+        "mutation": "Grigio Dominante",
+        "routes": 9,
+        "blocked": 5
+      },
+      {
+        "species": "Psittacula eupatria",
+        "mutation": "Opalino",
+        "routes": 6,
+        "blocked": 5
+      },
+      {
+        "species": "Parrocchetto Regina",
+        "mutation": "Turchese",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis roseicollis",
+        "mutation": "Quartz",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis roseicollis",
+        "mutation": "Snowy",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis fischeri",
+        "mutation": "Grigio",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis personatus",
+        "mutation": "Cannella",
+        "routes": 6,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis lilianae",
+        "mutation": "Ciuffato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis personatus",
+        "mutation": "Ciuffato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Psittacula eupatria",
+        "mutation": "Fattore Scuro",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Psittacula eupatria",
+        "mutation": "Pezzato Dominante",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Psittacula eupatria",
+        "mutation": "Pezzato Recessivo",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Cardellino",
+        "mutation": "Pezzato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Organetto",
+        "mutation": "Perlato",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Pappagallo cenerino",
+        "mutation": "Cinnamon",
+        "routes": 6,
+        "blocked": 3
+      },
+      {
+        "species": "Caique testa nera",
+        "mutation": "Parblue",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Lori arcobaleno",
+        "mutation": "Parblue",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Neopsephotus bourkii",
+        "mutation": "Faded",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Forpus passerinus",
+        "mutation": "Fattore Scuro",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Agapornis roseicollis",
+        "mutation": "Violet Tipo 2",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Diamante di Gould",
+        "mutation": "Fallow",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Amazzone fronte blu",
+        "mutation": "Parblue Acquamarina",
+        "routes": 17,
+        "blocked": 11
+      },
+      {
+        "species": "Parrocchetto petto rosso",
+        "mutation": "Aqua",
+        "routes": 9,
+        "blocked": 3
+      },
+      {
+        "species": "Diamante di Coloria",
+        "mutation": "Lutino",
+        "routes": 6,
+        "blocked": 3
+      }
+    ],
+    "routes": 443,
+    "blocked": 244,
+    "counters": [
+      "625 / 685",
+      "Di cui 34",
+      "644 / 685",
+      "documentate: 19",
+      "da risolvere: 41"
+    ]
+  },
+  "guide_paths": {
+    "labels": 10,
+    "opened": 20,
+    "revoked": 20,
+    "stale": 10,
+    "unselected": 20
+  },
+  "chromium": [
+    {
+      "width": 390,
+      "calculations": 28,
+      "missing_confirmation": 28,
+      "page_errors": 0
+    },
+    {
+      "width": 1280,
+      "calculations": 28,
+      "missing_confirmation": 28,
+      "page_errors": 0
+    },
+    {
+      "checks": 440,
+      "rules": 629,
+      "crosses": 5915,
+      "blocked": 4882
+    }
+  ],
+  "server_negative_test": {
+    "transaction_rolled_back": true,
+    "altered_models_rejected": 12,
+    "remaining_authorized": 613,
+    "post_rollback": 625
+  },
+  "changed_client_release": false
+}
