@@ -1,5 +1,5 @@
 // Run from the repository root with jsdom available. No writes or external calls.
-// Releases 98, 99, 101, 102 and 103. Independent probability fixtures and real DOM controls. Pass a JSON array from
+// Releases 98, 99, 101, 102, 103 and 104. Independent probability fixtures and real DOM controls. Pass a JSON array from
 // ob_global_genetic_safety_v1 as argv[2] to replay server permissions after release.
 const fs=require('node:fs'), assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
@@ -11,6 +11,12 @@ const dom=new JSDOM(html,{url:'https://qa.invalid/',runScripts:'dangerously',pre
   w.HTMLElement.prototype.scrollIntoView=()=>{};w.fetch=async()=>{throw Error('Network disabled for QA')};
 }});
 const targets=[
+ ["Neophema splendida","Fattore Scuro","ATX",true],
+ ["Agapornis pullarius","Misty","MTX",false],
+ ["Amazzone ali arancioni","Lutino (NSL Ino)","ATX",true],
+ ["Diamante di Coloria","Avorio","ZTX",false],
+ ["Diamante Quadricolore","Avorio","ZTX",false],
+ ["Parrocchetto monaco","Blu 2","ATX",true],
  ["Agapornis roseicollis","Blu","ATX",true],
  ["Amadina fasciata","Grigio","ATX",true],
  ["Amazzone nuca gialla","Cinnamon-like","MTX",false],
@@ -190,9 +196,9 @@ async function exercise(targets,permissions,snapshot){
      }};
      await v239RenderManagement();
      const body=el('v239ManagementSummary').textContent;
-     const fields=['625 / 685','Di cui 34','644 / 685','documentate: 19','da risolvere: 41'];
+     const fields=['631 / 685','Di cui 40','664 / 685','documentate: 33','da risolvere: 21'];
      const pending=[...el('v239ManagementSummary').querySelectorAll(':scope > details p')];
-     check(pending.length===41&&pending.every(p=>p.querySelector('a[href^="https://"]')&&p.textContent.length>65),'Missing review or source');
+     check(pending.length===21&&pending.every(p=>p.querySelector('a[href^="https://"]')&&p.textContent.length>65),'Missing review or source');
      for(const x of snapshot.filter(x=>!x.a&&!x.e)){
        check(pending.some(p=>p.querySelector('b').textContent===x.s+' — '+x.m),x.s+' '+x.m+' not listed');
        check(!v21FindRule(x.s,x.m),x.s+' '+x.m+' leaked into rules');
