@@ -1,0 +1,258 @@
+{
+  "project": "Sviluppo",
+  "release": "34.18.105",
+  "active": 685,
+  "enabled_before": 631,
+  "enabled_after": 633,
+  "total_transmission_only": 42,
+  "new_transmission_only": 2,
+  "new_color_rules": 0,
+  "documented_noncalculable": 33,
+  "open": 19,
+  "pending_by_reason": {
+    "REVISIONE_OBBLIGATORIA": 7,
+    "EREDITARIETA_MANCANTE": 11,
+    "CATALOGO_DA_VALIDARE": 1
+  },
+  "unchanged_permissions": 631,
+  "unbound_permissions": [],
+  "reviewed": [
+    {
+      "species": "Agapornis canus",
+      "mutation": "Ino",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Antracite",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Amadina testa rossa",
+      "mutation": "Pastello",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Alabastro",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Forpus conspicillatus",
+      "mutation": "Blu",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Forpus conspicillatus",
+      "mutation": "Ino",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Forpus passerinus",
+      "mutation": "Blu",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Forpus passerinus",
+      "mutation": "Fallow",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Forpus passerinus",
+      "mutation": "Ino",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Forpus xanthopterygius",
+      "mutation": "Fattore Scuro",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Opalino",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Pallid",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Turchese",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Petto Arancio",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Dun Fallow",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Pyrrhura molinae",
+      "mutation": "Fattore Scuro",
+      "copy_model": "AUTOSOMAL_TRANSMISSION_ONLY",
+      "family_check": true,
+      "classification": "CONFIRMED_GENOTYPES_ONLY"
+    },
+    {
+      "species": "Rosella comune",
+      "mutation": "Aqua",
+      "copy_model": "AUTOSOMAL_TRANSMISSION_ONLY",
+      "family_check": true,
+      "classification": "CONFIRMED_GENOTYPES_ONLY"
+    },
+    {
+      "species": "Rosella comune",
+      "mutation": "Fallow Bronzo",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Rosella comune",
+      "mutation": "Turchese",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Rosella comune",
+      "mutation": "Viola",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Viola",
+      "copy_model": null,
+      "family_check": true,
+      "classification": "PENDING"
+    }
+  ],
+  "chromium_permissions_replay": [
+    {
+      "width": 390,
+      "calculations": 36,
+      "missing_confirmation": 36,
+      "page_errors": 0
+    },
+    {
+      "width": 1280,
+      "calculations": 36,
+      "missing_confirmation": 36,
+      "page_errors": 0
+    },
+    {
+      "checks": 440,
+      "rules": 637,
+      "crosses": 6014,
+      "blocked": 4962
+    }
+  ],
+  "observations": [
+    {
+      "width": 390,
+      "contexts": 21,
+      "comparisons": 1008,
+      "allelic": 36,
+      "autosomal": 9,
+      "registeredPairs": 1,
+      "mixedPair": true,
+      "blockedTurquoise": true,
+      "pageErrors": 0
+    },
+    {
+      "width": 1280,
+      "contexts": 21,
+      "comparisons": 1008,
+      "allelic": 36,
+      "autosomal": 9,
+      "registeredPairs": 1,
+      "mixedPair": true,
+      "blockedTurquoise": true,
+      "pageErrors": 0
+    }
+  ],
+  "independent_reports": [
+    {
+      "width": 390,
+      "contexts": 35,
+      "valid": 70,
+      "blocked": 245,
+      "advanced": 33,
+      "matrix": 15,
+      "delayedDiscarded": true,
+      "recordedFamilies": 2
+    },
+    {
+      "width": 1280,
+      "contexts": 35,
+      "valid": 70,
+      "blocked": 245,
+      "advanced": 33,
+      "matrix": 15,
+      "delayedDiscarded": true,
+      "recordedFamilies": 2
+    }
+  ],
+  "variant_guides": {
+    "labels": 10,
+    "opened": 23,
+    "revoked": 23,
+    "stale": 10,
+    "unselected": 23
+  },
+  "limited_scope_suite": {
+    "routes": 506,
+    "blocked": 294,
+    "counters": [
+      "633 / 685",
+      "Di cui 42",
+      "666 / 685",
+      "documentate: 33",
+      "da risolvere: 19"
+    ]
+  },
+  "negative_test_rolled_back": {
+    "modified_rules": 2,
+    "remaining_enabled": 631,
+    "altered_still_enabled": 0,
+    "restored": 633
+  }
+}

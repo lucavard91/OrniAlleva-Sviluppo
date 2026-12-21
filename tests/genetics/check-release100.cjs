@@ -17,7 +17,7 @@ const choices=[
   ["Agapornis roseicollis","Blu",["Aqua","Turchese","Blu"]],
   ["Bolborhynchus lineola","Cannella",["Grigio Ala","Cannella"]],
   ["Neophema splendida","Fattore Scuro",["Viola","Fattore Scuro"]],
-  ["Pyrrhura molinae","Fattore Scuro",["Viola"]],
+  ["Pyrrhura molinae","Fattore Scuro",["Viola","Fattore Scuro"]],
   ...["Blu 1","Blu 2"].flatMap(m=>[["Parrocchetto monaco",m,["Blu","Aqua","Turchese",...(m==="Blu 2"?[m]:[])]],["Kakariki fronte rossa",m,["Aqua","Turchese"]]])
 ];
 const snapshot=process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2],"utf8")):choices.flatMap(([s,m,targets])=>[{s,m,a:false},...targets.map(m=>({s,m,a:true}))]);
@@ -42,7 +42,7 @@ async function exercise(cases,snapshot){
    check(btn,'No suggestion: '+key+' '+term+' ('+el(key+'Suggestions').textContent+')');btn.click();
  };
  let opened=0,revoked=0,stale=0,unselected=0;
- check(obV3415VersioneNuova("34.18.100","34.18.99")&&obV3415VersioneNuova("34.18.104","34.18.103"),"version");
+ check(obV3415VersioneNuova("34.18.100","34.18.99")&&obV3415VersioneNuova("34.18.105","34.18.104"),"version");
  for(const [species,mutation,targets] of cases){
    const label=species+" "+mutation;
    if(targets.includes(mutation)){

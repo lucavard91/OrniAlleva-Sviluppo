@@ -14,7 +14,8 @@ base = runpy.run_path(str(Path(__file__).with_name('check-browser102.py')))
 reports = json.loads(Path(sys.argv[2]).read_text())
 assert len(reports) == len({(r["s"],r["m"]) for r in reports}) == 35
 assert sum(r["e"] for r in reports) == 14
-assert all(not r["a"] and r["sci"] == r["grant_data"]["taxon"] for r in reports)
+assert {(r["s"],r["m"]) for r in reports if r["a"]} == {("Rosella comune","Aqua"),("Pyrrhura molinae","Fattore Scuro")}
+assert all(r["sci"] == r["grant_data"]["taxon"] for r in reports)
 
 exercise = r"""async reports=>{
   const el=id=>document.getElementById(id);
@@ -39,7 +40,7 @@ exercise = r"""async reports=>{
         if(name==='ob_app_genetic_catalog_v1'){
           const i=reports.findIndex(r=>r.s===query.specie&&r.m===query.mutazione);
           if(i<0)return {data:null};
-          return {data:{...query,mutation_id:'qa'+i,previsione_autorizzata:mode==='promoted'?true:reports[i].a}};
+          return {data:{...query,mutation_id:'qa'+i,previsione_autorizzata:mode==='changed'?!reports[i].a:reports[i].a}};
         }
         check(name==='ob_mutations','unexpected data access');
         if(mode==='delay')await new Promise(resolve=>{resume=resolve});
@@ -62,13 +63,13 @@ exercise = r"""async reports=>{
   };
   const visible=()=>document.documentElement.scrollWidth<=innerWidth+1;
   let valid=0,blocked=0,advanced=0;
-  for(const {s,m,sci} of reports){
+  for(const {s,m,sci,a} of reports){
     const tag=s+' '+m;
     choose("v21GenSpecie",s);
     choose("v34PairM",m,obReadableMutationName(m,s));
     choose("v34PairF","Ancestrale");
     await click("v34PairCalculate");
-    check(!v21FindRule(s,m)&&el("v104Reports").querySelector("details"),tag+" no fallback "+el("v34PairStatus").textContent);
+    check(!!v21FindRule(s,m)===a&&el("v104Reports").querySelector("details"),tag+" no fallback "+el("v34PairStatus").textContent);
     const details=el("v104Reports").querySelector("details");
     details.open=true;
     check(details.textContent.includes(sci)&&!el("v104Confirm").checked&&visible(),tag+" taxon and display");
@@ -86,8 +87,9 @@ exercise = r"""async reports=>{
     confirm();await click("v104Compute");
     check(rows().length===2&&rows().every(t=>t.includes("50%")&&t.includes("una copia"))&&rows().some(t=>t.includes('Maschio'))&&rows().some(t=>t.includes("Femmina")),tag+" Z "+rows());
     check(visible()&&!/portatore|mutato|mutata/i.test(el("v104Output").textContent),tag+' scope');
-    mode="revoked";await no("non abilitato");mode="promoted";await no("non abilitato");mode="error";await no("connessione");mode="yes";
+    mode="revoked";await no("non abilitato");mode="changed";await no("non abilitato");mode="error";await no("connessione");mode="yes";
     valid+=2;blocked+=7;
+    if(a){el("v34PairAdvanced").open=false;continue;}
     el("v34PairAdvanced").open=true;
     choose('v21GenMutazione',m,obReadableMutationName(m,s));await click("v21GenCalcola");
     check(el("v104Reports").querySelector("details")?.open&&el("v104MMarker").value==="",tag+" advanced");
