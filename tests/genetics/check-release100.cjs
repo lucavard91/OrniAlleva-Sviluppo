@@ -12,6 +12,9 @@ const dom=new JSDOM(html,{url:'https://qa.invalid/',runScripts:'dangerously',pre
 }});
 
 const choices=[
+  ["Forpus passerinus","Fallow",["Misty"]],
+  ["Agapornis fischeri","Antracite",["Grigio","Slaty","Fattore Scuro"]],
+  ["Neopsephotus bourkii","Dun Fallow",["Pale Fallow","Bronze Fallow"]],
   ["Parrocchetto Regina","Occhio Nero Giallo",["Chiaro a Occhi Scuri","Edged Dominante"]],
   ["Parrocchetto di Barraband","Isabel",["Cannella"]],
   ["Agapornis roseicollis","Blu",["Aqua","Turchese","Blu"]],
@@ -42,7 +45,7 @@ async function exercise(cases,snapshot){
    check(btn,'No suggestion: '+key+' '+term+' ('+el(key+'Suggestions').textContent+')');btn.click();
  };
  let opened=0,revoked=0,stale=0,unselected=0;
- check(obV3415VersioneNuova("34.18.100","34.18.99")&&obV3415VersioneNuova("34.18.105","34.18.104"),"version");
+ check(obV3415VersioneNuova("34.18.100","34.18.99")&&obV3415VersioneNuova("34.18.106","34.18.105"),"version");
  for(const [species,mutation,targets] of cases){
    const label=species+" "+mutation;
    if(targets.includes(mutation)){
@@ -53,14 +56,14 @@ async function exercise(cases,snapshot){
    const choose=()=>select('v34PairM',mutation,obReadableMutationName(mutation,species));
    choose();select('v34PairF','Ancestrale');
    advanced.open=false;await click('v34PairCalculate');
-   const first=status.querySelector('button');
+   const first=status.querySelector('button[data-variant]');
    check(first&&!advanced.open&&obPaginaVisibile()==='genetica',label+' '+status.textContent);
    select('v34PairM','Ancestrale');first.click();
    check(!advanced.open&&!status.querySelector("button"),label+" stale suggestion");stale++;
    choose();
    for(const name of targets){
      advanced.open=false;await click('v34PairCalculate');
-     const buttons=[...status.querySelectorAll('button')];
+     const buttons=[...status.querySelectorAll('button[data-variant]')];
      check(buttons.length===targets.length,label+" options "+status.textContent);
      buttons[targets.indexOf(name)].click();
      check(advanced.open&&v21GenRule()?.mutation===name&&mg.value==='?'&&fg.value==='?',label+" wrong fields for "+name);
@@ -83,7 +86,7 @@ async function exercise(cases,snapshot){
      await click('v21GenCalcola');
      check(obPaginaVisibile()==='genetica'&&!el('v34PairResult').querySelector('tr'),label+' revoked');revoked++;
      await click('v34PairCalculate');
-     check(status.querySelectorAll('button').length===targets.length-1,label+' unauthorized alternative');
+     check(status.querySelectorAll('button[data-variant]').length===targets.length-1,label+' unauthorized alternative');
      v21AuthorizedRules=async()=>perms;
    }
  }

@@ -11,7 +11,9 @@ from playwright.sync_api import sync_playwright
 base=runpy.run_path(str(Path(__file__).with_name("check-browser102.py")))
 catalog=base["catalog"]
 promoted=[("Rosella comune","Aqua"),("Pyrrhura molinae","Fattore Scuro")]
-targets=[(r["s"],r["m"]) for r in catalog if not r["a"] and not r["e"]]+promoted
+# Still available for observation after the two name-only exclusions in v106.
+reviewed=[("Neophema pulchella","Petto Arancio"),("Neopsephotus bourkii","Dun Fallow")]
+targets=[(r["s"],r["m"]) for r in catalog if not r["a"] and not r["e"]]+promoted+reviewed
 assert len(set(targets))==len(targets)==21
 assert all(any(r["s"]==s and r["m"]==m and r["a"] for r in catalog) for s,m in promoted)
 

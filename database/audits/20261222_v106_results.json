@@ -1,0 +1,272 @@
+{
+  "project": "Sviluppo",
+  "release": "34.18.106",
+  "active_before": 685,
+  "active": 686,
+  "enabled_before": 633,
+  "enabled_after": 634,
+  "total_transmission_only": 42,
+  "added_rule": {
+    "species": "Forpus passerinus",
+    "mutation": "Misty",
+    "routes": 9,
+    "blocked": 5
+  },
+  "new_predictions_among_reviewed": 0,
+  "documented_noncalculable": 35,
+  "open": 17,
+  "pending_by_reason": {
+    "REVISIONE_OBBLIGATORIA": 7,
+    "EREDITARIETA_MANCANTE": 9,
+    "CATALOGO_DA_VALIDARE": 1
+  },
+  "unchanged_permissions": 633,
+  "unbound_permissions": [],
+  "reviewed": [
+    {
+      "species": "Forpus conspicillatus",
+      "mutation": "Blu",
+      "classification": "REVISIONE_OBBLIGATORIA",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Forpus conspicillatus",
+      "mutation": "Ino",
+      "classification": "REVISIONE_OBBLIGATORIA",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Forpus passerinus",
+      "mutation": "Blu",
+      "classification": "REVISIONE_OBBLIGATORIA",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Forpus passerinus",
+      "mutation": "Fallow",
+      "classification": "REVISIONE_OBBLIGATORIA",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Forpus passerinus",
+      "mutation": "Ino",
+      "classification": "REVISIONE_OBBLIGATORIA",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Forpus xanthopterygius",
+      "mutation": "Fattore Scuro",
+      "classification": "REVISIONE_OBBLIGATORIA",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Opalino",
+      "classification": "REVISIONE_OBBLIGATORIA",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Agapornis canus",
+      "mutation": "Ino",
+      "classification": "EREDITARIETA_MANCANTE",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Antracite",
+      "classification": "EREDITARIETA_MANCANTE",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Amadina testa rossa",
+      "mutation": "Pastello",
+      "classification": "EREDITARIETA_MANCANTE",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Alabastro",
+      "classification": "EREDITARIETA_MANCANTE",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Pallid",
+      "classification": "EREDITARIETA_MANCANTE",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Neophema pulchella",
+      "mutation": "Petto Arancio",
+      "classification": "TAXON_SOURCE_MISMATCH",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Neopsephotus bourkii",
+      "mutation": "Dun Fallow",
+      "classification": "AMBIGUOUS_HISTORICAL_LINE",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Viola",
+      "classification": "EREDITARIETA_MANCANTE",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Rosella comune",
+      "mutation": "Fallow Bronzo",
+      "classification": "EREDITARIETA_MANCANTE",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Rosella comune",
+      "mutation": "Turchese",
+      "classification": "EREDITARIETA_MANCANTE",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Rosella comune",
+      "mutation": "Viola",
+      "classification": "EREDITARIETA_MANCANTE",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Turchese",
+      "classification": "CATALOGO_DA_VALIDARE",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    }
+  ],
+  "scenarios": [
+    {
+      "width": 390,
+      "matrix": 1024,
+      "genotypes": 752,
+      "paths": 19,
+      "valid": 57,
+      "denied": 57,
+      "registered": true,
+      "delayedDiscarded": true,
+      "splendid": true,
+      "misty": 9,
+      "pageErrors": 0
+    },
+    {
+      "width": 1280,
+      "matrix": 1024,
+      "genotypes": 752,
+      "paths": 19,
+      "valid": 57,
+      "denied": 57,
+      "registered": true,
+      "delayedDiscarded": true,
+      "splendid": true,
+      "misty": 9,
+      "pageErrors": 0
+    }
+  ],
+  "chromium_permissions_replay": [
+    {
+      "width": 390,
+      "calculations": 37,
+      "missing_confirmation": 37,
+      "page_errors": 0
+    },
+    {
+      "width": 1280,
+      "calculations": 37,
+      "missing_confirmation": 37,
+      "page_errors": 0
+    },
+    {
+      "checks": 440,
+      "rules": 638,
+      "crosses": 6023,
+      "blocked": 4969
+    }
+  ],
+  "observations": [
+    {
+      "width": 390,
+      "contexts": 21,
+      "comparisons": 1008,
+      "allelic": 36,
+      "autosomal": 9,
+      "registeredPairs": 1,
+      "mixedPair": true,
+      "blockedTurquoise": true,
+      "pageErrors": 0
+    },
+    {
+      "width": 1280,
+      "contexts": 21,
+      "comparisons": 1008,
+      "allelic": 36,
+      "autosomal": 9,
+      "registeredPairs": 1,
+      "mixedPair": true,
+      "blockedTurquoise": true,
+      "pageErrors": 0
+    }
+  ],
+  "independent_reports": [
+    {
+      "width": 390,
+      "contexts": 35,
+      "valid": 70,
+      "blocked": 245,
+      "advanced": 33,
+      "matrix": 15,
+      "delayedDiscarded": true,
+      "recordedFamilies": 2
+    },
+    {
+      "width": 1280,
+      "contexts": 35,
+      "valid": 70,
+      "blocked": 245,
+      "advanced": 33,
+      "matrix": 15,
+      "delayedDiscarded": true,
+      "recordedFamilies": 2
+    }
+  ],
+  "variant_guides": {
+    "labels": 13,
+    "opened": 29,
+    "revoked": 29,
+    "stale": 13,
+    "unselected": 29
+  },
+  "limited_scope_suite": {
+    "routes": 515,
+    "blocked": 299,
+    "counters": [
+      "634 / 686",
+      "Di cui 42",
+      "669 / 686",
+      "documentate: 35",
+      "da risolvere: 17"
+    ]
+  }
+}

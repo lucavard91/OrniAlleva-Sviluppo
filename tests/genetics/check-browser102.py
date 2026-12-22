@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[2]
 catalog = json.loads(Path(sys.argv[1]).read_text())
-assert len(catalog) == 685 and sum(x["a"] for x in catalog) == 633
+assert len(catalog) == 686 and sum(x["a"] for x in catalog) == 634
 origin = "https://qa.invalid"
 def serve(route):
     parsed = urlparse(route.request.url)
@@ -25,6 +25,7 @@ def serve(route):
 def prepare(page, width):
     page.set_viewport_size({"width":width, "height":844})
     page.set_default_timeout(6000)
+    page.set_default_navigation_timeout(30000)
     page.route("**/*", serve)
     page.goto(origin+"/index.html")
     page.wait_for_load_state("load")
@@ -53,7 +54,7 @@ def select(page, key, label):
 def exercise(page, width):
     prepare(page, width)
     targets = page.evaluate("""()=>V21_GENETIC_RULES.filter(r=>r.lineageCheck).map(r=>[r.species,r.mutation,r.inheritance])""")
-    assert len(targets)==36
+    assert len(targets)==37
     done = 0
     for species, mutation, mode in targets:
         select(page, "v21GenSpecie", species)
