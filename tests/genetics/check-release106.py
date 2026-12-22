@@ -15,6 +15,12 @@ grants=json.loads(Path(sys.argv[2]).read_text())
 targets={(row["s"],row["m"]) for row in grants}
 assert len(targets)==len(grants)==19
 assert targets=={(r["s"],r["m"]) for r in base["catalog"] if not r["a"] and not r["e"]}|{
+    ("Agapornis fischeri","Antracite"),
+    ("Neophema elegans","Opalino"),
+    ("Neophema elegans","Pallid"),
+    ("Neophema elegans","Turchese"),
+    ("Rosella comune","Fallow Bronzo"),
+    ("Rosella comune","Turchese"),
     ("Neophema pulchella","Petto Arancio"),("Neopsephotus bourkii","Dun Fallow")}
 assert all(r["a"] is False and r["grant_data"]["taxon"]==r["sci"] for r in grants)
 assert any(x["s"]=="Forpus passerinus" and x["m"]=="Misty" and x["a"] for x in base["catalog"])

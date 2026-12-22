@@ -12,6 +12,8 @@ const dom=new JSDOM(html,{url:'https://qa.invalid/',runScripts:'dangerously',pre
 }});
 
 const choices=[
+  ["Forpus conspicillatus","Ino",["Pezzato Dominante"]],
+  ["Neophema elegans","Pallid",["Fallow"]],
   ["Forpus passerinus","Fallow",["Misty"]],
   ["Agapornis fischeri","Antracite",["Grigio","Slaty","Fattore Scuro"]],
   ["Neopsephotus bourkii","Dun Fallow",["Pale Fallow","Bronze Fallow"]],
@@ -45,7 +47,7 @@ async function exercise(cases,snapshot){
    check(btn,'No suggestion: '+key+' '+term+' ('+el(key+'Suggestions').textContent+')');btn.click();
  };
  let opened=0,revoked=0,stale=0,unselected=0;
- check(obV3415VersioneNuova("34.18.100","34.18.99")&&obV3415VersioneNuova("34.18.106","34.18.105"),"version");
+ check(obV3415VersioneNuova("34.18.100","34.18.99")&&obV3415VersioneNuova("34.18.107","34.18.106"),"version");
  for(const [species,mutation,targets] of cases){
    const label=species+" "+mutation;
    if(targets.includes(mutation)){
@@ -77,7 +79,8 @@ async function exercise(cases,snapshot){
        confirmation.click();
      }
      const zLinked=['SLID','SLR','ZTX'].includes(mode);
-     change(mg,zLinked?'ZmZ':'Aa');change(fg,zLinked?'ZW':mode==='AR'?'AA':'aa');
+     if(mode==='LIN'){change(mg,'pale|Aa');change(fg,'pale|AA');}
+     else{change(mg,zLinked?'ZmZ':'Aa');change(fg,zLinked?'ZW':mode==='AR'?'AA':'aa');}
      await click('v21GenCalcola');
      const rows=[...el('v34PairResult').querySelectorAll('tbody tr')].map(tr=>tr.cells[4].textContent).sort().join(' ');
      check(obPaginaVisibile()==='geneticaRisultato'&&rows===(zLinked?'25% 25% 25% 25%':'50% 50%'),label+' '+name+' '+mode+' '+rows+' '+el('v21GenRisultato').textContent);opened++;

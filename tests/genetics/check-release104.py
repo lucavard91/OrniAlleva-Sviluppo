@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 base = runpy.run_path(str(Path(__file__).with_name('check-browser102.py')))
 reports = json.loads(Path(sys.argv[2]).read_text())
 assert len(reports) == len({(r["s"],r["m"]) for r in reports}) == 35
-assert sum(r["e"] for r in reports) == 16
+assert sum(r["e"] for r in reports) == 22
 assert {(r["s"],r["m"]) for r in reports if r["a"]} == {("Rosella comune","Aqua"),("Pyrrhura molinae","Fattore Scuro")}
 assert all(r["sci"] == r["grant_data"]["taxon"] for r in reports)
 

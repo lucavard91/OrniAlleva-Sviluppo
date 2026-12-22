@@ -1,0 +1,332 @@
+{
+  "project": "Sviluppo",
+  "release": "34.18.107",
+  "base_commit": "49abbbe2416138958a20e8862880aeb373d6dfb6",
+  "tested_index_blob": "afb47b7a33834acc3d768e090c81aa724605ba82",
+  "active_before": 686,
+  "active": 689,
+  "enabled_before": 634,
+  "enabled_after": 637,
+  "total_transmission_only": 42,
+  "unchanged_permissions": 634,
+  "added_rules": [
+    {
+      "species": "Rosella cremisi",
+      "taxon": "Platycercus elegans",
+      "mutation": "Turchese",
+      "inheritance": "AR",
+      "explicit_genotypes": true,
+      "lineage_confirmation_required": true,
+      "crosses": 9
+    },
+    {
+      "species": "Rosella occidentale",
+      "taxon": "Platycercus icterotis",
+      "mutation": "Fallow Bronzo",
+      "inheritance": "AR",
+      "explicit_genotypes": true,
+      "lineage_confirmation_required": true,
+      "crosses": 9
+    },
+    {
+      "species": "Forpus conspicillatus",
+      "taxon": "Forpus conspicillatus",
+      "mutation": "Pezzato Dominante",
+      "inheritance": "AD",
+      "explicit_genotypes": true,
+      "lineage_confirmation_required": true,
+      "crosses": 9
+    }
+  ],
+  "new_predictions_among_reviewed": 0,
+  "documented_noncalculable": 41,
+  "open": 11,
+  "pending_by_reason": {
+    "EREDITARIETA_MANCANTE": 5,
+    "REVISIONE_OBBLIGATORIA": 6
+  },
+  "reviewed": [
+    {
+      "species": "Agapornis canus",
+      "mutation": "Ino",
+      "decision": "PENDING",
+      "evidence": "CONFLICTING_MODE",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Agapornis fischeri",
+      "mutation": "Antracite",
+      "decision": "NON_CALCOLABILE",
+      "evidence": "TAXON_SOURCE_MISMATCH",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Amadina testa rossa",
+      "mutation": "Pastello",
+      "decision": "PENDING",
+      "evidence": "EXHIBITION_ONLY",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Cardellino",
+      "mutation": "Alabastro",
+      "decision": "PENDING",
+      "evidence": "PHENOTYPE_ONLY",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Forpus conspicillatus",
+      "mutation": "Blu",
+      "decision": "PENDING",
+      "evidence": "SPECIES_EVIDENCE_NEEDED",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Forpus conspicillatus",
+      "mutation": "Ino",
+      "decision": "PENDING",
+      "evidence": "LINE_UNRESOLVED",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Forpus passerinus",
+      "mutation": "Blu",
+      "decision": "PENDING",
+      "evidence": "PHOTOGRAPH_ONLY",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Forpus passerinus",
+      "mutation": "Fallow",
+      "decision": "PENDING",
+      "evidence": "LINE_UNRESOLVED",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Forpus passerinus",
+      "mutation": "Ino",
+      "decision": "PENDING",
+      "evidence": "SPECIES_EVIDENCE_NEEDED",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Forpus xanthopterygius",
+      "mutation": "Fattore Scuro",
+      "decision": "PENDING",
+      "evidence": "SPECIES_EVIDENCE_NEEDED",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Opalino",
+      "decision": "NON_CALCOLABILE",
+      "evidence": "TAXON_SOURCE_MISMATCH",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Pallid",
+      "decision": "NON_CALCOLABILE",
+      "evidence": "AMBIGUOUS_VARIANT",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Neophema elegans",
+      "mutation": "Turchese",
+      "decision": "NON_CALCOLABILE",
+      "evidence": "TAXON_SOURCE_MISMATCH",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Rosella comune",
+      "mutation": "Fallow Bronzo",
+      "decision": "NON_CALCOLABILE",
+      "evidence": "AMBIGUOUS_VARIANT",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Rosella comune",
+      "mutation": "Turchese",
+      "decision": "NON_CALCOLABILE",
+      "evidence": "AMBIGUOUS_VARIANT",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Rosella comune",
+      "mutation": "Viola",
+      "decision": "PENDING",
+      "evidence": "GENUS_ONLY",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    },
+    {
+      "species": "Rosella cremisi",
+      "mutation": "Viola",
+      "decision": "PENDING",
+      "evidence": "GENUS_ONLY",
+      "scenario_comparison": true,
+      "automatic_prediction": false
+    }
+  ],
+  "verification": "Local Chromium with a scoped authenticated catalog snapshot from the development project. No stored bird or account data used in the test fixtures.",
+  "checks": {
+    "102": [
+      {
+        "width": 390,
+        "calculations": 40,
+        "missing_confirmation": 40,
+        "page_errors": 0
+      },
+      {
+        "width": 1280,
+        "calculations": 40,
+        "missing_confirmation": 40,
+        "page_errors": 0
+      },
+      {
+        "checks": 440,
+        "rules": 641,
+        "crosses": 6050,
+        "blocked": 4990
+      }
+    ],
+    "104": [
+      {
+        "width": 390,
+        "contexts": 35,
+        "valid": 70,
+        "blocked": 245,
+        "advanced": 33,
+        "matrix": 15,
+        "delayedDiscarded": true,
+        "recordedFamilies": 2
+      },
+      {
+        "width": 1280,
+        "contexts": 35,
+        "valid": 70,
+        "blocked": 245,
+        "advanced": 33,
+        "matrix": 15,
+        "delayedDiscarded": true,
+        "recordedFamilies": 2
+      }
+    ],
+    "105": [
+      {
+        "width": 390,
+        "contexts": 21,
+        "comparisons": 1008,
+        "allelic": 36,
+        "autosomal": 9,
+        "registeredPairs": 1,
+        "mixedPair": true,
+        "blockedTurquoise": true,
+        "pageErrors": 0
+      },
+      {
+        "width": 1280,
+        "contexts": 21,
+        "comparisons": 1008,
+        "allelic": 36,
+        "autosomal": 9,
+        "registeredPairs": 1,
+        "mixedPair": true,
+        "blockedTurquoise": true,
+        "pageErrors": 0
+      }
+    ],
+    "106": [
+      {
+        "width": 390,
+        "matrix": 1024,
+        "genotypes": 752,
+        "paths": 19,
+        "valid": 57,
+        "denied": 57,
+        "registered": true,
+        "delayedDiscarded": true,
+        "splendid": true,
+        "misty": 9,
+        "pageErrors": 0
+      },
+      {
+        "width": 1280,
+        "matrix": 1024,
+        "genotypes": 752,
+        "paths": 19,
+        "valid": 57,
+        "denied": 57,
+        "registered": true,
+        "delayedDiscarded": true,
+        "splendid": true,
+        "misty": 9,
+        "pageErrors": 0
+      }
+    ],
+    "107": [
+      {
+        "width": 390,
+        "permissions": 637,
+        "uncovered": [],
+        "excluded": 6,
+        "pending": 11,
+        "crosses": 27,
+        "invalid": 42,
+        "switches": 8,
+        "pageErrors": 0
+      },
+      {
+        "width": 1280,
+        "permissions": 637,
+        "uncovered": [],
+        "excluded": 6,
+        "pending": 11,
+        "crosses": 27,
+        "invalid": 42,
+        "switches": 8,
+        "pageErrors": 0
+      }
+    ],
+    "calculator-results.cjs": {
+      "checks": 440,
+      "rules": 641,
+      "crosses": 6050,
+      "blocked": 4990
+    },
+    "check-release100.cjs": {
+      "labels": 15,
+      "opened": 31,
+      "revoked": 31,
+      "stale": 15,
+      "unselected": 31
+    },
+    "check-release98.cjs": {
+      "routes": 542,
+      "blocked": 314,
+      "counters": [
+        "637 / 689",
+        "Di cui 42",
+        "678 / 689",
+        "documentate: 41",
+        "da risolvere: 11"
+      ],
+      "target_count": 61
+    }
+  }
+}

@@ -1,5 +1,5 @@
 // Run from the repository root with jsdom available. No writes or external calls.
-// Releases 98, 99, 101, 102, 103, 104, 105 and 106. Independent probability fixtures and real DOM controls. Pass a JSON array from
+// Releases 98, 99, 101, 102, 103, 104, 105, 106 and 107. Independent probability fixtures and real DOM controls. Pass a JSON array from
 // ob_global_genetic_safety_v1 as argv[2] to replay server permissions after release.
 const fs=require('node:fs'), assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');
@@ -11,6 +11,9 @@ const dom=new JSDOM(html,{url:'https://qa.invalid/',runScripts:'dangerously',pre
   w.HTMLElement.prototype.scrollIntoView=()=>{};w.fetch=async()=>{throw Error('Network disabled for QA')};
 }});
 const targets=[
+ ["Rosella cremisi","Turchese","AR",false],
+ ["Rosella occidentale","Fallow Bronzo","AR",false],
+ ["Forpus conspicillatus","Pezzato Dominante","AD",false],
  ["Forpus passerinus","Misty","ID",false],
  ["Pyrrhura molinae","Fattore Scuro","ATX",true],
  ["Neophema splendida","Fattore Scuro","ATX",true],
@@ -198,9 +201,9 @@ async function exercise(targets,permissions,snapshot){
      }};
      await v239RenderManagement();
      const body=el('v239ManagementSummary').textContent;
-     const fields=['634 / 686','Di cui 42','669 / 686','documentate: 35','da risolvere: 17'];
+     const fields=['637 / 689','Di cui 42','678 / 689','documentate: 41','da risolvere: 11'];
      const pending=[...el('v239ManagementSummary').querySelectorAll(':scope > details p')];
-     check(pending.length===17&&pending.every(p=>p.querySelector('a[href^="https://"]')&&p.textContent.length>65),'Missing review or source');
+     check(pending.length===11&&pending.every(p=>p.querySelector('a[href^="https://"]')&&p.textContent.length>65),'Missing review or source');
      for(const x of snapshot.filter(x=>!x.a&&!x.e)){
        check(pending.some(p=>p.querySelector('b').textContent===x.s+' — '+x.m),x.s+' '+x.m+' not listed');
        check(!v21FindRule(x.s,x.m),x.s+' '+x.m+' leaked into rules');

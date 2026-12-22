@@ -162,7 +162,7 @@ module.exports = async function testCalculatorResults() {
     }
     rules++;
   }
-  check('All registry rules and both renderers verified',rules===638&&crosses===6023&&blocked===4969);
+  check('All registry rules and both renderers verified',rules===641&&crosses===6050&&blocked===4990);
   v34PairInvalidate();await apriPagina('geneticaRisultato');
   check('Missing transient result returns to genetics menu',obPaginaVisibile()==='genetica'&&!el('v21GenMenu').classList.contains('hidden'));
   v21OpenGeneticPanel('calcolo',true);phenotype('M','Bianco recessivo');phenotype('F','Giallo intenso');trait('F','Bianco recessivo','absent');await calc();
