@@ -47,7 +47,7 @@ async function exercise(cases,snapshot){
    check(btn,'No suggestion: '+key+' '+term+' ('+el(key+'Suggestions').textContent+')');btn.click();
  };
  let opened=0,revoked=0,stale=0,unselected=0;
- check(obV3415VersioneNuova("34.18.100","34.18.99")&&obV3415VersioneNuova("34.18.107","34.18.106"),"version");
+ check(obV3415VersioneNuova("34.18.100","34.18.99")&&obV3415VersioneNuova("34.18.108","34.18.107"),"version");
  for(const [species,mutation,targets] of cases){
    const label=species+" "+mutation;
    if(targets.includes(mutation)){

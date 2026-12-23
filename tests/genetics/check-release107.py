@@ -17,7 +17,7 @@ verify = r"""async catalog=>{
   const check=(v,t)=>{if(!v)throw Error(t)};
   const el=id=>document.getElementById(id);
   const permissions=await v21AuthorizedRules();
-  check(OB_APP_VERSION==="34.18.107"&&OB_CURRENT_RELEASE.version===OB_APP_VERSION&&
+  check(OB_APP_VERSION==="34.18.108"&&OB_CURRENT_RELEASE.version===OB_APP_VERSION&&
     document.querySelector('meta[name=ornibreed-version]').content==="V"+OB_APP_VERSION,"release");
   const uncovered=permissions.filter(p=>!v21FindRule(p.specie,p.mutazione));
   check(!uncovered.length,"no matching rule "+JSON.stringify(uncovered));

@@ -1,0 +1,370 @@
+{
+  "project": "Sviluppo",
+  "release": "34.18.108",
+  "base_commit": "1d61c9c9977a7fd3e71af73824316afab246aa43",
+  "tested_index_blob": "5e8d495e1c8004ffc6d6b89d801dd07253d73580",
+  "tested_on": "2026-12-23",
+  "active_before": 689,
+  "active": 689,
+  "enabled_before": 637,
+  "enabled_after": 637,
+  "total_transmission_only": 42,
+  "unchanged_permissions": 637,
+  "added_rules": [],
+  "new_predictions_among_reviewed": 0,
+  "documented_noncalculable": 41,
+  "open": 11,
+  "pending_by_reason": {
+    "EREDITARIETA_MANCANTE": 11
+  },
+  "archived_unsupported_models": 6,
+  "additional_factor_scenarios": 3,
+  "reviewed": [
+    {
+      "species": "Agapornis canus",
+      "scientific_name": "Agapornis canus",
+      "mutation": "Ino",
+      "decision": "PENDING",
+      "evidence": "UNRESOLVED_VARIANT",
+      "scenario_comparison": true,
+      "multiple_families": true,
+      "archived_previously_verified_model": false,
+      "factor_simulation": false,
+      "automatic_prediction": false,
+      "links": [
+        "https://agasscom.org/site/en/standards-and-nomenclatures/original-mutations/group-8-agapornis-canus/",
+        "https://agapornisclub.altervista.org/canus/"
+      ]
+    },
+    {
+      "species": "Amadina testa rossa",
+      "scientific_name": "Amadina erythrocephala",
+      "mutation": "Pastello",
+      "decision": "PENDING",
+      "evidence": "EXHIBITION_ONLY",
+      "scenario_comparison": true,
+      "multiple_families": true,
+      "archived_previously_verified_model": false,
+      "factor_simulation": false,
+      "automatic_prediction": false,
+      "links": [
+        "https://www.vogelbund.de/wp-content/uploads/Nouvelles-2020-1.pdf#page=28",
+        "https://www.nbvv.nl/wp-content/uploads/Afrikaanse-Prachtvinken-en-Crithagra-soorten-2019-2026.pdf#page=14"
+      ]
+    },
+    {
+      "species": "Cardellino",
+      "scientific_name": "Carduelis carduelis",
+      "mutation": "Alabastro",
+      "decision": "PENDING",
+      "evidence": "PHENOTYPE_ONLY",
+      "scenario_comparison": true,
+      "multiple_families": true,
+      "archived_previously_verified_model": false,
+      "factor_simulation": false,
+      "automatic_prediction": false,
+      "links": [
+        "https://www.foi.it/verbale-odg-15-febbraio-2020",
+        "https://belgobird.forumactif.com/t8075-classement-deschardonnerets-a-fringillia"
+      ]
+    },
+    {
+      "species": "Forpus conspicillatus",
+      "scientific_name": "Forpus conspicillatus",
+      "mutation": "Blu",
+      "decision": "PENDING",
+      "evidence": "PHOTOGRAPH_ONLY",
+      "scenario_comparison": true,
+      "multiple_families": true,
+      "archived_previously_verified_model": true,
+      "factor_simulation": false,
+      "automatic_prediction": false,
+      "links": [
+        "https://www.forpus-klub.cz/fotogalerie/",
+        "https://www.nbvv.nl/wp-content/uploads/forpus-dwergpapegaaien-overige-soorten-2008-2020-1.pdf#page=7"
+      ]
+    },
+    {
+      "species": "Forpus conspicillatus",
+      "scientific_name": "Forpus conspicillatus",
+      "mutation": "Ino",
+      "decision": "PENDING",
+      "evidence": "CROSS_IN_OTHER_SPECIES",
+      "scenario_comparison": true,
+      "multiple_families": true,
+      "archived_previously_verified_model": true,
+      "factor_simulation": false,
+      "automatic_prediction": false,
+      "links": [
+        "https://www.voofla.com/IT/Rome/203255386357564/Allevamento-Pappagalli-IL-DODO",
+        "https://www.forpus.it/MutConPied.html"
+      ]
+    },
+    {
+      "species": "Forpus passerinus",
+      "scientific_name": "Forpus passerinus",
+      "mutation": "Blu",
+      "decision": "PENDING",
+      "evidence": "PHOTOGRAPH_ONLY",
+      "scenario_comparison": true,
+      "multiple_families": true,
+      "archived_previously_verified_model": true,
+      "factor_simulation": false,
+      "automatic_prediction": false,
+      "links": [
+        "https://forpus.estranky.cz/clanky/mutace/",
+        "https://www.voofla.com/IT/Rome/203255386357564/Allevamento-Pappagalli-IL-DODO"
+      ]
+    },
+    {
+      "species": "Forpus passerinus",
+      "scientific_name": "Forpus passerinus",
+      "mutation": "Fallow",
+      "decision": "PENDING",
+      "evidence": "VARIANT_AND_SPECIES_UNRESOLVED",
+      "scenario_comparison": true,
+      "multiple_families": true,
+      "archived_previously_verified_model": true,
+      "factor_simulation": false,
+      "automatic_prediction": false,
+      "links": [
+        "https://dokumen.pub/a-guide-to-colour-mutations-and-genetics-in-parrots-9780958726658.html",
+        "https://www.nbvv.nl/wp-content/uploads/Forpus-Coelestis-2008-2024-1.pdf#page=4"
+      ]
+    },
+    {
+      "species": "Forpus passerinus",
+      "scientific_name": "Forpus passerinus",
+      "mutation": "Ino",
+      "decision": "PENDING",
+      "evidence": "PHOTOGRAPH_ONLY",
+      "scenario_comparison": true,
+      "multiple_families": true,
+      "archived_previously_verified_model": true,
+      "factor_simulation": false,
+      "automatic_prediction": false,
+      "links": [
+        "https://www.forpus-klub.cz/fotogalerie/",
+        "https://forpus.estranky.cz/clanky/mutace/"
+      ]
+    },
+    {
+      "species": "Forpus xanthopterygius",
+      "scientific_name": "Forpus xanthopterygius",
+      "mutation": "Fattore Scuro",
+      "decision": "PENDING",
+      "evidence": "UNRESOLVED_DOSE",
+      "scenario_comparison": true,
+      "multiple_families": true,
+      "archived_previously_verified_model": true,
+      "factor_simulation": true,
+      "automatic_prediction": false,
+      "links": [
+        "https://www.nbvv.nl/wp-content/uploads/forpus-dwergpapegaaien-overige-soorten-2008-2020-1.pdf#page=20",
+        "https://forpus.estranky.cz/clanky/mutace/"
+      ]
+    },
+    {
+      "species": "Rosella comune",
+      "scientific_name": "Platycercus eximius",
+      "mutation": "Viola",
+      "decision": "PENDING",
+      "evidence": "NATURAL_TINT_AND_FACTOR",
+      "scenario_comparison": true,
+      "multiple_families": true,
+      "archived_previously_verified_model": false,
+      "factor_simulation": true,
+      "automatic_prediction": false,
+      "links": [
+        "https://absa.asn.au/wp-content/uploads/2015/08/Eastern-Rosella.pdf#page=1",
+        "https://www.nbvv.nl/wp-content/uploads/rosella-parkieten-2016-2024.pdf#page=8"
+      ]
+    },
+    {
+      "species": "Rosella cremisi",
+      "scientific_name": "Platycercus elegans",
+      "mutation": "Viola",
+      "decision": "PENDING",
+      "evidence": "NATURAL_TINT_AND_FACTOR",
+      "scenario_comparison": true,
+      "multiple_families": true,
+      "archived_previously_verified_model": false,
+      "factor_simulation": true,
+      "automatic_prediction": false,
+      "links": [
+        "https://www.scribd.com/document/729144177/Livro-A-Guide-to-Rosellas-and-Their-Mutations",
+        "https://www.nbvv.nl/wp-content/uploads/rosella-parkieten-2016-2024.pdf#page=8"
+      ]
+    }
+  ],
+  "environment": "Local Chromium 138.0.7204.0 with authenticated catalog snapshot from development and synthetic families. No live accounts in browser. Counts repeated at 390 and 1280 pixels are not added.",
+  "checks": {
+    "102": [
+      {
+        "width": 390,
+        "calculations": 40,
+        "missing_confirmation": 40,
+        "page_errors": 0
+      },
+      {
+        "width": 1280,
+        "calculations": 40,
+        "missing_confirmation": 40,
+        "page_errors": 0
+      },
+      {
+        "checks": 440,
+        "rules": 641,
+        "crosses": 6050,
+        "blocked": 4990
+      }
+    ],
+    "104": [
+      {
+        "width": 390,
+        "contexts": 35,
+        "valid": 70,
+        "blocked": 245,
+        "advanced": 33,
+        "matrix": 15,
+        "delayedDiscarded": true,
+        "recordedFamilies": 2
+      },
+      {
+        "width": 1280,
+        "contexts": 35,
+        "valid": 70,
+        "blocked": 245,
+        "advanced": 33,
+        "matrix": 15,
+        "delayedDiscarded": true,
+        "recordedFamilies": 2
+      }
+    ],
+    "105": [
+      {
+        "width": 390,
+        "contexts": 21,
+        "comparisons": 1008,
+        "allelic": 36,
+        "autosomal": 9,
+        "registeredPairs": 1,
+        "mixedPair": true,
+        "blockedTurquoise": true,
+        "pageErrors": 0
+      },
+      {
+        "width": 1280,
+        "contexts": 21,
+        "comparisons": 1008,
+        "allelic": 36,
+        "autosomal": 9,
+        "registeredPairs": 1,
+        "mixedPair": true,
+        "blockedTurquoise": true,
+        "pageErrors": 0
+      }
+    ],
+    "106": [
+      {
+        "width": 390,
+        "matrix": 1024,
+        "genotypes": 752,
+        "paths": 19,
+        "valid": 57,
+        "denied": 57,
+        "registered": true,
+        "delayedDiscarded": true,
+        "splendid": true,
+        "misty": 9,
+        "pageErrors": 0
+      },
+      {
+        "width": 1280,
+        "matrix": 1024,
+        "genotypes": 752,
+        "paths": 19,
+        "valid": 57,
+        "denied": 57,
+        "registered": true,
+        "delayedDiscarded": true,
+        "splendid": true,
+        "misty": 9,
+        "pageErrors": 0
+      }
+    ],
+    "107": [
+      {
+        "width": 390,
+        "permissions": 637,
+        "uncovered": [],
+        "excluded": 6,
+        "pending": 11,
+        "crosses": 27,
+        "invalid": 42,
+        "switches": 8,
+        "pageErrors": 0
+      },
+      {
+        "width": 1280,
+        "permissions": 637,
+        "uncovered": [],
+        "excluded": 6,
+        "pending": 11,
+        "crosses": 27,
+        "invalid": 42,
+        "switches": 8,
+        "pageErrors": 0
+      }
+    ],
+    "108": [
+      {
+        "width": 390,
+        "contexts": 11,
+        "pedigree": 4096,
+        "doses": 27,
+        "denied": 9,
+        "switches": 6,
+        "registered": true,
+        "delayedDiscarded": true,
+        "pageErrors": 0
+      },
+      {
+        "width": 1280,
+        "contexts": 11,
+        "pedigree": 4096,
+        "doses": 27,
+        "denied": 9,
+        "switches": 6,
+        "registered": true,
+        "delayedDiscarded": true,
+        "pageErrors": 0
+      }
+    ],
+    "calculator-results.cjs": {
+      "checks": 440,
+      "rules": 641,
+      "crosses": 6050,
+      "blocked": 4990
+    },
+    "check-release100.cjs": {
+      "labels": 15,
+      "opened": 31,
+      "revoked": 31,
+      "stale": 15,
+      "unselected": 31
+    },
+    "check-release98.cjs": {
+      "routes": 542,
+      "blocked": 314,
+      "counters": [
+        "637 / 689",
+        "Di cui 42",
+        "678 / 689",
+        "documentate: 41",
+        "da risolvere: 11"
+      ],
+      "target_count": 61
+    }
+  }
+}
