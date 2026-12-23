@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.108"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.109"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3135,7 +3135,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.108";
+const OB_APP_VERSION="34.18.109";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3212,7 +3212,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.108","title":"OrniAlleva Sviluppo — Confronto tra coppie della stessa linea","notes":["Per le 11 voci in verifica puoi confrontare più coppie e vedere quali ipotesi sono compatibili con i nati di ciascuna famiglia. I dati del confronto restano nella schermata.","Per Viola nelle Roselle comune e cremisi e per il fattore Scuro nel Forpus xanthopterygius puoi simulare zero, uno o due fattori. È un’ipotesi teorica.","Corrette sei indicazioni di ereditarietà dei Forpus. Le 11 voci restano in verifica. Sono confermate le 637 abilitazioni precedenti su 689 associazioni attive."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.109","title":"OrniAlleva Sviluppo — Confronto tra valutazione AI e scheda di mostra","notes":["Per Giallo intenso e Bianco recessivo puoi consultare i criteri FOI e l’ultima scheda di mostra compatibile del soggetto.","I punti trascritti restano separati dall’AI. Se manca un voto completo confermato dal servizio, leggi le osservazioni senza un totale ricostruito.","Nuova valutazione riapre la scelta di foto e video e richiede di nuovo il consenso."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -4356,6 +4356,7 @@ async function apriPagina(nome,opzioni={}){
   if(nome==="geneticaRisultato"&&!v34PairData.resultReady)nome="genetica";
   if(nome!=="genetica")document.getElementById("v104Reports")?.replaceChildren();
   if(nome==="aiValutazione"&&!OB_AI_ENABLED)nome="soggetti";
+  if(nome!=="aiValutazione")++obAiViewRequest;
   if(nome==="admin"){ window.location.assign(new URL("./admin.html?v=ornialleva-admin-341879",window.location.href).href); return; }
   const precedente=obPaginaVisibile();
   if(!opzioni.daCronologia&&precedente&&precedente!==nome){
@@ -5696,8 +5697,108 @@ function normalizzaFotoUrl(url){
   u=u.replace('/storage/v1/object/public/myagari-fot/','/storage/v1/object/public/myagari-fot/');
   return u;
 }
+// Griglia di riferimento per l'allevatore. Nessun dato di mostra viene trasmesso al servizio AI.
+function obAiColourReference(s){
+  if(!OB_AI_ENABLED || !obDomesticCanaryName(s?.specie))return null;
+  const mutation=v3092NormKey(s.mutazione).replace(/^lipocromico /,"");
+  const grid=v3092ColourGrid(s);
+  const code=mutation==="giallo intenso"&&grid==="LIPOCROMICI"?"COLORE_LIPOCROMICI":
+    mutation==="bianco recessivo"&&grid==="LIPOCROMICI_BIANCHI"?"COLORE_BIANCO_RECESSIVO":null;
+  if(!code)return null;
+  const reading=OB_COLOUR_READINGS.find(r=>r.is_current===true&&v3092NormKey(r.name)===mutation);
+  if(!reading?.taxon_id)return null;
+  return {code,reading,source:"src:foi:canarini-colore:scheda-2026"};
+}
+async function obAiReadColourSheet(profile){
+  const templates=await sb.from("ob_judging_sheet_templates")
+    .select("id,organization_id,taxon_id,source_id,metadata,is_current,status,title,version_label,official_sheet")
+    .eq("source_id",profile.source).eq("taxon_id",profile.reading.taxon_id)
+    .eq("is_current",true).eq("official_sheet",true).eq("status","VERIFIED")
+    .contains("metadata",{grid_code:profile.code});
+  if(templates.error)throw templates.error;
+  const rows=templates.data||[];
+  if(rows.length!==1)return null;
+  const t=rows[0],meta=v3092Meta(t);
+  if(!v3092OfficialTemplate(t)||t.is_current!==true||t.taxon_id!==profile.reading.taxon_id||
+    t.source_id!==profile.source||meta.grid_code!==profile.code||meta.numeric_grid_verified!==true||
+    meta.grid_total!==100||meta.score_kind!=="morphology"||String(t.version_label)!=="2026")return null;
+  const f=await sb.from("ob_judging_sheet_fields")
+    .select("id,template_id,criterion_name,official_max,numeric_field,sort_order").eq("template_id",t.id).order("sort_order");
+  if(f.error)throw f.error;
+  if(!f.data?.length||f.data.some(x=>x.template_id!==t.id||x.numeric_field!==true))return null;
+  const criteria=v3092OfficialCriteria(t,f.data);
+  const expected=meta.official_form_fields;
+  if(!criteria.length||!Array.isArray(expected)||criteria.length!==expected.length||
+    !criteria.every((c,i)=>c.criterio===expected[i]?.[0]&&c.massimo===expected[i]?.[1]))return null;
+  return {t,criteria};
+}
+function obAiShowEntry(s,sheet,row){
+  if(!row||row.soggetto_id!==s.id||row.template_id!==sheet.t.id||row.official_sheet!==true||
+    row.tipo!=="ufficiale_trascritto"||row.fonte!==sheet.t.source_id||
+    !Array.isArray(row.punteggi)||row.punteggi.length!==sheet.criteria.length)return null;
+  const scores=sheet.criteria.map(c=>{
+    const candidates=row.punteggi.filter(p=>p&&p.field_id===c.id&&p.criterio===c.criterio&&p.punteggio_max===c.massimo);
+    const n=candidates[0]?.punteggio;
+    return candidates.length===1&&Number.isFinite(n)&&n>=0&&n<=c.massimo?n:null;
+  });
+  const total=scores.reduce((a,b)=>a+b,0);
+  if(scores.includes(null)||!Number.isFinite(row.totale)||Math.abs(total-row.totale)>0.001)return null;
+  return {scores,total:row.totale,date:row.data_giudizio,show:row.mostra};
+}
+async function obAiLatestShow(s,sheet){
+  const u=await utenteCorrente();
+  if(!u?.id)return null;
+  const q=await sb.from("schede_giudizio")
+    .select("soggetto_id,template_id,official_sheet,tipo,fonte,punteggi,totale,data_giudizio,mostra")
+    .eq("user_id",u.id).eq("soggetto_id",s.id).eq("template_id",sheet.t.id)
+    .eq("official_sheet",true).eq("tipo","ufficiale_trascritto")
+    .order("data_giudizio",{ascending:false,nullsFirst:false}).order("created_at",{ascending:false}).limit(1).maybeSingle();
+  if(q.error)throw q.error;
+  return obAiShowEntry(s,sheet,q.data);
+}
+function obAiAddComparison(container,s){
+  if(!container||window.__obGuestMode)return;
+  const profile=obAiColourReference(s);
+  if(!profile)return;
+  const panel=document.createElement("details"),title=document.createElement("summary"),body=document.createElement("div");
+  title.textContent="Confronta con la scheda FOI · "+profile.reading.name;
+  panel.append(title,body);
+  container.append(panel);
+  body.setAttribute("aria-live","polite");
+  let loading=false,loaded=false;
+  panel.addEventListener("toggle",async()=>{
+    if(!panel.open||loading||loaded)return;
+    loading=true;
+    body.textContent="Lettura della scheda di riferimento…";
+    try{
+      const sheet=await obAiReadColourSheet(profile);
+      if(!sheet){body.textContent="Non ho trovato una scheda FOI univoca per questo soggetto.";return;}
+      let entry=null;
+      try{entry=await obAiLatestShow(s,sheet);}catch(_){entry=undefined;}
+      if(!panel.isConnected)return;
+      const lines=profile.reading.metadata.learning_reference.criteria;
+      const intro=entry?"Ultima scheda di mostra compatibile"+
+        (entry.show?" · "+entry.show:"")+(entry.date?" · "+entry.date.split("-").reverse().join("/"):""):
+        entry===undefined?"Storico di mostra non disponibile. Riapri il riquadro per riprovare.":
+        "Nessuna scheda di mostra compatibile. Puoi registrarla dalla scheda del soggetto.";
+      const items=sheet.criteria.map((c,i)=>{
+        const guide=lines.find(r=>r.criterion_name.split(" — ")[0]===c.criterio);
+        const points=entry?entry.scores[i]+" / "+c.massimo:"Massimo "+c.massimo;
+        return '<li><strong>'+esc(c.criterio)+'</strong> · '+esc(points)+(guide?.ideal?'<p class="small">'+esc(guide.ideal)+'</p>':'')+'</li>';
+      }).join("");
+      body.innerHTML='<p><b>'+esc(sheet.t.title)+'</b></p><p>'+esc(intro)+'</p>'+
+        (entry?'<p><b>Totale in mostra '+esc(String(entry.total))+' / 100</b></p>':'')+
+        '<p class="small">Griglia FOI 2026 con descrizioni del 2024. I punteggi di mostra restano separati dalle osservazioni AI.</p><ol>'+items+'</ol>';
+      loaded=entry!==undefined;
+    }catch(_){body.textContent="Scheda FOI non disponibile. Riapri il riquadro per riprovare.";}
+    finally{loading=false;}
+  });
+}
+
+let obAiViewRequest=0;
 async function apriValutazioneAI(id){
   if(!OB_AI_ENABLED){await apriPagina("soggetti");return;}
+  const request=++obAiViewRequest;
   const root=$("aiValutazioneRoot");
   if(!root){ obAvviso("Errore: schermata valutazione AI non trovata."); return; }
   try{
@@ -5709,6 +5810,7 @@ async function apriValutazioneAI(id){
     aiPage.style.display="block";
     root.style.display="block";
     const dati=await leggi("soggetti");
+    if(request!==obAiViewRequest)return;
     const s=dati.find(x=>String(x.id)===String(id));
     if(!s){ root.innerHTML=`<div class="card"><h3>⚠️ Soggetto non trovato</h3><button class="secondary" onclick="apriPagina('soggetti')">← Torna ai soggetti</button></div>`; return; }
     // V17.2: conserva il soggetto già trovato per la successiva analisi AI.
@@ -5717,6 +5819,7 @@ async function apriValutazioneAI(id){
     salvaStatoNavigazione("aiValutazione",id);
     let fotoUrl=null;
     try{ fotoUrl=await recuperaFotoAssociataSoggetto(id,s); }catch(e){ console.warn("Recupero foto AI",e); }
+    if(request!==obAiViewRequest)return;
     const foto=fotoUrl
       ? `<div class="ai-foto-wrap"><img src="${esc(fotoUrl)}" alt="Foto soggetto" class="ai-foto" loading="eager"><div class="ai-foto-placeholder" style="display:none"><img class="ob-record-icon" src="assets_embedded/assets_embedded/ob_asset_004_9a860456d5.jpg" alt=""> Foto non disponibile</div></div>`
       : `<div class="ai-foto-placeholder"><img class="ob-record-icon" src="assets_embedded/assets_embedded/ob_asset_004_9a860456d5.jpg" alt=""> Nessuna foto disponibile</div>`;
@@ -5726,6 +5829,7 @@ async function apriValutazioneAI(id){
         <h4><img class="ob-record-icon" src="assets_embedded/assets_embedded/ob_asset_026_9256e42820.jpg" alt=""> ${esc((s.anno||"")+" / "+(s.numero||""))}</h4>
         <p><b>Sesso:</b> ${esc(s.sesso||"-")} · <b>Razza:</b> ${esc(s.razza||"-")} · <b>Mutazione:</b> ${esc(obReadableMutationName(s.mutazione||"-",s.specie))}</p>
         ${foto}
+        <div id="obAiCompare"></div>
         <div style="margin-top:16px">
           <label for="obAiMode"><b>Quale materiale vuoi far valutare?</b></label>
           <select id="obAiMode">
@@ -5745,6 +5849,10 @@ async function apriValutazioneAI(id){
         </div>
         <div id="aiResult" style="margin-top:16px"></div>
       </div>`;
+    if(obAiColourReference(s)){
+      $("obAiCompare").innerHTML='<p class="small">Per questa varietà puoi consultare la scheda FOI e le osservazioni AI. Il voto AI su 100 non è abilitato.</p>';
+      obAiAddComparison($("obAiCompare"),s);
+    }
     const img=root.querySelector('.ai-foto');
     if(img) img.addEventListener('error',()=>{
       img.style.display='none';
@@ -5758,6 +5866,7 @@ async function apriValutazioneAI(id){
     $("btnEseguiValutazioneAI")?.addEventListener('click',()=>eseguiValutazioneAI(id));
     $("btnIndietroAI")?.addEventListener('click',()=>apriPagina('soggetti'));
   }catch(e){
+    if(request!==obAiViewRequest)return;
     console.error("Errore apertura valutazione AI",e);
     root.innerHTML=`<div class="card"><h3>⚠️ Impossibile aprire la valutazione AI</h3><p>${esc(e?.message||String(e)||"Errore imprevisto")}</p><button class="secondary" onclick="apriPagina('soggetti')">← Torna ai soggetti</button></div>`;
     toggle("aiValutazione",true);
@@ -5832,13 +5941,18 @@ async function eseguiValutazioneAI(id){
   const root=$("aiResult");
   const btn=$("btnEseguiValutazioneAI");
   let uploadedPath=null;
-  let successful=false;
-  if(btn?.disabled)return;
+  if(!btn||btn.disabled||!root||String(window.__MYAGARI_AI_SOGGETTO_ID)!==String(id)||$("aiValutazione")?.classList.contains("hidden"))return;
+  const request=obAiViewRequest,consent=$("obAiPrivacy"),modeInput=$("obAiMode"),videoInput=$("obAiVideoFile");
+  const current=()=>request===obAiViewRequest&&!$("aiValutazione")?.classList.contains("hidden")&&
+    root.isConnected&&root===$("aiResult")&&String(window.__MYAGARI_AI_SOGGETTO_ID)===String(id);
+  const controls=[btn,modeInput,videoInput,consent].filter(Boolean);
+  for(const control of controls)control.disabled=true;
   try{
-    const mode=$("obAiMode")?.value||"entrambi";
+    if(!consent?.checked)throw new Error("Accetta l’informativa prima di inviare i materiali.");
+    const mode=modeInput?.value||"entrambi";
     if(!["foto","video","entrambi"].includes(mode))throw new Error("Modalità AI non valida.");
     const withVideo=mode!=="foto";
-    const file=withVideo?$("obAiVideoFile")?.files?.[0]:null;
+    const file=withVideo?videoInput?.files?.[0]:null;
     if(withVideo&&!file)throw new Error("Seleziona un video del soggetto.");
     if(file&&file.size>50*1024*1024)throw new Error("Il video supera il limite di 50 MB di Supabase Test. Riduci leggermente la dimensione del filmato prima di riprovare.");
     const mime=file?(file.type||(/\\.mov$/i.test(file.name)?"video/quicktime":/\\.webm$/i.test(file.name)?"video/webm":"video/mp4")):"";
@@ -5859,7 +5973,7 @@ async function eseguiValutazioneAI(id){
       video.src=url;
     }):null;
     if(file&&(!Number.isFinite(durata)||durata<1||durata>50))throw new Error("Il video deve durare da 1 a 50 secondi.");
-    if(!$("obAiPrivacy")?.checked)throw new Error("Devi accettare l'informativa prima di inviare foto e video.");
+    if(!current())return;
     const dati=await leggi("soggetti");
     const s=dati.find(x=>String(x.id)===String(id));
     if(!s)throw new Error("Soggetto non trovato.");
@@ -5868,19 +5982,20 @@ async function eseguiValutazioneAI(id){
     const fotoUrl=await recuperaFotoAssociataSoggetto(id,s);
     if(!fotoUrl)throw new Error("Prima di valutare il soggetto, carica una foto nella sua scheda.");
     if(!sb?.functions?.invoke)throw new Error("Motore AI non configurato nell'ambiente di sviluppo.");
-    if(btn)btn.disabled=true;
+    if(!current())return;
     if(root)root.textContent="Analisi AI in corso…";
     mostraScansioneAI();
-    const criteriFOI=await recuperaCriteriFOIPerAI(s);
+
     if(file){
       const ext=mime==="video/quicktime"?"mov":mime==="video/webm"?"webm":"mp4";
       uploadedPath=u.id+"/"+id+"/"+crypto.randomUUID()+"."+ext;
       const upload=await sb.storage.from("ob-ai-media").upload(uploadedPath,file,{contentType:mime,upsert:false});
       if(upload.error)throw new Error("Caricamento video non riuscito: "+upload.error.message);
     }
+    if(!current())return;
     const call=await sb.functions.invoke("ornibreed-ai-eval",{
       body:{soggetto_id:String(id),modalita:mode,video_path:uploadedPath,durata_secondi:durata,
-            consenso_privacy:true,criteri_foi:Array.isArray(criteriFOI)?criteriFOI:[]}
+            consenso_privacy:true}
     });
     if(call.error){
       let message=call.error.message||"Il motore AI non è disponibile.";
@@ -5889,12 +6004,9 @@ async function eseguiValutazioneAI(id){
     }
     if(call.data?.error)throw new Error(call.data.error);
     if(!call.data?.ok||!call.data?.risultato)throw new Error("Risposta AI non valida: nessuna valutazione è stata salvata.");
-    successful=true;
-    const result=normalizzaRisultatoAIV17(call.data.risultato,criteriFOI);
+    const result=normalizzaRisultatoAIV17(call.data.risultato);
     // I criteri e i massimali provengono dalla risposta verificata del server.
     // Il voto resta indicativo e non costituisce un giudizio ufficiale FOI/COM.
-    result.avvertenza=call.data.risultato?.avvertenza||"Valutazione AI indicativa: non sostituisce il giudizio ufficiale FOI/COM.";
-    result.riconoscimento_ai=call.data.risultato?.riconoscimento_ai||null;
     result.modalita=mode;
     if(typeof call.data.remaining==="number")result.valutazioni_gratuite_rimanenti=call.data.remaining;
     // Compatibilità con la cronologia esistente. La fonte primaria rimane ob_ai_evaluations_v2.
@@ -5907,25 +6019,31 @@ async function eseguiValutazioneAI(id){
       });
       if(ins.error)console.warn("Cronologia AI precedente non sincronizzata:",ins.error.message);
     }catch(e){console.warn("Cronologia AI precedente non disponibile",e);}
+    if(!current())return;
+    consent.checked=false;
     renderRisultatoAI(id,result);
+    const comparison=$("obAiCompare");
+    if(comparison&&comparison.childElementCount)root.after(comparison);
     if(root&&typeof call.data.remaining==="number"){
       root.insertAdjacentHTML("beforeend","<p class='small'>Valutazioni AI rimaste oggi: "+Number(call.data.remaining)+" su "+Number(call.data.daily_limit||5)+".</p>");
     }
     try{await aggiornaSoggetti();}catch(e){console.warn("Aggiornamento scheda soggetto:",e);}
   }catch(e){
     console.error("Valutazione AI foto e video:",e);
-    if(root)root.textContent="Valutazione non completata: "+(e?.message||e);
+    if(current())root.textContent="Valutazione non completata. "+(e?.message||e);
 
   }finally{
-    fermaScansioneAI();
+    if(current())fermaScansioneAI();
     if(uploadedPath){try{const cleanup=await sb.storage.from("ob-ai-media").remove([uploadedPath]);if(cleanup.error)console.warn("Pulizia video temporaneo:",cleanup.error.message);}catch(e){console.warn("Pulizia video temporaneo:",e);}}
-    if(btn)btn.disabled=false;
+    for(const control of controls)control.disabled=false;
   }
 }
 function renderRisultatoAI(id,payload){
   const target=document.getElementById("risultatoAI")||document.getElementById("risultato-ai")||document.getElementById("aiResult");
   if(target){
-    target.innerHTML=`<div role="status" aria-live="polite" tabindex="-1" class="ai-v17-reliability"><strong>✅ Valutazione AI completata</strong><div class="ai-v17-muted">Il giudizio è stato salvato nella scheda del soggetto.</div></div><div class="ai-v17-actions"><button class="ai-v17-btn primary" onclick="mostraValutazioneSalvata('${escapeHtmlV17(id)}')">👁️ Vedi valutazione</button><button class="ai-v17-btn secondary" onclick="eseguiValutazioneAI('${escapeHtmlV17(id)}')">🔄 Nuova valutazione AI</button></div>`;
+    target.innerHTML='<div role="status" aria-live="polite" tabindex="-1" class="ai-v17-reliability"><strong>Valutazione AI salvata</strong></div>'+
+      htmlSchedaAIV17(payload)+'<div class="ai-v17-actions"><button type="button" class="ai-v17-btn secondary">Nuova valutazione AI</button></div>';
+    target.querySelector(".ai-v17-actions button").onclick=()=>apriValutazioneAI(id);
     requestAnimationFrame(()=>{
       target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
     });
@@ -6052,8 +6170,12 @@ async function obV436AggiornaSoggettiCompleto(){
     try{
       const ids=dati.map(s=>s.id).filter(Boolean);
       if(OB_AI_ENABLED&&ids.length){
-        const q=await sb.from("valutazioni_ai").select("soggetto_id").in("soggetto_id",ids);
-        if(!q.error)(q.data||[]).forEach(v=>{if(v?.soggetto_id!==null&&v?.soggetto_id!==undefined)soggettiConValutazione.add(String(v.soggetto_id));});
+        const histories=await Promise.allSettled(["ob_ai_evaluations_v2","valutazioni_ai"].map(table=>sb.from(table).select("soggetto_id").in("soggetto_id",ids)));
+        for(const q of histories){
+          if(q.status==="fulfilled"&&!q.value.error)for(const v of q.value.data||[]){
+            if(v?.soggetto_id!=null)soggettiConValutazione.add(String(v.soggetto_id));
+          }
+        }
       }
     }catch(e){console.warn("Controllo valutazioni soggetti non disponibile",e);}
     lista.innerHTML=dati.map((s,idx)=>`<div class="item" data-ob-subject-card="${esc(s.id)}">
@@ -9626,110 +9748,85 @@ function listHtmlV17(v){
   if(v==null || v==="") return "<span class='ai-v17-muted'>Nessun elemento indicato.</span>";
   return "<div>"+escapeHtmlV17(v).replace(/\n/g,"<br>")+"</div>";
 }
-async function recuperaCriteriFOIPerAI(s){
-  try{
-    if(!s) return [];
-    let q=await sb.from("foi_fpl_criteri").select("*").eq("specie",s.specie||"").eq("razza",s.razza||"");
-    if(!q.error && q.data?.length) return q.data;
-    q=await sb.from("foi_fpl_criteri").select("*").eq("razza",s.razza||"");
-    return (!q.error && Array.isArray(q.data))?q.data:[];
-  }catch(e){console.warn("FOI V17",e);return[];}
-}
-function normalizzaNomeCriterioV177(v){
-  return String(v??"")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g," ")
-    .trim();
-}
-function normalizzaRisultatoAIV17(raw,criteriFOI){
+function normalizzaRisultatoAIV17(raw){
   raw=raw||{};
-  const arr=raw.criteri||raw.criteria||raw.valutazione_criteri||raw.dettagli||[];
-  const source=Array.isArray(arr)?arr:[];
-  const elementi=source.map(x=>{
-    const nome=x?.criterio??x?.nome??x?.nome_criterio??x?.category??"";
-    return {x,nomeNorm:normalizzaNomeCriterioV177(nome)};
+  // Le osservazioni possono essere parziali. Il client non crea voti ignorando una sospensione del server.
+  const source=Array.isArray(raw.criteri)?raw.criteri:[];
+  const allowed=raw.standard_trovato===true&&raw.stato_riconoscimento==="CONFERMATO_AI"&&
+    raw.confronto_da_confermare!==true&&raw.conflitto_razza!==true;
+  const criteri=source.map(c=>{
+    const max=c?.punteggio_max,n=c?.punteggio;
+    const valid=allowed&&Number.isFinite(max)&&max>0&&Number.isFinite(n)&&n>=0&&n<=max&&
+      c.osservabilita!=="non_valutabile"&&c.coerenza_da_verificare!==true&&c.valutabile!==false;
+    return {criterio:String(c?.criterio||"").trim(),punteggio_max:Number.isFinite(max)&&max>0?max:null,
+      punteggio:valid?n:null,giudizio:String(c?.giudizio||""),valutabile:valid};
   });
-  const criteri=((Array.isArray(raw.criteri)&&raw.criteri.length)?raw.criteri:(criteriFOI||[])).map(c=>{
-    const nome=c.criterio??c.nome??c.nome_criterio??c.descrizione??"Criterio";
-    const nomeNorm=normalizzaNomeCriterioV177(nome);
-    // Prima corrispondenza esatta normalizzata, poi tolleranza per nomi leggermente diversi.
-    let trovato=elementi.find(e=>e.nomeNorm===nomeNorm);
-    if(!trovato && nomeNorm){
-      trovato=elementi.find(e=>
-        e.nomeNorm &&
-        (e.nomeNorm.includes(nomeNorm) || nomeNorm.includes(e.nomeNorm))
-      );
-    }
-    const x=trovato?.x||{};
-    const maxRaw=c.punteggio_massimo??c.punteggio_max??c.max??c.massimo??x.punteggio_max??x.max;
-    const max=Number(maxRaw);
-    const sr=x.punteggio??x.score??x.assegnato??x.points;
-    const haPunteggio=sr!==null && sr!==undefined && String(sr).trim()!=="";
-    const sn=haPunteggio?Number(sr):NaN;
-    const valido=haPunteggio && Number.isFinite(sn);
-    return {
-      criterio:nome,
-      punteggio_max:Number.isFinite(max)?max:0,
-      punteggio:valido?Math.max(0,Math.min(sn,Number.isFinite(max)&&max>0?max:sn)):null,
-      giudizio:x.giudizio??x.commento??x.osservazione??x.explanation??"",
-      valutabile:valido
-    };
-  });
-  const validi=criteri.filter(c=>c.punteggio!==null && Number.isFinite(Number(c.punteggio)));
-  const tuttiValutati=criteri.length>0 && validi.length===criteri.length;
-  const maxTot=criteri.reduce((s,c)=>s+(Number(c.punteggio_max)||0),0);
-  const tot=tuttiValutati
-    ? criteri.reduce((s,c)=>s+(Number(c.punteggio)||0),0)
-    : null;
-  const puntiParziali=validi.reduce((sum,c)=>sum+Number(c.punteggio),0);
-  const massimoParziale=validi.reduce((sum,c)=>sum+(Number(c.punteggio_max)||0),0);
-  return {
-    // V17.7: una risposta incompleta non diventa mai 0/100.
-    punteggio:tot,
-    punteggio_parziale:puntiParziali,
-    massimo_parziale:massimoParziale,
-    punteggio_massimo:maxTot||100,
-    percentuale:(tot!==null&&maxTot)?Math.round(tot/maxTot*1000)/10:null,
-    criteri,
-    valutazione_completa:tuttiValutati,
-    criteri_valutati:validi.length,
-    criteri_totali:criteri.length,
-    punti_forza:raw.punti_forza??raw.strengths??[],
-    da_migliorare:raw.da_migliorare??raw.improvements??[],
-    analisi:raw.analisi??raw.analysis??"",
-    affidabilita_foto:raw.affidabilita_foto??raw.photo_reliability??raw.affidabilita??"",
-    limitazioni_foto:raw.limitazioni_foto??raw.photo_limitations??""
-  };
+  const names=new Set(criteri.map(c=>v3092NormKey(c.criterio)));
+  const validi=criteri.filter(c=>c.valutabile);
+  const maxTot=criteri.reduce((sum,c)=>sum+(c.punteggio_max||0),0);
+  const sum=Math.round(validi.reduce((a,c)=>a+c.punteggio,0)*10)/10;
+  const complete=allowed&&raw.stato_giudizio==="COMPLETO_INDICATIVO"&&!raw.criteri_da_rivedere?.length&&
+    criteri.length>0&&names.size===criteri.length&&!names.has("")&&validi.length===criteri.length&&
+    maxTot===100&&Number.isFinite(raw.punteggio)&&raw.punteggio===sum;
+  const total=complete?raw.punteggio:null;
+  return {punteggio:total,punteggio_parziale:null,massimo_parziale:null,punteggio_massimo:100,
+    percentuale:total,criteri,valutazione_completa:complete,criteri_valutati:validi.length,criteri_totali:criteri.length,
+    punti_forza:raw.punti_forza??raw.strengths??[],da_migliorare:raw.da_migliorare??raw.improvements??[],
+    analisi:raw.analisi??raw.analysis??"",affidabilita_foto:raw.affidabilita_foto??raw.photo_reliability??raw.affidabilita??"",
+    limitazioni_foto:raw.limitazioni_foto??raw.photo_limitations??(Array.isArray(raw.limitazioni)?raw.limitazioni.join(" · "):""),
+    avvertenza:raw.avvertenza||"",riconoscimento_ai:raw.riconoscimento_ai||null,modalita:raw.modalita};
 }
 function htmlSchedaAIV17(p){
   p=p||{};
-  const rows=(p.criteri||[]).map(c=>`<tr><td><strong>${escapeHtmlV17(c.criterio)}</strong></td><td>${c.punteggio==null?"N/V":escapeHtmlV17(c.punteggio)}</td><td>${escapeHtmlV17(c.punteggio_max)}</td><td>${escapeHtmlV17(c.giudizio||(c.valutabile?"":"Non valutabile con sufficiente affidabilità dalla foto disponibile."))}</td></tr>`).join("");
-  return `<div class="ai-v17-sheet"><div class="ai-v17-muted">Valutazione AI indicativa — non giudizio ufficiale FOI/COM</div>${p.avvertenza?`<div class="ai-v17-muted">${escapeHtmlV17(p.avvertenza)}</div>`:""}${p.riconoscimento_ai?`<div class="ai-v17-muted">Riconoscimento indipendente: ${escapeHtmlV17([p.riconoscimento_ai.specie,p.riconoscimento_ai.razza,p.riconoscimento_ai.categoria,p.riconoscimento_ai.mutazione].filter(Boolean).join(" · "))}</div>`:""}${p._riutilizzata_per_coerenza?`<div class="ai-v17-consistency">🔒 Stessa foto e stessi criteri FOI: è stata mantenuta la valutazione già salvata per evitare variazioni casuali tra dispositivi.</div>`:""}<div class="ai-v17-score">${p.punteggio==null?(Number(p.massimo_parziale)>0?`${escapeHtmlV17(p.punteggio_parziale)} / ${escapeHtmlV17(p.massimo_parziale)} (parziale)`:"N/V / 100"):`${escapeHtmlV17(p.punteggio)} / ${escapeHtmlV17(p.punteggio_massimo||100)}`}</div>
-  ${p.punteggio==null&&p.massimo_parziale>0?`<div class="ai-v17-reliability"><strong>Punteggio parziale: ${escapeHtmlV17(p.punteggio_parziale)} / ${escapeHtmlV17(p.massimo_parziale)}</strong><div class="ai-v17-muted">I criteri non osservabili sono esclusi dal conteggio. Questo non è un voto totale su 100.</div></div>`:""}
-  ${p.punteggio==null?`<div class="ai-v17-reliability"><strong>⚠️ Valutazione FOI non completata.</strong><div class="ai-v17-muted" style="margin-top:4px">Il punteggio totale non è certificabile senza criteri verificati sul server. Le osservazioni su foto e video restano indicative; non è necessario ripetere la valutazione solo per questo avviso.</div></div>`:""}
-  ${rows?`<table class="ai-v17-table"><thead><tr><th>Criterio FOI</th><th>Punti</th><th>Max</th><th>Osservazione</th></tr></thead><tbody>${rows}</tbody></table>`:"<div class='ai-v17-muted'>Nessun criterio FOI disponibile.</div>"}
+  const criteria=Array.isArray(p.criteri)?p.criteri:[];
+  const showPoints=Number.isFinite(p.punteggio)&&p.valutazione_completa!==false;
+  const rows=criteria.map(c=>`<tr><td><strong>${escapeHtmlV17(c.criterio)}</strong></td>${showPoints?`<td>${escapeHtmlV17(c.punteggio??"—")}</td><td>${escapeHtmlV17(c.punteggio_max??"—")}</td>`:""}<td>${escapeHtmlV17(c.giudizio||"Non valutabile dai materiali disponibili.")}</td></tr>`).join("");
+  return `<div class="ai-v17-sheet"><div class="ai-v17-muted">Valutazione AI indicativa. Il giudizio ufficiale spetta al giudice di mostra.</div>${p.avvertenza?`<div class="ai-v17-muted">${escapeHtmlV17(p.avvertenza)}</div>`:""}${p.riconoscimento_ai?`<div class="ai-v17-muted">Riconoscimento indipendente: ${escapeHtmlV17([p.riconoscimento_ai.specie,p.riconoscimento_ai.razza,p.riconoscimento_ai.categoria,p.riconoscimento_ai.mutazione].filter(Boolean).join(" · "))}</div>`:""}${p._riutilizzata_per_coerenza?`<div class="ai-v17-consistency">🔒 Stessa foto e stessi criteri FOI: è stata mantenuta la valutazione già salvata per evitare variazioni casuali tra dispositivi.</div>`:""}<div class="${showPoints?"ai-v17-score":"ai-v17-section"}">${showPoints?`${escapeHtmlV17(p.punteggio)} / ${escapeHtmlV17(p.punteggio_massimo||100)}`:"Solo osservazioni"}</div>
+  ${rows?`<table class="ai-v17-table"><thead><tr><th>Criterio</th>${showPoints?"<th>Punti</th><th>Max</th>":""}<th>Osservazione</th></tr></thead><tbody>${rows}</tbody></table>`:""}
   <div class="ai-v17-section"><h4>✅ Punti di forza</h4>${listHtmlV17(p.punti_forza)}</div>
   <div class="ai-v17-section"><h4>🔧 Punti da migliorare</h4>${listHtmlV17(p.da_migliorare)}</div>
   <div class="ai-v17-section"><h4>🔎 Osservazioni tecniche</h4>${listHtmlV17(p.analisi)}</div>
-  ${p.affidabilita_foto?`<div class="ai-v17-reliability"><strong>Affidabilità dei materiali per la valutazione:</strong> ${escapeHtmlV17(p.affidabilita_foto)}<div class="ai-v17-muted" style="margin-top:4px">Questo valore indica quanto la foto permette di osservare il soggetto; non è la percentuale di coincidenza con un giudice FOI.</div></div>`:""}
-  ${p.limitazioni_foto?`<div class="ai-v17-reliability"><strong>Limiti della foto:</strong> ${escapeHtmlV17(p.limitazioni_foto)}</div>`:""}</div>`;
+  ${p.affidabilita_foto?`<div class="ai-v17-reliability"><strong>Affidabilità dei materiali</strong> ${escapeHtmlV17(p.affidabilita_foto)}<div class="ai-v17-muted" style="margin-top:4px">Questa indicazione riguarda la visibilità del soggetto nei materiali inviati.</div></div>`:""}
+  ${p.limitazioni_foto?`<div class="ai-v17-reliability"><strong>Limiti dei materiali</strong> ${escapeHtmlV17(p.limitazioni_foto)}</div>`:""}</div>`;
 }
+let obAiHistoryRequest=0;
 async function mostraValutazioneSalvata(id){
   if(!OB_AI_ENABLED)return;
-  const modal=document.getElementById("aiV17SavedModal"),content=document.getElementById("aiV17SavedContent");
+  const modal=$("aiV17SavedModal"),content=$("aiV17SavedContent");
   if(!modal||!content)return;
-  modal.classList.add("open");modal.setAttribute("aria-hidden","false");content.innerHTML="<p>Caricamento...</p>";
+  const token=++obAiHistoryRequest;
+  modal.classList.add("open");modal.setAttribute("aria-hidden","false");content.textContent="Caricamento…";
   try{
-    const q=await sb.from("valutazioni_ai").select("*").eq("soggetto_id",id).order("created_at",{ascending:false}).limit(1).maybeSingle();
+    const q=await sb.from("ob_ai_evaluations_v2").select("risultato").eq("soggetto_id",id).order("created_at",{ascending:false}).limit(1).maybeSingle();
+    if(token!==obAiHistoryRequest)return;
     if(q.error)throw q.error;
-    if(!q.data){content.innerHTML="<p>Nessuna valutazione salvata.</p>";return;}
-    let p={};try{p=JSON.parse(q.data.analisi||"{}")}catch(e){}
-    if(!Array.isArray(p.criteri)) p={punteggio:q.data.punteggio,punteggio_massimo:100,criteri:[],punti_forza:q.data.punti_forza,da_migliorare:q.data.da_migliorare,analisi:q.data.analisi};
-    content.innerHTML=`<h2>👁️ Valutazione AI salvata</h2>${htmlSchedaAIV17(p)}<div class="ai-v17-history-note">Le valutazioni precedenti restano archiviate.</div><div class="ai-v17-actions"><button class="ai-v17-btn primary" onclick="chiudiValutazioneSalvata();eseguiValutazioneAI('${escapeHtmlV17(id)}')">🔄 Nuova valutazione AI</button></div>`;
-  }catch(e){content.innerHTML="<p>Impossibile caricare la valutazione salvata.</p>";}
+    let p;
+    if(q.data?.risultato){
+      p=normalizzaRisultatoAIV17(q.data.risultato);
+    }else{
+      const history=await sb.from("valutazioni_ai").select("punteggio,punti_forza,da_migliorare,analisi").eq("soggetto_id",id).order("created_at",{ascending:false}).limit(1).maybeSingle();
+      if(token!==obAiHistoryRequest)return;
+      if(history.error)throw history.error;
+      if(!history.data){content.textContent="Nessuna valutazione salvata.";return;}
+      try{p=JSON.parse(history.data.analisi||"{}");}catch(_){}
+      if(!Array.isArray(p?.criteri))p={...history.data,punteggio_massimo:100,criteri:[]};
+    }
+    content.innerHTML='<h2>Valutazione AI salvata</h2>'+htmlSchedaAIV17(p)+
+      '<div data-ai-history-comparison></div><div class="ai-v17-actions"><button type="button" class="ai-v17-btn primary">Nuova valutazione AI</button></div>';
+    content.querySelector(".ai-v17-actions button").onclick=()=>{chiudiValutazioneSalvata();void apriValutazioneAI(id);};
+    try{
+      const subject=(await leggi("soggetti")).find(s=>String(s.id)===String(id));
+      const past=q.data?.risultato?.dati_registrati;
+      const compatible=!past||["specie","razza","mutazione"].every(k=>v3092NormKey(past[k])===v3092NormKey(subject?.[k]));
+      if(token===obAiHistoryRequest&&subject&&compatible)obAiAddComparison(content.querySelector("[data-ai-history-comparison]"),subject);
+    }catch(_){/* La lettura dello storico resta disponibile anche senza confronto. */}
+  }catch(e){if(token===obAiHistoryRequest)content.textContent="Impossibile caricare la valutazione salvata.";}
 }
-function chiudiValutazioneSalvata(){const m=document.getElementById("aiV17SavedModal");if(m){m.classList.remove("open");m.setAttribute("aria-hidden","true");}}
+function chiudiValutazioneSalvata(){
+  ++obAiHistoryRequest;
+  const m=$("aiV17SavedModal");
+  if(m){m.classList.remove("open");m.setAttribute("aria-hidden","true");}
+}
 /* ===== OrniAlleva V18.3 - registri stampabili personalizzati e separazione per allevamento ===== */
 function v18Piano(){return String(profilo?.piano||((obRuoloAdminValido(profilo?.ruolo))?"premium":"standard")).toLowerCase();}
 function v18HaPremium(){return obRuoloAdminValido(profilo?.ruolo) || v18Piano()==="premium";}

@@ -23,7 +23,7 @@ exercise=r"""async ([grants,review])=>{
   const settle=async test=>{for(let i=0;i<100&&!test();i++)await new Promise(r=>setTimeout(r,10));check(test(),'Timed out')};
   const click=async id=>{const b=el(id);b.click();await settle(()=>!b.disabled)};
   const fit=()=>document.documentElement.scrollWidth<=innerWidth+1;
-  check(OB_APP_VERSION==="34.18.108"&&OB_CURRENT_RELEASE.version===OB_APP_VERSION,"version");
+  check(OB_APP_VERSION==="34.18.109"&&OB_CURRENT_RELEASE.version===OB_APP_VERSION,"version");
   // Enumerate all possible transmissions independently across four matings.
   // C and D are siblings, now parents. A and E each appear in two separate pairs.
   const fam=[["A","B","CD"],["C","E","FG"],["H","D","I"],["A","E","J"]];
