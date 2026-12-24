@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.109"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.110"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3135,7 +3135,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.109";
+const OB_APP_VERSION="34.18.110";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3212,7 +3212,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.109","title":"OrniAlleva Sviluppo — Confronto tra valutazione AI e scheda di mostra","notes":["Per Giallo intenso e Bianco recessivo puoi consultare i criteri FOI e l’ultima scheda di mostra compatibile del soggetto.","I punti trascritti restano separati dall’AI. Se manca un voto completo confermato dal servizio, leggi le osservazioni senza un totale ricostruito.","Nuova valutazione riapre la scelta di foto e video e richiede di nuovo il consenso."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.110","title":"OrniAlleva Sviluppo — Controlli schede di giudizio FOI","notes":["Protezione aggiuntiva contro criteri duplicati o mancanti durante il salvataggio dei giudizi.","Le griglie FOI e le schede storiche conservano i punteggi originali; nessuna modifica alle regole genetiche."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -12091,8 +12091,9 @@ async function v19SalvaSchedaGiudizio(){
  const edit=v19JudgeMode==="edit",record=v19JudgeRecord,t=v19JudgingRoute?.template;
  if(edit?!record?.id:!t?.id)return;
  const punteggi=[];let totale=0;const inputs=[...document.querySelectorAll("#v19JudgingRows input[data-score]")];
- if(inputs.length!==v19JudgingCriteria.length)return;
- for(const inp of inputs){const c=v19JudgingCriteria[Number(inp.dataset.i)],raw=inp.value,n=Number(raw);if(!c||raw===""||!Number.isFinite(n)||n<0||n>c.massimo){v19JudgeMessage(v19J("checkScore")+" "+v19CriterioDisplay(c?.criterio||""));return;}totale+=n;punteggi.push({criterio:c.criterio,punteggio_max:c.massimo,punteggio:n,field_id:c.id||null,direction:c.direction||"merit"});}
+ if(inputs.length!==v19JudgingCriteria.length){v19JudgeMessage("Scheda incompleta. Riapri la scheda prima di salvare.");return;}
+ const seenIndices=new Set();
+ for(const inp of inputs){const key=String(inp.dataset.i??""),i=Number(key);if(!/^(0|[1-9]\d*)$/.test(key)||!Number.isSafeInteger(i)||i>=v19JudgingCriteria.length||seenIndices.has(i)){v19JudgeMessage("Criteri duplicati o non validi. Riapri la scheda prima di salvare.");return;}seenIndices.add(i);const c=v19JudgingCriteria[i],raw=inp.value,n=Number(raw);if(!c||raw===""||!Number.isFinite(n)||n<0||n>c.massimo){v19JudgeMessage(v19J("checkScore")+" "+v19CriterioDisplay(c?.criterio||""));return;}totale+=n;punteggi.push({criterio:c.criterio,punteggio_max:c.massimo,punteggio:n,field_id:c.id||null,direction:c.direction||"merit"});}
  const song=(record?.template_snapshot?.score_kind||v3092Meta(t).score_kind)==="song";if(song){const raw=$("v19JudgeOfficialTotal")?.value,n=Number(raw);const limit=v19OfficialIndividualMax(record,t);if(raw==null||raw===""||!Number.isInteger(n)||n<0||(limit!==null&&n>limit)){v19JudgeMessage(limit===null?"Inserisci il totale ufficiale del giudice.":"Inserisci il totale ufficiale del giudice da 0 a "+limit+".");return;}totale=n;}
  const changes={data_giudizio:$("v19JudgeDate")?.value||null,mostra:v19Norm($("v19JudgeShow")?.value),giudice:v19Norm($("v19JudgeName")?.value),premio:v19Norm($("v19JudgeAward")?.value),punteggi,totale,note:v19Norm($("v19JudgeNotes")?.value)};
  const token=v19JudgeRequest,subject=v19JudgingSubject.id,btn=$("v19JudgeSave");v19JudgeBusy=true;if(btn)btn.disabled=true;
