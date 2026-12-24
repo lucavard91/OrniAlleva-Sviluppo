@@ -1,0 +1,12 @@
+# MASTER FOI 100 – blocco 4, 24/12/2026
+
+## Actual test execution
+Sviluppo index.html initial blob cde99b99d364b65a419b895cd47cb748235a11fd. JavaScript resolver functions extracted verbatim (lines 11778–11983), executed with an in-memory Supabase query adapter over actual current rows from ob_taxa, ob_breeds, ob_exhibition_variants, ob_judging_sheet_templates and ob_judging_sheet_fields. Catalog loader, catalog label helper and mutation display formatter replaced by fixtures/identity; no browser, network/RLS, cached catalog or live subject data test.
+
+- 573/573 first-pass routes: 383 psittaciform taxa, 142 EFI ordinary/white routes across 71 taxa, 48 canary breed/song and colour cases. Total 458 active taxa represented.
+- 165/165 active exhibition variant routes: 18 canary colour explicit choices, 119 EFI ordinary and 2 EFI white, 26 shared psittacid grids. A successful generic route does not establish exact descriptive standard or phenotype-specific eligibility. 157 of the 165 active variants currently lack a direct source_id; not necessarily absence of all documentary evidence.
+- Historical read-only aggregate: Sviluppo one official saved record, with snapshot and existing template; Clienti zero saved records at audit time. No user records created, modified or deleted by the simulated save tests.
+- Initial save tests 12/13; duplicated DOM criterion index allowed a duplicate score and omitted another criterion. Corrected original v19SalvaSchedaGiudizio in Sviluppo, rejecting missing, invalid, repeated, noninteger and out-of-range indices before any write. New app version 34.18.110, source commit 5cf5c62d3def1e860aea0639da0be8771c336818. All 37 inline classic scripts syntax-checked.
+- Fetched committed source again; 16/16 simulated save tests passed, including insert payload and historical update preserving snapshot, range validation, song total and duplicate indices. Reproducible script tests/foi/save-guard-qa.mjs commit 1991776cf04375ce58fcf43b318a4419b21cf22d.
+- Total final executed cases: 754 (573 + 165 + 16), all passing in the specified mock environment. The 738 selection cases were run on previous source; resolver was not changed by the save fix.
+- Clienti source and database unchanged in this block. No live browser or authenticated end-to-end persistence verification. No genetics/genealogy or AI changes. Do not equate 100% tested routes with complete descriptive FOI standards. Next: source provenance for remaining variants, actual browser and RLS/persistence, genealogy, then AI.
