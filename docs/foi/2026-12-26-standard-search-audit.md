@@ -1,21 +1,24 @@
 # Audit della ricerca Standard FOI – 26 dicembre 2026
 
-Sviluppo 34.18.111. Verifica del codice JS effettivamente committato con dati catalogo reali e adattatore DOM minimale; helper etichette mockati, non è un test nel browser. Modalità EXACT indica corrispondenza della denominazione, non completezza descrittiva. RELATED indica documento correlato, FALLBACK riferimento generale, NONE nessun risultato. Nessuna modifica all'AI.
+Sviluppo 34.18.111. Verifica del codice JS con dati catalogo reali e adattatore DOM minimale; helper etichette mockati, non è un test nel browser. Modalità EXACT indica corrispondenza della denominazione, non completezza descrittiva. RELATED indica documento correlato, FALLBACK riferimento generale, NONE nessun risultato. Nessuna modifica all'AI. Prima verifica: 4 ricerche Ciuffolotto senza risultati per rank SPECIES maiuscolo; corretto confronto case-insensitive e ripetuti i test.
 
-## Esito
+## Esito finale
 {
   "modes": {
-    "FALLBACK": 105,
-    "RELATED": 40,
-    "NONE": 4,
+    "FALLBACK": 107,
+    "RELATED": 42,
     "EXACT": 16
   },
   "wrong": [],
+  "regression": {
+    "n": 18,
+    "passed": 18
+  },
   "generalTaxa": {
     "n": 458,
     "withOwn": 103,
     "withoutOwn": 355,
-    "ambiguousOrOther": []
+    "wrong": 0
   }
 }
 
@@ -33,9 +36,9 @@ Sviluppo 34.18.111. Verifica del codice JS effettivamente committato con dati ca
 | Diamante di Gould | Blu Pastello | FALLBACK | 1 | 0 |
 | Diamante di Gould | Blu Petto Bianco | FALLBACK | 1 | 0 |
 | Verdone | Diluito D.F. | FALLBACK | 1 | 0 |
-| Ciuffolotto | Ancestrale | NONE | 0 | 0 |
-| Ciuffolotto | Bruno | NONE | 0 | 0 |
-| Ciuffolotto | Pastello | NONE | 0 | 0 |
+| Ciuffolotto | Ancestrale | FALLBACK | 1 | 0 |
+| Ciuffolotto | Bruno | RELATED | 1 | 0 |
+| Ciuffolotto | Pastello | RELATED | 1 | 0 |
 | Diamante di Gould | Ancestrale | FALLBACK | 1 | 0 |
 | Diamante di Gould | Petto Bianco | RELATED | 1 | 0 |
 | Diamante Codalunga | Topazio | RELATED | 1 | 0 |
@@ -168,7 +171,7 @@ Sviluppo 34.18.111. Verifica del codice JS effettivamente committato con dati ca
 | Verdone | Lutino | RELATED | 1 | 0 |
 | Verdone | Pastello | RELATED | 1 | 0 |
 | Verdone | Satiné | RELATED | 1 | 0 |
-| Ciuffolotto | Pastello Bruno | NONE | 0 | 0 |
+| Ciuffolotto | Pastello Bruno | FALLBACK | 1 | 0 |
 | Organetto | Ancestrale | RELATED | 1 | 0 |
 | Organetto | Bruno | RELATED | 1 | 0 |
 | Organetto | Pastello Bruno | FALLBACK | 1 | 0 |
