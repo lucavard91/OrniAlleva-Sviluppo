@@ -1,0 +1,12 @@
+# Blocco 47 · Quattro specie di fringillidi
+
+Solo Sviluppo. [117 voci](2026-12-28-block47-profili.csv) incluse 97 voci descrittive per profilo e 20 caratteri comuni. Su quattro fascicoli dell'[archivio federale EFI](https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini), sono disponibili 20 profili di varietà e un profilo per una mutazione già censita. Riconosciute anche le ricerche scritte per esteso con singolo, semplice e doppio fattore.
+
+- **Verdone.** Otto varietà più Agata, già presente nel catalogo delle mutazioni. Verdone.pdf, 17 pagine. Distinte le indicazioni sui due sessi. Il profilo Diluito D.F. è limitato alla base esplicitamente descritta a pagina 15. Il Diluito S.F. rinvia al [verbale CTN EFI 1/2019, punto 5](https://www.foi.it/news-documenti-pubblicazioni/verbali/verbali-commissioni-tecniche-nazionali/verbale-ctn-efi-n-1-2019.html). L'Ambra rinvia ai lavori preparatori del [verbale CTN EFI 2/2018, punto 4](https://www.foi.it/news-documenti-pubblicazioni/verbali/verbali-commissioni-tecniche-nazionali/verbale-ctn-efi-n-2-2018.html). Entrambi gli avvisi mantengono aperta la verifica delle norme attuali.
+- **Ciuffolotto.** Quattro profili storici dalla scheda CTN IEI del 2010. Taglia legata alla sottospecie, dimorfismo, piumaggio, portamento e giudicabilità.
+- **Carpodaco messicano.** Cinque profili dal fascicolo Ciuffolotto_messicano.pdf con distinzioni tra descrizione maschile e femminile. Nessuna estensione al Ciuffolotto europeo.
+- **Lucherino testa nera.** Tre profili da Lucherino_Testanera.pdf. La pagina del Diluito distingue le quattro combinazioni tra sesso e fattore. La categoria collettiva di altre mutazioni apre un avviso con il riferimento alle decisioni successive sul tema delle combinazioni.
+
+Manca una data di redazione certa per i fascicoli di Verdone, Carpodaco messicano e Lucherino testa nera. Nessuna attestazione di vigenza automatica. [Scrittura](block47-profili.sql) in ob_standard_versions, [controllo](../../tests/foi/block47-profili.sql) e rilettura integrale. La tabella delle mutazioni è stata consultata in sola lettura.
+
+[Collaudo](2026-12-28-block47-ricerche.csv). Verificati 83 profili EFI e cinque avvisi cumulativi. Eseguite 1.624 ricerche, 70 prove a schermo su due larghezze, 16 aperture simulate del modulo e 16 test di protezione del salvataggio. Nessuna variazione della griglia proposta sui 972 casi. Da approfondire le dieci varietà con risultato ancora generico o correlato e le otto dell'Organetto senza scheda descrittiva individuale.

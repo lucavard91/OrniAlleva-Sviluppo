@@ -5125,9 +5125,12 @@ function obFOIEFIProfiles(v){
   return !!p.variant_id!==!!p.mutation_id&&row?.taxon_id===taxon.id&&row.name===p.name&&valid(p.items);
  });
 }
+function obFOIEFIKey(value){
+ return obStandardWordKey(value).replace(/\b([sd]) f\b/g,'$1f')
+  .replace(/\b(?:semplice|singolo) fattore\b/g,'sf').replace(/\bdoppio fattore\b/g,'df');
+}
 function obFOIEFISelected(v,term){
- const clean=x=>obStandardWordKey(x).replace(/\b([sd]) f\b/g,'$1f');
- const key=clean(term);
+ const clean=obFOIEFIKey,key=clean(term);
  if(!key)return null;
  const profiles=obFOIEFIProfiles(v);
  const named=profiles.filter(x=>clean(x.name)===key);
@@ -5144,9 +5147,9 @@ function obFOIEFINotices(v){
  });
 }
 function obFOIEFINotice(v,term){
- const key=obStandardWordKey(term);
+ const key=obFOIEFIKey(term);
  if(!key)return null;
- const matches=obFOIEFINotices(v).filter(n=>obStandardWordKey(n.name)===key);
+ const matches=obFOIEFINotices(v).filter(n=>obFOIEFIKey(n.name)===key);
  return matches.length===1?matches[0]:null;
 }
 function obFOIVerbaleLink(root,url,label){

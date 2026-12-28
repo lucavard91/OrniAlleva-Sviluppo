@@ -344,8 +344,15 @@ let browser;
   return {blocks,errors};
  });
  console.log('Estratti EFI',JSON.stringify(efi).slice(0,440));
- assert.deepEqual(efi,{blocks:{45:{docs:2,profiles:37,items:205,partial:2},46:{docs:3,profiles:25,items:103,partial:0,notices:2}},errors:[]});
+ assert.deepEqual(efi,{blocks:{45:{docs:2,profiles:37,items:205,partial:2},46:{docs:3,profiles:25,items:103,partial:0,notices:2},47:{docs:4,profiles:21,items:117,partial:0,notices:3}},errors:[]});
  const uiCases=[
+ ['Verdone diluito singolo fattore',2,/controllare le disposizioni aggiornate/],
+ ['Verdone diluito DF',2,/fondo.*regolari e ordinate/],
+ ['Verdone Ambra',2,/preparazione dello standard/],
+ ['Verdone Agata',2,/freddo su testa e dorso/],
+ ['Ciuffolotto Bruno Pastello',2,/Nocciola caldo/],
+ ['Carpodaco messicano Opale',2,/Fondo grigio ghiaccio/],
+ ['Lucherino testa nera diluito',2,/Femmina · doppio fattore/],
  ['Cardellino Mascherato',2,/non aveva ottenuto la ratifica/],
  ['Cardellino Agata',2,/Dorso grigio omogeneo/],
  ['Cardellino Albino',2,/calotta priva di disegno/],
