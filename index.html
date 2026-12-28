@@ -5353,6 +5353,30 @@ function obFOIIndexNotice(info,taxon,container){
  }
  container.append(box);
 }
+function obFOIPrintedComparison(sheet,section,add){
+ const review=v3092Meta(sheet).foi_italia_minutes_block44;
+ if(!review||review.module_edition_confirmed!==false)return;
+ const bossu=sheet.source_id==='src:foi:cfpl:bossu:delibera-2022-2023'&&review.review==='FOI_TAIL_CONFLICT';
+ const malinois=sheet.source_id==='src:foi:canto:malinois'&&review.review==='FOI_EXTRA_PRINTED_TOURS';
+ if(!bossu&&!malinois)return;
+ const proof=obFOIScaleProof(sheet);
+ if(!proof?.document||!proof.page)return;
+ const rows=bossu?review.printed_rows:review.printed_extra;
+ if(!Array.isArray(rows)||rows.length!==(bossu?6:2))return;
+ const box=add(section,'details','');
+ add(box,'summary',bossu?'Confronta le sei voci del modulo 2023':'Leggi le due voci aggiuntive del modulo');
+ add(box,'p',review.caption);
+ const list=add(box,'ul','');
+ for(const item of rows){
+  add(list,'li',bossu?item[0]+' · '+item[1]+' punti':item.label+' · da '+item.printed_min+' a '+item.printed_max+' punti');
+ }
+ add(box,'p',proof.document+' · pag. '+proof.page).style.overflowWrap='anywhere';
+ const url=review.references?.[0];
+ if(bossu&&typeof url==='string'&&url.startsWith('https://www.foi.it/news-documenti-pubblicazioni/verbali/')){
+  const link=add(box,'a','Leggi il verbale FOI del 19 marzo 2024');
+  link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+ }
+}
 function obFOIManualNote(template){
  const meta=v3092Meta(template);
  const scope=meta.foi_italia_scope_block43;
@@ -5425,6 +5449,7 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
    section.open=preferred?meta.grid_code===preferred:populated.length<=2;
    add(section,'summary','Scheda di giudizio · '+sheet.title);
    if(proof?.note)add(section,'p',proof.note);
+   obFOIPrintedComparison(sheet,section,add);
    if(gap)add(section,'p',gap.note+' '+gap.document+', p. '+gap.page+'.');
    if(proof?.state==='FOI_PRINTED_SCALE_CHECKED'){
     add(section,'p','Punteggi confrontati con il modulo FOI · '+proof.document+' · pag. '+proof.page);

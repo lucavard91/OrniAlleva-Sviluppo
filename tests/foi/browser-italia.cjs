@@ -330,6 +330,18 @@ let browser;
    assert.ok(expected.test(info.content),name+' · '+expected);
    assert.ok(!/undefined|NaN|\[object Object\]|NBVV|KBOF/.test(info.content),name+' · testo non atteso');
    assert.ok(info.overflow<2,name+' · eccedenza '+info.overflow);
+   if(name.endsWith('Bossù Belga')){
+    assert.match(info.content,/Piumaggio e coda · 10 punti/);
+    assert.match(info.content,/Zampe · 5 punti/);
+    assert.match(info.content,/ZAMPE\/CODA/);
+    assert.deepEqual(info.points,[[40,25,15,10,5,5]]);
+   }
+   if(name.endsWith('Malinois Waterslager')){
+    assert.match(info.content,/SCHOKKEL · da 3 a 9 punti/);
+    assert.match(info.content,/WOUTES · da 3 a 6 punti/);
+    assert.equal(info.points[0].length,16);
+   }
+   if(name.endsWith('Timbrado Spagnolo'))assert.doesNotMatch(info.content,/SCHOKKEL|Castañuelas|Giros continuos/);
    if(name==='Canarino giallo intenso'){
     assert.deepEqual(info.points,[[30,25,15,15,10,5]]);
     assert.doesNotMatch(info.content,/Categoria brinato|Categoria mosaico|Bianco recessivo/i);
