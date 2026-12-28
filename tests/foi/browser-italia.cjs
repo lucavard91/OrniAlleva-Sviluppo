@@ -84,7 +84,8 @@ let browser;
   const colour=c.versions.find(x=>x.source_id==='src:foi:canarini-colore:2024'&&x.metadata.foi_italia_colour_block36);
   const profiles=colour.metadata.foi_italia_colour_block36.profiles;
   const tCanary=c.taxa.get(colour.taxon_id);
-  const test=async(type,t,breed,mutation,expectedCode,breedId)=>{
+  const audit=[],mistakes=[];
+  const test=async(type,t,breed,mutation,expectedCode,breedId,sourceId)=>{
    const subject={specie:t.common_name||t.scientific_name,taxon_id:t.id,razza:breed,mutazione:mutation};
    const scope={species:obStandardNorm(subject.specie),taxa:new Set([t.id]),breed:obStandardNorm(breed),mutation:obStandardNorm(mutation)};
    const found=obStandardSearchRows(scope);
@@ -100,6 +101,32 @@ let browser;
     (expectedCode&&(r.explicitChoice||r.template?.metadata?.grid_code!==expectedCode))){
     errors.push([type,subject.specie,breed,mutation,r.reason||r.template?.title,expectedCode]);return;
    }
+   if(['variants','mutations','breeds','profiles'].includes(type)){
+    const phrases=[...new Set([subject.specie,t.scientific_name||subject.specie])];
+    const match=async speciesName=>{
+     const query=[speciesName,breed,mutation].filter(Boolean).join(' ');
+     $('obStandardSpecies').value=query;
+     obStandardInputChanged('Species');
+     await obSearchStandard();
+     for(let i=0;i<16;i++)await Promise.resolve();
+     const target=obStandardTaxa(),sn=$('obStandardSpecies').value;
+     const parsed=obStandardSearchRows({species:obStandardNorm(sn),taxa:new Set(target.map(t=>t.id)),breed:obStandardNorm($('obStandardBreed').value),mutation:obStandardNorm($('obStandardMutation').value)});
+     const correct=target.length===1&&target[0].id===t.id&&found.mode===parsed.mode&&
+      found.rows.map(v=>v.id).sort().join()===parsed.rows.map(v=>v.id).sort().join()&&
+      obStandardWordKey(mutation)===obStandardWordKey($('obStandardMutation').value);
+     if(!correct)mistakes.push([type,query,found.mode,parsed.mode,sn,$('obStandardMutation').value]);
+     return {query,correct};
+    };
+    const common=await match(phrases[0]);
+    const scientific=phrases.length===2?await match(phrases[1]):common;
+    const query=common.query,correct=common.correct&&scientific.correct;
+    if(sourceId&&type==='variants'&&found.mode==='EXACT'&&(found.rows.length!==1||found.rows[0].exhibition_variant_id!==sourceId))errors.push(['wrong variant',query]);
+    const label={variants:'Varietà espositiva',mutations:'Mutazione',breeds:'Razza',profiles:'Profilo colore'}[type];
+    const mode={GENERAL:'Riferimento per razza',PROFILE:'Profilo colore',EXACT:'Varietà corrispondente',RELATED:'Testo correlato',FALLBACK:'Riferimento generale',NONE:'Nessun testo',FORM:'Sottospecie'}[found.mode]||found.mode;
+    const selected=r.explicitChoice?(r.gridChoices||[]).map(g=>g.template.metadata.grid_code).join(' / '):r.template.metadata.grid_code||r.template.title;
+    audit.push([label,sourceId||breedId||'',t.id,subject.specie,query,scientific.query,mode,found.rows.length,r.explicitChoice?'Scelta richiesta':'Proposta',selected,correct?'Sì':'No']);
+   }
+
    for(const x of (r.gridChoices||r.efiChoices||[r])){
     if(!x.criteria.length||!x.template.is_current||!v3092OfficialTemplate(x.template)||x.template.taxon_id!==r.taxon.id)errors.push(['choice',type,subject.specie,breed,mutation]);
     required.add(x.template.id);
@@ -117,7 +144,7 @@ let browser;
    for(const v of collection.values()){
     const t=c.taxa.get(v.taxon_id);
     const b=c.breeds.get(v.breed_id);
-    await test(type,t,b?.name||(t.id===colour.taxon_id?'Canarino di colore':''),v.name,null,b?.id);
+    await test(type,t,b?.name||(t.id===colour.taxon_id?'Canarino di colore':''),v.name,null,b?.id,v.id);
    }
   }
   for(const p of profiles){
@@ -130,10 +157,18 @@ let browser;
    const cold=await v3092AutoResolve({specie:'Canarino',razza:'Canarino di colore',mutazione:'Rubino intenso ad ali bianche'});
    if(cold.explicitChoice||cold.template?.metadata.grid_code!=='COLORE_LIPOCROMICI')errors.push(['cold',cold.reason]);
   }finally{obStandardLibrary=coldDoc;}
-  return {counts,errors,templates:templates.length,fieldCount,negatives,unreached:templates.filter(t=>!required.has(t.id)).map(t=>t.title)};
+  return {counts,errors,audit,mistakes,templates:templates.length,fieldCount,negatives,unreached:templates.filter(t=>!required.has(t.id)).map(t=>t.title)};
  });
  console.log('Matrice',JSON.stringify(matrix.counts),matrix.templates,matrix.fieldCount,matrix.negatives);
  console.log('Anomalie',matrix.errors.length,JSON.stringify(matrix.errors.slice(0,12)),matrix.unreached.length,JSON.stringify(matrix.unreached.slice(0,6)));
+ console.log('Nomi completi',matrix.audit.length,matrix.audit.reduce((n,row)=>n+(row[4]===row[5]?1:2),0),matrix.mistakes.length,JSON.stringify(matrix.mistakes.slice(0,5)));
+ assert.equal(matrix.audit.length,972);
+ assert.deepEqual(matrix.mistakes,[]);
+ if(process.env.FOI_REPORT){
+  const headings=['Serie','ID catalogo','ID taxon','Nome in app','Ricerca con nome comune','Ricerca con nome scientifico','Risultato descrittivo','Documenti trovati','Apertura scheda','Griglia o alternative','Ricerca coerente'];
+  const quote=value=>{const s=String(value);if(/^\s*[=+\-@]/.test(s))throw Error('Valore CSV non testuale');return '"'+s.replace(/"/g,'""')+'"';};
+  fs.writeFileSync(process.env.FOI_REPORT,[headings,...matrix.audit].map(row=>row.map(quote).join(',')).join('\n')+'\n');
+ }
  assert.deepEqual(matrix.errors,[]);
  assert.deepEqual(matrix.unreached,[]);
  const actualDOM=await page.evaluate(async()=>{
