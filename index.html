@@ -2122,7 +2122,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_056_963496f37a.jpg" alt=""> <span>Standard FOI</span></h2></div>
   <div class="card">
     <h3>Ricerca standard per specie, razza e varietà</h3>
-    <p>Scrivi la specie e, se necessario, razza e varietà; puoi anche scrivere il nome completo, ad esempio Canarino giallo intenso. Premi Cerca standard per leggere le caratteristiche e consultare la scheda FOI disponibile.</p>
+    <p>Puoi scrivere il nome completo, per esempio Canarino giallo intenso, oppure scegliere specie, razza e varietà. Premi Cerca standard per leggere le caratteristiche e consultare la scheda FOI disponibile.</p>
     <label for="obStandardSpecies">Specie</label>
     <div class="ob-catalog-field">
       <input id="obStandardSpecies" type="text" autocomplete="off" placeholder="Specie o nome completo" oninput="obStandardInputChanged('Species');obStandardSuggest('Species')" onfocus="obStandardSuggest('Species')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardSpeciesHints').classList.add('hidden')">
@@ -5068,7 +5068,7 @@ async function obLoadStandardLibrary(){
  const [versions,taxa,breeds,mutations,sources,criterionIndex,variants]=await Promise.all([
  obStandardRows('ob_standard_versions','id,title,taxon_id,breed_id,mutation_id,exhibition_variant_id,form_id,status,is_current,version_label,source_id,metadata'),
  obStandardRows('ob_taxa','id,common_name,scientific_name,aliases,rank,group_code,active,metadata'),
- obStandardRows('ob_breeds','id,taxon_id,name,aliases,metadata'),obStandardRows('ob_mutations','id,taxon_id,breed_id,name,aliases,metadata'),
+ obStandardRows('ob_breeds','id,taxon_id,name,aliases,status,metadata'),obStandardRows('ob_mutations','id,taxon_id,breed_id,name,aliases,status,metadata'),
  obStandardRows('ob_sources','id,title,url,status,version_label,organization_id'),
  obStandardRows('ob_standard_criteria','id,standard_version_id,criterion_name,metadata'),
  obStandardRows('ob_exhibition_variants','id,taxon_id,form_id,name,aliases,active')]);
@@ -5076,7 +5076,7 @@ async function obLoadStandardLibrary(){
  const criteriaByStandard=new Map();
  for(const c of criterionIndex.filter(obItalianCriterionAllowed)){const key=c.standard_version_id;if(!criteriaByStandard.has(key))criteriaByStandard.set(key,[]);criteriaByStandard.get(key).push(obStandardNorm(c.criterion_name));}
  const sourceMap=map(sources);
- obStandardLibrary={criteriaByStandard,versions:versions.filter(v=>obItalianStandardAllowed(v,sourceMap)),taxa:map(taxa),breeds:map(breeds),mutations:map(mutations),variants:map(variants.filter(v=>v.active)),sources:sourceMap};
+ obStandardLibrary={criteriaByStandard,versions:versions.filter(v=>obItalianStandardAllowed(v,sourceMap)),taxa:map(taxa),breeds:map(breeds.filter(b=>b.status!=='HISTORICAL'&&b.status!=='SUPERSEDED')),mutations:map(mutations.filter(m=>m.status!=='SUPERSEDED')),variants:map(variants.filter(v=>v.active)),sources:sourceMap};
  }
  obStandardInputChanged();
  const focused=document.activeElement?.id?.match(/^obStandard(Species|Breed|Mutation)$/);
@@ -5093,7 +5093,20 @@ function obStandardLabel(kind,row){
  return obReadableMutationName(label,taxon?.common_name||taxon?.scientific_name||$('obStandardSpecies')?.value||"");
 }
 function obStandardNames(kind,row){
- return [obStandardLabel(kind,row),row.common_name,row.scientific_name,row.name,...(row.aliases||[])].filter(Boolean).map(obStandardNorm);
+ const extra=kind==='Breed'?obFOIBreedAliases(row):[];
+ return [obStandardLabel(kind,row),row.common_name,row.scientific_name,row.name,...(row.aliases||[]),...extra].filter(Boolean).map(obStandardNorm);
+}
+function obFOIBreedAliases(row){
+ const names={'gloster fancy':['Gloster','Gloucester'],'razza spagnola':['Spagnola'],'crested / crest-bred':['Crest','Crested','Crest-Bred'],'harzer roller':['Harzer'],'timbrado spagnolo':['Timbrado']};
+ return names[obStandardNorm(row?.name)]||[];
+}
+function obFOIColourProfile(v,term){
+ const profiles=v?.metadata?.foi_italia_colour_block36?.profiles;
+ const clean=x=>obStandardWordKey(x).replace(/^lipocromico /,'').replace(/\bs f\b/g,'sf');
+ const key=clean(term);
+ if(!key||!Array.isArray(profiles))return null;
+ const hits=profiles.filter(p=>[p.name,...(p.aliases||[])].some(n=>clean(n)===key));
+ return hits.length===1?hits[0]:null;
 }
 function obStandardTaxa(){
  if(!obStandardLibrary)return [];
@@ -5109,7 +5122,7 @@ function obStandardSuggest(kind,showAll=false){
  if(!obStandardLibrary){box.textContent="Caricamento del catalogo…";box.classList.remove("hidden");return;}
  const query=showAll?"":obStandardNorm($('obStandard'+kind).value);
  const taxa=new Set(obStandardTaxa().map(t=>t.id));
- let rows=kind==="Species"?[...obStandardLibrary.taxa.values()].filter(t=>t.active!==false&&(!t.rank||obStandardNorm(t.rank)==="species")):
+ let rows=kind==="Species"?[...obStandardLibrary.taxa.values()].filter(t=>t.active!==false):
   [...(kind==="Breed"?obStandardLibrary.breeds:obStandardLibrary.mutations).values()].filter(r=>taxa.has(r.taxon_id));
  if(kind!=="Species"&&!taxa.size){box.textContent="Seleziona prima la specie.";box.classList.remove("hidden");return;}
  if(kind==="Mutation"){
@@ -5118,9 +5131,12 @@ function obStandardSuggest(kind,showAll=false){
   rows=rows.filter(r=>!r.breed_id||ids.has(r.breed_id));
   if(!breed||/canarin[oi] di colore/.test(breed))rows.push(...[...(obStandardLibrary.variants?.values()||[])].filter(r=>taxa.has(r.taxon_id)).map(r=>({...r,exhibitionVariant:true})));
  }
- if(taxa.has('089be9e7-9f81-4f94-a550-b7843c0d78e3')){
+ if([...taxa].some(id=>obStandardLibrary.taxa.get(id)?.group_code==='CANARINI')){
   if(kind==='Breed')rows.push({name:'Canarino di colore',aliases:['Canarini di colore']});
-  if(kind==='Mutation'&&(!obStandardNorm($('obStandardBreed').value)||obStandardNorm($('obStandardBreed').value).includes('colore')))rows.push(...OB_COLOUR_READINGS.map(v=>({name:v.name})));
+  if(kind==='Mutation'&&(!obStandardNorm($('obStandardBreed').value)||obStandardNorm($('obStandardBreed').value).includes('colore'))){
+   const doc=obStandardLibrary.versions.find(v=>v.metadata?.foi_italia_colour_block36);
+   for(const p of doc?.metadata?.foi_italia_colour_block36?.profiles||[])rows.push({name:p.name,aliases:p.aliases,exhibitionVariant:true});
+  }
  }
  const unique=new Map();
  for(const row of rows){
@@ -5155,7 +5171,7 @@ function obStandardResolveCombined(species,breed,mutation){
  if(!query||!obStandardLibrary||breed.trim()||mutation.trim())return original;
  const hits=[];
  for(const t of obStandardLibrary.taxa.values()){
-  if(t.active===false||t.rank&&obStandardNorm(t.rank)!=='species')continue;
+  if(t.active===false)continue;
   for(const name of obStandardNames('Species',t)){
    const key=obStandardWordKey(name);
    if(key&&(query===key||query.startsWith(key+' ')))hits.push({t,key});
@@ -5199,7 +5215,7 @@ function obStandardMatches(v,filters){
  const c=obStandardLibrary;
  const taxa=filters.taxa||new Set(obStandardTaxa().map(t=>t.id));
  if(filters.species&&!taxa.has(v.taxon_id))return false;
- const color=!!v.metadata?.display_grid||v.id==='a7721e50-5553-40ec-9377-18db26b28197';
+ const color=v.source_id==='src:foi:canarini-colore:2024'||!!v.metadata?.display_grid;
  if(filters.breed){
   const b=c.breeds.get(v.breed_id);
   const isColor=['canarino di colore','canarini di colore'].includes(filters.breed);
@@ -5212,6 +5228,15 @@ function obStandardMatches(v,filters){
  return obStandardPhrase(v.title,key)||(c.criteriaByStandard?.get(v.id)||[]).some(n=>obStandardPhrase(n,key));
 }
 function obStandardSearchRows(filters){
+ const colourBreed=['','di colore','canarino di colore','canarini di colore'].includes(filters.breed||'');
+ if(filters.taxa?.size===1&&filters.mutation&&colourBreed){
+  const docs=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOIColourProfile(v,filters.mutation));
+  if(docs.length===1)return {rows:docs,mode:'PROFILE'};
+ }
+ // A colour term on a domestic canary must not expand to unrelated breeds.
+ if(filters.taxa?.size===1&&filters.mutation&&colourBreed&&obStandardLibrary.taxa.get([...filters.taxa][0])?.group_code==='CANARINI'){
+  filters={...filters,breed:'canarino di colore'};
+ }
  const all=obStandardLibrary.versions.filter(v=>obStandardMatches(v,filters));
  const exact=filters.mutation?all.filter(v=>obStandardVariantNames(v).includes(obStandardWordKey(filters.mutation))):[];
  const currentExact=exact.filter(v=>v.is_current);
@@ -5258,14 +5283,18 @@ function obRenderStandardLibrary(){
  if(!obStandardLibrary)return;
  const root=$('obStandardResults');++obStandardRequest;
  const filters={species:obStandardNorm($('obStandardSpecies').value),breed:obStandardNorm($('obStandardBreed').value),mutation:obStandardNorm($('obStandardMutation').value),taxa:new Set(obStandardTaxa().map(t=>t.id))};
+ if(filters.taxa.size===1&&filters.breed){
+  const breed=[...obStandardLibrary.breeds.values()].filter(b=>filters.taxa.has(b.taxon_id)&&obStandardNames('Breed',b).includes(filters.breed));
+  if(breed.length===1)filters.breed=obStandardNorm(obStandardLabel('Breed',breed[0]));
+ }
  const result=obStandardSearchRows(filters);
  const rows=result.rows.sort((a,b)=>a.title.localeCompare(b.title,'it'));
- const labels={EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
+ const labels={PROFILE:'Criteri pertinenti dal documento FOI di colore. La combinazione va verificata per la mostra.',EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
  root.replaceChildren();$('obStandardDetail').replaceChildren();
- const count=document.createElement('p');count.textContent=labels[result.mode]+' ('+rows.length+' documenti)';root.append(count);
+ const count=document.createElement('p');count.textContent=labels[result.mode]+(rows.length>1?' ('+rows.length+' documenti)':'');root.append(count);
  if(!rows.length&&filters.taxa.size===1){
   const taxon=obStandardLibrary.taxa.get([...filters.taxa][0]);
-  if(taxon&&['EFI','PSITTACIFORMI'].includes(taxon.group_code)&&obStandardNorm(taxon.scientific_name)!=='melopsittacus undulatus'){
+  if(taxon&&['EFI','PSITTACIFORMI'].includes(taxon.group_code)){
    const note=document.createElement('p');note.textContent='È possibile consultare la griglia FOI generale di gruppo. Non conferma lo standard specifico, il riconoscimento o la categoria a concorso della varietà cercata.';root.append(note);
    const judging=document.createElement('div');root.append(judging);void obRenderStandardJudging(null,judging,obStandardRequest,{taxon_id:taxon.id,title:taxon.common_name});
   }
@@ -5273,7 +5302,7 @@ function obRenderStandardLibrary(){
  if(rows.length===1&&result.mode!=='FALLBACK'){void obOpenStandard(rows[0].id);return;}
  for(const v of rows){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=v.title+' — '+(v.metadata?.learning_reference?.edition||v.version_label||'Edizione non indicata')+' — '+obStandardScopeLabel(v);b.onclick=()=>obOpenStandard(v.id);const p=document.createElement('p');p.append(b);root.append(p);}
 }
-async function obRenderStandardJudging(id,container,request,standardOverride=null){
+async function obRenderStandardJudging(id,container,request,standardOverride=null,profile=null){
  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
  try{
   const templates=id?await sb.from('ob_judging_sheet_templates').select('id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('standard_version_id',id).order('title'):{data:[],error:null};
@@ -5282,6 +5311,13 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
   const standard=standardOverride||obStandardLibrary?.versions?.find(v=>String(v.id)===String(id));
   const taxon=obStandardLibrary?.taxa?.get(standard?.taxon_id);
   const name=obStandardNorm(standard?.title),scientific=obStandardNorm(taxon?.scientific_name);
+  const requested=obStandardWordKey($('obStandardMutation')?.value);
+  // A previously linked version may have an archived sheet. Only follow an explicit current reference.
+  if(standard?.breed_id&&taxon?.id&&!rows.some(t=>t.is_current&&v3092OfficialTemplate(t))){
+   const byBreed=await sb.from('ob_judging_sheet_templates').select('id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('taxon_id',taxon.id).eq('breed_id',standard.breed_id).eq('is_current',true);
+   if(byBreed.error)throw byBreed.error;
+   rows=(byBreed.data||[]).filter(t=>t.metadata?.foi_italia_grid_block33?.related_standard_id===id);
+  }
   let sharedTaxon=taxon,sharedSources=[];
   const song=/timbrado/.test(name)?['timbrado','src:foi:canto:timbrado']:/malinois/.test(name)?['malinois','src:foi:canto:malinois']:/harzer|harz roller/.test(name)?['harz','src:foi:canto:harzer']:null;
   if(song){
@@ -5291,33 +5327,50 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
   }else if(taxon?.group_code==='EFI')sharedSources=['src:foi:efi:scheda-2026-09-07'];
   else if(taxon?.group_code==='PSITTACIFORMI'){
    if(scientific==='melopsittacus undulatus'){
-    if(/arricci|ciuff/.test(name))sharedSources=['src:foi:ondulato:arricciato-ciuffato-2022'];
+    if(standardOverride&&!id)sharedSources=['src:foi:ondulato:arricciato-ciuffato-2022','src:foi:ondulato:forma-posizione-2022','src:foi:ondulato:colore-2022'];
+    else if(/arricci|ciuff/.test(name))sharedSources=['src:foi:ondulato:arricciato-ciuffato-2022'];
     else if(/forma.*posizione/.test(name))sharedSources=['src:foi:ondulato:forma-posizione-2022'];
     else if(/colore/.test(name))sharedSources=['src:foi:ondulato:colore-2022'];
    }else sharedSources=['src:foi:psittacidi:scheda-2022'];
-  }else if(taxon?.group_code==='CANARINI'&&name==='standard canarini di colore')sharedSources=['src:foi:canarini-colore:scheda-2026'];
+  }else if(taxon?.group_code==='CANARINI'&&standard?.source_id==='src:foi:canarini-colore:2024')sharedSources=['src:foi:canarini-colore:scheda-2026'];
   if(sharedTaxon?.id&&sharedSources.length){
    const shared=await sb.from('ob_judging_sheet_templates').select('id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('taxon_id',sharedTaxon.id).in('source_id',sharedSources).eq('is_current',true);
-   if(!shared.error){const official=(shared.data||[]).filter(v3092OfficialTemplate);rows=[...official,...rows.filter(t=>!official.some(o=>o.id===t.id))];}
+   if(shared.error)throw shared.error;
+   {const official=(shared.data||[]).filter(v3092OfficialTemplate);rows=[...official,...rows.filter(t=>!official.some(o=>o.id===t.id))];}
   }
   if(request!==obStandardRequest)return;
   rows=rows.filter(t=>t.is_current&&v3092OfficialTemplate(t)&&obStandardLibrary?.sources?.get(t.source_id)?.organization_id==='FOI');
+  if(profile){
+   rows=rows.filter(t=>t.metadata?.grid_code===profile.grid&&t.source_id==='src:foi:canarini-colore:scheda-2026');
+   if(rows.length!==1){container.textContent='Griglia specifica da verificare. Nessun punteggio proposto.';return;}
+  }
+  const preferred=taxon?.group_code==='EFI'&&requested?v3092EFIGrid({mutazione:requested}):'';
+  if(preferred)rows.sort((a,b)=>Number(b.metadata?.grid_code===preferred)-Number(a.metadata?.grid_code===preferred));
   if(!rows.length){container.textContent='Scheda di giudizio FOI non ancora disponibile per questo riferimento.';return;}
   const fields=await sb.from('ob_judging_sheet_fields').select('id,template_id,criterion_name,official_max,sort_order,numeric_field,metadata').in('template_id',rows.map(t=>t.id)).order('sort_order');
   if(fields.error)throw fields.error;
   if(request!==obStandardRequest)return;
   container.replaceChildren();
-  const populated=rows.filter(t=>v3092OfficialCriteria(t,(fields.data||[]).filter(f=>f.template_id===t.id)).length>0);
+  const populated=rows.filter(t=>obFOICheckedCriteria(t,(fields.data||[]).filter(f=>f.template_id===t.id)).length>0);
   if(!populated.length){container.textContent='Scheda ufficiale di giudizio non confermata per questo riferimento. Nessun punteggio ricostruito o non verificato viene mostrato.';return;}
   for(const sheet of populated){
-   const section=add(container,'details','');section.open=true;
+   if(sheet.source_id==='src:foi:canto:timbrado')continue;
+   const section=add(container,'details','');
+   const meta=v3092Meta(sheet),proof=obFOIScaleProof(sheet),gap=meta.foi_italia_gap_block35;
+   section.open=preferred?meta.grid_code===preferred:populated.length<=2;
    add(section,'summary','Scheda di giudizio · '+sheet.title);
-   if(sheet.version_label)add(section,'p','Edizione della griglia: '+sheet.version_label);
-   if(!sheet.is_current)add(section,'p','Scheda storica presente nel catalogo.');
+   if(proof?.note)add(section,'p',proof.note);
+   if(gap)add(section,'p',gap.note+' '+gap.document+', p. '+gap.page+'.');
+   if(proof?.state==='FOI_PRINTED_SCALE_CHECKED'){
+    add(section,'p','Punteggi confrontati con il modulo FOI · '+proof.document+' · pag. '+proof.page);
+    if(meta.grid_code==='EFI_WHITE')add(section,'p','Solo per bianchi e apigmentati. Colore e disegno si giudicano insieme.');
+    if(meta.grid_code==='EFI_STANDARD')add(section,'p','Per i soggetti bianchi o apigmentati consulta la griglia con colore e disegno uniti.');
+    add(section,'p','I punti sono i massimi delle singole voci. Verifica la categoria di concorso del soggetto.');
+   }else if(sheet.version_label)add(section,'p','Riferimento della griglia · '+sheet.version_label);
    const criteria=(fields.data||[]).filter(f=>f.template_id===sheet.id);
    if(!criteria.length){add(section,'p','Criteri della scheda ancora da collegare.');continue;}
-   const confirmed=v3092OfficialCriteria(sheet,criteria).length>0;
-   add(section,'p',confirmed?'Griglia di fonte FOI già documentata. Edizione, categoria a concorso e applicabilità alla varietà sono da ricontrollare. I punti indicano il massimo per ogni criterio.':'Griglia da verificare: i valori disponibili non costituiscono una scheda ufficiale completa.');
+   const confirmed=obFOICheckedCriteria(sheet,criteria).length>0;
+   if(!proof)add(section,'p','Griglia di fonte FOI. Verifica edizione e categoria prima di trascrivere i punteggi.');
    const table=add(section,'table','');table.style.width='100%';
    const head=add(add(table,'thead',''),'tr','');
    for(const label of ['Criterio','Punti massimi']){const th=add(head,'th',label);th.scope='col';}
@@ -5351,13 +5404,32 @@ async function obOpenStandard(id){
  try{
   // The classified database is the only descriptive source rendered here.
   // learning_reference remains archived; it must not bypass the Italian-source filter.
-  const reading=null;
+  if(v.source_id==='src:foi:timbrado:club-published-standard'){
+   if(request!==obStandardRequest)return;
+   root.replaceChildren();
+   const h=document.createElement('h3');h.textContent='Timbrado Spagnolo · Classico e Floreado';
+   const p=document.createElement('p');p.textContent='Lo standard è stato ratificato dalla FOI. Il confronto delle due schede con gli originali federali è ancora da fare. I punteggi della copia del club sono esclusi da questa consultazione.';
+   const a=document.createElement('a');a.textContent='Ratifica del CDF del 3 e 4 febbraio 2023';a.href='https://www.foi.it/news-documenti-pubblicazioni/verbali/consiglio-direttivo-federale/verbale-cdf-3-e-4-febbraio-2023.html';a.target='_blank';a.rel='noopener noreferrer';
+   root.append(h,p,a);return;
+  }
   const result=await sb.from('ob_standard_criteria').select('*').eq('standard_version_id',id).order('sort_order');
   if(result.error)throw result.error;
-  const allCriteria=(result.data||[]).filter(obItalianCriterionAllowed);
+  const harz=v.source_id==='src:foi:archive:scheda_harzer.jpg';
+  const allCriteria=(result.data||[]).filter(obItalianCriterionAllowed).filter(c=>!harz||!obStandardNorm(c.criterion_name).includes('guida introduttiva'));
   const pendingCriteria=allCriteria.filter(c=>obItalianCriterionReview(c).kind==='pending');
   const historicalCriteria=allCriteria.filter(c=>obItalianCriterionReview(c).kind==='historical');
-  const criteria=allCriteria.filter(c=>obItalianCriterionReview(c).kind==='primary');
+  let criteria=allCriteria.filter(c=>obItalianCriterionReview(c).kind==='primary');
+  const requested=obStandardNorm($('obStandardMutation')?.value);
+  const profile=obFOIColourProfile(v,requested);
+  const sourceRef=v.metadata?.foi_italia_pdf_block35||v.metadata?.foi_italia_pdf_block34;
+  if(profile){
+   const selected=profile.keys.map(k=>criteria.filter(c=>c.metadata?.foi_italia_pages_block36?.key===k));
+   if(selected.some(list=>list.length!==1)){
+    if(request===obStandardRequest)root.textContent='I criteri per questa varietà sono da ricontrollare. Nessuna descrizione parziale è stata applicata.';
+    return;
+   }
+   criteria=selected.flat();
+  }
   if(request!==obStandardRequest)return;
   root.replaceChildren();
   const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
@@ -5369,12 +5441,18 @@ async function obOpenStandard(id){
   const supplemental=c=>supportOnly||['comparative_reference','international_practical_summary','foreign_federation_practical_summary','non_official_species_guide'].includes(c.metadata?.type)||/^(confronto foi\/com|omj|nbvv|kbof|guida naturalistica|riferimento foi)/i.test(c.criterion_name||'');
   const primary=described.filter(c=>!supplemental(c));
   const supplementary=described.filter(supplemental);
-  add(root,'h3',v.title);
-  add(root,'p','Documentazione italiana FOI · '+(reading?.edition||v.version_label||'Edizione non indicata'));
+  add(root,'h3',profile?'Canarino di colore · '+profile.name:v.title);
+  if(sourceRef){
+   add(root,'p',sourceRef.edition+' · '+(profile?'criteri selezionati':('pag. '+sourceRef.pages)));
+   if(sourceRef.scope)add(root,'p',sourceRef.scope);
+  }
+  if(harz)add(root,'p','È disponibile la griglia di ascolto. La scheda dei punteggi non documenta una descrizione completa dei tour.');
+  if(profile?.note)add(root,'p',profile.note);
+  if(!sourceRef)add(root,'p','Documentazione italiana FOI · '+(v.version_label||'Edizione non indicata'));
   add(root,'p',obStandardScopeLabel(v));
   const italyVerified=v.metadata?.foi_italia_review?.state==='FOI_VIGENTE_VERIFICATO';
-  if(!italyVerified)add(root,'p','Documento in revisione: i contenuti non attestano ancora lo standard vigente per la mostra italiana o per ogni varietà.');
-  if(v.metadata?.foi_phase1_inventory_note)add(root,'p',v.metadata.foi_phase1_scope==='FOI_TEXT_EDITION_UNCONFIRMED'?'L’edizione precisa del testo federale non è confermata.':supportOnly?'La scheda di gruppo è ufficiale; le descrizioni integrative non sono uno standard individuale FOI.':v.metadata.foi_phase1_scope==='FOI_DESCRIPTIVE_GUIDE_WITH_EDITION_LIMITS'?'Edizioni archiviate: possibili aggiornamenti e combinazioni non ancora verificati.':'Il collegamento alla fonte non costituisce una nuova validazione integrale.');
+  if(!italyVerified&&!sourceRef)add(root,'p','Verifica in corso per l’edizione e la varietà indicata.');
+  if(!sourceRef&&v.metadata?.foi_phase1_inventory_note)add(root,'p',v.metadata.foi_phase1_scope==='FOI_TEXT_EDITION_UNCONFIRMED'?'L’edizione precisa del testo federale non è confermata.':supportOnly?'La scheda di gruppo è ufficiale; le descrizioni integrative non sono uno standard individuale FOI.':v.metadata.foi_phase1_scope==='FOI_DESCRIPTIVE_GUIDE_WITH_EDITION_LIMITS'?'Edizioni archiviate: possibili aggiornamenti e combinazioni non ancora verificati.':'Il collegamento alla fonte non costituisce una nuova validazione integrale.');
   const historicalReviews=Object.entries(v.metadata||{}).filter(([k,x])=>/^foi_italia_content_block\d+$/.test(k)&&x&&typeof x==='object');
   if(historicalReviews.length){
    const box=card('Verifica delle fonti FOI');
@@ -5389,25 +5467,43 @@ async function obOpenStandard(id){
    add(box,'p','Le voci seguenti non vengono utilizzate come indicazioni descrittive o penalità nella scheda principale.');
    for(const c of pendingCriteria){add(box,'h5',c.criterion_name);add(box,'p',obItalianCriterionReview(c).note);}
   }
-  if(!criteria.length||missing.length||v.status!=='VERIFIED'&&!reading){
+  if(!criteria.length||missing.length||v.status!=='VERIFIED'&&!sourceRef){
    add(card('Stato della documentazione'),'p',!criteria.length?'Descrizione specifica non ancora disponibile. La griglia di giudizio non sostituisce lo standard.':missing.length?'Descrizioni disponibili: '+described.length+' su '+criteria.length+'. Le voci mancanti non sono state ricostruite per supposizione.':'Descrizioni presenti; la verifica documentale complessiva non è ancora conclusa.');
   }
-  const requested=obStandardNorm($('obStandardMutation')?.value);
-  if(requested&&!obStandardVariantNames(v).length){
+  if(!profile&&requested&&!obStandardVariantNames(v).length){
    const focused=primary.filter(c=>obStandardPhrase(c.criterion_name,requested));
    if(focused.length){const box=card('Voci collegate alla varietà cercata');add(box,'p','Estratto dal documento generale: alcune voci possono raggruppare più varietà.');for(const c of focused){add(box,'h5',c.criterion_name);add(box,'p',c.ideal);if(text(c.defects))add(box,'p','Difetti: '+c.defects);}}
   }
-  const measures=primary.filter(c=>/taglia|lunghezza|dimension/i.test(c.criterion_name||''));
-  if(measures.length){
+  // Some imported sheets repeat the exact paragraph under equivalent headings.
+  // Keep each source row, collapse only identical paragraphs within the same section.
+  const distinct=(rows,field)=>{
+   const used=new Set();
+   return rows.filter(c=>{
+    const value=text(c[field]).replace(/\s+/g,' '),page=c.metadata?.foi_italia_pages_block36?.pages;
+    const key=JSON.stringify([value,page||'',c.metadata?.phenotype_scope||'']);
+    if(!value||used.has(key))return false;
+    used.add(key);return true;
+   });
+  };
+  const measures=distinct(primary.filter(c=>/taglia|lunghezza|dimension/i.test(c.criterion_name||'')),'ideal');
+  if(measures.length&&!profile){
    const box=card('Taglia e misure');
    for(const c of measures)add(box,'p',c.ideal);
   }
   if(primary.length){
    const box=card(italyVerified?'Come deve essere il soggetto':'Caratteristiche descritte dalla fonte FOI (da verificare)');
-   for(const c of primary){
+   for(const c of distinct(primary,'ideal')){
     add(box,'h5',c.criterion_name);
     add(box,'p',c.ideal);
+    const page=c.metadata?.foi_italia_pages_block36?.pages;
+    if(page)add(box,'small','FOI Colore 2024 · pag. '+page);
    }
+  }
+  if(profile){
+   const rules=v.metadata.foi_italia_colour_block36;
+   const box=card('Quando il giudice può astenersi · FOI 2024, pagg. '+rules.pages);
+   for(const reason of rules.abstention)add(box,'p',reason);
+   add(box,'p',profile.grid==='COLORE_MELANINICI'?rules.mel:rules.lip);
   }
   if(historicalCriteria.length){
    const box=card('Integrazioni da documenti FOI storici');
@@ -5425,41 +5521,32 @@ async function obOpenStandard(id){
   const defects=criteria.filter(c=>!supplemental(c)&&text(c.defects));
   if(defects.length){
    const box=card(italyVerified?'Difetti da riconoscere':'Difetti riportati nel documento (da verificare)');
-   for(const c of defects){add(box,'h5',c.criterion_name);add(box,'p',c.defects);}
+   for(const c of distinct(defects,'defects')){add(box,'h5',c.criterion_name);add(box,'p',c.defects);}
   }
   const exclusions=criteria.filter(c=>!supplemental(c)&&text(c.exclusions));
   if(exclusions.length){
    const box=card(italyVerified?'Motivi di esclusione dal giudizio':'Esclusioni riportate nel documento (da verificare)');
-   for(const c of exclusions){add(box,'h5',c.criterion_name);add(box,'p',c.exclusions);}
+   for(const c of distinct(exclusions,'exclusions')){add(box,'h5',c.criterion_name);add(box,'p',c.exclusions);}
   }
   if(missing.length){
    const box=card('Caratteristiche ancora da documentare');
    const list=add(box,'ul','');for(const c of missing)add(list,'li',c.criterion_name);
   }
-  if(described.length&&italyVerified){
-   const box=card('Consigli pratici per la selezione del ceppo');
-   add(box,'p','Indicazioni generali di allevamento, distinte dallo standard FOI.');
-   const list=add(box,'ul','');
-   for(const advice of ['Confronta i tuoi soggetti adulti con le caratteristiche ideali descritte, osservandoli con calma.','Annota pregi e difetti dei riproduttori e dei figli. Scegli soggetti sani con caratteristiche complementari, senza trascurare la diversità genetica.','Controlla i risultati a ogni generazione e seleziona senza sacrificare salute e benessere. Prima di una mostra consulta le regole della categoria.'])add(list,'li',advice);
-  }
   const details=add(root,'details','');details.className='card';add(details,'summary','Consulta la scheda di giudizio FOI');
   const judging=add(details,'div','Caricamento scheda di giudizio…');
-  if(italyVerified&&v.metadata?.display_grid){
-   judging.replaceChildren();add(judging,'h4','Scheda di giudizio — FOI 2026');
-   const table=add(judging,'table','');table.style.width='100%';
-   const head=add(add(table,'thead',''),'tr','');add(head,'th','Criterio');add(head,'th','Punti massimi');
-   const body=add(table,'tbody','');for(const [name,points] of v.metadata.display_grid){const row=add(body,'tr','');add(row,'td',name);add(row,'td',String(points));}
-   const foot=add(add(table,'tfoot',''),'tr','');add(foot,'th','Totale');add(foot,'td','100');
-   add(judging,'p','Fonte: Canarini_di_Colore_2026.pdf. Griglia 2026 distinta dalle descrizioni del 2024; non è una valutazione del soggetto.');
-  }else void obRenderStandardJudging(id,judging,request);
+  if(profile)details.open=true;
+  await obRenderStandardJudging(id,judging,request,null,profile);
+  if(request!==obStandardRequest)return;
   const sources=add(root,'details','');sources.className='card';add(sources,'summary','Fonte FOI ed edizione da verificare');
   const source=obStandardLibrary.sources.get(v.source_id);
-  add(sources,'p',reading?.document||source?.title||'Fonte da completare.');
+  add(sources,'p',sourceRef?.document||source?.title||'Fonte da completare.');
+  if(sourceRef)add(sources,'p',sourceRef.edition+' · pag. '+sourceRef.pages);
+  if(profile)add(sources,'p','La distribuzione dei punti segue Canarini_di_Colore_2026.pdf.');
   if(v.metadata?.foi_phase1_source_link_scope==='GROUP_GRID_ONLY')add(sources,'p','Il collegamento FOI si riferisce alla griglia di gruppo, non a un documento descrittivo individuale.');
   if(source?.status==='PARTIAL')add(sources,'p','Edizione della fonte ancora da confermare.');
   const cited=new Set();
-  const cite=(doc,pages)=>{const key=[doc,pages].filter(Boolean).join(' · pag. ');if(key&&!cited.has(key)){cited.add(key);add(sources,'p',key);}};
-  for(const c of allCriteria){
+  const cite=(doc,pages)=>{if(/^https?:/i.test(doc||'')&&!/^https?:\/\/(?:www\.)?foi\.it\//i.test(doc))return;const key=[doc,pages].filter(Boolean).join(' · pag. ');if(key&&!cited.has(key)){cited.add(key);add(sources,'p',key);}};
+  for(const c of profile?criteria:allCriteria){
    const m=c.metadata||{};cite(m.source_document||m.document||m.source_url,m.source_pages||m.source_page||m.pdf_page);
    for(const [key,info] of Object.entries(m))if(/^foi_italia_(content|correction)_block\d+$/.test(key)&&info&&typeof info==='object')cite(info.source_url,info.source_pages||info.source_page||info.source_scope);
   }
@@ -5467,10 +5554,6 @@ async function obOpenStandard(id){
   if(italyVerified&&v.metadata?.practical_description_source){
    add(sources,'p','Sintesi delle descrizioni integrate: '+v.metadata.practical_description_source);
    for(const p of v.metadata.practical_description_pages||[])add(sources,'p',p.criterion+' · pagina '+p.page);
-  }
-  if(reading){
-   add(sources,'p','Materiale consultato: '+reading.source_file);
-   for(const note of [...new Set(criteria.map(c=>c.note).filter(Boolean))])add(sources,'p',note);
   }
  }catch(e){if(request===obStandardRequest)root.textContent='Impossibile leggere questo standard. Riprova.';console.warn('Lettura standard',e);}
 }
@@ -11963,6 +12046,25 @@ function v3092OfficialTemplate(t){
  const meta=v3092Meta(t);
  return String(t.organization_id||"").toUpperCase()==="FOI"&&String(t.status||"").toUpperCase()==="VERIFIED"&&t.official_sheet===true&&!!t.source_id&&!meta.scale_conflict;
 }
+function obFOIScaleProof(template){
+ const m=v3092Meta(template);
+ return m.foi_italia_grid_block37||m.foi_italia_grid_block33||m.foi_italia_grid_block32||m.foi_italia_grid_block31;
+}
+function obFOICheckedCriteria(template,rows){
+ const criteria=v3092OfficialCriteria(template,rows);
+ if(!criteria.length)return [];
+ const fields=rows||[];
+ const proof=obFOIScaleProof(template);
+ if(['FOI_PRINTED_SCALE_CHECKED','FOI_PRINTED_SCOPE_DIFFERENCE'].includes(proof?.state)){
+  if(proof.directions&&(!Array.isArray(proof.directions)||proof.directions.length!==criteria.length||criteria.some((c,i)=>proof.directions[i]!==c.direction)))return [];
+  if(proof.merit_max&&Number(v3092Meta(template).official_individual_total_max)!==Number(proof.merit_max))return [];
+  const scale=proof.scale;
+  if(!Array.isArray(scale)||scale.length!==criteria.length||fields.length!==criteria.length||
+     new Set(fields.map(f=>f.sort_order)).size!==fields.length||
+     criteria.some((c,i)=>!Array.isArray(scale[i])||scale[i][0]!==c.criterio||Number(scale[i][1])!==c.massimo))return [];
+ }
+ return criteria;
+}
 function v3092OfficialCriteria(template,rows){
  if(!v3092OfficialTemplate(template))return [];
  const fields=(rows||[]).filter(r=>r.numeric_field!==false).sort((a,b)=>Number(a.sort_order??100)-Number(b.sort_order??100));
@@ -12001,7 +12103,7 @@ async function v3092ResolveTemplate({taxonId=null,breedId=null,mutationId=null,f
  if(!pick||pick.ambiguous)return pick;
  const template=pick.template,fq=await sb.from("ob_judging_sheet_fields").select("*").eq("template_id",template.id);
  if(fq.error)return null;
- const criteria=v3092OfficialCriteria(template,fq.data);
+ const criteria=obFOICheckedCriteria(template,fq.data);
  return criteria.length?{template,criteria,mode}:null;
 }
 function v3092ColourGrid(s){
@@ -12014,7 +12116,18 @@ function v3092ColourGrid(s){
 }
 async function v3092ResolveColourManual(s,taxon){
  if(!taxon?.id||taxon.group_code!=="CANARINI")return null;
- const grid=v3092ColourGrid(s);
+ let grid=v3092ColourGrid(s);
+ // If a phenotype needs a catalogue match, use the same current Italian entry as the search page.
+ if(!grid&&v3092SubjectMutation(s)){
+  let doc=obStandardLibrary?.versions.find(v=>v.taxon_id===taxon.id&&v.source_id==='src:foi:canarini-colore:2024');
+  if(!doc){
+   const q=await sb.from('ob_standard_versions').select('metadata,source_id,taxon_id,is_current,status,organization_id').eq('taxon_id',taxon.id).eq('source_id','src:foi:canarini-colore:2024').eq('is_current',true).eq('organization_id','FOI');
+   const entries=(q.data||[]).filter(x=>x.status!=='SUPERSEDED'&&['FOI_SOURCE_REVIEW_REQUIRED','FOI_VIGENTE_VERIFICATO'].includes(x.metadata?.foi_italia_review?.state));
+   if(!q.error&&entries.length===1)doc=entries[0];
+  }
+  const key=obFOIColourProfile(doc,v3092SubjectMutation(s))?.grid;
+  if(key)grid=key;
+ }
  const codes=["MELANINICI","MELANINICI_APIGMENTATI","LIPOCROMICI","LIPOCROMICI_BIANCHI","BIANCHI_ALBINI_DOMINANTI"];
  const catalogCodes={MELANINICI:'COLORE_MELANINICI',MELANINICI_APIGMENTATI:'COLORE_MELANINICI_APIGMENTATI',LIPOCROMICI:'COLORE_LIPOCROMICI',LIPOCROMICI_BIANCHI:'COLORE_BIANCO_RECESSIVO',BIANCHI_ALBINI_DOMINANTI:'COLORE_BIANCO_DOMINANTE'};
  // Trascrizione manuale delle griglie numeriche archiviate; non attiva gli standard o il giudizio AI.
@@ -12027,10 +12140,10 @@ async function v3092ResolveColourManual(s,taxon){
   if(matches.length!==1)continue;
   const template=matches[0],fq=await sb.from("ob_judging_sheet_fields").select("*").eq("template_id",template.id);
   if(fq.error)continue;
-  const criteria=v3092OfficialCriteria(template,fq.data);
+  const criteria=obFOICheckedCriteria(template,fq.data);
   if(criteria.length)choices.push({template,criteria,taxon,breed:null,variant:code,mode:"AUTO"});
  }
- const selected=choices.find(x=>x.variant===grid);
+ const selected=choices.find(x=>x.variant===grid||v3092Meta(x.template).grid_code===grid);
  if(selected)return selected;
  if(grid||choices.length!==codes.length)return null;
  // Una mutazione da sola non identifica sempre la categoria espositiva. Nessuna scelta predefinita.
@@ -12054,10 +12167,14 @@ async function v3092ResolveEFI(s,taxon){
  for(const code of ["EFI_STANDARD","EFI_WHITE"]){
   const found=rows.filter(t=>v3092Meta(t).grid_code===code);if(found.length!==1)return null;
   const template=found[0],fq=await sb.from("ob_judging_sheet_fields").select("*").eq("template_id",template.id);if(fq.error)return null;
-  const criteria=v3092OfficialCriteria(template,fq.data);if(!criteria.length)return null;
+  const criteria=obFOICheckedCriteria(template,fq.data);if(!criteria.length)return null;
   choices.push({template,criteria,taxon,breed:null,mutation:null,variant:v3092SubjectMutation(s),mode:"AUTO"});
  }
  const selected=choices.find(x=>v3092Meta(x.template).grid_code===v3092EFIGrid(s));
+ const phenotype=v3092NormKey(v3092SubjectMutation(s));
+ const identified=['classico','ancestrale','normale','tipo selvatico','nominale'].includes(phenotype)||
+  v3092EFIGrid(s)==='EFI_WHITE'||[...v19ManualCatalog.mutations,...v19ManualCatalog.variants].some(x=>x.taxon_id===taxon.id&&[x.name,...(x.aliases||[])].map(v3092NormKey).includes(phenotype));
+ if(!phenotype||!identified)return {...choices[0],gridChoices:choices,explicitChoice:true};
  return selected?{...selected,efiChoices:choices}:null;
 }
 function v3092BudgieSheetCodes(s){
@@ -12078,7 +12195,12 @@ async function v3092ResolveSharedJudging(s,taxon){
  const songSpec=({"harz roller":["src:foi:canto:harzer",["Harzer"]],"malinois waterslager":["src:foi:canto:malinois",["Malinois"]],"timbrado espanol":["src:foi:canto:timbrado",["Classico","Floreado"]]})[songName];
  if(song&&!songSpec)return missing();
  const sources=song?[songSpec[0]]:budgie?["src:foi:ondulato:forma-posizione-2022","src:foi:ondulato:colore-2022","src:foi:ondulato:arricciato-ciuffato-2022"]:["src:foi:psittacidi:scheda-2022"];
- const expected=song?songSpec[1]:budgie?v3092BudgieSheetCodes(s):null;
+ let expected=song?songSpec[1]:budgie?v3092BudgieSheetCodes(s):null;
+ if(budgie&&expected.length===2){
+  const phenotype=v3092NormKey(v3092SubjectMutation(s));
+  if(/^(ino|giallo|bianco|pezzato recessivo)$/.test(phenotype))expected=[expected[1]];
+  else if(phenotype==='normale')expected=[expected[0]];
+ }
  const q=await sb.from("ob_judging_sheet_templates").select("*").eq("taxon_id",taxon.id).in("source_id",sources).eq("is_current",true).eq("organization_id","FOI").eq("official_sheet",true).eq("status","VERIFIED");
  if(q.error)return missing();
  let rows=(q.data||[]).filter(v3092OfficialTemplate);
@@ -12088,7 +12210,7 @@ async function v3092ResolveSharedJudging(s,taxon){
  for(const template of rows){
   const fq=await sb.from("ob_judging_sheet_fields").select("*").eq("template_id",template.id);
   if(fq.error)return missing();
-  const criteria=v3092OfficialCriteria(template,fq.data);
+  const criteria=obFOICheckedCriteria(template,fq.data);
   if(!criteria.length)return missing();
   choices.push({template,criteria,taxon,breed:null,mutation:null,variant:v3092SubjectMutation(s),mode:"AUTO"});
  }
@@ -12102,18 +12224,22 @@ async function v3092AutoResolve(s){
  if(taxa.some(t=>t.group_code==="CANARINI")&&breedName){const song=v19ManualCatalog.taxa.filter(t=>t.group_code==="CANTO"&&[t.common_name,...(Array.isArray(t.aliases)?t.aliases:[]),...(v3092NormKey(t.common_name)==="timbrado espanol"?["Timbrado Spagnolo"]:v3092NormKey(t.common_name)==="harz roller"?["Harzer"]:[])].map(v3092NormKey).includes(v3092NormKey(breedName)));if(song.length===1)taxa=song;}
  if(!taxa.length)return {reason:"TAXON_NOT_RECOGNIZED"};
  const taxon=taxa.length===1?taxa[0]:taxa.find(t=>String(t.id)===String(s.taxon_id));
+ if(s.taxon_id&&taxon&&String(s.taxon_id)!==String(taxon.id)&&!(taxon.group_code==='CANTO'&&v19ManualCatalog.taxa.some(t=>t.group_code==='CANARINI'&&String(t.id)===String(s.taxon_id))))return {reason:'AMBIGUOUS'};
  if(!taxon)return {reason:"AMBIGUOUS"};
  const efi=await v3092ResolveEFI(s,taxon);if(efi)return efi;
  const shared=await v3092ResolveSharedJudging(s,taxon);if(shared)return shared;
  const within=x=>String(x.taxon_id)===String(taxon.id);
  const catalog=v19ManualCatalog;
- if(["canarino di colore","canarini di colore"].includes(v3092NormKey(breedName))){
-  const route=await v3092ResolveColourManual(s,taxon);
+ if(["canarino di colore","canarini di colore"].includes(v3092NormKey(breedName))||(!breedName&&taxon.group_code==='CANARINI'&&mutName)){
+  const route=await v3092ResolveColourManual(breedName?s:{...s,razza:'Canarino di colore'},taxon);
+  if(!breedName&&route?.explicitChoice)return {reason:"AMBIGUOUS",taxon};
   if(!route)return {reason:"TEMPLATE_NOT_FOUND",taxon};
   const mutation=v3092NamedRows(catalog.mutations.filter(within),mutName)[0]||null;
   return {...route,taxon,breed:null,mutation,...(route.gridChoices?{gridChoices:route.gridChoices.map(x=>({...x,mutation}))}:{})};
  }
- const breeds=v3092NamedRows(catalog.breeds.filter(within),breedName,v3092BreedLabel);
+ const available=catalog.breeds.filter(b=>within(b)&&b.status!=='HISTORICAL');
+ const breeds=v3092NamedRows(available,breedName,v3092BreedLabel);
+ if(!breeds.length&&breedName)breeds.push(...available.filter(b=>obFOIBreedAliases(b).map(v3092NormKey).includes(v3092NormKey(breedName))));
  const forms=v3092NamedRows(catalog.forms.filter(within),breedName);
  const explicitBreed=!!breedName&&!["classico","ancestrale","nominale","nessuna","nessuna razza"].includes(v3092NormKey(breedName))&&v3092NormKey(breedName)!==v3092NormKey(s.specie);
  if(breeds.length>1||(!breeds.length&&forms.length>1))return {reason:"AMBIGUOUS",taxon};
@@ -12165,6 +12291,12 @@ function v19JudgeShowHistory(message=""){
  box.innerHTML=v19JudgeHead("📋 "+v19J("sheet"))+'<div class="v19-judge-history"><h3>Storico valutazioni in mostra</h3><div id="v19JudgingHistory"></div></div><div class="v19-judge-actions"><button id="v19JudgeNew" type="button" class="success">＋ Nuova scheda giudizio</button></div>';
  v19RenderStorico();v19JudgeMessage(message);
  const choices=v19JudgeAuto?.gridChoices||v19JudgeAuto?.efiChoices||[];
+ const current=v19JudgeAuto?.template;
+ const warning=obFOIScaleProof(current)?.note||v3092Meta(current).foi_italia_gap_block35?.note;
+ if(warning){
+  const note=document.createElement('p');note.textContent=warning;
+  $('v19JudgeNew').parentElement.before(note);
+ }
  if(choices.length>1){
   const label=document.createElement("label");label.textContent="Griglia della nuova scheda";const sel=document.createElement("select");sel.id="v19EFIGrid";
   if(v19JudgeAuto.explicitChoice){const p=document.createElement("option");p.value="";p.textContent="Seleziona la griglia ufficiale";sel.append(p);}
@@ -12210,6 +12342,11 @@ function v19RenderSchedaGiudizio(reason=""){
  const field=(label,id,type,val)=>'<label>'+v19Esc(label)+'<input id="'+id+'" type="'+type+'" value="'+v19Esc(val||"")+'" autocomplete="off" '+(readonly?'readonly':'')+'></label>';
  box.innerHTML=v19JudgeHead("📋 "+title)+'<div class="v19-judge-actions"><button type="button" id="v19JudgeBack" class="secondary">← Torna allo storico</button></div>'+(templateTitle?'<div class="v19-judge-meta">Scheda: <b>'+v19Esc(templateTitle)+'</b> · Standard: <b>'+v19Esc(version||"—")+'</b></div>':'')+
  (criteria.length?'<div class="v19-judge-grid">'+field(v19J("date"),"v19JudgeDate","date",record?.data_giudizio)+field(v19J("show"),"v19JudgeShow","text",record?.mostra)+field(v19J("judge"),"v19JudgeName","text",record?.giudice)+field(v19J("award"),"v19JudgeAward","text",record?.premio)+'</div><table class="v19-judge-table"><thead><tr><th>'+v19Esc(v19J("criterion"))+'</th><th>'+v19Esc(v19J("max"))+'</th><th>'+v19Esc(v19J("score"))+'</th></tr></thead><tbody id="v19JudgingRows">'+rows+'</tbody></table>'+(song?'<div class="v19-judge-note">Trascrivi i meriti e i demeriti come valori positivi. Inserisci il totale ufficiale attribuito dal giudice'+(individualMax?' (massimo individuale '+individualMax+' punti).':'.')+'</div><label>Totale ufficiale del giudice<input id="v19JudgeOfficialTotal" type="number" min="0" '+(individualMax?'max="'+individualMax+'" ':'')+'step="1" value="'+v19Esc(record?.totale??'')+'" '+(readonly?'readonly':'')+'></label>':'<div class="v19-judge-total"><span>'+v19Esc(v19J("total"))+'</span><span id="v19JudgingTotal">—</span><span>/ '+max+'</span></div>')+'<label><b>'+v19Esc(v19J("notes"))+'</b><textarea id="v19JudgeNotes" rows="4" '+(readonly?'readonly':'')+'>'+v19Esc(record?.note||"")+'</textarea></label>'+(readonly?'':'<div class="v19-judge-actions"><button id="v19JudgeSave" type="button" class="success">💾 '+v19Esc(edit?"Salva modifiche":v19J("save"))+'</button></div>'):'<div class="v19-judge-note">'+v19Esc(reason||(record?"Criteri storici non disponibili: questa scheda non può essere modificata in sicurezza.":"Scheda ufficiale verificata non ancora disponibile per il soggetto registrato."))+'</div>'+(record?'<p>Totale salvato: '+v19Esc(record.totale??"—")+'</p>':''));
+ const notice=obFOIScaleProof(t)?.note||v3092Meta(t).foi_italia_gap_block35?.note;
+ if(!record&&notice){
+  const note=document.createElement('p');note.textContent=notice;
+  $('v19JudgeBack').parentElement.after(note);
+ }
  $("v19JudgeBack").onclick=()=>{if(!v19JudgeBusy)v19JudgeShowHistory();};
  document.querySelectorAll("#v19JudgingRows input[data-score]").forEach(inp=>inp.addEventListener("input",v19TotaleGiudizio));
  if($("v19JudgeSave"))$("v19JudgeSave").onclick=v19SalvaSchedaGiudizio;

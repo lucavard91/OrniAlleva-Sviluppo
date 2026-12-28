@@ -1,0 +1,290 @@
+// Run from the repository root with a local, anonymous catalogue export as argument.
+// Uses the app markup and scripts. No live account, bird records or database writes.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const input=process.argv[2];
+if(!input)throw Error('Indicare la cartella dei dati di prova in formato JSON.');
+const html=fs.readFileSync('index.html','utf8');
+const db={};
+for(const table of ['taxa','breeds','mutations','exhibition_variants','taxon_forms','standard_versions','standard_criteria','sources','judging_sheet_templates','judging_sheet_fields']){
+ const name='ob_'+table;
+ db[name]=JSON.parse(fs.readFileSync(input+'/'+name+'.json','utf8'));
+}
+let browser;
+(async()=>{
+ let scripts=0;
+ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+  if(/\bsrc=|type=["'](?:module|application\/)/i.test(match[1]))continue;
+  new vm.Script(match[2]);scripts++;
+ }
+ console.log('Script analizzati',scripts);
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM||chromium.executablePath(),headless:true});
+ const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block',locale:'it-IT'});
+ page.setDefaultTimeout(4500);
+ const errors=[];
+ page.on('pageerror',e=>{errors.push(e.message);console.error('pageerror',e.stack?.slice(0,470))});
+ page.on('console',e=>{if(e.type()==='warning'&&/^(Scheda di giudizio|Lettura standard|Standard documentali|Catalogo schede FOI)/i.test(e.text()))console.log(e.text().slice(0,200))});
+ await page.route('**/*',r=>r.request().resourceType()==='document'&&r.request().url()==='http://127.0.0.1/foi-test'?r.fulfill({status:200,contentType:'text/html; charset=UTF-8',body:html}):r.abort());
+ await page.addInitScript(()=>{window.__MYAGARI_INIT_STARTED=true});
+ await page.goto('http://127.0.0.1/foi-test');
+ const setup=await page.evaluate(async db=>{
+  window.fixtures=db;
+  for(const name of ['ob_phenotype_components','ob_app_genetic_catalog_v1','ob_canary_color_combinations','ob_canarino_catalogo_selettore_v2'])db[name]=[];
+  sb={from(name){
+   if(!db[name]&&name!=='schede_giudizio')throw Error('Tabella non autorizzata '+name);
+   let rows=db[name]||[];
+   const q={select(){return q},eq(k,v){rows=rows.filter(r=>r[k]===v);return q},
+    is(k,v){rows=rows.filter(r=>r[k]===v);return q},
+    in(k,values){rows=rows.filter(r=>values.includes(r[k]));return q},
+    order(k){rows=[...rows].sort((a,b)=>a[k]===b[k]?0:a[k]<b[k]?-1:1);return q},
+    range(start,end){rows=rows.slice(start,end+1);return q},
+    then(resolve){resolve({data:rows,error:null})}};
+   return q;
+  }};
+  // Show just the existing FOI screen and the app's native judge modal.
+  const screen=$('standardFOI'),modal=$('v19JudgingModal');
+  for(const node of [...document.body.children]){
+   if(!node.contains(screen)&&!node.contains(modal)&&!['STYLE','SCRIPT','LINK'].includes(node.tagName))node.hidden=true;
+  }
+  for(let el=screen;el&&el!==document.body;el=el.parentElement){
+   el.hidden=false;el.classList.remove('hidden');
+   for(const sibling of el.parentElement.children)if(!sibling.contains(screen)&&!sibling.contains(modal)&&!['STYLE','SCRIPT','LINK'].includes(sibling.tagName))sibling.style.display='none';
+  }
+  if(!window.OB_CATALOG_HELPERS)attivaSuggerimentiSoggetti();
+  await obLoadStandardLibrary();
+  return [obStandardLibrary?.versions.length,obStandardLibrary?.breeds.size,obStandardLibrary?.mutations.size,obStandardLibrary?.taxa.size];
+ },db);
+ console.log('Catalogo',setup);
+ async function lookup(name){
+  await page.locator('#obStandardSpecies').fill(name);
+  await page.locator('#standardFOI button[onclick="obSearchStandard()"]').click();
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+  return page.locator('#standardFOI').innerText();
+ }
+ // UI_CASES
+ assert.deepEqual(setup,[175,40,689,458]);
+ const matrix=await page.evaluate(async()=>{
+  const c=obStandardLibrary, db=window.fixtures, errors=[], counts={}, required=new Set();
+  const tally=(section,kind)=>{const row=counts[section]||={};row[kind]=(row[kind]||0)+1};
+  const templates=db.ob_judging_sheet_templates.filter(t=>t.official_sheet&&t.is_current);
+  const fields=db.ob_judging_sheet_fields;
+  let negatives=0,fieldCount=0;
+  for(const t of templates){
+   const ff=fields.filter(f=>f.template_id===t.id);
+   const criteria=obFOICheckedCriteria(t,ff);
+   const proof=obFOIScaleProof(t);
+   if(!criteria.length||criteria.length!==ff.length)errors.push(['scale',t.title]);
+   fieldCount+=criteria.length;
+   tally('scale',proof?.state||'TO_REVIEW');
+   if(proof?.state==='FOI_PRINTED_SCALE_CHECKED'){
+    const shifted=ff.map((f,i)=>({...f,official_max:Number(f.official_max)+(i===0?1:i===1?-1:0)}));
+    if(obFOICheckedCriteria(t,shifted).length)errors.push(['shifted',t.title]);else negatives++;
+   }
+  }
+  const colour=c.versions.find(x=>x.source_id==='src:foi:canarini-colore:2024'&&x.metadata.foi_italia_colour_block36);
+  const profiles=colour.metadata.foi_italia_colour_block36.profiles;
+  const tCanary=c.taxa.get(colour.taxon_id);
+  const test=async(type,t,breed,mutation,expectedCode,breedId)=>{
+   const subject={specie:t.common_name||t.scientific_name,taxon_id:t.id,razza:breed,mutazione:mutation};
+   const scope={species:obStandardNorm(subject.specie),taxa:new Set([t.id]),breed:obStandardNorm(breed),mutation:obStandardNorm(mutation)};
+   const found=obStandardSearchRows(scope);
+   tally(type+'Search',found.mode);
+   if(found.rows.some(x=>x.taxon_id!==t.id||!obItalianStandardAllowed(x,c.sources)))errors.push(['search scope',type,subject.specie,breed,mutation]);
+   if(type==='breeds'&&!found.rows.length)errors.push(['missing description',breed]);
+   if(type==='profiles'&&(found.mode!=='PROFILE'||found.rows.length!==1))errors.push(['profile',mutation]);
+   const r=await v3092AutoResolve(subject);
+   tally(type,r.reason||(r.explicitChoice?'CHOICE':'AUTO'));
+   const wrongTaxon=r.taxon?.id!==t.id&&!(t.group_code==='CANARINI'&&r.taxon?.group_code==='CANTO'&&breedId);
+   if(wrongTaxon||!r.template||!r.criteria?.length||r.template.taxon_id!==r.taxon?.id||
+    (breedId&&r.taxon?.group_code!=='CANTO'&&breedId!==r.template.breed_id)||
+    (expectedCode&&(r.explicitChoice||r.template?.metadata?.grid_code!==expectedCode))){
+    errors.push([type,subject.specie,breed,mutation,r.reason||r.template?.title,expectedCode]);return;
+   }
+   for(const x of (r.gridChoices||r.efiChoices||[r])){
+    if(!x.criteria.length||!x.template.is_current||!v3092OfficialTemplate(x.template)||x.template.taxon_id!==r.taxon.id)errors.push(['choice',type,subject.specie,breed,mutation]);
+    required.add(x.template.id);
+   }
+  };
+  for(const t of c.taxa.values()){
+   await test('taxa',t,t.id===colour.taxon_id?'Canarino di colore':'','');
+   if(t.group_code==='EFI'){
+    await test('efi',t,'','Ancestrale','EFI_STANDARD');
+    await test('efi',t,'','Bianco','EFI_WHITE');
+   }
+  }
+  for(const b of c.breeds.values())await test('breeds',c.taxa.get(b.taxon_id),b.name,'',null,b.id);
+  for(const [type,collection] of [['mutations',c.mutations],['variants',c.variants]]){
+   for(const v of collection.values()){
+    const t=c.taxa.get(v.taxon_id);
+    const b=c.breeds.get(v.breed_id);
+    await test(type,t,b?.name||(t.id===colour.taxon_id?'Canarino di colore':''),v.name,null,b?.id);
+   }
+  }
+  for(const p of profiles){
+   await test('profiles',tCanary,'Canarino di colore',p.name,p.grid);
+   for(const a of p.aliases)if(obFOIColourProfile(colour,a)?.name!==p.name)errors.push(['alias',a]);
+  }
+  const coldDoc=obStandardLibrary;
+  try{
+   obStandardLibrary=null;
+   const cold=await v3092AutoResolve({specie:'Canarino',razza:'Canarino di colore',mutazione:'Rubino intenso ad ali bianche'});
+   if(cold.explicitChoice||cold.template?.metadata.grid_code!=='COLORE_LIPOCROMICI')errors.push(['cold',cold.reason]);
+  }finally{obStandardLibrary=coldDoc;}
+  return {counts,errors,templates:templates.length,fieldCount,negatives,unreached:templates.filter(t=>!required.has(t.id)).map(t=>t.title)};
+ });
+ console.log('Matrice',JSON.stringify(matrix.counts),matrix.templates,matrix.fieldCount,matrix.negatives);
+ console.log('Anomalie',matrix.errors.length,JSON.stringify(matrix.errors.slice(0,12)),matrix.unreached.length,JSON.stringify(matrix.unreached.slice(0,6)));
+ assert.deepEqual(matrix.errors,[]);
+ assert.deepEqual(matrix.unreached,[]);
+ const actualDOM=await page.evaluate(async()=>{
+  const c=obStandardLibrary, errors=[], tables={};
+  let docs=0,profiles=0,grids=0,onlyDecision=0,totalGap=0;
+  const checkTable=(root,name)=>{
+   const tt=[...root.querySelectorAll('table')];
+   if(!tt.length||/undefined|NaN|\[object Object\]/.test(root.textContent))errors.push([name,'render']);
+   for(const t of tt){
+    if(!t.querySelector('tbody tr'))errors.push([name,'empty']);
+    const foot=t.querySelector('tfoot td');
+    if(foot&&foot.textContent!=='100')errors.push([name,'total']);
+   }
+   return tt;
+  };
+  for(const v of c.versions){
+   $('obStandardSpecies').value=c.taxa.get(v.taxon_id)?.common_name||'';
+   $('obStandardMutation').value='';
+   $('obStandardBreed').value='';
+   await obOpenStandard(v.id);
+   const root=$('obStandardDetail');
+   docs++;
+   if(v.source_id==='src:foi:timbrado:club-published-standard'){
+    if(root.querySelector('table')||!root.textContent.includes('ratificato'))errors.push([v.title,'Timbrado']);
+    onlyDecision++;
+   }else{
+    const tt=checkTable(root,v.title);
+    tables[tt.length]=(tables[tt.length]||0)+1;
+   }
+   for(const p of v.metadata?.foi_italia_colour_block36?.profiles||[]){
+    $('obStandardMutation').value=p.name;
+    await obOpenStandard(v.id);
+    const tt=checkTable(root,p.name);
+    const text=root.querySelector('h3')?.textContent;
+    if(!text?.endsWith(p.name)||tt.length!==1||root.querySelectorAll('small').length<p.keys.length)errors.push([p.name,'criteria']);
+    profiles++;
+   }
+  }
+  for(const t of c.taxa.values()){
+   if(c.versions.some(v=>v.taxon_id===t.id))continue;
+   const box=document.createElement('div');
+   await obRenderStandardJudging(null,box,obStandardRequest,{taxon_id:t.id,title:t.common_name});
+   const tt=checkTable(box,t.scientific_name||t.common_name);
+   if(tt.length!==(t.group_code==='EFI'?2:1))errors.push([t.common_name,'group']);
+   if(box.textContent.includes('non presenta uno standard individuale'))totalGap++;
+   grids++;
+  }
+  return {docs,onlyDecision,profiles,grids,tables,totalGap,errors};
+ });
+ console.log('Controlli della pagina',JSON.stringify(actualDOM).slice(0,570));
+ assert.deepEqual(actualDOM.errors,[]);
+ assert.deepEqual([actualDOM.docs,actualDOM.onlyDecision,actualDOM.profiles,actualDOM.grids,actualDOM.totalGap],[175,2,78,339,10]);
+ assert.deepEqual([matrix.templates,matrix.fieldCount,matrix.negatives],[576,3406,572]);
+ for(const [type,count] of Object.entries({taxa:458,breeds:40,mutations:689,variants:165,profiles:78,efi:142})){
+  assert.equal(Object.values(matrix.counts[type]).reduce((a,b)=>a+b),count);
+ }
+ const uiCases=[
+ ['Canarino giallo intenso',1,/Categoria intenso/],
+ ['Canarino di colore bianco recessivo',1,/Lipocromici bianchi/],
+ ['Canarino Gloster',1,/Gloster Fancy/],
+ ['Canarino Bossù Belga',1,/Il modulo FOI del 2023 abbina la coda/],
+ ['Diamante mascherato',2,/Diamante mascherato · classico/],
+ ['Forpus xanthops',1,/tipo selvatico/],
+ ['Pyrrhura calliptera',1,/non presenta uno standard individuale/],
+ ['Cardellino',2,/Piumaggio\s*15/],
+ ['Canarino Razza Spagnola',1,/Razza Spagnola/],
+ ['Canarino Harzer Roller',1,/90 punti di merito/],
+ ['Canarino Timbrado Spagnolo',0,/ratificato dalla FOI/],
+ ['Canarino Malinois Waterslager',1,/Schokkel e Woutes/],
+ ['Canarino Salentino',1,/Salentino/],
+ ['Canarino colore sconosciuto',0,/Nessuno standard specifico/],
+ ['Specie non censita',0,/Nessuna descrizione FOI/]
+ ];
+ for(const width of [390,1280]){
+  await page.setViewportSize({width,height:844});
+  for(const [name,num,expected] of uiCases){
+   await lookup(name);
+   await page.evaluate(()=>{for(const d of $('standardFOI').querySelectorAll('details'))d.open=true;});
+   const info=await page.evaluate(()=>{
+    const root=$('standardFOI'),tables=[...root.querySelectorAll('table')];
+    return {content:root.innerText,tableCount:tables.length,overflow:root.scrollWidth-root.clientWidth,points:tables.map(t=>[...t.querySelectorAll('tbody tr')].map(r=>Number(r.lastElementChild.textContent)))};
+   });
+   assert.equal(info.tableCount,num,name);
+   assert.ok(expected.test(info.content),name+' · '+expected);
+   assert.ok(!/undefined|NaN|\[object Object\]|NBVV|KBOF/.test(info.content),name+' · testo non atteso');
+   assert.ok(info.overflow<2,name+' · eccedenza '+info.overflow);
+   if(name==='Canarino giallo intenso'){
+    assert.deepEqual(info.points,[[30,25,15,15,10,5]]);
+    assert.doesNotMatch(info.content,/Categoria brinato|Categoria mosaico|Bianco recessivo/i);
+    if(process.env.SCREEN&&width===390)await page.screenshot({path:process.env.SCREEN});
+   }
+   if(name.endsWith('bianco recessivo')){
+    assert.deepEqual(info.points,[[30,20,30,15,5]]);
+    assert.doesNotMatch(info.content,/Categoria intenso|Categoria brinato|Categoria mosaico/i);
+   }
+   if(name==='Cardellino')assert.deepEqual(info.points.map(x=>x.join('/')).sort(),['25/25/25/15/10','25/50/15/10']);
+   if(name==='Canarino colore sconosciuto')assert.doesNotMatch(info.content,/Gloster|Salentino|Harzer/);
+  }
+  console.log('Ricerche su schermo',width,uiCases.length);
+ }
+ await page.setViewportSize({width:390,height:844});
+ const routeChecks=await page.evaluate(async()=>{
+  const anomalies=[];
+  const cases=[
+   ['Canarino','Canarino di colore','Giallo intenso','COLORE_LIPOCROMICI'],
+   ['Canarino','','Bianco recessivo','COLORE_BIANCO_RECESSIVO'],
+   ['Canarino','Gloster','',/Gloster/i],
+   ['Canarino','Bossù Belga','',/Boss[uù]/i,/abbina la coda/],
+   ['Cardellino','','Bianco','EFI_WHITE'],
+   ['Cardellino','','Ancestrale','EFI_STANDARD'],
+   ['Cardellino','','',2],
+   ['Cardellino','','Da identificare',2],
+   ['Ondulato di colore','','',6],
+   ['Ondulato di colore','Ondulato di colore','Ino','D'],
+   ['Canarino','Timbrado Spagnolo','',2,/Manca il confronto/],
+   ['Canarino','Canarino di colore','Bianco',5],
+   ['Canarino','Malinois Waterslager','','Malinois',/Schokkel e Woutes/],
+   ['Canarino','Harzer Roller','','Harzer',/90 punti di merito/],
+   ['Pyrrhura calliptera','','',/Psittac/i,/non presenta uno standard individuale/]
+  ];
+  const original=leggi;
+  try{
+   for(const [specie,razza,mutazione,expected,note] of cases){
+    const fixture={id:'test-only',specie,razza,mutazione};
+    leggi=async name=>name==='soggetti'?[fixture]:[];
+    await v19ApriSchedaGiudizio(fixture.id);
+    const auto=v19JudgeAuto,sel=$('v19EFIGrid'),modal=$('v19JudgingModal');
+    let ok=modal.classList.contains('open')&&(!note||note.test(modal.textContent));
+    if(typeof expected==='number'){
+     ok=ok&&auto?.explicitChoice&&sel?.options.length===expected+1&&!sel.value;
+     $('v19JudgeNew').click();
+     ok=ok&&v19JudgeMode==='history'&&!v19JudgingCriteria.length;
+     if(sel)sel.selectedIndex=sel.options.length-1;
+    }else{
+     ok=ok&&!auto?.explicitChoice&&(typeof expected==='string'?auto?.template?.metadata?.grid_code===expected:expected.test(auto?.template?.title));
+    }
+    const chosen=sel?.value||auto?.template?.id;
+    $('v19JudgeNew').click();
+    const fields=modal.querySelectorAll('input[data-score]').length;
+    if(!ok||!chosen||v19JudgingRoute?.template?.id!==chosen||!fields||fields!==v19JudgingCriteria.length||(note&&!note.test(modal.textContent))){
+     anomalies.push([specie,razza,mutazione,String(expected),auto?.reason,auto?.template?.title,auto?.template?.metadata.grid_code,sel?.options?.length,fields]);
+    }
+    v19ChiudiSchedaGiudizio();
+   }
+   const mismatch=await v3092AutoResolve({specie:'Cardellino',taxon_id:'089be9e7-9f81-4f94-a550-b7843c0d78e3',mutazione:'Bianco'});
+   if(mismatch.template)anomalies.push(['ID incompatibile']);
+  }finally{leggi=original;}
+  return {anomalies,cases:cases.length};
+ });
+ console.log('Aperture della scheda',routeChecks.cases,JSON.stringify(routeChecks.anomalies));
+ assert.deepEqual(routeChecks.anomalies,[]);
+ assert.deepEqual(errors,[]);
+ console.log('OK');
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>browser?.close());
