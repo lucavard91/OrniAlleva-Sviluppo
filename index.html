@@ -5051,7 +5051,7 @@ async function obStandardRows(table,columns){
 function obItalianStandardAllowed(v,sources){
  const source=sources.get(v.source_id);
  const state=v.metadata?.foi_italia_review?.state;
- return v.status!=='SUPERSEDED'&&source?.organization_id==='FOI'&&['FOI_SOURCE_REVIEW_REQUIRED','FOI_VIGENTE_VERIFICATO'].includes(state);
+ return v.is_current===true&&v.status!=='SUPERSEDED'&&source?.organization_id==='FOI'&&['FOI_SOURCE_REVIEW_REQUIRED','FOI_VIGENTE_VERIFICATO'].includes(state);
 }
 function obItalianCriterionAllowed(c){
  const m=c.metadata||{};
@@ -5334,18 +5334,30 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
  }catch(e){if(request===obStandardRequest)container.textContent='Scheda di giudizio non caricata. Riapri lo standard per riprovare.';console.warn('Scheda di giudizio',e);}
 }
 
+function obItalianCriterionReview(c){
+ const m=c.metadata||{};
+ const reviews=Object.entries(m).filter(([k,v])=>/^foi_italia_content_block\d+$/.test(k)&&v&&typeof v==='object');
+ const pending=reviews.find(([,v])=>v.state==='ADDITIONAL_SOURCE_REQUIRED');
+ const discrepancy=Object.entries(m).find(([k,v])=>/^foi_italia_discrepancy_block\d+$/.test(k)&&v?.state==='ADDITIONAL_SOURCE_REQUIRED');
+ if(discrepancy||pending)return {kind:'pending',note:discrepancy?.[1]?.note||pending?.[1]?.note||'Richiede confronto con il documento ufficiale aggiornato.'};
+ const supplement=Object.keys(m).some(k=>/^foi_italia_supplement_block\d+$/.test(k));
+ if(supplement)return {kind:'historical',edition:m.source_edition||'Edizione storica',url:m.source_url,page:m.source_page,scope:m.phenotype_scope};
+ return {kind:'primary'};
+}
 async function obOpenStandard(id){
  const request=++obStandardRequest,root=$('obStandardDetail'),v=obStandardLibrary.versions.find(x=>x.id===id);
  if(!v||!obItalianStandardAllowed(v,obStandardLibrary.sources))return;
  obStandardLoading(root,'Caricamento dello standard…');
  try{
-  const reading=v.metadata?.learning_reference;
-  let criteria=reading?.criteria||[];
-  if(!criteria.length){
-   const result=await sb.from('ob_standard_criteria').select('*').eq('standard_version_id',id).order('sort_order');
-   if(result.error)throw result.error;
-   criteria=(result.data||[]).filter(obItalianCriterionAllowed);
-  }
+  // The classified database is the only descriptive source rendered here.
+  // learning_reference remains archived; it must not bypass the Italian-source filter.
+  const reading=null;
+  const result=await sb.from('ob_standard_criteria').select('*').eq('standard_version_id',id).order('sort_order');
+  if(result.error)throw result.error;
+  const allCriteria=(result.data||[]).filter(obItalianCriterionAllowed);
+  const pendingCriteria=allCriteria.filter(c=>obItalianCriterionReview(c).kind==='pending');
+  const historicalCriteria=allCriteria.filter(c=>obItalianCriterionReview(c).kind==='historical');
+  const criteria=allCriteria.filter(c=>obItalianCriterionReview(c).kind==='primary');
   if(request!==obStandardRequest)return;
   root.replaceChildren();
   const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
@@ -5363,7 +5375,20 @@ async function obOpenStandard(id){
   const italyVerified=v.metadata?.foi_italia_review?.state==='FOI_VIGENTE_VERIFICATO';
   if(!italyVerified)add(root,'p','Documento in revisione: i contenuti non attestano ancora lo standard vigente per la mostra italiana o per ogni varietà.');
   if(v.metadata?.foi_phase1_inventory_note)add(root,'p',v.metadata.foi_phase1_scope==='FOI_TEXT_EDITION_UNCONFIRMED'?'L’edizione precisa del testo federale non è confermata.':supportOnly?'La scheda di gruppo è ufficiale; le descrizioni integrative non sono uno standard individuale FOI.':v.metadata.foi_phase1_scope==='FOI_DESCRIPTIVE_GUIDE_WITH_EDITION_LIMITS'?'Edizioni archiviate: possibili aggiornamenti e combinazioni non ancora verificati.':'Il collegamento alla fonte non costituisce una nuova validazione integrale.');
-  if(!v.is_current)add(root,'p','Riferimento storico: verificare l’edizione vigente prima di una mostra.');
+  const historicalReviews=Object.entries(v.metadata||{}).filter(([k,x])=>/^foi_italia_content_block\d+$/.test(k)&&x&&typeof x==='object');
+  if(historicalReviews.length){
+   const box=card('Verifica delle fonti FOI');
+   add(box,'p','I riscontri su documenti storici non attestano la vigenza delle regole o l’ammissione della varietà a concorso.');
+   for(const [,info] of historicalReviews){
+    add(box,'p',[info.source_edition||'Edizione non indicata',info.source_pages||info.source_page||info.source_scope,info.phenotype_scope].filter(Boolean).join(' · '));
+    if(info.note)add(box,'p',info.note);
+   }
+  }
+  if(pendingCriteria.length){
+   const box=card('Criteri da chiarire prima della mostra');
+   add(box,'p','Le voci seguenti non vengono utilizzate come indicazioni descrittive o penalità nella scheda principale.');
+   for(const c of pendingCriteria){add(box,'h5',c.criterion_name);add(box,'p',obItalianCriterionReview(c).note);}
+  }
   if(!criteria.length||missing.length||v.status!=='VERIFIED'&&!reading){
    add(card('Stato della documentazione'),'p',!criteria.length?'Descrizione specifica non ancora disponibile. La griglia di giudizio non sostituisce lo standard.':missing.length?'Descrizioni disponibili: '+described.length+' su '+criteria.length+'. Le voci mancanti non sono state ricostruite per supposizione.':'Descrizioni presenti; la verifica documentale complessiva non è ancora conclusa.');
   }
@@ -5382,6 +5407,14 @@ async function obOpenStandard(id){
    for(const c of primary){
     add(box,'h5',c.criterion_name);
     add(box,'p',c.ideal);
+   }
+  }
+  if(historicalCriteria.length){
+   const box=card('Integrazioni da documenti FOI storici');
+   add(box,'p','Solo per la forma descritta dalla fonte. Non sostituiscono l’edizione attuale né si applicano automaticamente alle mutazioni.');
+   for(const c of historicalCriteria){
+    const info=obItalianCriterionReview(c);add(box,'h5',c.criterion_name);add(box,'p',c.ideal);
+    add(box,'p',[info.edition,info.page?'pag. '+info.page:'',info.scope].filter(Boolean).join(' · '));
    }
   }
   if(supplementary.length){
@@ -5411,7 +5444,7 @@ async function obOpenStandard(id){
   }
   const details=add(root,'details','');details.className='card';add(details,'summary','Consulta la scheda di giudizio FOI');
   const judging=add(details,'div','Caricamento scheda di giudizio…');
-  if(v.metadata?.display_grid){
+  if(italyVerified&&v.metadata?.display_grid){
    judging.replaceChildren();add(judging,'h4','Scheda di giudizio — FOI 2026');
    const table=add(judging,'table','');table.style.width='100%';
    const head=add(add(table,'thead',''),'tr','');add(head,'th','Criterio');add(head,'th','Punti massimi');
@@ -5425,7 +5458,12 @@ async function obOpenStandard(id){
   if(v.metadata?.foi_phase1_source_link_scope==='GROUP_GRID_ONLY')add(sources,'p','Il collegamento FOI si riferisce alla griglia di gruppo, non a un documento descrittivo individuale.');
   if(source?.status==='PARTIAL')add(sources,'p','Edizione della fonte ancora da confermare.');
   const cited=new Set();
-  for(const c of criteria){const m=c.metadata||{};const doc=m.source_document||m.document||m.source_url;const pages=m.source_pages||m.pdf_page;const key=[doc,pages].filter(Boolean).join(' · pag. ');if(key&&!cited.has(key)){cited.add(key);add(sources,'p',key);}}
+  const cite=(doc,pages)=>{const key=[doc,pages].filter(Boolean).join(' · pag. ');if(key&&!cited.has(key)){cited.add(key);add(sources,'p',key);}};
+  for(const c of allCriteria){
+   const m=c.metadata||{};cite(m.source_document||m.document||m.source_url,m.source_pages||m.source_page||m.pdf_page);
+   for(const [key,info] of Object.entries(m))if(/^foi_italia_(content|correction)_block\d+$/.test(key)&&info&&typeof info==='object')cite(info.source_url,info.source_pages||info.source_page||info.source_scope);
+  }
+  for(const [,info] of historicalReviews)cite(info.source_url,info.source_pages||info.source_page||info.source_scope);
   if(italyVerified&&v.metadata?.practical_description_source){
    add(sources,'p','Sintesi delle descrizioni integrate: '+v.metadata.practical_description_source);
    for(const p of v.metadata.practical_description_pages||[])add(sources,'p',p.criterion+' · pagina '+p.page);
