@@ -5320,12 +5320,44 @@ function obRenderStandardLibrary(){
  if(!rows.length&&filters.taxa.size===1){
   const taxon=obStandardLibrary.taxa.get([...filters.taxa][0]);
   if(taxon&&['EFI','PSITTACIFORMI'].includes(taxon.group_code)){
-   const note=document.createElement('p');note.textContent='È possibile consultare la griglia FOI generale di gruppo. Non conferma lo standard specifico, il riconoscimento o la categoria a concorso della varietà cercata.';root.append(note);
+   const note=document.createElement('p');note.textContent='Qui puoi consultare la griglia del gruppo. La categoria di concorso della varietà va verificata a parte.';root.append(note);
    const judging=document.createElement('div');root.append(judging);void obRenderStandardJudging(null,judging,obStandardRequest,{taxon_id:taxon.id,title:taxon.common_name});
   }
  }
  if(rows.length===1&&result.mode!=='FALLBACK'){void obOpenStandard(rows[0].id);return;}
  for(const v of rows){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=v.title+' — '+(v.metadata?.learning_reference?.edition||v.version_label||'Edizione non indicata')+' — '+obStandardScopeLabel(v);b.onclick=()=>obOpenStandard(v.id);const p=document.createElement('p');p.append(b);root.append(p);}
+}
+function obFOIIndexNotice(info,taxon,container){
+ if(!info||info.taxon_id!==taxon?.id||info.scientific_name!==taxon?.scientific_name||
+    info.standard_confirmed!==false||info.category_confirmed!==false)return;
+ const box=document.createElement('section');
+ box.dataset.foiScope=info.scope;
+ const add=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;};
+ const link=(parent,label,url)=>{
+  if(!/^https:\/\/www\.foi\.it\/[\w\-./]+$/.test(url||''))return;
+  const a=add(parent,'a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+ };
+ add(box,'h4','Riscontro nell’elenco FOI · '+info.label);
+ add(box,'p',info.note);
+ link(box,'Apri l’elenco della Federazione',info.index_url);
+ if(info.details?.length){
+  const details=add(box,'details','');
+  add(details,'summary',info.scope==='ECHO_ONLY'?'Solo per la forma echo · misure discordanti':'Verbali storici FOI · 2018 e 2020');
+  add(details,'p','Queste note restano separate dallo standard corrente e non determinano il punteggio.');
+  for(const text of info.details)add(details,'p',text);
+  for(const ref of info.refs||[]){
+   const para=add(details,'p','');
+   if(ref.url)link(para,ref.document,ref.url);
+   else{para.textContent=ref.document+' · pag. '+ref.page;para.style.overflowWrap='anywhere';}
+  }
+ }
+ container.append(box);
+}
+function obFOIManualNote(template){
+ const meta=v3092Meta(template);
+ const scope=meta.foi_italia_scope_block43;
+ if(scope?.section==='T'&&scope.taxon_id===template?.taxon_id)return scope.note;
+ return obFOIScaleProof(template)?.note||meta.foi_italia_gap_block35?.note;
 }
 async function obRenderStandardJudging(id,container,request,standardOverride=null,profile=null){
  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
@@ -5378,6 +5410,14 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
   container.replaceChildren();
   const populated=rows.filter(t=>obFOICheckedCriteria(t,(fields.data||[]).filter(f=>f.template_id===t.id)).length>0);
   if(!populated.length){container.textContent='Scheda ufficiale di giudizio non confermata per questo riferimento. Nessun punteggio ricostruito o non verificato viene mostrato.';return;}
+  if(!id&&standardOverride&&taxon&&!obStandardLibrary.versions.some(v=>v.taxon_id===taxon.id)){
+   const info=populated[0].metadata?.foi_italia_scope_block43;
+   if(info&&populated.every(t=>t.metadata?.foi_italia_scope_block43?.taxon_id===taxon.id))obFOIIndexNotice(info,taxon,container);
+   else if(taxon.group_code==='PSITTACIFORMI'&&!populated[0].metadata?.foi_italia_gap_block35){
+    const p=add(container,'p','La FOI prevede anche categorie che raggruppano più specie. Il solo modulo di gruppo non dimostra che manchi uno standard individuale. ');
+    const a=add(p,'a','Elenco FOI degli psittaciformi');a.href='https://www.foi.it/generi-specie-razze-riconosciute/ondulati-ed-altri-psittaciformi.html';a.target='_blank';a.rel='noopener noreferrer';
+   }
+  }
   for(const sheet of populated){
    if(sheet.source_id==='src:foi:canto:timbrado')continue;
    const section=add(container,'details','');
@@ -12366,7 +12406,7 @@ function v19JudgeShowHistory(message=""){
  v19RenderStorico();v19JudgeMessage(message);
  const choices=v19JudgeAuto?.gridChoices||v19JudgeAuto?.efiChoices||[];
  const current=v19JudgeAuto?.template;
- const warning=obFOIScaleProof(current)?.note||v3092Meta(current).foi_italia_gap_block35?.note;
+ const warning=obFOIManualNote(current);
  if(warning){
   const note=document.createElement('p');note.textContent=warning;
   $('v19JudgeNew').parentElement.before(note);
@@ -12416,7 +12456,7 @@ function v19RenderSchedaGiudizio(reason=""){
  const field=(label,id,type,val)=>'<label>'+v19Esc(label)+'<input id="'+id+'" type="'+type+'" value="'+v19Esc(val||"")+'" autocomplete="off" '+(readonly?'readonly':'')+'></label>';
  box.innerHTML=v19JudgeHead("📋 "+title)+'<div class="v19-judge-actions"><button type="button" id="v19JudgeBack" class="secondary">← Torna allo storico</button></div>'+(templateTitle?'<div class="v19-judge-meta">Scheda: <b>'+v19Esc(templateTitle)+'</b> · Standard: <b>'+v19Esc(version||"—")+'</b></div>':'')+
  (criteria.length?'<div class="v19-judge-grid">'+field(v19J("date"),"v19JudgeDate","date",record?.data_giudizio)+field(v19J("show"),"v19JudgeShow","text",record?.mostra)+field(v19J("judge"),"v19JudgeName","text",record?.giudice)+field(v19J("award"),"v19JudgeAward","text",record?.premio)+'</div><table class="v19-judge-table"><thead><tr><th>'+v19Esc(v19J("criterion"))+'</th><th>'+v19Esc(v19J("max"))+'</th><th>'+v19Esc(v19J("score"))+'</th></tr></thead><tbody id="v19JudgingRows">'+rows+'</tbody></table>'+(song?'<div class="v19-judge-note">Trascrivi i meriti e i demeriti come valori positivi. Inserisci il totale ufficiale attribuito dal giudice'+(individualMax?' (massimo individuale '+individualMax+' punti).':'.')+'</div><label>Totale ufficiale del giudice<input id="v19JudgeOfficialTotal" type="number" min="0" '+(individualMax?'max="'+individualMax+'" ':'')+'step="1" value="'+v19Esc(record?.totale??'')+'" '+(readonly?'readonly':'')+'></label>':'<div class="v19-judge-total"><span>'+v19Esc(v19J("total"))+'</span><span id="v19JudgingTotal">—</span><span>/ '+max+'</span></div>')+'<label><b>'+v19Esc(v19J("notes"))+'</b><textarea id="v19JudgeNotes" rows="4" '+(readonly?'readonly':'')+'>'+v19Esc(record?.note||"")+'</textarea></label>'+(readonly?'':'<div class="v19-judge-actions"><button id="v19JudgeSave" type="button" class="success">💾 '+v19Esc(edit?"Salva modifiche":v19J("save"))+'</button></div>'):'<div class="v19-judge-note">'+v19Esc(reason||(record?"Criteri storici non disponibili: questa scheda non può essere modificata in sicurezza.":"Scheda ufficiale verificata non ancora disponibile per il soggetto registrato."))+'</div>'+(record?'<p>Totale salvato: '+v19Esc(record.totale??"—")+'</p>':''));
- const notice=obFOIScaleProof(t)?.note||v3092Meta(t).foi_italia_gap_block35?.note;
+ const notice=obFOIManualNote(t);
  if(!record&&notice){
   const note=document.createElement('p');note.textContent=notice;
   $('v19JudgeBack').parentElement.after(note);

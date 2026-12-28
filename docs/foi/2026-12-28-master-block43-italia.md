@@ -1,0 +1,26 @@
+# OrniAlleva · Standard italiani, blocchi 31–43
+
+Sviluppo al 28 dicembre 2026. Nessuna pubblicazione su Clienti, nessuna modifica alla genetica o alla valutazione AI. Il collaudo usa il codice HTML dell'app e un'esportazione limitata al catalogo Sviluppo. Restano da verificare le edizioni vigenti, le categorie, le combinazioni di mostra e il comportamento con una sessione autenticata e una PWA installata.
+
+## Risultati verificabili
+
+- [31 · EFI](2026-12-28-master-block31-italia.md). Le 142 griglie e i 639 campi sono coerenti con la copia del modulo di settembre 2026. Piumaggio 15 in entrambe le scale.
+- [32 e 33 · Altri moduli](2026-12-28-master-block32-33-italia.md) e [37 · Canto, Bossù e ratifiche](2026-12-28-master-block37-italia.md). Su 576 modelli contrassegnati ufficiali e 3.406 campi, 572 con massimi corrispondenti. Da chiarire la dicitura del Bossù Belga, le due voci del Malinois e i moduli ufficiali del Timbrado Classico e Floreado.
+- [34 · Controlli testuali](2026-12-28-master-block34-italia.md), [35 e 36 · 24 descrizioni e 78 profili di colore](2026-12-28-master-block35-36-italia.md), [39 · 27 profili su 17 sottospecie](2026-12-28-master-block39-italia.md) e [41 · 26 varietà di Agapornis](2026-12-28-master-block41-italia.md). 295 riferimenti correnti, 201 candidati di fonte FOI, 22 di sola griglia e 72 esteri isolati. Dei 201 candidati, 197 hanno pagine di PDF identificate. Nessuno è stato certificato integralmente vigente. I criteri correnti sono 1.881.
+- [40 · Inventario](2026-12-28-master-block40-italia.md) e [458 righe del catalogo](2026-12-28-block40-catalogo.csv). 119 voci con almeno un riferimento da convalidare e 339 senza un testo individuale disponibile in consultazione. È un conteggio di copertura interna.
+- [38 · Verifica dell'interfaccia](2026-12-28-master-block38-italia.md) e [42 · Ricerca per nome completo](2026-12-28-master-block42-italia.md). [972 casi in CSV](2026-12-28-block42-ricerche.csv). Il risultato descrittivo è registrato separatamente dalla proposta della scheda.
+
+## Blocco 43 · Consultazione della sola griglia
+
+[Annotazioni sui modelli di Sviluppo](block43-ambito.sql) e [test di controllo](../../tests/foi/block43-ambito.sql). Su 24 voci prive di testo individuale sono stati aggiunti riferimenti puntuali su 47 modelli. Gli avvisi compaiono una sola volta nella ricerca, anche quando sono disponibili due colonne EFI. Le informazioni documentali non modificano la scala dei massimi. Il nome trovato nell'elenco federale non convalida il testo né la categoria.
+
+- Per 23 voci EFI, i rimandi riguardano gli elenchi di [estrildidi](https://www.foi.it/estrildidi-ed-affini.html), [fringillidi](https://www.foi.it/fringillidi-ed-affini.html) e [tortore e quaglie](https://www.foi.it/tortore-colombi-quaglie-colini.html). La pertinenza della griglia EFI assegnata in precedenza a Tortora zebrata, Quaglia della Cina e Quaglia del Giappone richiede una conferma. Avviso anche nella trascrizione manuale.
+- Per l'Organetto sono separati i richiami ai difetti nel [verbale CTN EFI 1/2018](https://www.foi.it/news-documenti-pubblicazioni/verbali/verbali-commissioni-tecniche-nazionali/verbale-ctn-efi-n-1-2018.html), alle proposte di categorie e distinzioni per età e dimorfismo nel [verbale CTN EFI 2/2018](https://www.foi.it/news-documenti-pubblicazioni/verbali/verbali-commissioni-tecniche-nazionali/verbale-ctn-efi-n-2-2018.html) e alle suddivisioni dei campionati nel [CDF del 26 aprile 2020](https://www.foi.it/news-documenti-pubblicazioni/verbali/consiglio-direttivo-federale/verbale-cdf-26-aprile-2020.html). Le otto denominazioni di varietà non sono considerate otto standard convalidati.
+- Per Psittacula eques il richiamo alla forma echo ha una sezione distinta. Il [fascicolo Psittacula](https://www.foi.it/standard-ondulati-ed-altri-psittaciformi-2026), edizione 01/09/2019, pagina 10, misura 50 cm. L'elenco degli anelli valido dal 15/07/2025, pagina 16, riporta 42 cm per Psittacula eques echo. Le due misure restano distinte. Non è stato applicato lo standard di echo all'intero taxon.
+- Le restanti 315 voci senza testo comprendono 10 Pyrrhura con omissione dichiarata nell'edizione, 286 psittaciformi con [spiegazione federale sulle categorie multiple](https://www.foi.it/generi-specie-razze-riconosciute/ondulati-ed-altri-psittaciformi.html) e 19 voci EFI prive di un riscontro nominale esatto negli elenchi esaminati.
+
+## Ultimo collaudo
+
+Il [test browser](../../tests/foi/browser-italia.cjs) ha controllato tutte le 339 voci con sola griglia, gli avvisi, i collegamenti, i 201 riferimenti candidati e i percorsi di ricerca. 1.624 ricerche coerenti, con il CSV identico al blocco 42. Superate 36 prove con clic a 390 e 1280 pixel, 16 aperture del modulo su soggetti sintetici e 16 prove simulate di protezione del salvataggio. Nessun test su dati reali degli allevatori. L'inventario SQL ha restituito zero differenze. Il test di ambito ha confermato 47 annotazioni su 24 voci e zero promozioni automatiche.
+
+Priorità documentale per il blocco 44. Cercare i moduli federali del Timbrado e le disposizioni successive per Bossù e Malinois, i testi EFI individuali mancanti e le categorie di mostra aggiornate. Conservare i documenti storici come tali fino a riscontro.

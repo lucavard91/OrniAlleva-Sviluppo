@@ -173,7 +173,7 @@ let browser;
  assert.deepEqual(matrix.unreached,[]);
  const actualDOM=await page.evaluate(async()=>{
   const c=obStandardLibrary, errors=[], tables={};
-  let docs=0,profiles=0,grids=0,onlyDecision=0,totalGap=0;
+  let docs=0,profiles=0,grids=0,onlyDecision=0,totalGap=0,indexNotes=0,groupLinks=0;
   const checkTable=(root,name)=>{
    const tt=[...root.querySelectorAll('table')];
    if(!tt.length||/undefined|NaN|\[object Object\]/.test(root.textContent))errors.push([name,'render']);
@@ -214,12 +214,23 @@ let browser;
    const tt=checkTable(box,t.scientific_name||t.common_name);
    if(tt.length!==(t.group_code==='EFI'?2:1))errors.push([t.common_name,'group']);
    if(box.textContent.includes('non presenta uno standard individuale'))totalGap++;
+   const evidence=fixtures.ob_judging_sheet_templates.find(g=>g.taxon_id===t.id&&g.is_current&&g.official_sheet)?.metadata?.foi_italia_scope_block43;
+   const notes=box.querySelectorAll('[data-foi-scope]');
+   if(evidence){
+    if(notes.length!==1||!notes[0].textContent.includes(evidence.note)||
+     [...notes[0].querySelectorAll('a')].some(a=>a.hostname!=='www.foi.it')||
+     notes[0].querySelectorAll('a').length!==(evidence.scope==='HISTORICAL_MINUTES_ONLY'?4:1))errors.push([t.common_name,'source']);
+    if(evidence.details&&(!notes[0]?.querySelector('details:not([open])')||evidence.details.some(s=>!notes[0]?.textContent.includes(s))))errors.push([t.common_name,'scope']);
+    indexNotes++;
+   }else if(notes.length)errors.push([t.common_name,'leak']);
+   if(box.querySelector('a[href*=ondulati-ed-altri-psittaciformi]')&&!evidence)groupLinks++;
    grids++;
   }
-  return {docs,onlyDecision,profiles,grids,tables,totalGap,errors};
+  return {docs,onlyDecision,profiles,grids,tables,totalGap,indexNotes,groupLinks,errors};
  });
  console.log('Controlli della pagina',JSON.stringify(actualDOM).slice(0,570));
  assert.deepEqual(actualDOM.errors,[]);
+ assert.deepEqual([actualDOM.indexNotes,actualDOM.groupLinks],[24,286]);
  assert.deepEqual([actualDOM.docs,actualDOM.onlyDecision,actualDOM.profiles,actualDOM.grids,actualDOM.totalGap],[201,2,78,339,10]);
  const forms=await page.evaluate(async()=>{
   let n=0,items=0,choices=0;const bad=[];
@@ -301,6 +312,9 @@ let browser;
  ['Canarino Malinois Waterslager',1,/Schokkel e Woutes/],
  ['Canarino Salentino',1,/Salentino/],
  ['Canarino colore sconosciuto',0,/Nessuno standard specifico/],
+ ['Organetto perlato',2,/Verbali storici FOI/],
+ ['Psittacula eques',1,/50 cm/],
+ ['Quaglia del Giappone',2,/Verifica con la mostra/],
  ['Specie non censita',0,/Nessuna descrizione FOI/]
  ];
  for(const width of [390,1280]){
@@ -338,6 +352,7 @@ let browser;
    ['Canarino','','Bianco recessivo','COLORE_BIANCO_RECESSIVO'],
    ['Canarino','Gloster','',/Gloster/i],
    ['Canarino','Bossù Belga','',/Boss[uù]/i,/abbina la coda/],
+   ['Quaglia del Giappone','','Ancestrale','EFI_STANDARD',/Verifica con la mostra/],
    ['Cardellino','','Bianco','EFI_WHITE'],
    ['Cardellino','','Ancestrale','EFI_STANDARD'],
    ['Cardellino','','',2],
