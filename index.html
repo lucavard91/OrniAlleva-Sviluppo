@@ -5491,7 +5491,7 @@ async function obOpenStandard(id){
   let criteria=allCriteria.filter(c=>obItalianCriterionReview(c).kind==='primary');
   const requested=obStandardNorm($('obStandardMutation')?.value);
   const profile=obFOIColourProfile(v,requested);
-  const sourceRef=v.metadata?.foi_italia_pdf_block35||v.metadata?.foi_italia_pdf_block34;
+  const sourceRef=v.metadata?.foi_italia_pdf_block41||v.metadata?.foi_italia_pdf_block35||v.metadata?.foi_italia_pdf_block34;
   if(profile){
    const selected=profile.keys.map(k=>criteria.filter(c=>c.metadata?.foi_italia_pages_block36?.key===k));
    if(selected.some(list=>list.length!==1)){

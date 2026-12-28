@@ -1,4 +1,4 @@
--- Controllo di sola lettura del catalogo del 28/12/2026 dopo il blocco 39.
+-- Controllo di sola lettura del catalogo del 28/12/2026 dopo il blocco 41.
 WITH atteso(id,refs,griglie,conformi,profili) AS (VALUES
 ('089be9e7-9f81-4f94-a550-b7843c0d78e3'::uuid,41,42,41,0),
 ('1b13fae4-b48a-4c0e-8563-57f84a87d352'::uuid,1,1,1,0),
@@ -76,12 +76,12 @@ WITH atteso(id,refs,griglie,conformi,profili) AS (VALUES
 ('9f54f921-9ec7-49f1-9b8e-ed5e2ae0d1c0'::uuid,0,2,2,0),
 ('05a7418c-5f29-48b6-a667-0c80a78417c9'::uuid,0,2,2,0),
 ('01ef1cdb-fa5e-4655-a7b2-5afdda6e42e8'::uuid,1,1,1,0),
-('fcc390e5-9cf7-49bd-a1e3-857433175554'::uuid,1,1,1,0),
-('5a03df53-7329-4268-a19f-fa3f7bd06cfa'::uuid,1,1,1,0),
-('17b60a1c-0e01-4b33-ac77-cee0b78ce0f8'::uuid,1,1,1,0),
-('2b93b666-6ccc-4ca1-a2cc-1bd490d0542a'::uuid,1,1,1,0),
+('fcc390e5-9cf7-49bd-a1e3-857433175554'::uuid,6,1,1,0),
+('5a03df53-7329-4268-a19f-fa3f7bd06cfa'::uuid,6,1,1,0),
+('17b60a1c-0e01-4b33-ac77-cee0b78ce0f8'::uuid,6,1,1,0),
+('2b93b666-6ccc-4ca1-a2cc-1bd490d0542a'::uuid,6,1,1,0),
 ('a602d06e-1a06-4dae-a79b-1b3fcbf91e84'::uuid,1,1,1,0),
-('d9835a9d-2340-4b43-b66a-3779a5f90c12'::uuid,1,1,1,0),
+('d9835a9d-2340-4b43-b66a-3779a5f90c12'::uuid,7,1,1,0),
 ('947317bf-c711-4668-a7ac-f1778cd117e2'::uuid,1,1,1,0),
 ('58bdecbd-d7f8-43cb-b6ed-2735108e7e44'::uuid,1,1,1,0),
 ('8ec758b5-cd31-47e4-b037-d82134b3beb7'::uuid,0,1,1,0),

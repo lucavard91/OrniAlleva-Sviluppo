@@ -62,7 +62,7 @@ let browser;
   return page.locator('#standardFOI').innerText();
  }
  // UI_CASES
- assert.deepEqual(setup,[175,40,689,458]);
+ assert.deepEqual(setup,[201,40,689,458]);
  const matrix=await page.evaluate(async()=>{
   const c=obStandardLibrary, db=window.fixtures, errors=[], counts={}, required=new Set();
   const tally=(section,kind)=>{const row=counts[section]||={};row[kind]=(row[kind]||0)+1};
@@ -185,7 +185,7 @@ let browser;
  });
  console.log('Controlli della pagina',JSON.stringify(actualDOM).slice(0,570));
  assert.deepEqual(actualDOM.errors,[]);
- assert.deepEqual([actualDOM.docs,actualDOM.onlyDecision,actualDOM.profiles,actualDOM.grids,actualDOM.totalGap],[175,2,78,339,10]);
+ assert.deepEqual([actualDOM.docs,actualDOM.onlyDecision,actualDOM.profiles,actualDOM.grids,actualDOM.totalGap],[201,2,78,339,10]);
  const forms=await page.evaluate(async()=>{
   let n=0,items=0,choices=0;const bad=[];
   const input=async name=>{
@@ -222,6 +222,31 @@ let browser;
  });
  console.log('Sottospecie',JSON.stringify(forms).slice(0,640));
  assert.deepEqual(forms,{n:27,items:140,choices:2,bad:[]});
+ const agapornis=await page.evaluate(async()=>{
+  const c=obStandardLibrary,failures=[];
+  const docs=c.versions.filter(v=>v.metadata?.foi_italia_pdf_block41);
+  let checked=0;
+  for(const doc of docs){
+   const taxon=c.taxa.get(doc.taxon_id),variant=c.variants.get(doc.exhibition_variant_id);
+   const query=taxon.scientific_name+' '+variant.name;
+   if(taxon.id!==variant.taxon_id)failures.push([query,'taxon']);
+   $('obStandardSpecies').value=query;
+   obStandardInputChanged('Species');
+   await obSearchStandard();
+   for(let i=0;i<30;i++)await Promise.resolve();
+   const root=$('obStandardDetail'),ref=doc.metadata.foi_italia_pdf_block41;
+   const criteria=fixtures.ob_standard_criteria.filter(x=>x.standard_version_id===doc.id);
+   if(root.querySelector('h3')?.textContent!==doc.title||root.querySelectorAll('table').length!==1||
+    criteria.length!==5||criteria.some(x=>!root.textContent.includes(x.ideal))||
+    !root.textContent.includes(ref.document)||!root.textContent.includes('pag. '+ref.pages)){
+    failures.push([query,root.querySelector('h3')?.textContent]);continue;
+   }
+   checked+=criteria.length;
+  }
+  return {docs:docs.length,checked,failures};
+ });
+ console.log('Agapornis',JSON.stringify(agapornis).slice(0,500));
+ assert.deepEqual(agapornis,{docs:26,checked:130,failures:[]});
  assert.deepEqual([matrix.templates,matrix.fieldCount,matrix.negatives],[576,3406,572]);
  for(const [type,count] of Object.entries({taxa:458,breeds:40,mutations:689,variants:165,profiles:78,efi:142})){
   assert.equal(Object.values(matrix.counts[type]).reduce((a,b)=>a+b),count);
