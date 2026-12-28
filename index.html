@@ -5048,6 +5048,18 @@ async function obStandardRows(table,columns){
  const rows=[];
  for(let start=0;;start+=500){const r=await sb.from(table).select(columns).order('id').range(start,start+499);if(r.error)throw r.error;rows.push(...(r.data||[]));if((r.data||[]).length<500)return rows;}
 }
+function obItalianStandardAllowed(v,sources){
+ const source=sources.get(v.source_id);
+ const state=v.metadata?.foi_italia_review?.state;
+ return v.status!=='SUPERSEDED'&&source?.organization_id==='FOI'&&['FOI_SOURCE_REVIEW_REQUIRED','FOI_VIGENTE_VERIFICATO'].includes(state);
+}
+function obItalianCriterionAllowed(c){
+ const m=c.metadata||{};
+ if(!['FOI_CRITERION_REVIEW_REQUIRED','FOI_CRITERION_VERIFIED'].includes(m.foi_italia_review?.state))return false;
+ if(/foreign/i.test(m.scope||'')||/(nbvv|kbof|com-espana)/i.test(m.source_url||''))return false;
+ if(['comparative_reference','international_practical_summary','foreign_federation_practical_summary','non_official_species_guide'].includes(m.type))return false;
+ return !/^(confronto foi\/com|omj|nbvv|kbof|guida naturalistica|riferimento foi)/i.test(c.criterion_name||'');
+}
 async function obLoadStandardLibrary(){
  const root=$('obStandardResults');if(!root)return;
  root.textContent='Caricamento del catalogo documentale…';
@@ -5057,13 +5069,14 @@ async function obLoadStandardLibrary(){
  obStandardRows('ob_standard_versions','id,title,taxon_id,breed_id,mutation_id,exhibition_variant_id,form_id,status,is_current,version_label,source_id,metadata'),
  obStandardRows('ob_taxa','id,common_name,scientific_name,aliases,rank,group_code,active,metadata'),
  obStandardRows('ob_breeds','id,taxon_id,name,aliases,metadata'),obStandardRows('ob_mutations','id,taxon_id,breed_id,name,aliases,metadata'),
- obStandardRows('ob_sources','id,title,url,status,version_label'),
- obStandardRows('ob_standard_criteria','id,standard_version_id,criterion_name'),
+ obStandardRows('ob_sources','id,title,url,status,version_label,organization_id'),
+ obStandardRows('ob_standard_criteria','id,standard_version_id,criterion_name,metadata'),
  obStandardRows('ob_exhibition_variants','id,taxon_id,form_id,name,aliases,active')]);
  const map=a=>new Map(a.map(x=>[x.id,x]));
  const criteriaByStandard=new Map();
- for(const c of criterionIndex){const key=c.standard_version_id;if(!criteriaByStandard.has(key))criteriaByStandard.set(key,[]);criteriaByStandard.get(key).push(obStandardNorm(c.criterion_name));}
- obStandardLibrary={criteriaByStandard,versions:[...versions.filter(x=>x.status!=='SUPERSEDED'),...OB_COLOUR_READINGS],taxa:map(taxa),breeds:map(breeds),mutations:map(mutations),variants:map(variants.filter(v=>v.active)),sources:map(sources)};
+ for(const c of criterionIndex.filter(obItalianCriterionAllowed)){const key=c.standard_version_id;if(!criteriaByStandard.has(key))criteriaByStandard.set(key,[]);criteriaByStandard.get(key).push(obStandardNorm(c.criterion_name));}
+ const sourceMap=map(sources);
+ obStandardLibrary={criteriaByStandard,versions:versions.filter(v=>obItalianStandardAllowed(v,sourceMap)),taxa:map(taxa),breeds:map(breeds),mutations:map(mutations),variants:map(variants.filter(v=>v.active)),sources:sourceMap};
  }
  obStandardInputChanged();
  const focused=document.activeElement?.id?.match(/^obStandard(Species|Breed|Mutation)$/);
@@ -5234,6 +5247,9 @@ async function obSearchStandard(){
  }
 }
 function obStandardScopeLabel(v){
+ const state=v.metadata?.foi_italia_review?.state;
+ if(state==='FOI_SOURCE_REVIEW_REQUIRED')return 'Fonte FOI · edizione e ambito da verificare';
+ if(state==='FOI_VIGENTE_VERIFICATO')return 'Standard FOI vigente verificato';
  const scope=v.metadata?.foi_phase1_scope;
  const labels={FOI_HISTORICAL_VERIFICATION:'Documentazione FOI già classificata verificata; controllare edizione e ambito',FOI_TEXT_EDITION_UNCONFIRMED:'Testo FOI attribuito; edizione da confermare',FOI_DESCRIPTIVE_GUIDE_WITH_EDITION_LIMITS:'Guida FOI con limiti di edizione e varietà',FOI_GROUP_GRID_WITH_FOREIGN_DESCRIPTION:'Griglia FOI di gruppo + descrizione federale estera, non equivalente automaticamente',FOI_GROUP_GRID_WITH_NATURALISTIC_DESCRIPTION:'Griglia FOI di gruppo + guida naturalistica non espositiva'};
  return labels[scope]||(v.metadata?.learning_reference?'Scheda descrittiva':v.status==='VERIFIED'?'Documentazione verificata':'Documentazione da completare');
@@ -5244,19 +5260,26 @@ function obRenderStandardLibrary(){
  const filters={species:obStandardNorm($('obStandardSpecies').value),breed:obStandardNorm($('obStandardBreed').value),mutation:obStandardNorm($('obStandardMutation').value),taxa:new Set(obStandardTaxa().map(t=>t.id))};
  const result=obStandardSearchRows(filters);
  const rows=result.rows.sort((a,b)=>a.title.localeCompare(b.title,'it'));
- const labels={EXACT:'Standard specifico corrispondente alla varietà.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuno standard corrispondente nel catalogo. Non significa che non esista uno standard ufficiale.'};
+ const labels={EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
  root.replaceChildren();$('obStandardDetail').replaceChildren();
  const count=document.createElement('p');count.textContent=labels[result.mode]+' ('+rows.length+' documenti)';root.append(count);
+ if(!rows.length&&filters.taxa.size===1){
+  const taxon=obStandardLibrary.taxa.get([...filters.taxa][0]);
+  if(taxon&&['EFI','PSITTACIFORMI'].includes(taxon.group_code)&&obStandardNorm(taxon.scientific_name)!=='melopsittacus undulatus'){
+   const note=document.createElement('p');note.textContent='È possibile consultare la griglia FOI generale di gruppo. Non conferma lo standard specifico, il riconoscimento o la categoria a concorso della varietà cercata.';root.append(note);
+   const judging=document.createElement('div');root.append(judging);void obRenderStandardJudging(null,judging,obStandardRequest,{taxon_id:taxon.id,title:taxon.common_name});
+  }
+ }
  if(rows.length===1&&result.mode!=='FALLBACK'){void obOpenStandard(rows[0].id);return;}
  for(const v of rows){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=v.title+' — '+(v.metadata?.learning_reference?.edition||v.version_label||'Edizione non indicata')+' — '+obStandardScopeLabel(v);b.onclick=()=>obOpenStandard(v.id);const p=document.createElement('p');p.append(b);root.append(p);}
 }
-async function obRenderStandardJudging(id,container,request){
+async function obRenderStandardJudging(id,container,request,standardOverride=null){
  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
  try{
-  const templates=await sb.from('ob_judging_sheet_templates').select('id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('standard_version_id',id).order('title');
+  const templates=id?await sb.from('ob_judging_sheet_templates').select('id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('standard_version_id',id).order('title'):{data:[],error:null};
   if(templates.error)throw templates.error;
   let rows=(templates.data||[]).filter(t=>t.status!=='SUPERSEDED');
-  const standard=obStandardLibrary?.versions?.find(v=>String(v.id)===String(id));
+  const standard=standardOverride||obStandardLibrary?.versions?.find(v=>String(v.id)===String(id));
   const taxon=obStandardLibrary?.taxa?.get(standard?.taxon_id);
   const name=obStandardNorm(standard?.title),scientific=obStandardNorm(taxon?.scientific_name);
   let sharedTaxon=taxon,sharedSources=[];
@@ -5278,7 +5301,8 @@ async function obRenderStandardJudging(id,container,request){
    if(!shared.error){const official=(shared.data||[]).filter(v3092OfficialTemplate);rows=[...official,...rows.filter(t=>!official.some(o=>o.id===t.id))];}
   }
   if(request!==obStandardRequest)return;
-  if(!rows.length){container.textContent='Scheda di giudizio non ancora disponibile per questo standard.';return;}
+  rows=rows.filter(t=>t.is_current&&v3092OfficialTemplate(t)&&obStandardLibrary?.sources?.get(t.source_id)?.organization_id==='FOI');
+  if(!rows.length){container.textContent='Scheda di giudizio FOI non ancora disponibile per questo riferimento.';return;}
   const fields=await sb.from('ob_judging_sheet_fields').select('id,template_id,criterion_name,official_max,sort_order,numeric_field,metadata').in('template_id',rows.map(t=>t.id)).order('sort_order');
   if(fields.error)throw fields.error;
   if(request!==obStandardRequest)return;
@@ -5293,7 +5317,7 @@ async function obRenderStandardJudging(id,container,request){
    const criteria=(fields.data||[]).filter(f=>f.template_id===sheet.id);
    if(!criteria.length){add(section,'p','Criteri della scheda ancora da collegare.');continue;}
    const confirmed=v3092OfficialCriteria(sheet,criteria).length>0;
-   add(section,'p',confirmed?'Griglia dei punteggi documentata. I punti indicano il massimo previsto per ogni criterio.':'Griglia da verificare: i valori disponibili non costituiscono una scheda ufficiale completa.');
+   add(section,'p',confirmed?'Griglia di fonte FOI già documentata. Edizione, categoria a concorso e applicabilità alla varietà sono da ricontrollare. I punti indicano il massimo per ogni criterio.':'Griglia da verificare: i valori disponibili non costituiscono una scheda ufficiale completa.');
    const table=add(section,'table','');table.style.width='100%';
    const head=add(add(table,'thead',''),'tr','');
    for(const label of ['Criterio','Punti massimi']){const th=add(head,'th',label);th.scope='col';}
@@ -5312,7 +5336,7 @@ async function obRenderStandardJudging(id,container,request){
 
 async function obOpenStandard(id){
  const request=++obStandardRequest,root=$('obStandardDetail'),v=obStandardLibrary.versions.find(x=>x.id===id);
- if(!v)return;
+ if(!v||!obItalianStandardAllowed(v,obStandardLibrary.sources))return;
  obStandardLoading(root,'Caricamento dello standard…');
  try{
   const reading=v.metadata?.learning_reference;
@@ -5320,7 +5344,7 @@ async function obOpenStandard(id){
   if(!criteria.length){
    const result=await sb.from('ob_standard_criteria').select('*').eq('standard_version_id',id).order('sort_order');
    if(result.error)throw result.error;
-   criteria=result.data||[];
+   criteria=(result.data||[]).filter(obItalianCriterionAllowed);
   }
   if(request!==obStandardRequest)return;
   root.replaceChildren();
@@ -5334,8 +5358,10 @@ async function obOpenStandard(id){
   const primary=described.filter(c=>!supplemental(c));
   const supplementary=described.filter(supplemental);
   add(root,'h3',v.title);
-  add(root,'p','Guida pratica allo standard · '+(reading?.edition||v.version_label||'Edizione non indicata'));
+  add(root,'p','Documentazione italiana FOI · '+(reading?.edition||v.version_label||'Edizione non indicata'));
   add(root,'p',obStandardScopeLabel(v));
+  const italyVerified=v.metadata?.foi_italia_review?.state==='FOI_VIGENTE_VERIFICATO';
+  if(!italyVerified)add(root,'p','Documento in revisione: i contenuti non attestano ancora lo standard vigente per la mostra italiana o per ogni varietà.');
   if(v.metadata?.foi_phase1_inventory_note)add(root,'p',v.metadata.foi_phase1_scope==='FOI_TEXT_EDITION_UNCONFIRMED'?'L’edizione precisa del testo federale non è confermata.':supportOnly?'La scheda di gruppo è ufficiale; le descrizioni integrative non sono uno standard individuale FOI.':v.metadata.foi_phase1_scope==='FOI_DESCRIPTIVE_GUIDE_WITH_EDITION_LIMITS'?'Edizioni archiviate: possibili aggiornamenti e combinazioni non ancora verificati.':'Il collegamento alla fonte non costituisce una nuova validazione integrale.');
   if(!v.is_current)add(root,'p','Riferimento storico: verificare l’edizione vigente prima di una mostra.');
   if(!criteria.length||missing.length||v.status!=='VERIFIED'&&!reading){
@@ -5352,7 +5378,7 @@ async function obOpenStandard(id){
    for(const c of measures)add(box,'p',c.ideal);
   }
   if(primary.length){
-   const box=card('Come deve essere il soggetto');
+   const box=card(italyVerified?'Come deve essere il soggetto':'Caratteristiche descritte dalla fonte FOI (da verificare)');
    for(const c of primary){
     add(box,'h5',c.criterion_name);
     add(box,'p',c.ideal);
@@ -5365,19 +5391,19 @@ async function obOpenStandard(id){
   }
   const defects=criteria.filter(c=>!supplemental(c)&&text(c.defects));
   if(defects.length){
-   const box=card('Difetti da riconoscere');
+   const box=card(italyVerified?'Difetti da riconoscere':'Difetti riportati nel documento (da verificare)');
    for(const c of defects){add(box,'h5',c.criterion_name);add(box,'p',c.defects);}
   }
   const exclusions=criteria.filter(c=>!supplemental(c)&&text(c.exclusions));
   if(exclusions.length){
-   const box=card('Motivi di esclusione dal giudizio');
+   const box=card(italyVerified?'Motivi di esclusione dal giudizio':'Esclusioni riportate nel documento (da verificare)');
    for(const c of exclusions){add(box,'h5',c.criterion_name);add(box,'p',c.exclusions);}
   }
   if(missing.length){
    const box=card('Caratteristiche ancora da documentare');
    const list=add(box,'ul','');for(const c of missing)add(list,'li',c.criterion_name);
   }
-  if(described.length){
+  if(described.length&&italyVerified){
    const box=card('Consigli pratici per la selezione del ceppo');
    add(box,'p','Indicazioni generali di allevamento, distinte dallo standard FOI.');
    const list=add(box,'ul','');
@@ -5393,14 +5419,14 @@ async function obOpenStandard(id){
    const foot=add(add(table,'tfoot',''),'tr','');add(foot,'th','Totale');add(foot,'td','100');
    add(judging,'p','Fonte: Canarini_di_Colore_2026.pdf. Griglia 2026 distinta dalle descrizioni del 2024; non è una valutazione del soggetto.');
   }else void obRenderStandardJudging(id,judging,request);
-  const sources=add(root,'details','');sources.className='card';add(sources,'summary','Fonte ufficiale ed edizione');
+  const sources=add(root,'details','');sources.className='card';add(sources,'summary','Fonte FOI ed edizione da verificare');
   const source=obStandardLibrary.sources.get(v.source_id);
   add(sources,'p',reading?.document||source?.title||'Fonte da completare.');
   if(v.metadata?.foi_phase1_source_link_scope==='GROUP_GRID_ONLY')add(sources,'p','Il collegamento FOI si riferisce alla griglia di gruppo, non a un documento descrittivo individuale.');
   if(source?.status==='PARTIAL')add(sources,'p','Edizione della fonte ancora da confermare.');
   const cited=new Set();
   for(const c of criteria){const m=c.metadata||{};const doc=m.source_document||m.document||m.source_url;const pages=m.source_pages||m.pdf_page;const key=[doc,pages].filter(Boolean).join(' · pag. ');if(key&&!cited.has(key)){cited.add(key);add(sources,'p',key);}}
-  if(v.metadata?.practical_description_source){
+  if(italyVerified&&v.metadata?.practical_description_source){
    add(sources,'p','Sintesi delle descrizioni integrate: '+v.metadata.practical_description_source);
    for(const p of v.metadata.practical_description_pages||[])add(sources,'p',p.criterion+' · pagina '+p.page);
   }
