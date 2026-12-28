@@ -122,8 +122,8 @@ let browser;
     const query=common.query,correct=common.correct&&scientific.correct;
     if(sourceId&&type==='variants'&&found.mode==='EXACT'&&(found.rows.length!==1||found.rows[0].exhibition_variant_id!==sourceId))errors.push(['wrong variant',query]);
     const label={variants:'Varietà espositiva',mutations:'Mutazione',breeds:'Razza',profiles:'Profilo colore'}[type];
-    if(type==='variants'&&found.mode.startsWith('EFI_')&&obFOIEFISelected(found.rows[0],mutation)?.variant_id!==sourceId)errors.push(['wrong EFI variant',query]);
-    const mode={EFI_HISTORY:'Estratto storico EFI',EFI_PARTIAL:'Riscontro parziale EFI',EFI_EXTRACT:'Estratto EFI da convalidare',GENERAL:'Riferimento per razza',PROFILE:'Profilo colore',EXACT:'Varietà corrispondente',RELATED:'Testo correlato',FALLBACK:'Riferimento generale',NONE:'Nessun testo',FORM:'Sottospecie'}[found.mode]||found.mode;
+    if(type==='variants'&&found.mode.startsWith('EFI_')&&(obFOIEFINotice(found.rows[0],mutation)||obFOIEFISelected(found.rows[0],mutation))?.variant_id!==sourceId)errors.push(['wrong EFI variant',query]);
+    const mode={EFI_NOTICE:'Solo avviso EFI',EFI_HISTORY:'Estratto storico EFI',EFI_PARTIAL:'Riscontro parziale EFI',EFI_EXTRACT:'Estratto EFI da convalidare',GENERAL:'Riferimento per razza',PROFILE:'Profilo colore',EXACT:'Varietà corrispondente',RELATED:'Testo correlato',FALLBACK:'Riferimento generale',NONE:'Nessun testo',FORM:'Sottospecie'}[found.mode]||found.mode;
     const selected=r.explicitChoice?(r.gridChoices||[]).map(g=>g.template.metadata.grid_code).join(' / '):r.template.metadata.grid_code||r.template.title;
     audit.push([label,sourceId||breedId||'',t.id,subject.specie,query,scientific.query,mode,found.rows.length,r.explicitChoice?'Scelta richiesta':'Proposta',selected,correct?'Sì':'No']);
    }
@@ -309,15 +309,24 @@ let browser;
    $('obStandardBreed').value='';$('obStandardMutation').value='';
    await obOpenStandard(v.id);
    const detail=$('obStandardDetail');
-   if(detail.querySelectorAll('details button').length!==b.profiles.length)errors.push(['choices',taxon.common_name]);
+   if(detail.querySelectorAll('details button').length!==b.profiles.length+(b.notices?.length||0))errors.push(['choices',taxon.common_name]);
    if(obFOIEFISelected(v,'Colore del tutto ignoto')||obFOIEFIProfiles({...v,id:'invalid'}).length||
       obFOIEFIProfiles({...v,taxon_id:'invalid'}).length)errors.push(['scope',taxon.common_name]);
+   for(const notice of b.notices||[]){
+    $('obStandardMutation').value=notice.name;
+    await obOpenStandard(v.id);
+    const mode=obStandardSearchRows({taxa:new Set([v.taxon_id]),species:taxon.common_name,mutation:notice.name,breed:''}).mode;
+    if(obFOIEFISelected(v,notice.name)||mode!=='EFI_NOTICE'||!detail.textContent.includes(notice.text)||
+       detail.querySelector('h5')||detail.querySelectorAll('table').length!==2||
+       (notice.url&&detail.querySelector('a')?.href!==notice.url))errors.push(['notice',notice.name]);
+    stat.notices=(stat.notices||0)+1;
+   }
    const malformed=structuredClone(v);
    malformed.metadata.foi_italia_efi_profiles.documents[b.base].sha256='stale';
    if(obFOIEFIProfiles(malformed).length)errors.push(['document',taxon.common_name]);
    for(const p of b.profiles){
     const found=obFOIEFISelected(v,p.name);
-    if(found!==p||obFOIEFISelected(v,p.name+' incerto'))errors.push(['match',p.name]);
+    if(found!==p||obFOIEFISelected(v,p.name+' incerto')||(taxon.common_name==='Cardellino'&&p.name==='Agata'&&found?.name!=='Agata'))errors.push(['match',p.name]);
     for(const a of p.aliases||[])if(obFOIEFISelected(v,a)!==p)errors.push(['alias',a]);
     $('obStandardMutation').value=p.name;
     await obOpenStandard(v.id);
@@ -328,15 +337,21 @@ let browser;
        sheets[0]?.querySelectorAll('tbody tr').length!==expected||sheets.some(t=>t.querySelector('tfoot td')?.textContent!=='100')||
        detail.querySelectorAll('h5').length!==all.length||detail.querySelectorAll('small').length!==all.length||
        all.some(i=>!txt.includes(i.text)||!txt.includes(b.documents[i.source].pdf)||!txt.includes('pag. '+i.page))||
-       (p.limit&&!txt.includes(p.limit))||(b.dating==='historical'&&!txt.includes('Riferimento storico FOI')))errors.push(['detail',taxon.common_name,p.name]);
+       (p.reference&&detail.querySelector('a')?.href!==p.reference)||(p.limit&&!txt.includes(p.limit))||(b.dating==='historical'&&!txt.includes('Riferimento storico FOI')))errors.push(['detail',taxon.common_name,p.name]);
     stat.profiles++;stat.items+=p.items.length;if(p.limit)stat.partial++;
    }
   }
   return {blocks,errors};
  });
  console.log('Estratti EFI',JSON.stringify(efi).slice(0,440));
- assert.deepEqual(efi,{blocks:{45:{docs:2,profiles:37,items:205,partial:2}},errors:[]});
+ assert.deepEqual(efi,{blocks:{45:{docs:2,profiles:37,items:205,partial:2},46:{docs:3,profiles:25,items:103,partial:0,notices:2}},errors:[]});
  const uiCases=[
+ ['Cardellino Mascherato',2,/non aveva ottenuto la ratifica/],
+ ['Cardellino Agata',2,/Dorso grigio omogeneo/],
+ ['Cardellino Albino',2,/calotta priva di disegno/],
+ ['Cardinalino del Venezuela Agata',2,/Pastello.*CTN EFI/s],
+ ['Lucherino europeo pastello bruno',2,/maschio la calotta è beige/],
+ ['Lucherino europeo altre varietà',2,/raggruppare nuove mutazioni/],
  ['Diamante di Gould blu pastello S.F.',2,/blu vira verso il grigio/],
  ['Diamante di Gould blu testa chiara',2,/Corrispondenza parziale/],
  ['Passero del Giappone ino grigio',2,/percezione meno intensa/],

@@ -5135,6 +5135,26 @@ function obFOIEFISelected(v,term){
  const aliases=profiles.filter(x=>x.aliases?.some(a=>clean(a)===key));
  return aliases.length===1?aliases[0]:null;
 }
+function obFOIEFINotices(v){
+ const bundle=v?.metadata?.foi_italia_efi_profiles;
+ if(!Array.isArray(bundle?.notices)||!obFOIEFIProfiles(v).length)return [];
+ return bundle.notices.filter(n=>{
+  const variant=obStandardLibrary.variants.get(n.variant_id);
+  return variant?.taxon_id===v.taxon_id&&variant.name===n.name&&n.text&&n.reference;
+ });
+}
+function obFOIEFINotice(v,term){
+ const key=obStandardWordKey(term);
+ if(!key)return null;
+ const matches=obFOIEFINotices(v).filter(n=>obStandardWordKey(n.name)===key);
+ return matches.length===1?matches[0]:null;
+}
+function obFOIVerbaleLink(root,url,label){
+ if(typeof url!=='string'||!url.startsWith('https://www.foi.it/news-documenti-pubblicazioni/verbali/'))return;
+ const para=document.createElement('p'),a=document.createElement('a');
+ a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';
+ para.append(a);root.append(para);
+}
 function obFOIEFISummary(root,v,profile){
  const b=v.metadata.foi_italia_efi_profiles;
  const add=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;};
@@ -5143,6 +5163,7 @@ function obFOIEFISummary(root,v,profile){
  add(root,'p','Verifica l’edizione in vigore e la categoria prevista dalla mostra prima di usare questa descrizione.');
  if(profile.limit)add(root,'p','Corrispondenza parziale. '+profile.limit);
  if(profile.note)add(root,'p',profile.note);
+ obFOIVerbaleLink(root,profile.reference,'Confronta le denominazioni nel verbale CTN EFI 1/2019');
  const sources=new Map();
  for(const [title,entries] of [['Caratteri della varietà',profile.items],['Caratteri comuni della specie',b.common]]){
   const card=add(root,'div','');card.className='card';add(card,'h4',title);
@@ -5163,10 +5184,10 @@ function obFOIEFISummary(root,v,profile){
 }
 function obFOIEFIChoices(root,v,profiles){
  const box=document.createElement('details');
- const title=document.createElement('summary');title.textContent='Varietà con descrizioni consultabili ('+profiles.length+')';box.append(title);
- for(const p of profiles){
+ const title=document.createElement('summary');title.textContent='Varietà · '+profiles.length+' descrizioni'+(obFOIEFINotices(v).length?' e avvisi':'');box.append(title);
+ for(const p of [...profiles,...obFOIEFINotices(v)]){
   const button=document.createElement('button');button.type='button';button.className='secondary';
-  button.textContent=p.name+(p.limit?' · parziale':'');
+  button.textContent=p.name+(p.limit?' · parziale':p.items?'':' · solo avviso');
   button.onclick=()=>{
    $('obStandardSpecies').value=obStandardLibrary.taxa.get(v.taxon_id).common_name;
    $('obStandardBreed').value='';$('obStandardMutation').value=p.name;
@@ -5336,6 +5357,8 @@ function obStandardSearchRows(filters){
  if(currentExact.length)return {rows:currentExact,mode:'EXACT'};
  if(exact.length)return {rows:exact,mode:'HISTORICAL_EXACT'};
  if(filters.taxa?.size===1&&filters.mutation&&!filters.breed){
+  const notices=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOIEFINotice(v,filters.mutation));
+  if(notices.length===1)return {rows:notices,mode:'EFI_NOTICE'};
   const docs=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOIEFISelected(v,filters.mutation));
   if(docs.length===1){
    const profile=obFOIEFISelected(docs[0],filters.mutation);
@@ -5389,7 +5412,7 @@ function obRenderStandardLibrary(){
  }
  const result=obStandardSearchRows(filters);
  const rows=result.rows.sort((a,b)=>a.title.localeCompare(b.title,'it'));
- const labels={EFI_PARTIAL:'Caratteri di serie. La corrispondenza con la varietà è parziale.',EFI_HISTORY:'Estratto storico FOI per la varietà selezionata.',EFI_EXTRACT:'Caratteri della varietà nel documento FOI. Edizione da confermare.',FORM:'Sottospecie riportata nel fascicolo FOI. Verifica edizione e categoria di mostra.',PROFILE:'Criteri pertinenti dal documento FOI di colore. La combinazione va verificata per la mostra.',EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
+ const labels={EFI_NOTICE:'Nessuna descrizione specifica convalidata. Consulta l’avviso e la griglia del gruppo.',EFI_PARTIAL:'Caratteri di serie. La corrispondenza con la varietà è parziale.',EFI_HISTORY:'Estratto storico FOI per la varietà selezionata.',EFI_EXTRACT:'Caratteri della varietà nel documento FOI. Edizione da confermare.',FORM:'Sottospecie riportata nel fascicolo FOI. Verifica edizione e categoria di mostra.',PROFILE:'Criteri pertinenti dal documento FOI di colore. La combinazione va verificata per la mostra.',EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
  root.replaceChildren();$('obStandardDetail').replaceChildren();
  const count=document.createElement('p');count.textContent=labels[result.mode]+(rows.length>1?' ('+rows.length+' documenti)':'');root.append(count);
  if(!rows.length&&filters.taxa.size===1){
@@ -5596,6 +5619,21 @@ async function obOpenStandard(id){
   }
   const efiProfiles=obFOIEFIProfiles(v);
   const efi=efiProfiles.length&&!$('obStandardBreed')?.value.trim()?obFOIEFISelected(v,$('obStandardMutation')?.value):null;
+  const notice=efiProfiles.length&&!$('obStandardBreed')?.value.trim()?obFOIEFINotice(v,$('obStandardMutation')?.value):null;
+  if(notice){
+   if(request!==obStandardRequest)return;
+   root.replaceChildren();
+   const h=document.createElement('h3'),p=document.createElement('p');
+   h.textContent=obStandardLibrary.taxa.get(v.taxon_id).common_name+' · '+notice.name;
+   p.textContent=notice.text;root.append(h,p);
+   if(notice.url)obFOIVerbaleLink(root,notice.url,notice.reference);
+   else{
+    const ref=document.createElement('p');ref.textContent=notice.reference+' · pag. '+notice.page;
+    ref.style.overflowWrap='anywhere';root.append(ref);
+   }
+   const judging=document.createElement('div');root.append(judging);
+   await obRenderStandardJudging(id,judging,request);return;
+  }
   if(efi){
    if(request!==obStandardRequest)return;
    root.replaceChildren();
