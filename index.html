@@ -5108,6 +5108,22 @@ function obFOIColourProfile(v,term){
  const hits=profiles.filter(p=>[p.name,...(p.aliases||[])].some(n=>clean(n)===key));
  return hits.length===1?hits[0]:null;
 }
+function obFOIForms(v){
+ const ref=v?.metadata?.foi_italia_pdf_block35||v?.metadata?.foi_italia_pdf_block34;
+ const profiles=v?.metadata?.foi_italia_forms_block39?.profiles;
+ const taxon=obStandardLibrary?.taxa?.get(v?.taxon_id);
+ if(!taxon?.scientific_name||taxon.group_code!=='PSITTACIFORMI'||!ref?.sha256||!Array.isArray(profiles))return [];
+ return profiles.filter(p=>p?.taxon===taxon.scientific_name&&p.sha256===ref.sha256&&p.document===ref.document&&
+    p.subspecies&&p.name&&p.page>0&&Array.isArray(p.items)&&p.items.length&&p.items.every(i=>i?.label&&i.text));
+}
+function obFOISelectedForms(v,term){
+ const key=obStandardWordKey(term);
+ if(!key)return [];
+ const forms=obFOIForms(v);
+ const group=forms.filter(p=>obStandardWordKey(p.subspecies)===key);
+ if(group.length)return group;
+ return forms.filter(p=>[p.name,...(p.aliases||[])].some(x=>obStandardWordKey(x)===key));
+}
 function obStandardTaxa(){
  if(!obStandardLibrary)return [];
  const term=obStandardNorm($('obStandardSpecies').value);
@@ -5127,6 +5143,11 @@ function obStandardSuggest(kind,showAll=false){
  if(kind!=="Species"&&!taxa.size){box.textContent="Seleziona prima la specie.";box.classList.remove("hidden");return;}
  if(kind==="Mutation"){
   const breed=obStandardNorm($('obStandardBreed').value);
+  if(!breed&&taxa.size===1){
+   for(const v of obStandardLibrary.versions.filter(v=>taxa.has(v.taxon_id))){
+    for(const p of obFOIForms(v))rows.push({name:p.name,aliases:p.aliases,exhibitionVariant:true});
+   }
+  }
   const ids=new Set([...obStandardLibrary.breeds.values()].filter(b=>obStandardNames("Breed",b).includes(breed)).map(b=>b.id));
   rows=rows.filter(r=>!r.breed_id||ids.has(r.breed_id));
   if(!breed||/canarin[oi] di colore/.test(breed))rows.push(...[...(obStandardLibrary.variants?.values()||[])].filter(r=>taxa.has(r.taxon_id)).map(r=>({...r,exhibitionVariant:true})));
@@ -5228,6 +5249,10 @@ function obStandardMatches(v,filters){
  return obStandardPhrase(v.title,key)||(c.criteriaByStandard?.get(v.id)||[]).some(n=>obStandardPhrase(n,key));
 }
 function obStandardSearchRows(filters){
+ if(filters.taxa?.size===1&&filters.mutation&&!filters.breed){
+  const scoped=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOISelectedForms(v,filters.mutation).length);
+  if(scoped.length===1)return {rows:scoped,mode:'FORM'};
+ }
  const colourBreed=['','di colore','canarino di colore','canarini di colore'].includes(filters.breed||'');
  if(filters.taxa?.size===1&&filters.mutation&&colourBreed){
   const docs=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOIColourProfile(v,filters.mutation));
@@ -5289,7 +5314,7 @@ function obRenderStandardLibrary(){
  }
  const result=obStandardSearchRows(filters);
  const rows=result.rows.sort((a,b)=>a.title.localeCompare(b.title,'it'));
- const labels={PROFILE:'Criteri pertinenti dal documento FOI di colore. La combinazione va verificata per la mostra.',EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
+ const labels={FORM:'Sottospecie riportata nel fascicolo FOI. Verifica edizione e categoria di mostra.',PROFILE:'Criteri pertinenti dal documento FOI di colore. La combinazione va verificata per la mostra.',EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
  root.replaceChildren();$('obStandardDetail').replaceChildren();
  const count=document.createElement('p');count.textContent=labels[result.mode]+(rows.length>1?' ('+rows.length+' documenti)':'');root.append(count);
  if(!rows.length&&filters.taxa.size===1){
@@ -5397,6 +5422,23 @@ function obItalianCriterionReview(c){
  if(supplement)return {kind:'historical',edition:m.source_edition||'Edizione storica',url:m.source_url,page:m.source_page,scope:m.phenotype_scope};
  return {kind:'primary'};
 }
+function obFOIFormChoices(parent,forms){
+ const box=document.createElement('div');box.className='card';
+ const heading=document.createElement('h4');heading.textContent='Sottospecie e colori documentati';
+ box.append(heading);
+ for(const f of forms){
+  const button=document.createElement('button');button.type='button';button.className='secondary';
+  button.textContent=f.name;
+  button.onclick=()=>{
+   $('obStandardSpecies').value=f.taxon;
+   $('obStandardBreed').value='';
+   $('obStandardMutation').value=f.name;
+   void obSearchStandard();
+  };
+  const row=document.createElement('p');row.append(button);box.append(row);
+ }
+ parent.append(box);
+}
 async function obOpenStandard(id){
  const request=++obStandardRequest,root=$('obStandardDetail'),v=obStandardLibrary.versions.find(x=>x.id===id);
  if(!v||!obItalianStandardAllowed(v,obStandardLibrary.sources))return;
@@ -5414,6 +5456,34 @@ async function obOpenStandard(id){
   }
   const result=await sb.from('ob_standard_criteria').select('*').eq('standard_version_id',id).order('sort_order');
   if(result.error)throw result.error;
+  const forms=obFOIForms(v);
+  const selected=obFOISelectedForms(v,$('obStandardMutation')?.value);
+  if(selected.length){
+   if(request!==obStandardRequest)return;
+   root.replaceChildren();
+   const add=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;root.append(el);return el;};
+   if(selected.length>1){
+    add('h3',selected[0].taxon+' '+selected[0].subspecies);
+    add('p','Scegli la varietà per leggere le caratteristiche corrette.');
+    obFOIFormChoices(root,selected);return;
+   }
+   const f=selected[0];
+   add('h3',f.taxon+' '+f.name);
+   add('p','Estratto per la forma indicata. Edizione e ammissione a concorso da verificare.');
+   add('p','FOI · '+f.edition+' · pag. '+f.page);
+   const box=add('div','');box.className='card';
+   for(const item of f.items){
+    const h=document.createElement('h5');h.textContent=item.label;
+    const p=document.createElement('p');p.textContent=item.text;
+    box.append(h,p);
+   }
+   const source=add('p',f.document);source.style.overflowWrap='anywhere';
+   const note=add('details','');note.className='card';
+   const summary=document.createElement('summary');summary.textContent='Consulta la griglia generale di giudizio';
+   const judging=document.createElement('div');note.append(summary,judging);
+   await obRenderStandardJudging(id,judging,request);
+   return;
+  }
   const harz=v.source_id==='src:foi:archive:scheda_harzer.jpg';
   const allCriteria=(result.data||[]).filter(obItalianCriterionAllowed).filter(c=>!harz||!obStandardNorm(c.criterion_name).includes('guida introduttiva'));
   const pendingCriteria=allCriteria.filter(c=>obItalianCriterionReview(c).kind==='pending');
@@ -5445,6 +5515,10 @@ async function obOpenStandard(id){
   if(sourceRef){
    add(root,'p',sourceRef.edition+' · '+(profile?'criteri selezionati':('pag. '+sourceRef.pages)));
    if(sourceRef.scope)add(root,'p',sourceRef.scope);
+  }
+  if(forms.length){
+   obFOIFormChoices(root,forms);
+   add(root,'p','I criteri che seguono riguardano la forma di riferimento del fascicolo. Per le differenze scegli la sottospecie.');
   }
   if(harz)add(root,'p','È disponibile la griglia di ascolto. La scheda dei punteggi non documenta una descrizione completa dei tour.');
   if(profile?.note)add(root,'p',profile.note);

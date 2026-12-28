@@ -186,6 +186,42 @@ let browser;
  console.log('Controlli della pagina',JSON.stringify(actualDOM).slice(0,570));
  assert.deepEqual(actualDOM.errors,[]);
  assert.deepEqual([actualDOM.docs,actualDOM.onlyDecision,actualDOM.profiles,actualDOM.grids,actualDOM.totalGap],[175,2,78,339,10]);
+ const forms=await page.evaluate(async()=>{
+  let n=0,items=0,choices=0;const bad=[];
+  const input=async name=>{
+   $('obStandardSpecies').value=name;
+   obStandardInputChanged('Species');
+   await obSearchStandard();
+   for(let i=0;i<20;i++)await Promise.resolve();
+   return $('obStandardDetail');
+  };
+  for(const v of obStandardLibrary.versions){
+   const forms=v.metadata?.foi_italia_forms_block39?.profiles||[];
+   for(const p of forms){
+    const name=p.taxon+' '+p.name, box=await input(name);
+    const ok=box.querySelector('h3')?.textContent===name&&box.querySelectorAll('table').length===1&&box.querySelectorAll('h5').length===p.items.length;
+    if(!ok||p.items.some(i=>!box.textContent.includes(i.text)))bad.push([name,box.querySelector('h3')?.textContent]);
+    n++;items+=p.items.length;
+    if(p.aliases.includes(p.subspecies)&&forms.filter(x=>x.subspecies===p.subspecies).length===1){
+     const alias=await input(p.taxon+' '+p.subspecies);
+     if(alias.querySelector('h3')?.textContent!==name)bad.push(['alias',name]);
+    }
+   }
+   for(const sub of new Set(forms.map(p=>p.subspecies))){
+    const group=forms.filter(p=>p.subspecies===sub);
+    if(group.length<2)continue;
+    const list=await input(group[0].taxon+' '+sub);
+    if(list.querySelector('table')||list.querySelectorAll('button').length!==group.length)bad.push(['selection',sub]);
+    list.querySelector('button')?.click();
+    for(let i=0;i<20;i++)await Promise.resolve();
+    if(!list.querySelector('table'))bad.push(['click',sub]);
+    choices++;
+   }
+  }
+  return {n,items,choices,bad};
+ });
+ console.log('Sottospecie',JSON.stringify(forms).slice(0,640));
+ assert.deepEqual(forms,{n:27,items:140,choices:2,bad:[]});
  assert.deepEqual([matrix.templates,matrix.fieldCount,matrix.negatives],[576,3406,572]);
  for(const [type,count] of Object.entries({taxa:458,breeds:40,mutations:689,variants:165,profiles:78,efi:142})){
   assert.equal(Object.values(matrix.counts[type]).reduce((a,b)=>a+b),count);
