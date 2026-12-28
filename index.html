@@ -5108,6 +5108,74 @@ function obFOIColourProfile(v,term){
  const hits=profiles.filter(p=>[p.name,...(p.aliases||[])].some(n=>clean(n)===key));
  return hits.length===1?hits[0]:null;
 }
+function obFOIEFIProfiles(v){
+ const bundle=v?.metadata?.foi_italia_efi_profiles;
+ const ref=v?.metadata?.foi_italia_pdf_block34;
+ const taxon=obStandardLibrary?.taxa.get(v?.taxon_id);
+ if(!bundle||!v.is_current||taxon?.group_code!=='EFI'||bundle.scope!=='FOI_EXTRACT_REVIEW_REQUIRED'||
+    bundle.version_id!==v.id||bundle.taxon_id!==taxon.id||!Array.isArray(bundle.profiles)||
+    !ref?.sha256||bundle.documents?.[bundle.base]?.sha256!==ref.sha256||bundle.documents[bundle.base].pdf!==ref.document)return [];
+ const valid=items=>Array.isArray(items)&&items.length>0&&items.every(i=>{
+  const doc=bundle.documents[i?.source];
+  return i?.label&&i.text&&doc?.pdf&&/^[a-f0-9]{64}$/.test(doc.sha256)&&Number.isInteger(i.page)&&i.page>0&&i.page<=doc.length&&i.score===undefined;
+ });
+ if(!valid(bundle.common))return [];
+ return bundle.profiles.filter(p=>{
+  const row=p.variant_id?obStandardLibrary.variants.get(p.variant_id):obStandardLibrary.mutations.get(p.mutation_id);
+  return !!p.variant_id!==!!p.mutation_id&&row?.taxon_id===taxon.id&&row.name===p.name&&valid(p.items);
+ });
+}
+function obFOIEFISelected(v,term){
+ const clean=x=>obStandardWordKey(x).replace(/\b([sd]) f\b/g,'$1f');
+ const key=clean(term);
+ if(!key)return null;
+ const profiles=obFOIEFIProfiles(v);
+ const named=profiles.filter(x=>clean(x.name)===key);
+ if(named.length)return named.length===1?named[0]:null;
+ const aliases=profiles.filter(x=>x.aliases?.some(a=>clean(a)===key));
+ return aliases.length===1?aliases[0]:null;
+}
+function obFOIEFISummary(root,v,profile){
+ const b=v.metadata.foi_italia_efi_profiles;
+ const add=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;};
+ add(root,'h3',obStandardLibrary.taxa.get(v.taxon_id).common_name+' · '+profile.name);
+ add(root,'p',(b.dating==='historical'?'Riferimento storico FOI':'Estratto FOI da convalidare')+' · '+b.edition);
+ add(root,'p','Verifica l’edizione in vigore e la categoria prevista dalla mostra prima di usare questa descrizione.');
+ if(profile.limit)add(root,'p','Corrispondenza parziale. '+profile.limit);
+ if(profile.note)add(root,'p',profile.note);
+ const sources=new Map();
+ for(const [title,entries] of [['Caratteri della varietà',profile.items],['Caratteri comuni della specie',b.common]]){
+  const card=add(root,'div','');card.className='card';add(card,'h4',title);
+  for(const item of entries){
+   if(!sources.has(item.source))sources.set(item.source,sources.size+1);
+   add(card,'h5',item.label);
+   add(card,'p',item.text);
+   add(card,'small','Documento '+sources.get(item.source)+' · pag. '+item.page);
+  }
+ }
+ const docs=add(root,'details','');add(docs,'summary','Documenti FOI consultati');
+ for(const [key,n] of sources)add(docs,'p',n+' · '+b.documents[key].pdf).style.overflowWrap='anywhere';
+ const link=add(docs,'a','Consulta i fascicoli EFI sul sito FOI');
+ link.href='https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini';link.target='_blank';link.rel='noopener noreferrer';
+ const grid=add(root,'details','');grid.className='card';
+ add(grid,'summary','Consulta la scheda generale di giudizio EFI');
+ return add(grid,'div','');
+}
+function obFOIEFIChoices(root,v,profiles){
+ const box=document.createElement('details');
+ const title=document.createElement('summary');title.textContent='Varietà con descrizioni consultabili ('+profiles.length+')';box.append(title);
+ for(const p of profiles){
+  const button=document.createElement('button');button.type='button';button.className='secondary';
+  button.textContent=p.name+(p.limit?' · parziale':'');
+  button.onclick=()=>{
+   $('obStandardSpecies').value=obStandardLibrary.taxa.get(v.taxon_id).common_name;
+   $('obStandardBreed').value='';$('obStandardMutation').value=p.name;
+   void obSearchStandard();
+  };
+  const row=document.createElement('p');row.append(button);box.append(row);
+ }
+ root.append(box);
+}
 function obFOIForms(v){
  const ref=v?.metadata?.foi_italia_pdf_block35||v?.metadata?.foi_italia_pdf_block34;
  const profiles=v?.metadata?.foi_italia_forms_block39?.profiles;
@@ -5267,6 +5335,13 @@ function obStandardSearchRows(filters){
  const currentExact=exact.filter(v=>v.is_current);
  if(currentExact.length)return {rows:currentExact,mode:'EXACT'};
  if(exact.length)return {rows:exact,mode:'HISTORICAL_EXACT'};
+ if(filters.taxa?.size===1&&filters.mutation&&!filters.breed){
+  const docs=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOIEFISelected(v,filters.mutation));
+  if(docs.length===1){
+   const profile=obFOIEFISelected(docs[0],filters.mutation);
+   return {rows:docs,mode:profile.limit?'EFI_PARTIAL':docs[0].metadata.foi_italia_efi_profiles.dating==='historical'?'EFI_HISTORY':'EFI_EXTRACT'};
+  }
+ }
  const current=all.filter(v=>v.is_current);
  if(current.length||all.length)return {rows:current.length?current:all,mode:filters.mutation?'RELATED':'GENERAL'};
  if(!filters.mutation)return {rows:[],mode:'NONE'};
@@ -5314,7 +5389,7 @@ function obRenderStandardLibrary(){
  }
  const result=obStandardSearchRows(filters);
  const rows=result.rows.sort((a,b)=>a.title.localeCompare(b.title,'it'));
- const labels={FORM:'Sottospecie riportata nel fascicolo FOI. Verifica edizione e categoria di mostra.',PROFILE:'Criteri pertinenti dal documento FOI di colore. La combinazione va verificata per la mostra.',EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
+ const labels={EFI_PARTIAL:'Caratteri di serie. La corrispondenza con la varietà è parziale.',EFI_HISTORY:'Estratto storico FOI per la varietà selezionata.',EFI_EXTRACT:'Caratteri della varietà nel documento FOI. Edizione da confermare.',FORM:'Sottospecie riportata nel fascicolo FOI. Verifica edizione e categoria di mostra.',PROFILE:'Criteri pertinenti dal documento FOI di colore. La combinazione va verificata per la mostra.',EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
  root.replaceChildren();$('obStandardDetail').replaceChildren();
  const count=document.createElement('p');count.textContent=labels[result.mode]+(rows.length>1?' ('+rows.length+' documenti)':'');root.append(count);
  if(!rows.length&&filters.taxa.size===1){
@@ -5519,6 +5594,15 @@ async function obOpenStandard(id){
    const a=document.createElement('a');a.textContent='Ratifica del CDF del 3 e 4 febbraio 2023';a.href='https://www.foi.it/news-documenti-pubblicazioni/verbali/consiglio-direttivo-federale/verbale-cdf-3-e-4-febbraio-2023.html';a.target='_blank';a.rel='noopener noreferrer';
    root.append(h,p,a);return;
   }
+  const efiProfiles=obFOIEFIProfiles(v);
+  const efi=efiProfiles.length&&!$('obStandardBreed')?.value.trim()?obFOIEFISelected(v,$('obStandardMutation')?.value):null;
+  if(efi){
+   if(request!==obStandardRequest)return;
+   root.replaceChildren();
+   const judging=obFOIEFISummary(root,v,efi);
+   await obRenderStandardJudging(id,judging,request);
+   return;
+  }
   const result=await sb.from('ob_standard_criteria').select('*').eq('standard_version_id',id).order('sort_order');
   if(result.error)throw result.error;
   const forms=obFOIForms(v);
@@ -5581,6 +5665,7 @@ async function obOpenStandard(id){
    add(root,'p',sourceRef.edition+' · '+(profile?'criteri selezionati':('pag. '+sourceRef.pages)));
    if(sourceRef.scope)add(root,'p',sourceRef.scope);
   }
+  if(efiProfiles.length)obFOIEFIChoices(root,v,efiProfiles);
   if(forms.length){
    obFOIFormChoices(root,forms);
    add(root,'p','I criteri che seguono riguardano la forma di riferimento del fascicolo. Per le differenze scegli la sottospecie.');
