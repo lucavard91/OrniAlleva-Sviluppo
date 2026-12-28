@@ -1,0 +1,13 @@
+# FOI Italia – blocco 26 – 28 dicembre 2026
+Solo Sviluppo, progetto OrniAlleva-Test-Ospiti. Cinque schede FOI storiche lette e confrontate con 69 criteri: 62 riscontri di contenuto fondamentale (non convalida completa), 7 da verificare con ulteriori documenti. 6 correzioni tracciabili; 56 criteri confrontati mantenuti e 7 pendenti invariati. 
+## Fonti
+- Passero del Giappone: https://www.foi.it/download.html?e=pdf&n=Passero_del_Giappone_scheda pp.2–6; screenshot p.2 verificato. 12 riscontri, 3 correzioni (portamento, condizioni, apigmentati/scudato).
+- Diamante di Gould: https://www.foi.it/download.html?e=pdf&n=Diamante_di_Gould_scheda anno 2007, 13 riscontri, 1 pendente (allegato Lutino non consultato). Gravità specifica dei difetti non convalidata; revisione in studio secondo OdG 2026 già registrata.
+- Diamante Codalunga: https://www.foi.it/download.html?e=pdf&n=Diamante_Codalunga_scheda anno 2007, 11 riscontri, 3 pendenti (becco/arti, Ino, combinazioni); indice FOI contiene standard 2023 non recuperato integralmente. Non sovrascrivere aggiornamenti più recenti con regole storiche.
+- Verdone: https://www.foi.it/download.html?e=pdf&n=Verdone parte prima e varietà, 16 riscontri, 2 pendenti (ammissione, griglia EFI), 2 correzioni (Pastello, Diluito). Ambito forma domestica, data precisa da verificare.
+- Fringuello: https://www.foi.it/download.html?e=pdf&n=Fringuello_scheda anno 2010, 10 riscontri, 1 pendente (taglia numerica), 1 correzione (stagionalità e tolleranze), ambito forma nominale. 
+- Indice ufficiale: https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini . Screenshot di Gould, Codalunga, Verdone e Fringuello non accessibili; testo indicizzato consultato. Nessuna attestazione di vigenza o di ogni singola penalità. Nessun PDF degli psittaciformi recuperato e confrontato in questo blocco.
+## Database
+5 record e 69 criteri annotati in metadata.foi_italia_content_block26; 6 correzioni con ideal/defects precedenti in metadata.foi_italia_correction_block26. 13/13 controlli SQL superati (corretta parentesi nella prima query di test). 245 record, 1571 criteri, 576 griglie, 4069 campi, 637 previsioni genetiche e 72 riferimenti esteri in archivio preservati. Blocchi 25–26: 108 criteri con riscontri storici su 9 specie, 13 correzioni, non standard vigenti convalidati. Nessuna modifica Clienti, frontend, release, punteggi o AI. Nessun collaudo browser. Nessuna promozione a FOI_VIGENTE_VERIFICATO.
+## Prossimo
+Recuperare PDF aggiornati e allegati specifici, in particolare Codalunga 2023, Gould Lutino, e standard psittaciformi 2025–2026. Confrontare singole varietà e griglie, verificare vigenza e ratifiche. Non confondere riscontro storico con attuale applicabilità espositiva.
