@@ -224,7 +224,7 @@ let browser;
     if(evidence.details&&(!notes[0]?.querySelector('details:not([open])')||evidence.details.some(s=>!notes[0]?.textContent.includes(s))))errors.push([t.common_name,'scope']);
     indexNotes++;
    }else if(notes.length)errors.push([t.common_name,'leak']);
-   if(box.querySelector('a[href*=ondulati-ed-altri-psittaciformi]')&&!evidence)groupLinks++;
+   if(box.querySelector('a[href*="/generi-specie-razze-riconosciute/ondulati-ed-altri-psittaciformi"]')&&!evidence)groupLinks++;
    grids++;
   }
   return {docs,onlyDecision,profiles,grids,tables,totalGap,indexNotes,groupLinks,errors};
@@ -350,6 +350,34 @@ let browser;
  });
  console.log('Estratti EFI',JSON.stringify(efi).slice(0,440));
  assert.deepEqual(efi,{blocks:{45:{docs:2,profiles:37,items:205,partial:2},46:{docs:3,profiles:25,items:103,partial:0,notices:2},47:{docs:4,profiles:21,items:117,partial:0,notices:3},48:{docs:4,profiles:10,items:103,partial:0,notices:5}},errors:[]});
+ const sizeOP=await page.evaluate(async()=>{
+  const stats={taxa:0,forms:0,unmatched:0,newNames:0},errors=[];
+  const scratch=document.createElement('div');
+  for(const t of obStandardLibrary.taxa.values()){
+   if(t.group_code!=='PSITTACIFORMI'||!t.active)continue;
+   const sheets=fixtures.ob_judging_sheet_templates.filter(j=>j.taxon_id===t.id&&j.metadata?.foi_italia_op_table53);
+   const meta=sheets[0]?.metadata.foi_italia_op_table53;
+   const root=document.createElement('div');
+   await obRenderStandardJudging(null,root,obStandardRequest,{taxon_id:t.id,title:t.common_name});
+   const box=root.querySelector('[data-foi-size]'),lines=[...root.querySelectorAll('[data-foi-form-name]')];
+   if(!meta||root.querySelectorAll('[data-foi-size]').length!==1||box.dataset.foiSize!==t.id||
+      box.querySelector('a')?.hostname!=='www.foi.it'||lines.length!==meta.rows.length||
+      (meta.note&&!box.textContent.includes(meta.note))||meta.rows.some(([name,updated,p,size,years],i)=>
+       lines[i].dataset.foiFormName!==name||!lines[i].textContent.includes(updated)||
+       !lines[i].textContent.includes('Taglia in elenco '+size+' · Anni di esposizione '+years+' · pag. '+p)))errors.push(t.scientific_name);
+   if(!lines.length){
+    stats.unmatched++;
+    if(!box?.textContent.includes('Misura e anni non attribuiti'))errors.push('missing '+t.scientific_name);
+   }
+   stats.taxa++;stats.forms+=lines.length;stats.newNames+=lines.filter(l=>l.textContent.includes('Nuova nomenclatura')).length;
+   obFOITaxonMeasures(scratch,{...t,id:'incorrect'},sheets);
+   obFOITaxonMeasures(scratch,t,[...sheets,{metadata:{}}]);
+  }
+  if(scratch.children.length)errors.push('invalid or inconsistent');
+  return {stats,errors:errors.slice(0,5)};
+ });
+ console.log('Taglie OP',JSON.stringify(sizeOP));
+ assert.deepEqual(sizeOP,{stats:{taxa:383,forms:762,unmatched:3,newNames:108},errors:[]});
  const seasonCanary=await page.evaluate(async()=>{
   const c=obStandardLibrary,errors=[],stats={breeds:0,profiles:0,selections:0,codes:0,couples:0,missing:0};
   for(const doc of c.versions.filter(v=>v.metadata?.foi_italia_canary52)){
@@ -532,6 +560,10 @@ let browser;
  ['Canarino Rasmi Persian',1,/stampa E330 /],
  ['Canarino rosso mosaico',1,/Singolo D40 /],
  ['Canarino bianco recessivo',1,/Singolo D60 /],
+ ['Amazona agilis',1,/Taglia in elenco 25 · Anni di esposizione 7/],
+ ['Pyrrhura calliptera',1,/Taglia in elenco 22 · Anni di esposizione 3/],
+ ['Agapornis fischeri Blu',1,/Taglia in elenco 15 · Anni di esposizione 3/],
+ ['Aratinga auricapillus',1,/Misura e anni non attribuiti/],
  ['Agapornis fischeri Albino',0,/non viene giudicata/],
  ['Agapornis roseicollis Albino',1,/Singolo J-102/],
  ['Agapornis personatus Blu',1,/Singolo J-144/],

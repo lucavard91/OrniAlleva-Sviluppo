@@ -5677,6 +5677,31 @@ function obFOIManualNote(template){
  if(scope?.section==='T'&&scope.taxon_id===template?.taxon_id)return scope.note;
  return obFOIScaleProof(template)?.note||meta.foi_italia_gap_block35?.note;
 }
+function obFOITaxonMeasures(container,taxon,sheets){
+ if(taxon?.group_code!=='PSITTACIFORMI'||!sheets.length)return;
+ const d=sheets[0].metadata?.foi_italia_op_table53;
+ if(!d||d.issuer!=='FOI'||d.standard_confirmed!==false||d.taxon_id!==taxon.id||d.scientific!==taxon.scientific_name||
+    d.sha256!=='33866ad307dbd7e845f34e0d1ca92bef55cfbf97edc813c47aca992dcff04eae'||d.valid_from!=='2026-07-15'||
+    !sheets.every(t=>JSON.stringify(t.metadata?.foi_italia_op_table53)===JSON.stringify(d))||
+    !Array.isArray(d.rows)||(d.scope==='VERIFICA')!==(d.rows.length===0)||
+    !d.rows.every(r=>Array.isArray(r)&&r.length===5&&r[0]&&typeof r[1]==='string'&&Number.isInteger(r[2])&&
+     r[2]>0&&r[2]<=20&&/^\d+(,\d+)?$/.test(r[3])&&[2,3,4,5,7].includes(r[4])))return;
+ const add=(parent,tag,t)=>{const el=document.createElement(tag);el.textContent=t;parent.append(el);return el;};
+ const block=add(container,'details','');block.className='card';block.dataset.foiSize=taxon.id;
+ const summary=add(block,'summary',d.rows.length?'Taglia e anni di esposizione · elenco FOI':'Taglia da verificare · elenco FOI');
+ if(d.rows.length>1)summary.append(' · '+d.rows.length+' voci');
+ block.open=d.rows.length<=1;
+ add(block,'p','Elenco CTN valido dal 15 luglio 2026. I valori riguardano le singole voci riportate. Non costituiscono uno standard descrittivo o una soglia di esclusione.');
+ if(d.note)add(block,'p',d.note);
+ for(const [name,updated,p,size,years] of d.rows){
+  const row=add(block,'p','');row.dataset.foiFormName=name;
+  add(row,'strong',name);
+  if(updated)row.append(document.createElement('br'),'Nuova nomenclatura · '+updated);
+  row.append(document.createElement('br'),'Taglia in elenco '+size+' · Anni di esposizione '+years+' · pag. '+p);
+ }
+ const a=add(block,'a','Elenco specie, categorie, anelli e gabbia 2027 · edizione 26 giugno 2026');
+ a.href='https://www.foi.it/standard-ondulati-ed-altri-psittaciformi-2026';a.target='_blank';a.rel='noopener noreferrer';
+}
 async function obRenderStandardJudging(id,container,request,standardOverride=null,profile=null){
  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
  try{
@@ -5739,6 +5764,7 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
     const a=add(p,'a','Elenco FOI degli psittaciformi');a.href='https://www.foi.it/generi-specie-razze-riconosciute/ondulati-ed-altri-psittaciformi.html';a.target='_blank';a.rel='noopener noreferrer';
    }
   }
+  obFOITaxonMeasures(container,taxon,populated);
   for(const sheet of populated){
    if(sheet.source_id==='src:foi:canto:timbrado')continue;
    const section=add(container,'details','');
