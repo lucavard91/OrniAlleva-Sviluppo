@@ -350,7 +350,76 @@ let browser;
  });
  console.log('Estratti EFI',JSON.stringify(efi).slice(0,440));
  assert.deepEqual(efi,{blocks:{45:{docs:2,profiles:37,items:205,partial:2},46:{docs:3,profiles:25,items:103,partial:0,notices:2},47:{docs:4,profiles:21,items:117,partial:0,notices:3},48:{docs:4,profiles:10,items:103,partial:0,notices:5}},errors:[]});
+ const coverage=await page.evaluate(async()=>{
+  const results=[],bad=[],c=obStandardLibrary;
+  const route=async q=>{
+   $('obStandardSpecies').value=q;obStandardInputChanged('Species');
+   await obSearchStandard();
+   for(let i=0;i<32;i++)await Promise.resolve();
+  };
+  for(const v of c.variants.values()){
+   const t=c.taxa.get(v.taxon_id);
+   const breed=t.group_code==='CANARINI'?'Canarino di colore':'';
+   const q=[t.common_name,breed,v.name].filter(Boolean).join(' ');
+   await route(q);
+   const docs=$('obStandardDetail'),grid=$('obStandardResults');
+   const found=obStandardSearchRows({taxa:new Set([v.taxon_id]),species:t.common_name,breed:obStandardNorm(breed),mutation:obStandardNorm(v.name)});
+   const doc=found.rows[0];
+   const header=docs.querySelector('h3')?.textContent;
+   const proof=grid.querySelector('[data-foi-historical-id]');
+   const shown=[...docs.querySelectorAll('table'),...grid.querySelectorAll('table')];
+   let ok=shown.length===(t.group_code==='EFI'?2:1)&&shown.every(table=>table.querySelector('tfoot td')?.textContent==='100');
+   if(found.mode==='NONE')ok=ok&&!doc&&!header&&proof?.dataset.foiHistoricalId===v.id&&proof?.querySelector('a')?.hostname==='www.foi.it';
+   else if(found.mode==='EXACT')ok=ok&&doc.exhibition_variant_id===v.id&&header===doc.title;
+   else if(found.mode==='PROFILE')ok=ok&&header?.endsWith(obFOIColourProfile(doc,v.name)?.name);
+   else if(found.mode.startsWith('EFI_'))ok=ok&&header===t.common_name+' · '+v.name;
+   else ok=false;
+   if(!ok)bad.push([q,found.mode,header,shown.length]);
+   results.push([v.id,t.id,q,found.mode,proof?'Solo verbale storico':header||'',shown.length,ok?'Sì':'No']);
+  }
+  const fixture=fixtures.ob_judging_sheet_templates.find(x=>x.metadata?.foi_italia_organetto_block49);
+  const proof=fixture.metadata.foi_italia_organetto_block49;
+  const taxon=c.taxa.get(proof.taxon_id);
+  let checks=0;
+  for(const x of [...proof.variants,...proof.forms]){
+   for(const name of [x.name,...(x.aliases||[])]){
+    await route(taxon.scientific_name+' '+name);
+    const panel=$('obStandardResults').querySelector('[data-foi-historical-id]');
+    if(panel?.dataset.foiHistoricalId!==(x.variant_id||x.form_id)||!panel?.textContent.includes(x.note)||
+       panel.querySelectorAll('a').length!==x.refs.length||$('obStandardDetail').textContent)bad.push(['verbale',name]);
+    checks++;
+   }
+  }
+  await route(taxon.common_name+' Pastello');
+  const box=$('obStandardResults');
+  if(box.querySelector('[data-foi-historical-id]')||!box.textContent.includes('due basi'))bad.push(['ambiguous']);
+  const button=[...box.querySelectorAll('button')].find(x=>x.textContent==='Pastello Bruno');
+  button?.click();
+  for(let i=0;i<30;i++)await Promise.resolve();
+  if(!button||!box.querySelector('[data-foi-historical-id]')?.textContent.includes('Pastello Bruno'))bad.push(['button']);
+  await route(taxon.common_name+' Bruno incerto');
+  if(box.querySelector('[data-foi-historical-id]'))bad.push(['extra term']);
+  const rows=fixtures.ob_judging_sheet_templates.filter(x=>x.metadata?.foi_italia_organetto_block49);
+  const partial=structuredClone(rows);partial[0].metadata.foi_italia_organetto_block49.category_confirmed=true;
+  const scratch=document.createElement('div');obFOIHistoricalNames(taxon,partial,'Bruno',scratch);
+  if(scratch.textContent)bad.push(['inconsistent']);
+  return {results,checks,bad};
+ });
+ console.log('Varietà a schermo',coverage.results.length,coverage.checks,JSON.stringify(coverage.bad).slice(0,420));
+ assert.equal(coverage.results.length,165);
+ assert.equal(new Set(coverage.results.map(x=>x[0])).size,165);
+ assert.equal(coverage.checks,15);
+ assert.deepEqual(coverage.bad,[]);
+ if(process.env.FOI_VARIANTS){
+  const quote=x=>'"'+String(x).replace(/"/g,'""')+'"';
+  const labels=['ID varietà','ID taxon','Ricerca','Modalità','Dettaglio','Griglie','Controllo pagina'];
+  fs.writeFileSync(process.env.FOI_VARIANTS,[labels,...coverage.results].map(row=>row.map(quote).join(',')).join('\n')+'\n');
+ }
  const uiCases=[
+ ['Organetto Scuro',2,/base nero-bruna/],
+ ['Organetto Pastello',2,/due basi/],
+ ['Acanthis flammea cabaret',2,/dopo il primo anno/],
+ ['Organetto Hornemanni',2,/nemmeno da adulti/],
  ['Diamante Codalunga Phaeo',2,/ruggine intenso/],
  ['Diamante Codalunga Ino',2,/bianco latte/],
  ['Diamante Codalunga altre varietà',2,/nuove mutazioni ancora da standardizzare/],

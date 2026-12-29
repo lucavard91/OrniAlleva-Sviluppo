@@ -1,0 +1,13 @@
+# Blocco 49 · Organetto e controllo delle 165 varietà
+
+Il [verbale CTN EFI 2/2018](https://www.foi.it/news-documenti-pubblicazioni/verbali/verbali-commissioni-tecniche-nazionali/verbale-ctn-efi-n-2-2018.html) riporta otto voci proposte e parla di lavori preparatori per il Perlato e il Phaeomelanico. Il [verbale 3/2019](https://www.foi.it/news-documenti-pubblicazioni/verbali/verbali-commissioni-tecniche-nazionali/verbale-ctn-efi-n-3-2019.html) e il [CDF del 26 aprile 2020](https://www.foi.it/news-documenti-pubblicazioni/verbali/consiglio-direttivo-federale/verbale-cdf-26-aprile-2020.html) trattano le sottospecie ai campionati italiani e regionali. Restano separati i difetti storici del [verbale 1/2018](https://www.foi.it/news-documenti-pubblicazioni/verbali/verbali-commissioni-tecniche-nazionali/verbale-ctn-efi-n-1-2018.html).
+
+Su Sviluppo la ricerca dell’Organetto presenta la singola nota storica pertinente, anche da nome scientifico. Si possono selezionare le otto voci e le cinque sottospecie. Pastello da solo invita a distinguere la base. Il riferimento per Scuro specifica la limitazione alla base citata nel verbale. Le note mostrano l’ambito storico e mantengono la griglia separata dalla descrizione. Non sono state importate regole COM, categorie della stagione attuale o descrizioni ipotetiche.
+
+[Scrittura dei soli metadati](block49-organetto.sql) e [rilettura delle due griglie](../../tests/foi/block49-organetto.sql). Controllati i collegamenti a otto varietà e cinque forme attive e la corrispondenza dei metadati preesistenti. Piumaggio a 15 e somme a 100. Nessuna variazione al punteggio o ai dati degli allevatori.
+
+## Prove
+
+[165 varietà a schermo](2026-12-29-block49-varieta.csv). La verifica controlla per ogni varietà anche il titolo della pagina, l’identificativo della voce collegata e il totale delle griglie. Sono risultati distinti 42 collegamenti a documenti di varietà, 18 profili colore, 64 estratti storici, 25 estratti di edizione da confermare, 2 riscontri parziali, 6 avvisi e 8 soli richiami ai verbali. Per le ultime otto voci il campo modalità resta NONE, poiché non è disponibile un testo individuale. Nessuna certificazione di vigenza deriva da queste prove.
+
+Superati 15 percorsi per l’Organetto comprendenti i nomi alternativi, il controllo dell’ambiguità, la selezione con pulsante e i casi negativi di testo aggiuntivo o metadati discordanti. Invariate le 972 righe delle [prove di ricerca](2026-12-28-block48-ricerche.csv), eseguite 1.624 ricerche, 94 prove tramite interfaccia a 390 e 1280 pixel e 16 aperture simulate del modulo. Passati anche i 16 test di protezione del salvataggio. Si tratta di test Chromium con catalogo esportato, senza sessione di un allevatore.

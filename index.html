@@ -5432,6 +5432,51 @@ function obRenderStandardLibrary(){
  if(rows.length===1&&result.mode!=='FALLBACK'){void obOpenStandard(rows[0].id);return;}
  for(const v of rows){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=v.title+' — '+(v.metadata?.learning_reference?.edition||v.version_label||'Edizione non indicata')+' — '+obStandardScopeLabel(v);b.onclick=()=>obOpenStandard(v.id);const p=document.createElement('p');p.append(b);root.append(p);}
 }
+function obFOIHistoricalNames(taxon,sheets,term,container){
+ if(sheets.length!==2||!taxon?.id)return;
+ const proof=sheets[0]?.metadata?.foi_italia_organetto_block49;
+ if(!proof||proof.scope!=='HISTORICAL_MINUTES_ONLY'||proof.taxon_id!==taxon.id||
+    proof.scientific_name!==taxon.scientific_name||proof.category_confirmed!==false||proof.standard_confirmed!==false||
+    !sheets.every(t=>t.metadata?.foi_italia_scope_block43?.taxon_id===taxon.id&&
+     JSON.stringify(t.metadata?.foi_italia_organetto_block49)===JSON.stringify(proof)))return;
+ if(!Array.isArray(proof.variants)||!Array.isArray(proof.forms))return;
+ const variants=proof.variants.filter(p=>{
+  const v=obStandardLibrary.variants.get(p.variant_id);
+  return v?.taxon_id===taxon.id&&v.name===p.name&&p.note&&Array.isArray(p.aliases);
+ });
+ const forms=proof.forms.filter(f=>f.form_id&&f.note&&obStandardWordKey(f.scientific_name)===obStandardWordKey(taxon.scientific_name+' '+f.name));
+ const key=obStandardWordKey(term);
+ const selected=key?[...variants,...forms].filter(p=>[p.name,...(p.aliases||[])].some(n=>obStandardWordKey(n)===key)):[];
+ const add=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;};
+ const block=add(container,'section','');
+ const refs=sheets[0].metadata.foi_italia_scope_block43.refs;
+ if(selected.length===1){
+  const item=selected[0];
+  block.dataset.foiHistoricalId=item.variant_id||item.form_id;
+  add(block,'h4',taxon.common_name+' · '+item.name);
+  add(block,'p','Riscontro storico nei verbali FOI. Restano da verificare lo standard individuale e la categoria attuale.');
+  add(block,'p',item.note);
+  for(const n of item.refs||[]){
+   const ref=refs?.[n];
+   if(ref)obFOIVerbaleLink(block,ref.url,ref.document);
+  }
+ }else if(key==='pastello'){
+  add(block,'p','Il verbale distingue due basi per il Pastello. Scegli la denominazione completa per consultare la relativa nota.');
+ }
+ const choices=add(block,'details','');choices.open=key==='pastello';
+ add(choices,'summary','Consulta le denominazioni storiche e le sottospecie');
+ for(const [label,items] of [['Voci espositive nei verbali',variants],['Sottospecie nei verbali',forms]]){
+  add(choices,'h5',label);
+  for(const item of items){
+   const b=add(add(choices,'p',''),'button',item.name);b.type='button';b.className='secondary';
+   b.onclick=()=>{
+    $('obStandardSpecies').value=taxon.common_name;
+    $('obStandardBreed').value='';$('obStandardMutation').value=item.name;
+    void obSearchStandard();
+   };
+  }
+ }
+}
 function obFOIIndexNotice(info,taxon,container){
  if(!info||info.taxon_id!==taxon?.id||info.scientific_name!==taxon?.scientific_name||
     info.standard_confirmed!==false||info.category_confirmed!==false)return;
@@ -5541,7 +5586,10 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
   if(!populated.length){container.textContent='Scheda ufficiale di giudizio non confermata per questo riferimento. Nessun punteggio ricostruito o non verificato viene mostrato.';return;}
   if(!id&&standardOverride&&taxon&&!obStandardLibrary.versions.some(v=>v.taxon_id===taxon.id)){
    const info=populated[0].metadata?.foi_italia_scope_block43;
-   if(info&&populated.every(t=>t.metadata?.foi_italia_scope_block43?.taxon_id===taxon.id))obFOIIndexNotice(info,taxon,container);
+   if(info&&populated.every(t=>t.metadata?.foi_italia_scope_block43?.taxon_id===taxon.id)){
+    if(info.scope==='HISTORICAL_MINUTES_ONLY')obFOIHistoricalNames(taxon,populated,requested,container);
+    obFOIIndexNotice(info,taxon,container);
+   }
    else if(taxon.group_code==='PSITTACIFORMI'&&!populated[0].metadata?.foi_italia_gap_block35){
     const p=add(container,'p','La FOI prevede anche categorie che raggruppano più specie. Il solo modulo di gruppo non dimostra che manchi uno standard individuale. ');
     const a=add(p,'a','Elenco FOI degli psittaciformi');a.href='https://www.foi.it/generi-specie-razze-riconosciute/ondulati-ed-altri-psittaciformi.html';a.target='_blank';a.rel='noopener noreferrer';
