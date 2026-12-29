@@ -321,6 +321,11 @@ let browser;
        (notice.url&&detail.querySelector('a')?.href!==notice.url))errors.push(['notice',notice.name]);
     stat.notices=(stat.notices||0)+1;
    }
+   const fallback=structuredClone(v);
+   for(const notice of fallback.metadata.foi_italia_efi_profiles.notices||[]){
+    notice.variant_id='invalid';notice.mutation_id='invalid';
+   }
+   if(obFOIEFINotices(fallback).length)errors.push(['stale notice',taxon.common_name]);
    const malformed=structuredClone(v);
    malformed.metadata.foi_italia_efi_profiles.documents[b.base].sha256='stale';
    if(obFOIEFIProfiles(malformed).length)errors.push(['document',taxon.common_name]);
@@ -344,8 +349,16 @@ let browser;
   return {blocks,errors};
  });
  console.log('Estratti EFI',JSON.stringify(efi).slice(0,440));
- assert.deepEqual(efi,{blocks:{45:{docs:2,profiles:37,items:205,partial:2},46:{docs:3,profiles:25,items:103,partial:0,notices:2},47:{docs:4,profiles:21,items:117,partial:0,notices:3}},errors:[]});
+ assert.deepEqual(efi,{blocks:{45:{docs:2,profiles:37,items:205,partial:2},46:{docs:3,profiles:25,items:103,partial:0,notices:2},47:{docs:4,profiles:21,items:117,partial:0,notices:3},48:{docs:4,profiles:10,items:103,partial:0,notices:5}},errors:[]});
  const uiCases=[
+ ['Diamante Codalunga Phaeo',2,/ruggine intenso/],
+ ['Diamante Codalunga Ino',2,/bianco latte/],
+ ['Diamante Codalunga altre varietà',2,/nuove mutazioni ancora da standardizzare/],
+ ['Amadina testa rossa Ancestrale',2,/Rosso rubino brinato/],
+ ['Amadina testa rossa Albino',2,/mutazioni ancora in studio/],
+ ['Diamante di Bichenow ancestrale',2,/nero nella sottospecie annulosa/],
+ ['Diamante di Bichenow bruno',2,/Tonalità nero bruna/],
+ ['Tortora diamantina Classico',2,/0,5–2 mm/],
  ['Verdone diluito singolo fattore',2,/controllare le disposizioni aggiornate/],
  ['Verdone diluito DF',2,/fondo.*regolari e ordinate/],
  ['Verdone Ambra',2,/preparazione dello standard/],
@@ -395,6 +408,11 @@ let browser;
    assert.ok(expected.test(info.content),name+' · '+expected);
    assert.ok(!/undefined|NaN|\[object Object\]|NBVV|KBOF/.test(info.content),name+' · testo non atteso');
    assert.ok(info.overflow<2,name+' · eccedenza '+info.overflow);
+   if(name==='Amadina testa rossa Albino'){
+    assert.doesNotMatch(info.content,/Rosso rubino brinato/);
+    assert.deepEqual(info.points.map(p=>p.length),[4,5]);
+   }
+   if(name==='Diamante Codalunga Ino')assert.deepEqual(info.points.map(p=>p.length),[5,4]);
    if(name.endsWith('Bossù Belga')){
     assert.match(info.content,/Piumaggio e coda · 10 punti/);
     assert.match(info.content,/Zampe · 5 punti/);

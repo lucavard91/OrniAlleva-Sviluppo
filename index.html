@@ -5142,8 +5142,11 @@ function obFOIEFINotices(v){
  const bundle=v?.metadata?.foi_italia_efi_profiles;
  if(!Array.isArray(bundle?.notices)||!obFOIEFIProfiles(v).length)return [];
  return bundle.notices.filter(n=>{
-  const variant=obStandardLibrary.variants.get(n.variant_id);
-  return variant?.taxon_id===v.taxon_id&&variant.name===n.name&&n.text&&n.reference;
+  if(!n||typeof n.reference!=='string'||typeof n.url!=='string')return false;
+  const row=n.variant_id?obStandardLibrary.variants.get(n.variant_id):obStandardLibrary.mutations.get(n.mutation_id);
+  const supported=n.url?n.url.startsWith('https://www.foi.it/news-documenti-pubblicazioni/verbali/'):
+   n.reference===bundle.documents[bundle.base].pdf&&Number.isInteger(n.page)&&n.page>0&&n.page<=bundle.documents[bundle.base].length;
+  return !!n.variant_id!==!!n.mutation_id&&row?.taxon_id===v.taxon_id&&row.name===n.name&&n.text&&n.reference&&supported;
  });
 }
 function obFOIEFINotice(v,term){
@@ -5187,7 +5190,8 @@ function obFOIEFISummary(root,v,profile){
 }
 function obFOIEFIChoices(root,v,profiles){
  const box=document.createElement('details');
- const title=document.createElement('summary');title.textContent='Varietà · '+profiles.length+' descrizioni'+(obFOIEFINotices(v).length?' e avvisi':'');box.append(title);
+ const title=document.createElement('summary');
+ title.textContent='Varietà e mutazioni · '+(profiles.length===1?'1 descrizione':profiles.length+' descrizioni')+(obFOIEFINotices(v).length?' e avvisi':'');box.append(title);
  for(const p of [...profiles,...obFOIEFINotices(v)]){
   const button=document.createElement('button');button.type='button';button.className='secondary';
   button.textContent=p.name+(p.limit?' · parziale':p.items?'':' · solo avviso');
