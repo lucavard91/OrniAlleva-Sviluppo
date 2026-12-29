@@ -389,6 +389,7 @@ let browser;
  assert.deepEqual(seasonOP,{stats:{taxa:12,mutations:156,variants:26,queries:501,pairs:772,excluded:71},fail:[]});
  const coverage=await page.evaluate(async()=>{
   const results=[],bad=[],c=obStandardLibrary;
+  let efi=0,pairs=0,forms=0,checkOnly=0;
   const route=async q=>{
    $('obStandardSpecies').value=q;obStandardInputChanged('Species');
    await obSearchStandard();
@@ -411,8 +412,22 @@ let browser;
    else if(found.mode==='PROFILE')ok=ok&&header?.endsWith(obFOIColourProfile(doc,v.name)?.name);
    else if(found.mode.startsWith('EFI_'))ok=ok&&header===t.common_name+' · '+v.name;
    else ok=false;
+   const panels=$('standardFOI').querySelectorAll('[data-foi-efi-competition]');
+   if(t.group_code==='EFI'){
+    efi++;
+    const panel=panels[0],entry=v.metadata?.foi_italia_categories51;
+    const refs=entry?.refs||[],lines=panel?.querySelectorAll('[data-foi-competition] p')||[];
+    pairs+=lines.length;
+    ok=ok&&panels.length===1&&panel?.dataset.foiEfiCompetition===v.id&&refs.length===lines.length&&
+      refs.every(([k,p,st,single,label],idx)=>lines[idx].textContent.includes('Singolo '+single+' · Stamm '+st+' · pag. '+p)&&
+       lines[idx].textContent.includes(label)&&lines[idx].textContent.startsWith(k==='C'?'Campionati':'Mostre ornitologiche'))&&
+      panel.querySelector('a')?.hostname==='www.foi.it';
+    if(entry?.state==='DA_VERIFICARE'){
+     checkOnly++;ok=ok&&panel?.textContent.includes('Abbinamento da verificare');
+    }
+   }else if(panels.length)ok=false;
    if(!ok)bad.push([q,found.mode,header,shown.length]);
-   results.push([v.id,t.id,q,found.mode,proof?'Solo verbale storico':header||'',shown.length,ok?'Sì':'No']);
+   results.push([v.id,t.id,q,found.mode,proof?'Verbale storico e categorie FOI 2026':header||'',shown.length,ok?'Sì':'No']);
   }
   const fixture=fixtures.ob_judging_sheet_templates.find(x=>x.metadata?.foi_italia_organetto_block49);
   const proof=fixture.metadata.foi_italia_organetto_block49;
@@ -424,6 +439,12 @@ let browser;
     const panel=$('obStandardResults').querySelector('[data-foi-historical-id]');
     if(panel?.dataset.foiHistoricalId!==(x.variant_id||x.form_id)||!panel?.textContent.includes(x.note)||
        panel.querySelectorAll('a').length!==x.refs.length||$('obStandardDetail').textContent)bad.push(['verbale',name]);
+    if(x.form_id){
+     const rows=[...$('obStandardResults').querySelectorAll('[data-foi-competition] p')].map(p=>p.textContent);
+     const single=['Cabaret','Flammea'].includes(x.name)?'GH40':'GH42';
+     if(rows.length!==2||!rows[0].includes('Singolo '+single+' ')||!rows[1].includes('Singolo GH16 '))bad.push(['sottospecie',name,rows]);
+     if(x.name===name)forms++;
+    }
     checks++;
    }
   }
@@ -440,19 +461,38 @@ let browser;
   const partial=structuredClone(rows);partial[0].metadata.foi_italia_organetto_block49.category_confirmed=true;
   const scratch=document.createElement('div');obFOIHistoricalNames(taxon,partial,'Bruno',scratch);
   if(scratch.textContent)bad.push(['inconsistent']);
-  return {results,checks,bad};
+  const isolated=document.createElement('div'),target=[...c.variants.values()].find(x=>x.taxon_id===taxon.id);
+  obFOIEFICompetition(isolated,'wrong',target.id);
+  obFOIEFICompetition(isolated,taxon.id,target.id,{form_id:'wrong',name:'Cabaret'});
+  if(isolated.children.length)bad.push(['scope']);
+  return {results,checks,bad,efi,pairs,forms,checkOnly};
  });
  console.log('Varietà a schermo',coverage.results.length,coverage.checks,JSON.stringify(coverage.bad).slice(0,420));
  assert.equal(coverage.results.length,165);
  assert.equal(new Set(coverage.results.map(x=>x[0])).size,165);
  assert.equal(coverage.checks,15);
  assert.deepEqual(coverage.bad,[]);
+ console.log('Categorie EFI',coverage.efi,coverage.pairs,coverage.forms,coverage.checkOnly);
+ assert.deepEqual([coverage.efi,coverage.pairs,coverage.forms,coverage.checkOnly],[121,389,5,17]);
  if(process.env.FOI_VARIANTS){
   const quote=x=>'"'+String(x).replace(/"/g,'""')+'"';
   const labels=['ID varietà','ID taxon','Ricerca','Modalità','Dettaglio','Griglie','Controllo pagina'];
   fs.writeFileSync(process.env.FOI_VARIANTS,[labels,...coverage.results].map(row=>row.map(quote).join(',')).join('\n')+'\n');
  }
  const uiCases=[
+ ['Agapornis fischeri Albino',0,/non viene giudicata/],
+ ['Agapornis roseicollis Albino',1,/Singolo J-102/],
+ ['Agapornis personatus Blu',1,/Singolo J-144/],
+ ['Forpus coelestis Blu',1,/Singolo J-334/],
+ ['Agapornis fischeri Blu 1',1,/riscontro parziale/],
+ ['Agapornis fischeri Verde scuro',1,/Singolo J-110/],
+ ['Organetto Perlato',2,/Singolo GH52/],
+ ['Organetto Rostrata',2,/Singolo GH42/],
+ ['Cardellino Mascherato',2,/Singolo GH84/],
+ ['Cardellino Testa Bianca',2,/Singolo GH98/],
+ ['Diamante di Gould Testa nera',2,/Singolo FH128/],
+ ['Verdone Ambra',2,/Abbinamento da verificare/],
+ ['Tortora diamantina Classico',2,/Singolo O6/],
  ['Organetto Scuro',2,/base nero-bruna/],
  ['Organetto Pastello',2,/due basi/],
  ['Acanthis flammea cabaret',2,/dopo il primo anno/],

@@ -5071,7 +5071,7 @@ async function obLoadStandardLibrary(){
  obStandardRows('ob_breeds','id,taxon_id,name,aliases,status,metadata'),obStandardRows('ob_mutations','id,taxon_id,breed_id,name,aliases,status,metadata'),
  obStandardRows('ob_sources','id,title,url,status,version_label,organization_id'),
  obStandardRows('ob_standard_criteria','id,standard_version_id,criterion_name,metadata'),
- obStandardRows('ob_exhibition_variants','id,taxon_id,form_id,name,aliases,active')]);
+ obStandardRows('ob_exhibition_variants','id,taxon_id,form_id,name,aliases,active,metadata')]);
  const map=a=>new Map(a.map(x=>[x.id,x]));
  const criteriaByStandard=new Map();
  for(const c of criterionIndex.filter(obItalianCriterionAllowed)){const key=c.standard_version_id;if(!criteriaByStandard.has(key))criteriaByStandard.set(key,[]);criteriaByStandard.get(key).push(obStandardNorm(c.criterion_name));}
@@ -5170,6 +5170,7 @@ function obFOIEFISummary(root,v,profile){
  if(profile.limit)add(root,'p','Corrispondenza parziale. '+profile.limit);
  if(profile.note)add(root,'p',profile.note);
  obFOIVerbaleLink(root,profile.reference,'Confronta le denominazioni nel verbale CTN EFI 1/2019');
+ obFOIEFICompetition(root,v.taxon_id,profile.variant_id);
  const sources=new Map();
  for(const [title,entries] of [['Caratteri della varietà',profile.items],['Caratteri comuni della specie',b.common]]){
   const card=add(root,'div','');card.className='card';add(card,'h4',title);
@@ -5364,16 +5365,16 @@ function obFOIOPEntry(v,term){
  const rows=obFOIOPEntries(v).filter(x=>!x.variant_id&&[x.name,...(x.aliases||[])].some(n=>norm(n)===key));
  if(rows.length===1)return rows[0];
 }
-function obFOIShowCodes(root,refs){
+function obFOIShowCodes(root,refs,heading='Categorie di concorso FOI 2026'){
  if(!Array.isArray(refs)||!refs.length)return;
  const labels={C:'Campionati',O:'Mostre ornitologiche',B:'Tipo B'};
  const section=document.createElement('section');
  section.dataset.foiCompetition='2026';
- const title=document.createElement('h5');title.textContent='Categorie di concorso FOI 2026';section.append(title);
+ const title=document.createElement('h4');title.textContent=heading;section.append(title);
  for(const row of refs){
   if(!Array.isArray(row))continue;
   const [book,p,team,single,scope]=row;
-  if(!Object.hasOwn(labels,book)||!Number.isInteger(p)||p<1||![team,single].every(n=>/^[A-Z0-9]+-\d+$/.test(n)))continue;
+  if(!Object.hasOwn(labels,book)||!Number.isInteger(p)||p<1||![team,single].every(n=>/^(?:J-|GH|FH|O)\d+$/.test(n)))continue;
   const para=document.createElement('p'),label=document.createElement('strong');
   label.textContent=labels[book]+(scope?' · '+scope:'');
   para.append(label,document.createElement('br'),'Singolo '+single+' · Stamm '+team+' · pag. '+p);
@@ -5384,6 +5385,39 @@ function obFOIShowCodes(root,refs){
  link.href='https://www.foi.it/mostre-ornitologiche-giudici/categorie-a-concorso-2026-campionati-mostre-ornitologiche-mostre-internazionali.html';
  link.target='_blank';link.rel='noopener noreferrer';link.textContent='Tabelle ufficiali FOI 2026';
  section.append(link);root.append(section);
+}
+function obFOIEFICompetition(parent,taxonId,variantId,form=null){
+ const row=obStandardLibrary.variants.get(variantId),d=row?.metadata?.foi_italia_categories51;
+ if(!row?.active||row.taxon_id!==taxonId||obStandardLibrary.taxa.get(taxonId)?.group_code!=='EFI'||
+    !d||d.season!==2026||d.issuer!=='FOI'||d.standard_confirmed!==false||d.taxon_id!==taxonId||
+    d.variant_id!==row.id||d.name!==row.name||!Array.isArray(d.refs)||
+    d.documents?.C!=='d31b52070dd32baa0c0a5ce8567b00208cb93ef548af9fd27181d2be688632b9'||
+    d.documents?.O!=='6be371d656e08e55b6a00cb05b153b8f1033ff0f2bc0a84b1d27db8c5c5d650d')return;
+ const labels={
+  VOCE:'Confronta le due tabelle e scegli quella adottata dalla mostra.',
+  CONDIZIONE:'Controlla le condizioni applicabili prima di usare i codici.',
+  GRUPPO:'Voce di gruppo. Verifica l’ammissione del fenotipo specifico.',
+  DA_VERIFICARE:'Abbinamento da verificare. Le righe di confronto non confermano l’ammissione di questo soggetto.'
+ };
+ if(!Object.hasOwn(labels,d.state))return;
+ let refs=d.refs;
+ if(!refs.every(r=>Array.isArray(r)&&['C','O'].includes(r[0])&&Number.isInteger(r[1])&&r[1]>0&&
+   /^(GH|FH|O)\d+$/.test(r[2])&&Number(r[2].match(/\d+$/)[0])%2===1&&r[3]===r[2].replace(/\d+$/,n=>String(Number(n)+1))))return;
+ if(form){
+  if(!Array.isArray(d.forms))return;
+  const matches=d.forms.filter(f=>f.id===form.form_id&&f.name===form.name);
+  if(matches.length!==1)return;
+  refs=refs.filter(r=>r[0]==='O'||r[2]===matches[0].team);
+ }
+ if(!['C','O'].every(k=>refs.some(r=>r[0]===k)))return;
+ const box=document.createElement('section');box.className='card';box.dataset.foiEfiCompetition=row.id;
+ const add=t=>{const p=document.createElement('p');p.textContent=t;box.append(p);};
+ add(labels[d.state]);
+ if(form)add('Sottospecie '+form.name+' · solo per il tipo ancestrale.');
+ else if(d.note)add(d.note);
+ obFOIShowCodes(box,refs,d.state==='DA_VERIFICARE'?'FOI 2026 · raggruppamenti da verificare':'FOI 2026 · categorie di concorso');
+ add('Le categorie riguardano l’iscrizione. Lo standard descrittivo e la griglia mantengono le proprie verifiche.');
+ parent.append(box);
 }
 function obFOIOPResult(parent,x){
  const labels={
@@ -5517,12 +5551,14 @@ function obFOIHistoricalNames(taxon,sheets,term,container){
   const item=selected[0];
   block.dataset.foiHistoricalId=item.variant_id||item.form_id;
   add(block,'h4',taxon.common_name+' · '+item.name);
-  add(block,'p','Riscontro storico nei verbali FOI. Restano da verificare lo standard individuale e la categoria attuale.');
+  add(block,'p','Riscontro storico nei verbali FOI. Lo standard individuale rimane da verificare.');
   add(block,'p',item.note);
   for(const n of item.refs||[]){
    const ref=refs?.[n];
    if(ref)obFOIVerbaleLink(block,ref.url,ref.document);
   }
+  const anchor=item.variant_id||variants.find(p=>p.name==='Ancestrale')?.variant_id;
+  obFOIEFICompetition(container,taxon.id,anchor,item.form_id?item:null);
  }else if(key==='pastello'){
   add(block,'p','Il verbale distingue due basi per il Pastello. Scegli la denominazione completa per consultare la relativa nota.');
  }
@@ -5761,6 +5797,7 @@ async function obOpenStandard(id){
     const ref=document.createElement('p');ref.textContent=notice.reference+' · pag. '+notice.page;
     ref.style.overflowWrap='anywhere';root.append(ref);
    }
+   obFOIEFICompetition(root,v.taxon_id,notice.variant_id);
    const judging=document.createElement('div');root.append(judging);
    await obRenderStandardJudging(id,judging,request);return;
   }
@@ -5925,6 +5962,7 @@ async function obOpenStandard(id){
    const list=add(box,'ul','');for(const c of missing)add(list,'li',c.criterion_name);
   }
   if(v.exhibition_variant_id){
+   obFOIEFICompetition(root,v.taxon_id,v.exhibition_variant_id);
    const rows=obStandardLibrary.versions.filter(b=>b.taxon_id===v.taxon_id).flatMap(obFOIOPEntries)
     .filter(x=>x.variant_id===v.exhibition_variant_id);
    if(rows.length===1)obFOIOPResult(root,rows[0]);

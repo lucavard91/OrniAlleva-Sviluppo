@@ -10,7 +10,7 @@ from public.ob_breeds order by id;
 select id,taxon_id,breed_id,name,aliases,status
 from public.ob_mutations order by id;
 
-select id,taxon_id,form_id,name,aliases,active,status,source_id
+select id,taxon_id,form_id,name,aliases,active,status,source_id,jsonb_build_object('foi_italia_categories51',metadata->'foi_italia_categories51') metadata
 from public.ob_exhibition_variants order by id;
 
 select id,taxon_id,name,scientific_name,aliases,active,status
