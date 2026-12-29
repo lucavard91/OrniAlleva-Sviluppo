@@ -212,6 +212,7 @@ let browser;
  const actualDOM=await page.evaluate(async()=>{
   const c=obStandardLibrary, errors=[], tables={};
   let docs=0,profiles=0,grids=0,onlyDecision=0,totalGap=0,indexNotes=0,groupLinks=0;
+  const scopeOP={taxa:0,groups:0,pairs:0,notes:0};
   const checkTable=(root,name)=>{
    const tt=[...root.querySelectorAll('table')];
    if(!tt.length||/undefined|NaN|\[object Object\]/.test(root.textContent))errors.push([name,'render']);
@@ -253,6 +254,26 @@ let browser;
    if(tt.length!==(t.group_code==='EFI'?2:1))errors.push([t.common_name,'group']);
    if(box.textContent.includes('non presenta uno standard individuale'))totalGap++;
    const evidence=fixtures.ob_judging_sheet_templates.find(g=>g.taxon_id===t.id&&g.is_current&&g.official_sheet)?.metadata?.foi_italia_scope_block43;
+   const opBox=box.querySelector('[data-foi-op-scope]');
+   if(t.group_code==='PSITTACIFORMI'){
+    const sheets=fixtures.ob_judging_sheet_templates.filter(g=>g.taxon_id===t.id&&g.is_current&&g.official_sheet);
+    const d=sheets[0].metadata?.foi_italia_op_scope58;
+    if(!d||!opBox||opBox.dataset.foiOpScope!==t.id||d.scientific!==t.scientific_name||
+       (d.note&&!opBox.textContent.includes(d.note))||(d.document&&!opBox.textContent.includes(d.document+' · ed. '+d.edition+' · pag. '+d.page))||
+       (d.state==='RANGO_DIVERSO'&&opBox.open)||[...opBox.querySelectorAll('a')].some(a=>a.hostname!=='www.foi.it')){
+     errors.push([t.common_name,'scope OP']);continue;
+    }
+    const lines=[...opBox.querySelectorAll('[data-foi-competition] p')];
+    if(lines.length!==d.refs.length||d.refs.some(([,p,team,single,name],i)=>!lines[i].textContent.includes(name)||
+        !lines[i].textContent.includes('Singolo '+single+' · Stamm '+team+' · pag. '+p)))errors.push([t.common_name,'category OP']);
+    const isolated=document.createElement('div');
+    obFOIOPGroup(isolated,{...t,id:'wrong'},sheets,'');
+    obFOIOPGroup(isolated,t,[...sheets,...sheets],'');
+    if(isolated.childElementCount)errors.push([t.common_name,'scope mix']);
+    obFOIOPGroup(isolated,t,sheets,'mutazione non identificata');
+    if(isolated.querySelector('[data-foi-competition]'))errors.push([t.common_name,'mutation']);
+    scopeOP.taxa++;scopeOP.pairs+=lines.length;if(lines.length)scopeOP.groups++;if(d.document)scopeOP.notes++;
+   }else if(opBox)errors.push([t.common_name,'OP leak']);
    const notes=box.querySelectorAll('[data-foi-scope]');
    if(evidence){
     if(notes.length!==1||!notes[0].textContent.includes(evidence.note)||
@@ -264,12 +285,14 @@ let browser;
    if(box.querySelector('a[href*="/generi-specie-razze-riconosciute/ondulati-ed-altri-psittaciformi"]')&&!evidence)groupLinks++;
    grids++;
   }
-  return {docs,onlyDecision,profiles,grids,tables,totalGap,indexNotes,groupLinks,errors};
+  return {docs,onlyDecision,profiles,grids,tables,totalGap,indexNotes,groupLinks,scopeOP,errors};
  });
  console.log('Controlli della pagina',JSON.stringify(actualDOM).slice(0,570));
  assert.deepEqual(actualDOM.errors,[]);
+ console.log('Ambito OP',JSON.stringify(actualDOM.scopeOP));
+ assert.deepEqual(actualDOM.scopeOP,{taxa:297,groups:138,pairs:350,notes:17});
  assert.deepEqual([actualDOM.indexNotes,actualDOM.groupLinks],[24,286]);
- assert.deepEqual([actualDOM.docs,actualDOM.onlyDecision,actualDOM.profiles,actualDOM.grids,actualDOM.totalGap],[201,2,78,339,10]);
+ assert.deepEqual([actualDOM.docs,actualDOM.onlyDecision,actualDOM.profiles,actualDOM.grids,actualDOM.totalGap],[201,2,78,339,12]);
  const forms=await page.evaluate(async()=>{
   let n=0,items=0,choices=0;const bad=[];
   const input=async name=>{

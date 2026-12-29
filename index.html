@@ -5719,6 +5719,9 @@ function obFOIManualNote(template){
  const meta=v3092Meta(template);
  const scope=meta.foi_italia_scope_block43;
  if(scope?.section==='T'&&scope.taxon_id===template?.taxon_id)return scope.note;
+ const op=meta.foi_italia_op_scope58;
+ if(op?.state==='OMISSIONE_EDIZIONE'&&op.issuer==='FOI'&&op.taxon_id===template?.taxon_id&&op.note&&
+    op.standard_confirmed===false&&op.document&&op.page)return op.note+' '+op.document+' · pag. '+op.page;
  return obFOIScaleProof(template)?.note||meta.foi_italia_gap_block35?.note;
 }
 function obFOIEFISpecies(container,taxon,sheets,term){
@@ -5745,6 +5748,45 @@ function obFOIEFISpecies(container,taxon,sheets,term){
  if(d.age_exception===true)add(block,'p','Classe A · Per questa specie la nota FOI consente l’esposizione fino a tre anni di età per i soggetti che mutano dopo due anni. Vedi campionati pag. 18 e mostre pag. 10.');
  obFOIShowCodes(block,d.refs,'Prospetti italiani');
  add(block,'p','Il codice riguarda l’iscrizione. Non certifica la descrizione individuale né la scelta della griglia.');
+}
+function obFOIOPGroup(container,taxon,sheets,term){
+ if(taxon?.group_code!=='PSITTACIFORMI'||sheets.length!==1)return;
+ const sheet=sheets[0],meta=sheet.metadata,d=meta?.foi_italia_op_scope58;
+ if(!d||sheet.source_id!=='src:foi:psittacidi:scheda-2022'||!sheet.is_current||!v3092OfficialTemplate(sheet)||
+    d.issuer!=='FOI'||d.season!==2026||d.standard_confirmed!==false||d.category_confirmed!==false||
+    d.taxon_id!==taxon.id||d.scientific!==taxon.scientific_name||meta.foi_italia_op_table53?.taxon_id!==taxon.id||
+    !['RICERCA_APERTA','RANGO_DIVERSO','GRAFIA_DA_VERIFICARE','SOLO_ECHO','OMISSIONE_EDIZIONE'].includes(d.state)||
+    !Array.isArray(d.refs)||(d.group==='APERTO')!==(d.refs.length===0)||
+    !d.refs.every(r=>Array.isArray(r)&&r.length===5&&typeof r[4]==='string'&&/^(?:C2[45]|O12|B[23])$/.test(r[0]+r[1])&&
+      Number.isInteger(r[1])&&/^J-[0-9]+$/.test(r[2])&&Number(r[2].slice(2))%2===1&&r[3]==='J-'+(Number(r[2].slice(2))+1)))return;
+ if(d.state!=='RICERCA_APERTA'&&(!/^[a-f0-9]{64}$/.test(d.sha256)||!d.edition||!d.document||!Number.isInteger(d.page)||d.page<1))return;
+ const add=(parent,tag,t)=>{const el=document.createElement(tag);el.textContent=t;parent.append(el);return el;};
+ const link=(parent,label,url)=>{const a=add(parent,'a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';};
+ const box=add(container,'details','');box.className='card';box.dataset.foiOpScope=taxon.id;
+ const useCodes=d.refs.length&&!obStandardWordKey(term)&&!$('obStandardBreed')?.value.trim();
+ const warning=!!d.note&&d.state!=='RICERCA_APERTA';
+ box.open=warning&&d.state!=='RANGO_DIVERSO';
+ const title=({RANGO_DIVERSO:'Confronto storico · sottospecie',GRAFIA_DA_VERIFICARE:'Grafia da verificare',
+  OMISSIONE_EDIZIONE:'Testo assente nell’edizione consultata',SOLO_ECHO:'Verifica della sottospecie'})[d.state]||'Standard individuale da verificare';
+ add(box,'summary',title+(useCodes?' · categorie 2026':''));
+ if(d.state==='RICERCA_APERTA'){
+  add(box,'p','Nei 23 fascicoli FOI esaminati non è stato identificato un testo individuale per '+d.scientific+'. La ricerca resta aperta.');
+ }
+ if(d.note)add(box,'p',d.note);
+ if(d.state==='SOLO_ECHO')add(box,'p','Il riferimento riguarda solo echo. Verifica la sottospecie del soggetto.');
+ if(d.document){
+  link(box,d.document+' · ed. '+d.edition+' · pag. '+d.page,'https://www.foi.it/standard-ondulati-ed-altri-psittaciformi-2026');
+ }
+ if(useCodes){
+  add(box,'p',(d.group==='LORI'?'Rinvio per denominazione italiana nell’elenco CTN. ':'Rinvio per genere. ')+
+   'Controlla il prospetto della mostra e la varietà. I codici indicano il gruppo da consultare e non confermano l’ammissione del soggetto.');
+  obFOIShowCodes(box,d.refs,'Gruppi di concorso FOI 2026');
+ }else if(d.group==='APERTO')add(box,'p','Gruppo di concorso da verificare nel programma della mostra.');
+ if(!meta.foi_italia_gap_block35&&!meta.foi_italia_scope_block43){
+  const p=add(box,'p','La FOI raggruppa più specie in alcune categorie. ');
+  link(p,'Elenco FOI degli psittaciformi','https://www.foi.it/generi-specie-razze-riconosciute/ondulati-ed-altri-psittaciformi.html');
+ }
+ return true;
 }
 function obFOITaxonMeasures(container,taxon,sheets){
  if(taxon?.group_code!=='PSITTACIFORMI'||!sheets.length)return;
@@ -5823,12 +5865,13 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
   const populated=rows.filter(t=>obFOICheckedCriteria(t,(fields.data||[]).filter(f=>f.template_id===t.id)).length>0);
   if(!populated.length){container.textContent='Scheda ufficiale di giudizio non confermata per questo riferimento. Nessun punteggio ricostruito o non verificato viene mostrato.';return;}
   if(!id&&standardOverride&&taxon&&!obStandardLibrary.versions.some(v=>v.taxon_id===taxon.id)){
+   const opGroup=obFOIOPGroup(container,taxon,populated,requested);
    const info=populated[0].metadata?.foi_italia_scope_block43;
    if(info&&populated.every(t=>t.metadata?.foi_italia_scope_block43?.taxon_id===taxon.id)){
     if(info.scope==='HISTORICAL_MINUTES_ONLY')obFOIHistoricalNames(taxon,populated,requested,container);
     obFOIIndexNotice(info,taxon,container);
    }
-   else if(taxon.group_code==='PSITTACIFORMI'&&!populated[0].metadata?.foi_italia_gap_block35){
+   else if(!opGroup&&taxon.group_code==='PSITTACIFORMI'&&!populated[0].metadata?.foi_italia_gap_block35){
     const p=add(container,'p','La FOI prevede anche categorie che raggruppano più specie. Il solo modulo di gruppo non dimostra che manchi uno standard individuale. ');
     const a=add(p,'a','Elenco FOI degli psittaciformi');a.href='https://www.foi.it/generi-specie-razze-riconosciute/ondulati-ed-altri-psittaciformi.html';a.target='_blank';a.rel='noopener noreferrer';
    }
