@@ -5060,23 +5060,92 @@ function obItalianCriterionAllowed(c){
  if(['comparative_reference','international_practical_summary','foreign_federation_practical_summary','non_official_species_guide'].includes(m.type))return false;
  return !/^(confronto foi\/com|omj|nbvv|kbof|guida naturalistica|riferimento foi)/i.test(c.criterion_name||'');
 }
+// Le denominazioni CTN servono solo alla ricerca Standard. La specie registrata rimane invariata.
+async function obFOILoadNames(){
+ try{
+  const result=await sb.from('ob_judging_sheet_templates')
+   .select('taxon_id,lookup:metadata->foi_italia_op_lookup59,measures:metadata->foi_italia_op_table53')
+   .eq('is_current',true).eq('group_code','PSITTACIFORMI').eq('organization_id','FOI')
+   .eq('status','VERIFIED').eq('official_sheet',true).order('id').range(0,499);
+  if(result.error)throw result.error;
+  return result.data||[];
+ }catch(e){console.warn('Nomi degli psittaciformi non disponibili',e);return [];}
+}
+function obFOICheckNames(t,lookup,measures){
+ return !!(t?.active&&t.group_code==='PSITTACIFORMI'&&lookup&&measures&&
+  [lookup,measures].every(d=>d.issuer==='FOI'&&d.standard_confirmed===false&&d.taxon_id===t.id&&
+   d.scientific===t.scientific_name&&d.sha256==='33866ad307dbd7e845f34e0d1ca92bef55cfbf97edc813c47aca992dcff04eae'&&Array.isArray(d.rows))&&
+  measures.valid_from==='2026-07-15'&&lookup.rows.length>0&&lookup.rows.length===measures.rows.length&&
+  lookup.rows.every((r,i)=>Array.isArray(r)&&r.length===4&&typeof r[0]==='string'&&r[0]&&typeof r[1]==='string'&&
+   Number.isInteger(r[2])&&r[2]>=1&&r[2]<=20&&typeof r[3]==='string'&&
+   [0,1,2].every(k=>r[k]===measures.rows[i]?.[k])));
+}
+function obFOIIndexNames(taxa,rows){
+ const names=new Map(),groups=new Map();
+ for(const r of rows){
+  if(!groups.has(r.taxon_id))groups.set(r.taxon_id,[]);
+  groups.get(r.taxon_id).push(r);
+ }
+ for(const [id,entries] of groups){
+  const taxon=taxa.get(id),doc=entries[0].lookup;
+  if(!entries.every(x=>obFOICheckNames(taxon,x.lookup,x.measures)&&JSON.stringify(x.lookup.rows)===JSON.stringify(doc.rows)))continue;
+  for(const row of doc.rows){
+   const [original,updated,,it]=row;
+   const expanded=it.replace(/^Insep\.\s*/i,'Inseparabile ').replace(/^Papp\.\s+/i,'Pappagallo ').replace(/^Parr\.\s+/i,'Parrocchetto ');
+   // Una singola parte di un nome scientifico non identifica la specie.
+   for(const name of new Set([original,/^[A-Z]\S+\s+\S/.test(updated)?updated:'',it,expanded])){
+    const key=obStandardWordKey(name);
+    if(!key)continue;
+    if(!names.has(key))names.set(key,new Map());
+    const matches=names.get(key);
+    if(!matches.has(id))matches.set(id,{taxon,name,rows:[]});
+    const result=matches.get(id);
+    if(!result.rows.includes(row))result.rows.push(row);
+   }
+  }
+ }
+ return names;
+}
+function obFOINameResults(root,filters){
+ const entries=obStandardLibrary.opNames?.get(obStandardWordKey(filters.species));
+ if(!entries?.size)return false;
+ const matches=[...entries.values()].filter(x=>filters.taxa.has(x.taxon.id));
+ if(!matches.length)return false;
+ const add=(parent,tag,t)=>{const el=document.createElement(tag);el.textContent=t;parent.append(el);return el;};
+ if(matches.length>1){
+  add(root,'p','Questo nome compare per più specie nell’elenco FOI. Scegli il nome scientifico riportato sul tuo documento.');
+  for(const {taxon,rows} of matches){
+   const button=add(add(root,'p',''),'button',taxon.scientific_name+' · pag. '+rows[0][2]);
+   button.className='secondary';button.type='button';
+   button.onclick=()=>{$('obStandardSpecies').value=taxon.scientific_name;void obSearchStandard();};
+  }
+  return true;
+ }
+ const {taxon,rows}=matches[0];
+ if(obStandardNames('Species',taxon).includes(filters.species))return false;
+ const box=add(root,'div','');box.dataset.foiMatch=taxon.id;
+ add(box,'strong',taxon.scientific_name+' · elenco FOI');
+ for(const [name,updated,p,it] of rows)add(box,'p',[it,name,updated,'pag. '+p].filter(Boolean).join(' · '));
+ add(box,'p','I documenti seguenti riguardano la specie. Verifica la sottospecie e la varietà prima di usare la scheda.');
+ return false;
+}
 async function obLoadStandardLibrary(){
  const root=$('obStandardResults');if(!root)return;
  root.textContent='Caricamento del catalogo documentale…';
  try{
  if(!obStandardLibrary){
- const [versions,taxa,breeds,mutations,sources,criterionIndex,variants]=await Promise.all([
- obStandardRows('ob_standard_versions','id,title,taxon_id,breed_id,mutation_id,exhibition_variant_id,form_id,status,is_current,version_label,source_id,metadata'),
+ const [versions,taxa,breeds,mutations,sources,criterionIndex,variants,opRows]=await Promise.all([
+ obStandardRows('ob_standard_versions','id,organization_id,title,taxon_id,breed_id,mutation_id,exhibition_variant_id,form_id,status,is_current,version_label,source_id,metadata'),
  obStandardRows('ob_taxa','id,common_name,scientific_name,aliases,rank,group_code,active,metadata'),
  obStandardRows('ob_breeds','id,taxon_id,name,aliases,status,metadata'),obStandardRows('ob_mutations','id,taxon_id,breed_id,name,aliases,status,metadata'),
  obStandardRows('ob_sources','id,title,url,status,version_label,organization_id'),
  obStandardRows('ob_standard_criteria','id,standard_version_id,criterion_name,metadata'),
- obStandardRows('ob_exhibition_variants','id,taxon_id,form_id,name,aliases,active,metadata')]);
+ obStandardRows('ob_exhibition_variants','id,taxon_id,form_id,name,aliases,active,metadata'),obFOILoadNames()]);
  const map=a=>new Map(a.map(x=>[x.id,x]));
  const criteriaByStandard=new Map();
  for(const c of criterionIndex.filter(obItalianCriterionAllowed)){const key=c.standard_version_id;if(!criteriaByStandard.has(key))criteriaByStandard.set(key,[]);criteriaByStandard.get(key).push(obStandardNorm(c.criterion_name));}
- const sourceMap=map(sources);
- obStandardLibrary={criteriaByStandard,versions:versions.filter(v=>obItalianStandardAllowed(v,sourceMap)),taxa:map(taxa),breeds:map(breeds.filter(b=>b.status!=='HISTORICAL'&&b.status!=='SUPERSEDED')),mutations:map(mutations.filter(m=>m.status!=='SUPERSEDED')),variants:map(variants.filter(v=>v.active)),sources:sourceMap};
+ const sourceMap=map(sources),taxonMap=map(taxa);
+ obStandardLibrary={opNames:obFOIIndexNames(taxonMap,opRows),criteriaByStandard,versions:versions.filter(v=>obItalianStandardAllowed(v,sourceMap)),taxa:taxonMap,breeds:map(breeds.filter(b=>b.status!=='HISTORICAL'&&b.status!=='SUPERSEDED')),mutations:map(mutations.filter(m=>m.status!=='SUPERSEDED')),variants:map(variants.filter(v=>v.active)),sources:sourceMap};
  }
  obStandardInputChanged();
  const focused=document.activeElement?.id?.match(/^obStandard(Species|Breed|Mutation)$/);
@@ -5227,6 +5296,8 @@ function obStandardTaxa(){
  if(!term)return [];
  const all=[...obStandardLibrary.taxa.values()].filter(t=>t.active!==false);
  const exact=all.filter(t=>obStandardNames("Species",t).includes(term));
+ const entries=obStandardLibrary.opNames?.get(obStandardWordKey(term));
+ if(entries?.size)return [...new Map([...exact,...[...entries.values()].map(x=>x.taxon)].map(t=>[t.id,t])).values()];
  return exact.length?exact:all.filter(t=>obStandardNames("Species",t).some(n=>n.includes(term)));
 }
 function obStandardSuggest(kind,showAll=false){
@@ -5262,13 +5333,29 @@ function obStandardSuggest(kind,showAll=false){
   const label=obStandardLabel(kind,row);
   if(label&&(!query||obStandardNames(kind,row).some(n=>n.includes(query))))unique.set(obStandardNorm(label),row);
  }
- const labels=[...unique.keys()].sort((a,b)=>a.localeCompare(b,'it'));
+ const opHits=new Map(),keyPart=obStandardWordKey(query);
+ if(kind==='Species'&&keyPart){
+  const candidates=obStandardLibrary.opNames;
+  const offer=entries=>{
+   for(const [id,item] of entries){
+    const key=obStandardNorm(obStandardLabel(kind,item.taxon));
+    if(!opHits.has(id))opHits.set(id,item);
+    if(!unique.has(key))unique.set(key,item.taxon);
+   }
+  };
+  if(candidates?.has(keyPart))offer(candidates.get(keyPart));
+  for(const [key,entries] of candidates||[])if(key.includes(keyPart))offer(entries);
+ }
+ const priority=k=>kind==='Species'&&opHits.has(unique.get(k)?.id)&&obStandardWordKey(opHits.get(unique.get(k).id).name)===keyPart?1:0;
+ const labels=[...unique.keys()].sort((a,b)=>priority(b)-priority(a)||a.localeCompare(b,'it'));
  for(const key of labels.slice(0,40)){
   const row=unique.get(key),label=obStandardLabel(kind,row),button=document.createElement('button');
   button.type="button";button.className="ob-inline-suggestion";
   button.textContent=label+(kind==="Species"&&row.scientific_name?" ("+row.scientific_name+")":"");
+  const item=opHits.get(row.id);
+  if(item&&!obStandardNames(kind,row).some(n=>n.includes(query)))button.textContent=item.name+' · '+row.scientific_name;
   button.onclick=()=>{
-   $('obStandard'+kind).value=label;
+   $('obStandard'+kind).value=item?(obStandardLibrary.opNames.get(obStandardWordKey(item.name)).size===1?item.name:row.scientific_name):label;
    obStandardInputChanged(kind);
    document.querySelectorAll('#standardFOI .ob-inline-suggestions').forEach(el=>el.classList.add('hidden'));
   };
@@ -5295,6 +5382,17 @@ function obStandardResolveCombined(species,breed,mutation){
    const key=obStandardWordKey(name);
    if(key&&(query===key||query.startsWith(key+' ')))hits.push({t,key});
   }
+ }
+ // Mantieni i percorsi delle sottospecie già documentate nei fascicoli.
+ const nativeLength=Math.max(0,...hits.map(h=>h.key.length));
+ for(let key=query;key&&key.length>=nativeLength;key=key.slice(0,Math.max(0,key.lastIndexOf(' ')))){
+  const entries=obStandardLibrary.opNames?.get(key);
+  if(!entries?.size)continue;
+  const suffix=query.slice(key.length).trim();
+  if(entries.size===1&&hits.some(h=>entries.has(h.t.id)&&h.key.length===nativeLength&&
+   obStandardLibrary.versions.some(v=>v.taxon_id===h.t.id&&obFOISelectedForms(v,query.slice(nativeLength).trim()).length)))break;
+  if(key.length===nativeLength&&entries.size===1)break;
+  return {species:suffix?entries.values().next().value.name:species,breed:'',mutation:suffix};
  }
  if(!hits.length)return original;
  const longest=Math.max(...hits.map(h=>h.key.length));
@@ -5603,10 +5701,11 @@ function obRenderStandardLibrary(){
   const breed=[...obStandardLibrary.breeds.values()].filter(b=>filters.taxa.has(b.taxon_id)&&obStandardNames('Breed',b).includes(filters.breed));
   if(breed.length===1)filters.breed=obStandardNorm(obStandardLabel('Breed',breed[0]));
  }
+ root.replaceChildren();$('obStandardDetail').replaceChildren();
+ if(obFOINameResults(root,filters))return;
  const result=obStandardSearchRows(filters);
  const rows=result.rows.sort((a,b)=>a.title.localeCompare(b.title,'it'));
  const labels={OP_LIST:'Riscontro nell’elenco FOI per le mostre italiane.',EFI_NOTICE:'Nessuna descrizione specifica convalidata. Consulta l’avviso e la griglia del gruppo.',EFI_PARTIAL:'Caratteri di serie. La corrispondenza con la varietà è parziale.',EFI_HISTORY:'Estratto storico FOI per la varietà selezionata.',EFI_EXTRACT:'Caratteri della varietà nel documento FOI. Edizione da confermare.',FORM:'Sottospecie riportata nel fascicolo FOI. Verifica edizione e categoria di mostra.',PROFILE:'Criteri pertinenti dal documento FOI di colore. La combinazione va verificata per la mostra.',EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
- root.replaceChildren();$('obStandardDetail').replaceChildren();
  const count=document.createElement('p');count.textContent=labels[result.mode]+(rows.length>1?' ('+rows.length+' documenti)':'');root.append(count);
  if(!rows.length&&filters.taxa.size===1){
   const taxon=obStandardLibrary.taxa.get([...filters.taxa][0]);
@@ -5804,9 +5903,12 @@ function obFOITaxonMeasures(container,taxon,sheets){
  block.open=d.rows.length<=1;
  add(block,'p','Elenco CTN valido dal 15 luglio 2026. I valori riguardano le singole voci riportate. Non costituiscono uno standard descrittivo o una soglia di esclusione.');
  if(d.note)add(block,'p',d.note);
- for(const [name,updated,p,size,years] of d.rows){
+ const lookup=sheets[0].metadata?.foi_italia_op_lookup59;
+ const showNames=obFOICheckNames(taxon,lookup,d)&&sheets.every(t=>JSON.stringify(t.metadata?.foi_italia_op_lookup59)===JSON.stringify(lookup));
+ for(const [i,[name,updated,p,size,years]] of d.rows.entries()){
   const row=add(block,'p','');row.dataset.foiFormName=name;
   add(row,'strong',name);
+  if(showNames&&lookup.rows[i][3])row.append(' · '+lookup.rows[i][3]);
   if(updated)row.append(document.createElement('br'),'Nuova nomenclatura · '+updated);
   row.append(document.createElement('br'),'Taglia in elenco '+size+' · Anni di esposizione '+years+' · pag. '+p);
  }

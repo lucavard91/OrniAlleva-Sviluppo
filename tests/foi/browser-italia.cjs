@@ -32,13 +32,24 @@ let browser;
   for(const name of ['ob_phenotype_components','ob_app_genetic_catalog_v1','ob_canary_color_combinations','ob_canarino_catalogo_selettore_v2'])db[name]=[];
   sb={from(name){
    if(!db[name]&&name!=='schede_giudizio')throw Error('Tabella non autorizzata '+name);
-   let rows=db[name]||[];
-   const q={select(){return q},eq(k,v){rows=rows.filter(r=>r[k]===v);return q},
+   let rows=db[name]||[],columns='*';
+   // La risposta contiene solo le colonne selezionate, anche nelle proiezioni JSON.
+   const project=row=>{
+    if(columns==='*')return row;
+    const out={};
+    for(const expr of columns.split(',')){
+     const [alias,value]=expr.trim().split(':');
+     const path=(value||alias).split('->');
+     out[alias]=path.reduce((r,k)=>r?.[k],row)??null;
+    }
+    return out;
+   };
+   const q={select(cols='*'){columns=cols;return q},eq(k,v){rows=rows.filter(r=>r[k]===v);return q},
     is(k,v){rows=rows.filter(r=>r[k]===v);return q},
     in(k,values){rows=rows.filter(r=>values.includes(r[k]));return q},
     order(k){rows=[...rows].sort((a,b)=>a[k]===b[k]?0:a[k]<b[k]?-1:1);return q},
     range(start,end){rows=rows.slice(start,end+1);return q},
-    then(resolve){resolve({data:rows,error:null})}};
+    then(resolve){resolve({data:rows.map(project),error:null})}};
    return q;
   }};
   // Show just the existing FOI screen and the app's native judge modal.
@@ -63,6 +74,61 @@ let browser;
  }
  // UI_CASES
  assert.deepEqual(setup,[201,40,689,458]);
+ const namesOP=await page.evaluate(async()=>{
+  const keys=new Map(),ids=new Set(),errors=[];
+  let labels=0,total=0;
+  for(const sheet of fixtures.ob_judging_sheet_templates){
+   const d=sheet.metadata?.foi_italia_op_lookup59;
+   if(!d||ids.has(sheet.taxon_id))continue;
+   ids.add(sheet.taxon_id);
+   const taxon=obStandardLibrary.taxa.get(sheet.taxon_id),m=sheet.metadata.foi_italia_op_table53;
+   if(!obFOICheckNames(taxon,d,m)||obFOICheckNames(taxon,{...d,sha256:'bad'},m)||obFOICheckNames({...taxon,id:'bad'},d,m)||
+      obFOICheckNames(taxon,{...d,rows:[['wrong','',2,'test']]},m))errors.push(['identità',taxon.id]);
+   const rows=[{taxon_id:taxon.id,lookup:d,measures:m},{taxon_id:taxon.id,lookup:{...d,scientific:'errato'},measures:m}];
+   if(obFOIIndexNames(obStandardLibrary.taxa,rows).size)errors.push(['incoerenza',taxon.id]);
+   const box=document.createElement('div');
+   obFOITaxonMeasures(box,taxon,[sheet]);
+   const shown=[...box.querySelectorAll('[data-foi-form-name]')];
+   for(const [i,[original,updated,p,it]] of d.rows.entries()){
+    total++;
+    if(it){
+     labels++;
+     if(!shown[i]?.textContent.includes(it))errors.push([original,it]);
+     const k=obStandardWordKey(it);
+     if(!keys.has(k))keys.set(k,new Set());
+     keys.get(k).add(taxon.id);
+    }
+    for(const n of [original,it,/^[A-Z]\S+\s+\S/.test(updated)?updated:''].filter(Boolean)){
+     const matches=obStandardLibrary.opNames.get(obStandardWordKey(n));
+     if(!matches?.get(taxon.id)?.rows.some(r=>r[0]===original&&r[2]===p&&r[1]===updated))errors.push(['indice',n]);
+    }
+   }
+  }
+  for(const [key,expected] of keys){
+   $('obStandardSpecies').value=key;
+   obStandardInputChanged('Species');
+   const found=obStandardTaxa();
+   if(found.length!==expected.size||found.some(t=>!expected.has(t.id)))errors.push(['denominazione',key,found.map(x=>x.scientific_name)]);
+   if(expected.size>1){
+    await obSearchStandard();
+    const root=$('obStandardResults');
+    if(root.querySelectorAll('button').length!==expected.size||root.querySelector('table')||$('obStandardDetail').children.length)errors.push(['ambigua',key]);
+    root.querySelector('button')?.click();
+    for(let i=0;i<24;i++)await Promise.resolve();
+    if(obStandardTaxa().length!==1||!expected.has(obStandardTaxa()[0].id)||!root.querySelector('table'))errors.push(['scelta',key]);
+   }
+  }
+  $('obStandardSpecies').value='conuro dipinto capp';
+  obStandardInputChanged('Species');obStandardSuggest('Species');
+  const hint=$('obStandardSpeciesHints').querySelector('button');
+  if(!hint?.textContent.includes('Pyrrhura roseifrons'))errors.push(['suggerimento',hint?.textContent]);
+  hint?.click();await obSearchStandard();
+  if(obStandardTaxa()[0]?.scientific_name!=='Pyrrhura roseifrons'||$('obStandardMutation').value)errors.push(['selezione']);
+  $('obStandardSpecies').value='';obStandardInputChanged('Species');
+  return {taxa:ids.size,rows:total,labels,distinct:keys.size,ambiguous:[...keys.values()].filter(s=>s.size>1).length,errors:errors.slice(0,8)};
+ });
+ console.log('Nomi in elenco OP',JSON.stringify(namesOP));
+ assert.deepEqual(namesOP,{taxa:380,rows:762,labels:755,distinct:749,ambiguous:2,errors:[]});
  const proofEFI=await page.evaluate(async()=>{
   const rows=window.fixtures.ob_standard_criteria.filter(c=>c.metadata?.foi_italia_page57);
   const versions=new Set(rows.map(c=>c.standard_version_id)),items=new Set(),files=new Set();
@@ -672,6 +738,12 @@ let browser;
   fs.writeFileSync(process.env.FOI_VARIANTS,[labels,...coverage.results].map(row=>row.map(quote).join(',')).join('\n')+'\n');
  }
  const uiCases=[
+ ['Conuro di Hispaniola',0,/Scegli il nome scientifico/],
+ ['Pappagallo dei fichi petto giallo',0,/Scegli il nome scientifico/],
+ ['Conuro dipinto cappuccio rosso',1,/Pyrrhura roseifrons parvifrons/],
+ ['Pyrilia pulchra',1,/Papp. faccia rossa/],
+ ['Insep. di Fischer Blu',1,/Agapornis fischeri/],
+ ['Parrocchetto coda lunga di Natuna',1,/Psittacula longicauda defontainei/],
  ['Tortora dal collare africana Albino',2,/leggermente inferiore/],
  ['Diamante Mandarino Charcoal Grigio Diluito',2,/8 aprile 2026 · voce 3/],
  ['Fanello',2,/difetto irreversibile/],
