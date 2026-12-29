@@ -63,7 +63,20 @@ for table, block, key in [
         for entry in doc.get("entries", [doc]):
             verify(block, entry)
 
-if counts != {50: 772, 51: 389, 52: 843}:
+species = {}
+templates = json.loads((export / "ob_judging_sheet_templates.json").read_text())
+for row in templates:
+    doc = (row["metadata"] or {}).get("foi_italia_efi_group54")
+    if doc:
+        if species.setdefault(row["taxon_id"], doc) != doc:
+            raise ValueError("Griglie non coerenti")
+for doc in species.values():
+    verify(54, doc)
+    if doc["age_exception"]:
+        for tag, page in [("O", 10), ("C", 18)]:
+            if doc["scientific"] not in " ".join(books[tag][1][page - 1]):
+                raise ValueError(doc["scientific"])
+if counts != {50: 772, 51: 389, 52: 843, 54: 217}:
     raise ValueError(counts)
 print("Coppie per blocco", dict(counts), "totale", sum(counts.values()), "distinte per prospetto e pagina", len(seen))
 

@@ -350,6 +350,39 @@ let browser;
  });
  console.log('Estratti EFI',JSON.stringify(efi).slice(0,440));
  assert.deepEqual(efi,{blocks:{45:{docs:2,profiles:37,items:205,partial:2},46:{docs:3,profiles:25,items:103,partial:0,notices:2},47:{docs:4,profiles:21,items:117,partial:0,notices:3},48:{docs:4,profiles:10,items:103,partial:0,notices:5}},errors:[]});
+ const groupsEFI=await page.evaluate(async()=>{
+  const stats={species:0,refs:0,age:0,organetto:0},errors=[];
+  $('obStandardMutation').value='';$('obStandardBreed').value='';
+  for(const t of obStandardLibrary.taxa.values()){
+   if(t.group_code!=='EFI'||!t.active)continue;
+   const sheets=fixtures.ob_judging_sheet_templates.filter(j=>j.taxon_id===t.id&&j.is_current&&
+    j.organization_id==='FOI'&&j.official_sheet&&j.status==='VERIFIED'&&j.source_id==='src:foi:efi:scheda-2026-09-07');
+   if(sheets.length!==2||new Set(sheets.map(j=>j.metadata?.grid_code)).size!==2)errors.push('griglie '+t.scientific_name);
+   const meta=sheets[0]?.metadata?.foi_italia_efi_group54;
+   const root=document.createElement('div');
+   await obRenderStandardJudging(null,root,obStandardRequest,{taxon_id:t.id,title:t.common_name});
+   const box=root.querySelector('[data-foi-efi-species]');
+   if(t.scientific_name==='Acanthis flammea'){
+    if(!root.querySelector('[data-foi-efi-competition]')?.textContent.includes('Singolo GH42'))errors.push('organetto');
+    stats.organetto++;
+    continue;
+   }
+   const lines=[...root.querySelectorAll('[data-foi-competition] p')];
+   if(!meta||root.querySelectorAll('[data-foi-efi-species]').length!==1||box.dataset.foiEfiSpecies!==t.id||
+      lines.length!==meta.refs.length||box.textContent.includes('fino a tre anni')!==meta.age_exception||
+      meta.refs.some(([k,p,st,one,scope],i)=>!lines[i].textContent.includes('Singolo '+one+' · Stamm '+st+' · pag. '+p)||
+       !lines[i].textContent.includes(scope)))errors.push(t.scientific_name);
+   if(box?.textContent.includes('fino a tre anni'))stats.age++;
+   stats.species++;stats.refs+=lines.length;
+   const negative=document.createElement('div');
+   obFOIEFISpecies(negative,t,sheets,'nome incerto');
+   obFOIEFISpecies(negative,t,[sheets[0],{metadata:{}}],'');
+   if(negative.children.length)errors.push('negativo '+t.common_name);
+  }
+  return {stats,errors:errors.slice(0,6)};
+ });
+ console.log('Categorie di specie EFI',JSON.stringify(groupsEFI));
+ assert.deepEqual(groupsEFI,{stats:{species:70,refs:217,age:8,organetto:1},errors:[]});
  const sizeOP=await page.evaluate(async()=>{
   const stats={taxa:0,forms:0,unmatched:0,newNames:0},errors=[];
   const scratch=document.createElement('div');
@@ -560,6 +593,11 @@ let browser;
  ['Canarino Rasmi Persian',1,/stampa E330 /],
  ['Canarino rosso mosaico',1,/Singolo D40 /],
  ['Canarino bianco recessivo',1,/Singolo D60 /],
+ ['Rhodospiza obsoleta',2,/fino a tre anni/],
+ ['Coturnix japonica',2,/Singolo P2 /],
+ ['Turdus merula',2,/Singolo GH248 /],
+ ['Geopelia striata',2,/Singolo O10 /],
+ ['Carduelis citrinella',2,/Singolo GH138 /],
  ['Amazona agilis',1,/Taglia in elenco 25 · Anni di esposizione 7/],
  ['Pyrrhura calliptera',1,/Taglia in elenco 22 · Anni di esposizione 3/],
  ['Agapornis fischeri Blu',1,/Taglia in elenco 15 · Anni di esposizione 3/],

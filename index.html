@@ -5374,7 +5374,7 @@ function obFOIShowCodes(root,refs,heading='Categorie di concorso FOI 2026'){
  for(const row of refs){
   if(!Array.isArray(row))continue;
   const [book,p,team,single,scope]=row;
-  if(!Object.hasOwn(labels,book)||!Number.isInteger(p)||p<1||![team,single].every(n=>/^(?:J-|GH|FH|O|[A-E])\d+$/.test(n)))continue;
+  if(!Object.hasOwn(labels,book)||!Number.isInteger(p)||p<1||![team,single].every(n=>/^(?:J-|GH|FH|O|P|[A-E])\d+$/.test(n)))continue;
   const para=document.createElement('p'),label=document.createElement('strong');
   label.textContent=labels[book]+(scope?' · '+scope:'');
   const uncertain=book==='C'&&team==='E319'&&single==='E330';
@@ -5677,6 +5677,31 @@ function obFOIManualNote(template){
  if(scope?.section==='T'&&scope.taxon_id===template?.taxon_id)return scope.note;
  return obFOIScaleProof(template)?.note||meta.foi_italia_gap_block35?.note;
 }
+function obFOIEFISpecies(container,taxon,sheets,term){
+ if(taxon?.group_code!=='EFI'||sheets.length!==2||obStandardWordKey(term))return;
+ const d=sheets[0]?.metadata?.foi_italia_efi_group54;
+ if(!d){
+  if(taxon.scientific_name==='Acanthis flammea'){
+   const v=sheets[0].metadata?.foi_italia_organetto_block49?.variants?.find(x=>x.name==='Ancestrale');
+   if(v&&sheets.every(t=>t.metadata?.foi_italia_organetto_block49?.taxon_id===taxon.id))obFOIEFICompetition(container,taxon.id,v.variant_id);
+  }
+  return;
+ }
+ if(d.issuer!=='FOI'||d.season!==2026||d.taxon_id!==taxon.id||d.scientific!==taxon.scientific_name||
+    d.standard_confirmed!==false||!['SPECIE','GRUPPO','CONDIZIONE'].includes(d.scope)||!Array.isArray(d.refs)||
+    !sheets.every(t=>JSON.stringify(t.metadata?.foi_italia_efi_group54)===JSON.stringify(d))||
+    !d.refs.every(r=>Array.isArray(r)&&['C','O'].includes(r[0])&&/^(FH|GH|O|P)\d+$/.test(r[2])&&
+     r[3]===r[2].replace(/\d+$/,n=>String(Number(n)+1)))||!['C','O'].every(k=>d.refs.some(r=>r[0]===k)))return;
+ const add=(parent,tag,t)=>{const el=document.createElement(tag);el.textContent=t;parent.append(el);return el;};
+ const block=add(container,'details','');block.className='card';block.dataset.foiEfiSpecies=taxon.id;
+ add(block,'summary','Categorie FOI 2026 · '+taxon.common_name);
+ const header={SPECIE:'Voce di specie nel campionato.',GRUPPO:'Voce di gruppo. Verificare il raggruppamento adottato dalla mostra.',CONDIZIONE:'Controllare la forma o la denominazione indicata nella tabella.'};
+ add(block,'p',header[d.scope]+' Sono riportate le righe di riferimento per la specie. Le mutazioni possono avere altre categorie.');
+ if(d.note)add(block,'p',d.note);
+ if(d.age_exception===true)add(block,'p','Classe A · Per questa specie la nota FOI consente l’esposizione fino a tre anni di età per i soggetti che mutano dopo due anni. Vedi campionati pag. 18 e mostre pag. 10.');
+ obFOIShowCodes(block,d.refs,'Prospetti italiani');
+ add(block,'p','Il codice riguarda l’iscrizione. Non certifica la descrizione individuale né la scelta della griglia.');
+}
 function obFOITaxonMeasures(container,taxon,sheets){
  if(taxon?.group_code!=='PSITTACIFORMI'||!sheets.length)return;
  const d=sheets[0].metadata?.foi_italia_op_table53;
@@ -5765,6 +5790,7 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
    }
   }
   obFOITaxonMeasures(container,taxon,populated);
+  obFOIEFISpecies(container,taxon,populated,requested);
   for(const sheet of populated){
    if(sheet.source_id==='src:foi:canto:timbrado')continue;
    const section=add(container,'details','');
