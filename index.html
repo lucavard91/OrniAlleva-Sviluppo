@@ -5367,17 +5367,18 @@ function obFOIOPEntry(v,term){
 }
 function obFOIShowCodes(root,refs,heading='Categorie di concorso FOI 2026'){
  if(!Array.isArray(refs)||!refs.length)return;
- const labels={C:'Campionati',O:'Mostre ornitologiche',B:'Tipo B'};
+ const labels={C:'Campionati',O:'Mostre ornitologiche',B:'Tipo B','1':'Alternativa 1','2':'Alternativa 2','3':'Alternativa 3'};
  const section=document.createElement('section');
  section.dataset.foiCompetition='2026';
  const title=document.createElement('h4');title.textContent=heading;section.append(title);
  for(const row of refs){
   if(!Array.isArray(row))continue;
   const [book,p,team,single,scope]=row;
-  if(!Object.hasOwn(labels,book)||!Number.isInteger(p)||p<1||![team,single].every(n=>/^(?:J-|GH|FH|O)\d+$/.test(n)))continue;
+  if(!Object.hasOwn(labels,book)||!Number.isInteger(p)||p<1||![team,single].every(n=>/^(?:J-|GH|FH|O|[A-E])\d+$/.test(n)))continue;
   const para=document.createElement('p'),label=document.createElement('strong');
   label.textContent=labels[book]+(scope?' · '+scope:'');
-  para.append(label,document.createElement('br'),'Singolo '+single+' · Stamm '+team+' · pag. '+p);
+  const uncertain=book==='C'&&team==='E319'&&single==='E330';
+  para.append(label,document.createElement('br'),(uncertain?'Singolo da verificare · stampa ':'Singolo ')+single+' · Stamm '+team+' · pag. '+p);
   section.append(para);
  }
  if(!section.querySelector('p'))return;
@@ -5385,6 +5386,50 @@ function obFOIShowCodes(root,refs,heading='Categorie di concorso FOI 2026'){
  link.href='https://www.foi.it/mostre-ornitologiche-giudici/categorie-a-concorso-2026-campionati-mostre-ornitologiche-mostre-internazionali.html';
  link.target='_blank';link.rel='noopener noreferrer';link.textContent='Tabelle ufficiali FOI 2026';
  section.append(link);root.append(section);
+}
+function obFOICanaryCompetition(parent,v,profile=null){
+ const d=v?.metadata?.foi_italia_canary52;
+ if(!d||!v.is_current||d.season!==2026||d.issuer!=='FOI'||d.standard_confirmed!==false||
+   d.taxon_id!==v.taxon_id||d.version_id!==v.id||d.breed_id!==v.breed_id||!Array.isArray(d.entries))return;
+ const breed=obStandardLibrary.breeds.get(v.breed_id);
+ const name=breed?.name||profile?.name;
+ if(!name||(!breed&&(!profile||v.breed_id||!v.metadata.foi_italia_colour_block36?.profiles?.includes(profile))))return;
+ const rows=d.entries.filter(x=>x.name===name);
+ if(rows.length!==1)return;
+ const x=rows[0],books=breed?['C','O']:['C','O','1','2','3'];
+ if(books.some(b=>!/^[a-f0-9]{64}$/.test(d.tables?.[b]))||!Array.isArray(x.refs)||!x.refs.length)return;
+ if(!x.refs.every(r=>{
+  if(!Array.isArray(r)||!books.includes(r[0])||!Number.isInteger(r[1])||r[1]<1||r[1]>16)return false;
+  const pattern=breed?/^[ABCE]\d+$/:/^D\d+$/;
+  if(!pattern.test(r[2])||!pattern.test(r[3])||r[2][0]!==r[3][0])return false;
+  const code=Number(r[2].slice(1));
+  return code%2===1&&(Number(r[3].slice(1))===code+1||
+   (name==='Rasmi Persian'&&r[0]==='C'&&r[2]==='E319'&&r[3]==='E330'));
+ }))return;
+ const box=document.createElement('details');box.className='card';box.dataset.foiCanary=name;
+ const summary=document.createElement('summary');summary.textContent='Codici di concorso FOI 2026 · '+name;
+ box.append(summary);
+ const add=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;};
+ add(box,'p','Scegli il prospetto indicato nel programma della mostra. I codici di iscrizione sono separati dai punti della scheda.');
+ const label=add(box,'label','Tabella da consultare');
+ const select=add(label,'select','');
+ select.style.width='100%';select.style.maxWidth='100%';select.setAttribute('aria-label','Tabella di concorso FOI 2026');
+ const labels={C:'Campionati italiani e regionali',O:'Mostre ornitologiche','1':'Alternativa 1 · campionati','2':'Alternativa 2 · mosaico','3':'Alternativa 3 · massima estensione'};
+ for(const id of books)add(select,'option',labels[id]).value=id;
+ const result=add(box,'div','');result.setAttribute('aria-live','polite');
+ const render=()=>{
+  const selected=select.value;
+  result.replaceChildren();
+  const refs=x.refs.filter(r=>r[0]===selected);
+  if(!refs.length){
+   add(result,'p','Non risulta una voce distinta per questa combinazione. Chiedere conferma alla mostra.');
+  }else{
+   obFOIShowCodes(result,refs,'Righe della tabella selezionata');
+   if(x.couple&&/^[ABC]3$/.test(x.couple)&&refs[0][2][0]===x.couple[0])add(result,'p','Coppia '+x.couple);
+  }
+  if(x.note)add(result,'p',x.note);
+ };
+ select.addEventListener('change',render);render();parent.append(box);
 }
 function obFOIEFICompetition(parent,taxonId,variantId,form=null){
  const row=obStandardLibrary.variants.get(variantId),d=row?.metadata?.foi_italia_categories51;
@@ -5769,7 +5814,7 @@ async function obOpenStandard(id){
    const h=document.createElement('h3');h.textContent='Timbrado Spagnolo · Classico e Floreado';
    const p=document.createElement('p');p.textContent='Lo standard è stato ratificato dalla FOI. Il confronto delle due schede con gli originali federali è ancora da fare. I punteggi della copia del club sono esclusi da questa consultazione.';
    const a=document.createElement('a');a.textContent='Ratifica del CDF del 3 e 4 febbraio 2023';a.href='https://www.foi.it/news-documenti-pubblicazioni/verbali/consiglio-direttivo-federale/verbale-cdf-3-e-4-febbraio-2023.html';a.target='_blank';a.rel='noopener noreferrer';
-   root.append(h,p,a);return;
+   root.append(h,p,a);obFOICanaryCompetition(root,v);return;
   }
   const op=!$('obStandardBreed')?.value.trim()&&obFOIOPEntry(v,$('obStandardMutation')?.value);
   if(op){
@@ -5877,6 +5922,7 @@ async function obOpenStandard(id){
   }
   if(harz)add(root,'p','È disponibile la griglia di ascolto. La scheda dei punteggi non documenta una descrizione completa dei tour.');
   if(profile?.note)add(root,'p',profile.note);
+  obFOICanaryCompetition(root,v,profile);
   if(!sourceRef)add(root,'p','Documentazione italiana FOI · '+(v.version_label||'Edizione non indicata'));
   add(root,'p',obStandardScopeLabel(v));
   const italyVerified=v.metadata?.foi_italia_review?.state==='FOI_VIGENTE_VERIFICATO';

@@ -1,0 +1,844 @@
+Ambito,Voce,Tabella,Pagina,Stamm,Singolo,Coppia,Indicazione,Verifica
+Razza,Norwich,C,7,E49,E50,,Lipocromico giallo brinato unicolore,
+Razza,Norwich,C,7,E51,E52,,Melaninico brinato unicolore,
+Razza,Norwich,C,7,E53,E54,,Brinato pezzato lipocromico giallo > 50%,
+Razza,Norwich,C,7,E55,E56,,Brinato pezzato melaninico > 50%,
+Razza,Norwich,C,7,E57,E58,,Lipocromico giallo intenso unicolore,
+Razza,Norwich,C,7,E59,E60,,Melaninico intenso unicolore,
+Razza,Norwich,C,7,E61,E62,,Intenso pezzato lipocromico giallo > 50%,
+Razza,Norwich,C,7,E63,E64,,Intenso pezzato melaninico > 50%,
+Razza,Norwich,C,7,E65,E66,,Fondo bianco lipocromico-melaninico unicolore e pezzato,
+Razza,Norwich,O,4,E33,E34,,Brinato,
+Razza,Norwich,O,4,E35,E36,,Intenso,
+Razza,Norwich,O,4,E37,E38,,Fondo bianco lipocromico-melaninico e pezzato,
+Razza,Gibber Italicus,C,10,E551,E552,,Lipocromico 100%,
+Razza,Gibber Italicus,C,10,E553,E554,,Melaninico 100%,
+Razza,Gibber Italicus,C,10,E555,E556,,Fattore bianco (bianco-ardesia e loro pezzature),
+Razza,Gibber Italicus,C,10,E557,E558,,Lipocromico pezzato · lipocromo > 50%,
+Razza,Gibber Italicus,C,10,E559,E560,,Melaninico pezzato · melanina > 50%,
+Razza,Gibber Italicus,C,11,E561,E562,,Adulto (anello 2025),
+Razza,Gibber Italicus,O,6,E489,E490,,Lipocromico 100%,
+Razza,Gibber Italicus,O,6,E491,E492,,Melaninico 100%,
+Razza,Gibber Italicus,O,6,E493,E494,,Pezzato,
+Razza,Gibber Italicus,O,6,E495,E496,,Adulto (anello 2025),
+Razza,Arricciato del Sud,C,10,E529,E530,,Lipocromico 100%,
+Razza,Arricciato del Sud,C,10,E531,E532,,Melaninico 100%,
+Razza,Arricciato del Sud,C,10,E533,E534,,Fattore bianco (bianco-ardesia e loro pezzature),
+Razza,Arricciato del Sud,C,10,E535,E536,,Lipocromico pezzato · lipocromo > 50%,
+Razza,Arricciato del Sud,C,10,E537,E538,,Melaninico pezzato · melanina > 50%,
+Razza,Arricciato del Sud,C,10,E539,E540,,Adulto (anello 2025),
+Razza,Arricciato del Sud,O,6,E471,E472,,Lipocromico 100%,
+Razza,Arricciato del Sud,O,6,E473,E474,,Melaninico 100%,
+Razza,Arricciato del Sud,O,6,E475,E476,,Pezzato,
+Razza,Arricciato del Sud,O,6,E477,E478,,Adulto (anello 2025),
+Razza,Gibboso,C,10,E517,E518,,Lipocromico 100%,
+Razza,Gibboso,C,10,E519,E520,,Melaninico 100%,
+Razza,Gibboso,C,10,E521,E522,,Fattore bianco (bianco-ardesia e loro pezzature),
+Razza,Gibboso,C,10,E523,E524,,Lipocromico pezzato · lipocromo > 50%,
+Razza,Gibboso,C,10,E525,E526,,Melaninico pezzato · melanina > 50%,
+Razza,Gibboso,C,10,E527,E528,,Adulto (anello 2025),
+Razza,Gibboso,O,6,E467,E468,,Voce di razza,
+Razza,Gibboso,O,6,E469,E470,,Adulto (anello 2025),
+Razza,Giraldillo Sevillano,C,11,E563,E564,,Voce di razza,
+Razza,Giraldillo Sevillano,C,11,E565,E566,,Adulto (anello 2025),
+Razza,Giraldillo Sevillano,O,6,E497,E498,,Voce di razza,
+Razza,Giraldillo Sevillano,O,6,E499,E500,,Adulto (anello 2025),
+Razza,Crested / Crest-Bred,C,7,E67,E68,,Crested lipocromico giallo unicolore (2025-2026),
+Razza,Crested / Crest-Bred,C,7,E69,E70,,Crested melaninico unicolore (2025-2026),
+Razza,Crested / Crest-Bred,C,7,E71,E72,,Crested pezzato (2025-2026),
+Razza,Crested / Crest-Bred,C,7,E73,E74,,Crested fondo bianco lipocromico-melaninico unicolore e pezzato (2025-2026),
+Razza,Crested / Crest-Bred,C,7,E75,E76,,Crest-bred lipocromico giallo unicolore (2025-2026),
+Razza,Crested / Crest-Bred,C,7,E77,E78,,Crest-bred melaninico unicolore (2025-2026),
+Razza,Crested / Crest-Bred,C,7,E79,E80,,Crest-bred pezzato (2025-2026),
+Razza,Crested / Crest-Bred,C,7,E81,E82,,Crest-bred fondo bianco lipocromico-melaninico unicolore e pezzato (2025-2026),
+Razza,Crested / Crest-Bred,O,4,E39,E40,,Crest-bred (2025-2026),
+Razza,Crested / Crest-Bred,O,4,E41,E42,,Crested (2025-2026),
+Razza,Crested / Crest-Bred,O,4,E43,E44,,Crest-bred fondo bianco lipocromico-melaninico e pezzato (2025-2026),
+Razza,Crested / Crest-Bred,O,4,E45,E46,,Crested fondo bianco lipocromico-melaninico e pezzato (2025-2026),
+Razza,Rogetto,C,10,E459,E460,,Lipocromico 100%,
+Razza,Rogetto,C,10,E461,E462,,Melaninico 100%,
+Razza,Rogetto,C,10,E463,E464,,Fattore bianco (bianco-ardesia e loro pezzature),
+Razza,Rogetto,C,10,E465,E466,,Lipocromico pezzato · lipocromo > 50%,
+Razza,Rogetto,C,10,E467,E468,,Melaninico pezzato · melanina > 50%,
+Razza,Rogetto,C,10,E469,E470,,Adulto (anello 2025),
+Razza,Rogetto,O,5,E441,E442,,Voce di razza,
+Razza,Rogetto,O,5,E443,E444,,Adulto (anello 2025),
+Razza,Ciuffato Tedesco,C,7,E1,E2,,Lipocromico (brinato/intenso/mosaico),
+Razza,Ciuffato Tedesco,C,7,E3,E4,,Melaninico (brinato/intenso/mosaico),
+Razza,Ciuffato Tedesco,C,7,E5,E6,,Fondo bianco lipocromico-melaninico,
+Razza,Ciuffato Tedesco,O,4,E1,E2,,Lipocromico,
+Razza,Ciuffato Tedesco,O,4,E3,E4,,Melaninico,
+Razza,Ciuffato Tedesco,O,4,E5,E6,,Fondo bianco lipocromico-melaninico,
+Razza,Rasmi Persian,C,9,E315,E316,,Brinato unicolore,La riga Brinato pezzato dei campionati riporta E319 e E330 a pag. 9. Il singolo è fuori sequenza. Verificarlo prima di iscrivere il soggetto.
+Razza,Rasmi Persian,C,9,E317,E318,,Intenso unicolore,La riga Brinato pezzato dei campionati riporta E319 e E330 a pag. 9. Il singolo è fuori sequenza. Verificarlo prima di iscrivere il soggetto.
+Razza,Rasmi Persian,C,9,E319,E330,,"Brinato pezzato · codice singolo anomalo nel modulo, da confermare",La riga Brinato pezzato dei campionati riporta E319 e E330 a pag. 9. Il singolo è fuori sequenza. Verificarlo prima di iscrivere il soggetto.
+Razza,Rasmi Persian,C,9,E321,E322,,Intenso pezzato,La riga Brinato pezzato dei campionati riporta E319 e E330 a pag. 9. Il singolo è fuori sequenza. Verificarlo prima di iscrivere il soggetto.
+Razza,Rasmi Persian,C,9,E323,E324,,Fondo bianco lipocromico-melaninico unicolore e pezzato,La riga Brinato pezzato dei campionati riporta E319 e E330 a pag. 9. Il singolo è fuori sequenza. Verificarlo prima di iscrivere il soggetto.
+Razza,Rasmi Persian,O,5,E147,E148,,Brinato,La riga Brinato pezzato dei campionati riporta E319 e E330 a pag. 9. Il singolo è fuori sequenza. Verificarlo prima di iscrivere il soggetto.
+Razza,Rasmi Persian,O,5,E149,E150,,Intenso,La riga Brinato pezzato dei campionati riporta E319 e E330 a pag. 9. Il singolo è fuori sequenza. Verificarlo prima di iscrivere il soggetto.
+Razza,Rasmi Persian,O,5,E151,E152,,Fondo bianco lipocromico-melaninico e pezzato,La riga Brinato pezzato dei campionati riporta E319 e E330 a pag. 9. Il singolo è fuori sequenza. Verificarlo prima di iscrivere il soggetto.
+Razza,Border,C,8,E121,E122,,Lipocromico giallo brinato unicolore,
+Razza,Border,C,8,E123,E124,,Melaninico brinato unicolore,
+Razza,Border,C,8,E125,E126,,Brinato pezzato lipocromico giallo > 50%,
+Razza,Border,C,8,E127,E128,,Brinato pezzato melaninico > 50%,
+Razza,Border,C,8,E129,E130,,Lipocromico giallo intenso unicolore,
+Razza,Border,C,8,E131,E132,,Melaninico intenso unicolore,
+Razza,Border,C,8,E133,E134,,Intenso pezzato lipocromico giallo > 50%,
+Razza,Border,C,8,E135,E136,,Intenso pezzato melaninico > 50%,
+Razza,Border,C,8,E137,E138,,Fondo bianco lipocromico-melaninico unicolore e pezzato,
+Razza,Border,O,4,E59,E60,,Brinato,
+Razza,Border,O,4,E61,E62,,Intenso,
+Razza,Border,O,4,E63,E64,,Fondo bianco lipocromico-melaninico e pezzato,
+Razza,Scotch Fancy,C,8,E159,E160,,Lipocromico giallo brinato unicolore,
+Razza,Scotch Fancy,C,8,E161,E162,,Melaninico brinato unicolore,
+Razza,Scotch Fancy,C,8,E163,E164,,Brinato pezzato lipocromico giallo > 50%,
+Razza,Scotch Fancy,C,8,E165,E166,,Brinato pezzato melaninico > 50%,
+Razza,Scotch Fancy,C,8,E167,E168,,Intenso unicolore e pezzato,
+Razza,Scotch Fancy,C,8,E169,E170,,Fondo bianco lipocromico unicolore e pezzato lipocromo > 50%,
+Razza,Scotch Fancy,C,8,E171,E172,,Fondo bianco melaninico unicolore e pezzato melanina > 50%,
+Razza,Scotch Fancy,O,4,E71,E72,,Brinato,
+Razza,Scotch Fancy,O,4,E73,E74,,Intenso,
+Razza,Scotch Fancy,O,4,E75,E76,,Fondo bianco lipocromico-melaninico e pezzato,
+Razza,Bossu Belga,C,8,E231,E232,,Lipocromico giallo brinato unicolore,
+Razza,Bossu Belga,C,8,E233,E234,,Melaninico brinato unicolore,
+Razza,Bossu Belga,C,9,E235,E236,,Brinato pezzato lipocromico giallo > 50%,
+Razza,Bossu Belga,C,9,E237,E238,,Brinato pezzato melaninico > 50%,
+Razza,Bossu Belga,C,9,E239,E240,,Intenso unicolore e pezzato,
+Razza,Bossu Belga,C,9,E241,E242,,Fondo bianco lipocromico-melaninico unicolore e pezzato,
+Razza,Bossu Belga,O,5,E99,E100,,Brinato,
+Razza,Bossu Belga,O,5,E101,E102,,Intenso,
+Razza,Bossu Belga,O,5,E103,E104,,Fondo bianco lipocromico-melaninico e pezzato,
+Razza,Arricciato del Nord,C,10,E447,E448,,Lipocromico 100%,
+Razza,Arricciato del Nord,C,10,E449,E450,,Melaninico 100%,
+Razza,Arricciato del Nord,C,10,E451,E452,,Fattore bianco (bianco-ardesia e loro pezzature),
+Razza,Arricciato del Nord,C,10,E453,E454,,Lipocromico pezzato · lipocromo > 50%,
+Razza,Arricciato del Nord,C,10,E455,E456,,Melaninico pezzato · melanina > 50%,
+Razza,Arricciato del Nord,C,10,E457,E458,,Adulto (anello 2025),
+Razza,Arricciato del Nord,O,5,E433,E434,,Lipocromico 100%,
+Razza,Arricciato del Nord,O,5,E435,E436,,Melaninico 100%,
+Razza,Arricciato del Nord,O,5,E437,E438,,Pezzato,
+Razza,Arricciato del Nord,O,5,E439,E440,,Adulto (anello 2025),
+Razza,Arricciato di Parigi,C,9,E413,E414,,Lipocromico 100%,
+Razza,Arricciato di Parigi,C,9,E415,E416,,Melaninico 100%,
+Razza,Arricciato di Parigi,C,9,E417,E418,,"Fondo bianco ed arancio (bianco, ardesia, fawn, arancio, cinnamon-arancio e loro pezzature )",
+Razza,Arricciato di Parigi,C,9,E419,E420,,Lipocromico pezzato · lipocromo > 50%,
+Razza,Arricciato di Parigi,C,9,E421,E422,,Melaninico pezzato · melanina > 50%,
+Razza,Arricciato di Parigi,C,9,E423,E424,,Adulto (anello 2025),
+Razza,Arricciato di Parigi,O,5,E409,E410,,"Fondo bianco ed arancio (bianco, ardesia, fawn, arancio, cinnamon-arancio e loro pezzature )",
+Razza,Arricciato di Parigi,O,5,E411,E412,,Lipocromico 100%,
+Razza,Arricciato di Parigi,O,5,E413,E414,,Melaninico 100%,
+Razza,Arricciato di Parigi,O,5,E415,E416,,Pezzato,
+Razza,Arricciato di Parigi,O,5,E417,E418,,Adulto (anello 2025),
+Razza,Bernois,C,9,E255,E256,,Brinato unicolore,
+Razza,Bernois,C,9,E257,E258,,Intenso unicolore,
+Razza,Bernois,C,9,E259,E260,,Brinato pezzato,
+Razza,Bernois,C,9,E261,E262,,Intenso pezzato,
+Razza,Bernois,C,9,E263,E264,,Fondo bianco lipocromico-melaninico unicolore e pezzato,
+Razza,Bernois,O,5,E113,E114,,Brinato,
+Razza,Bernois,O,5,E115,E116,,Intenso,
+Razza,Bernois,O,5,E117,E118,,Fondo bianco lipocromico-melaninico e pezzato,
+Razza,London Fancy,C,7,E15,E16,,Giallo brinato (2025-2026),
+Razza,London Fancy,C,7,E17,E18,,Giallo intenso (2025-2026),
+Razza,London Fancy,C,7,E19,E20,,Bianco (2025-2026),
+Razza,London Fancy,O,4,E15,E16,,Giallo brinato (2025-2026),
+Razza,London Fancy,O,4,E17,E18,,Giallo intenso (2025-2026),
+Razza,London Fancy,O,4,E19,E20,,Bianco (2025-2026),
+Razza,Yorkshire,C,8,E213,E214,,Lipocromico giallo brinato unicolore,
+Razza,Yorkshire,C,8,E215,E216,,Melaninico brinato unicolore,
+Razza,Yorkshire,C,8,E217,E218,,Brinato pezzato lipocromico giallo > 50%,
+Razza,Yorkshire,C,8,E219,E220,,Brinato pezzato melaninico > 50%,
+Razza,Yorkshire,C,8,E221,E222,,Lipocromico giallo intenso unicolore,
+Razza,Yorkshire,C,8,E223,E224,,Melaninico intenso unicolore,
+Razza,Yorkshire,C,8,E225,E226,,Intenso pezzato lipocromico giallo > 50%,
+Razza,Yorkshire,C,8,E227,E228,,Intenso pezzato melaninico > 50%,
+Razza,Yorkshire,C,8,E229,E230,,Fondo bianco lipocromico-melaninico unicolore e pezzato,
+Razza,Yorkshire,O,5,E93,E94,,Brinato,
+Razza,Yorkshire,O,5,E95,E96,,Intenso,
+Razza,Yorkshire,O,5,E97,E98,,Fondo bianco lipocromico-melaninico e pezzato,
+Razza,Harzer Roller,C,1,A1,A2,A3,,
+Razza,Harzer Roller,O,1,A1,A2,A3,,
+Razza,Arricciato Svizzero,C,10,E541,E542,,Voce di razza,
+Razza,Arricciato Svizzero,C,10,E543,E544,,Adulto (anello 2025),
+Razza,Arricciato Svizzero,O,6,E479,E480,,Voce di razza,
+Razza,Arricciato Svizzero,O,6,E481,E482,,Adulto (anello 2025),
+Razza,Munchener,C,9,E265,E266,,Brinato unicolore,
+Razza,Munchener,C,9,E267,E268,,Intenso unicolore,
+Razza,Munchener,C,9,E269,E270,,Brinato pezzato,
+Razza,Munchener,C,9,E271,E272,,Intenso pezzato,
+Razza,Munchener,C,9,E273,E274,,Fondo bianco lipocromico-melaninico unicolore e pezzato,
+Razza,Munchener,O,5,E119,E120,,Brinato,
+Razza,Munchener,O,5,E121,E122,,Intenso,
+Razza,Munchener,O,5,E123,E124,,Fondo bianco lipocromico-melaninico e pezzato,
+Razza,Lizard,C,7,E83,E84,,Argentato calotta netta o quasi netta,
+Razza,Lizard,C,7,E85,E86,,Argentato calotta spezzata,
+Razza,Lizard,C,7,E87,E88,,Argentato calotta mancante o quasi mancante,
+Razza,Lizard,C,7,E89,E90,,Dorato calotta netta o quasi netta,
+Razza,Lizard,C,7,E91,E92,,Dorato calotta spezzata,
+Razza,Lizard,C,7,E93,E94,,Dorato calotta mancante o quasi mancante,
+Razza,Lizard,C,7,E95,E96,,Blu calotta netta o quasi netta,
+Razza,Lizard,C,7,E97,E98,,Blu calotta spezzata,
+Razza,Lizard,C,8,E99,E100,,Blu calotta mancante o quasi mancante,
+Razza,Lizard,O,4,E47,E48,,Argentato,
+Razza,Lizard,O,4,E49,E50,,Dorato,
+Razza,Lizard,O,4,E51,E52,,Blu,
+Razza,Benacus,C,10,E545,E546,,Testa liscia,
+Razza,Benacus,C,10,E547,E548,,Testa ciuffata,
+Razza,Benacus,C,10,E549,E550,,Adulto (anello 2025),
+Razza,Benacus,O,6,E483,E484,,Testa liscia,
+Razza,Benacus,O,6,E485,E486,,Testa ciuffata,
+Razza,Benacus,O,6,E487,E488,,Adulto (anello 2025),
+Razza,Torzuino,C,11,E567,E568,,Testa ciuffata lipocromico 100%,
+Razza,Torzuino,C,11,E569,E570,,Testa ciuffata melanico 100%,
+Razza,Torzuino,C,11,E571,E572,,Testa ciuffata pezzato,
+Razza,Torzuino,C,11,E573,E574,,Testa liscia lipocromico 100%,
+Razza,Torzuino,C,11,E575,E576,,Testa liscia melanico 100%,
+Razza,Torzuino,C,11,E577,E578,,Testa liscia pezzato,
+Razza,Torzuino,C,11,E579,E580,,Adulto (anello 2025),
+Razza,Torzuino,O,6,E501,E502,,Testa ciuffata lipocromico 100%,
+Razza,Torzuino,O,6,E503,E504,,Testa ciuffata melanico 100%,
+Razza,Torzuino,O,6,E505,E506,,Testa ciuffata pezzato,
+Razza,Torzuino,O,6,E507,E508,,Testa liscia lipocromico 100%,
+Razza,Torzuino,O,6,E509,E510,,Testa liscia melanico 100%,
+Razza,Torzuino,O,6,E511,E512,,Testa liscia pezzato,
+Razza,Torzuino,O,6,E513,E514,,Adulto (anello 2025),
+Razza,Lancashire,C,9,E243,E244,,Coppy giallo brinato (2025-2026),
+Razza,Lancashire,C,9,E245,E246,,Coppy giallo intenso (2025-2026),
+Razza,Lancashire,C,9,E247,E248,,Coppy bianco (2025-2026),
+Razza,Lancashire,C,9,E249,E250,,Plainhead giallo brinato (2025-2026),
+Razza,Lancashire,C,9,E251,E252,,Plainhead giallo intenso (2025-2026),
+Razza,Lancashire,C,9,E253,E254,,Plainhead bianco (2025-2026),
+Razza,Lancashire,O,5,E105,E106,,Coppy giallo (2025-2026),
+Razza,Lancashire,O,5,E107,E108,,Plainhead giallo (2025-2026),
+Razza,Lancashire,O,5,E109,E110,,Coppy bianco (2025-2026),
+Razza,Lancashire,O,5,E111,E112,,Plainhead bianco (2025-2026),
+Razza,Irish Fancy,C,8,E101,E102,,Lipocromico giallo brinato unicolore,
+Razza,Irish Fancy,C,8,E103,E104,,Melaninico brinato unicolore,
+Razza,Irish Fancy,C,8,E105,E106,,Lipocromico giallo brinato pezzato lipocromo > 50%,
+Razza,Irish Fancy,C,8,E107,E108,,Melaninico brinato pezzato melanina > 50%,
+Razza,Irish Fancy,C,8,E109,E110,,Lipocromico giallo intenso unicolore,
+Razza,Irish Fancy,C,8,E111,E112,,Melaninico intenso unicolore,
+Razza,Irish Fancy,C,8,E113,E114,,Lipocromico giallo intenso pezzato lipocromo > 50%,
+Razza,Irish Fancy,C,8,E115,E116,,Melaninico intenso pezzato melanina > 50%,
+Razza,Irish Fancy,C,8,E117,E118,,Fondo bianco lipocromico unicolore e pezzato lipocromo > 50%,
+Razza,Irish Fancy,C,8,E119,E120,,Fondo bianco melaninico unicolore e pezzato melanina > 50%,
+Razza,Irish Fancy,O,4,E53,E54,,Brinato,
+Razza,Irish Fancy,O,4,E55,E56,,Intenso,
+Razza,Irish Fancy,O,4,E57,E58,,Fondo bianco lipocromico-melaninico e pezzato,
+Razza,Melado Tinerfeño,C,10,E505,E506,,Lipocromico 100%,
+Razza,Melado Tinerfeño,C,10,E507,E508,,Melaninico 100%,
+Razza,Melado Tinerfeño,C,10,E509,E510,,Fattore bianco (bianco-ardesia e loro pezzature),
+Razza,Melado Tinerfeño,C,10,E511,E512,,Lipocromico pezzato · lipocromo > 50%,
+Razza,Melado Tinerfeño,C,10,E513,E514,,Melaninico pezzato · melanina > 50%,
+Razza,Melado Tinerfeño,C,10,E515,E516,,Adulto (anello 2025),
+Razza,Melado Tinerfeño,O,6,E463,E464,,Voce di razza,
+Razza,Melado Tinerfeño,O,6,E465,E466,,Adulto (anello 2025),
+Razza,Razza Spagnola,C,8,E193,E194,,Lipocromico giallo brinato unicolore,
+Razza,Razza Spagnola,C,8,E195,E196,,Melaninico brinato unicolore,
+Razza,Razza Spagnola,C,8,E197,E198,,Lipocromico giallo brinato pezzato lipocromo > 50%,
+Razza,Razza Spagnola,C,8,E199,E200,,Melaninico brinato pezzato melanina > 50%,
+Razza,Razza Spagnola,C,8,E201,E202,,Lipocromico giallo intenso unicolore,
+Razza,Razza Spagnola,C,8,E203,E204,,Melaninico intenso unicolore,
+Razza,Razza Spagnola,C,8,E205,E206,,Lipocromico giallo intenso pezzato lipocromo > 50%,
+Razza,Razza Spagnola,C,8,E207,E208,,Melaninico intenso pezzato melanina > 50%,
+Razza,Razza Spagnola,C,8,E209,E210,,Fondo bianco lipocromico unicolore e pezzato lipocromo > 50%,
+Razza,Razza Spagnola,C,8,E211,E212,,Fondo bianco melaninico unicolore e pezzato melanina > 50%,
+Razza,Razza Spagnola,O,4,E83,E84,,Lipocromico brinato unicolore e pezzato,
+Razza,Razza Spagnola,O,4,E85,E86,,Lipocromico intenso unicolore e pezzato,
+Razza,Razza Spagnola,O,4,E87,E88,,Melaninico brinato unicolore e pezzato,
+Razza,Razza Spagnola,O,4,E89,E90,,Melaninico intenso unicolore e pezzato,
+Razza,Razza Spagnola,O,4,E91,E92,,Fondo bianco lipocromico-melaninico e pezzato,
+Razza,Arlecchino Portoghese,C,7,E7,E8,,Ciuffato maschio,
+Razza,Arlecchino Portoghese,C,7,E9,E10,,Ciuffato femmina,
+Razza,Arlecchino Portoghese,C,7,E11,E12,,Testa liscia maschio,
+Razza,Arlecchino Portoghese,C,7,E13,E14,,Testa liscia femmina,
+Razza,Arlecchino Portoghese,O,4,E7,E8,,Ciuffato maschio,
+Razza,Arlecchino Portoghese,O,4,E9,E10,,Ciuffato femmina,
+Razza,Arlecchino Portoghese,O,4,E11,E12,,Testa liscia maschio,
+Razza,Arlecchino Portoghese,O,4,E13,E14,,Testa liscia femmina,
+Razza,Llarguet Spagnolo,C,9,E275,E276,,Lipocromico giallo brinato unicolore,
+Razza,Llarguet Spagnolo,C,9,E277,E278,,Melaninico brinato unicolore,
+Razza,Llarguet Spagnolo,C,9,E279,E280,,Lipocromico giallo brinato pezzato lipocromo > 50%,
+Razza,Llarguet Spagnolo,C,9,E281,E282,,Melaninico brinato pezzato melanina > 50%,
+Razza,Llarguet Spagnolo,C,9,E283,E284,,Lipocromico giallo intenso unicolore,
+Razza,Llarguet Spagnolo,C,9,E285,E286,,Melaninico intenso unicolore,
+Razza,Llarguet Spagnolo,C,9,E287,E288,,Lipocromico giallo intenso pezzato lipocromo > 50%,
+Razza,Llarguet Spagnolo,C,9,E289,E290,,Melaninico intenso pezzato melanina > 50%,
+Razza,Llarguet Spagnolo,C,9,E291,E292,,Fondo bianco lipocromico unicolore e pezzato lipocromo > 50%,
+Razza,Llarguet Spagnolo,C,9,E293,E294,,Fondo bianco melaninico unicolore e pezzato melanina > 50%,
+Razza,Llarguet Spagnolo,O,5,E125,E126,,Brinato,
+Razza,Llarguet Spagnolo,O,5,E127,E128,,Intenso,
+Razza,Llarguet Spagnolo,O,5,E129,E130,,Fondo bianco lipocromico-melaninico e pezzato,
+Razza,Fiorino,C,10,E483,E484,,Testa liscia lipocromico 100%,
+Razza,Fiorino,C,10,E485,E486,,Testa liscia melaninico 100%,
+Razza,Fiorino,C,10,E487,E488,,Testa liscia fattore bianco (bianco-ardesia e loro pezzature),
+Razza,Fiorino,C,10,E489,E490,,Testa liscia lipocromico pezzato · lipocromo > 50%,
+Razza,Fiorino,C,10,E491,E492,,Testa liscia melaninico pezzato · melanina > 50%,
+Razza,Fiorino,C,10,E493,E494,,Testa ciuffata lipocromico,
+Razza,Fiorino,C,10,E495,E496,,Testa ciuffata melaninico,
+Razza,Fiorino,C,10,E497,E498,,Testa ciuffata fattore bianco (bianco-ardesia e loro pezzature),
+Razza,Fiorino,C,10,E499,E500,,Testa ciuffata lipocromico pezzato · lipocromo > 50%,
+Razza,Fiorino,C,10,E501,E502,,Testa ciuffata melaninico pezzato · melanina > 50%,
+Razza,Fiorino,C,10,E503,E504,,Adulto (anello 2025),
+Razza,Fiorino,O,5,E449,E450,,Testa liscia lipocromico 100%,
+Razza,Fiorino,O,5,E451,E452,,Testa liscia melaninico 100%,
+Razza,Fiorino,O,5,E453,E454,,Testa liscia pezzato,
+Razza,Fiorino,O,5,E455,E456,,Testa ciuffata lipocromico 100%,
+Razza,Fiorino,O,5,E457,E458,,Testa ciuffata melaninico 100%,
+Razza,Fiorino,O,5,E459,E460,,Testa ciuffata pezzato,
+Razza,Fiorino,O,5,E461,E462,,Adulto (anello 2025),
+Razza,Japan Hoso,C,8,E173,E174,,Lipocromico giallo brinato unicolore,
+Razza,Japan Hoso,C,8,E175,E176,,Melaninico brinato unicolore,
+Razza,Japan Hoso,C,8,E177,E178,,Brinato pezzato lipocromico giallo o lipocromo > 50%,
+Razza,Japan Hoso,C,8,E179,E180,,Melaninico brinato pezzato melanina > 50%,
+Razza,Japan Hoso,C,8,E181,E182,,Lipocromico giallo intenso unicolore,
+Razza,Japan Hoso,C,8,E183,E184,,Melaninico intenso unicolore,
+Razza,Japan Hoso,C,8,E185,E186,,Lipocromico giallo intenso pezzato lipocromo > 50%,
+Razza,Japan Hoso,C,8,E187,E188,,Melaninico intenso pezzato melanina > 50%,
+Razza,Japan Hoso,C,8,E189,E190,,Fondo bianco lipocromico unicolore e pezzato lipocromo > 50%,
+Razza,Japan Hoso,C,8,E191,E192,,Fondo bianco melaninico unicolore e pezzato melanina > 50%,
+Razza,Japan Hoso,O,4,E77,E78,,Brinato,
+Razza,Japan Hoso,O,4,E79,E80,,Intenso,
+Razza,Japan Hoso,O,4,E81,E82,,Fondo bianco lipocromico-melaninico e pezzato,
+Razza,Rheinlander,C,9,E295,E296,,Ciuffato giallo,
+Razza,Rheinlander,C,9,E297,E298,,Testa liscia giallo,
+Razza,Rheinlander,C,9,E299,E300,,Ciuffato bianco,
+Razza,Rheinlander,C,9,E301,E302,,Testa liscia bianco,
+Razza,Rheinlander,O,5,E131,E132,,Ciuffato giallo,
+Razza,Rheinlander,O,5,E133,E134,,Testa liscia giallo,
+Razza,Rheinlander,O,5,E135,E136,,Ciuffato bianco,
+Razza,Rheinlander,O,5,E137,E138,,Testa liscia bianco,
+Razza,Gloster Fancy,C,7,E21,E22,,Corona lipocromico giallo brinato unicolore,
+Razza,Gloster Fancy,C,7,E23,E24,,Corona melaninico brinato unicolore,
+Razza,Gloster Fancy,C,7,E25,E26,,Corona brinato pezzato lipocromico giallo > 50%,
+Razza,Gloster Fancy,C,7,E27,E28,,Corona brinato pezzato melaninico > 50%,
+Razza,Gloster Fancy,C,7,E29,E30,,Corona fondo bianco lipocromico unicolore e pezzato lipocromo > 50%,
+Razza,Gloster Fancy,C,7,E31,E32,,Corona fondo bianco melaninico unicolore e pezzato melanina > 50%,
+Razza,Gloster Fancy,C,7,E33,E34,,Corona intenso unicolore e pezzato,
+Razza,Gloster Fancy,C,7,E35,E36,,Consort lipocromico giallo brinato unicolore,
+Razza,Gloster Fancy,C,7,E37,E38,,Consort melaninico brinato unicolore,
+Razza,Gloster Fancy,C,7,E39,E40,,Consort brinato pezzato lipocromico giallo > 50%,
+Razza,Gloster Fancy,C,7,E41,E42,,Consort brinato pezzato melaninico > 50%,
+Razza,Gloster Fancy,C,7,E43,E44,,Consort fondo bianco lipocromico unicolore e pezzato lipocromo > 50%,
+Razza,Gloster Fancy,C,7,E45,E46,,Consort fondo bianco melaninico unicolore e pezzato melanina > 50%,
+Razza,Gloster Fancy,C,7,E47,E48,,Consort intenso unicolore e pezzato,
+Razza,Gloster Fancy,O,4,E21,E22,,Corona brinato,
+Razza,Gloster Fancy,O,4,E23,E24,,Consort brinato,
+Razza,Gloster Fancy,O,4,E25,E26,,Corona fondo bianco lipocromico-melaninico e pezzato,
+Razza,Gloster Fancy,O,4,E27,E28,,Consort fondo bianco lipocromico-melaninico e pezzato,
+Razza,Gloster Fancy,O,4,E29,E30,,Corona intenso,
+Razza,Gloster Fancy,O,4,E31,E32,,Consort intenso,
+Razza,Malinois Waterslager,C,1,B1,B2,B3,,
+Razza,Malinois Waterslager,O,1,B1,B2,B3,,
+Razza,Mehringer,C,10,E471,E472,,Lipocromico 100%,
+Razza,Mehringer,C,10,E473,E474,,Melaninico 100%,
+Razza,Mehringer,C,10,E475,E476,,Fattore bianco (bianco-ardesia e loro pezzature),
+Razza,Mehringer,C,10,E477,E478,,Lipocromico pezzato · lipocromo > 50%,
+Razza,Mehringer,C,10,E479,E480,,Melaninico pezzato · melanina > 50%,
+Razza,Mehringer,C,10,E481,E482,,Adulto (anello 2025),
+Razza,Mehringer,O,5,E445,E446,,Voce di razza,
+Razza,Mehringer,O,5,E447,E448,,Adulto (anello 2025),
+Colore,Giallo intenso,C,1,D1,D2,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo intenso,C,1,D3,D4,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo intenso,O,1,D1,D2,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo intenso,O,1,D3,D4,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo intenso,1,1,D1,D2,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo intenso,1,1,D3,D4,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo intenso,2,1,D1,D2,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo intenso,2,1,D3,D4,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo intenso,3,1,D5,D6,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo intenso,3,1,D7,D8,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo intenso ad ali colorate,C,1,D1,D2,,Voce base,
+Colore,Giallo intenso ad ali colorate,O,1,D1,D2,,Voce base,
+Colore,Giallo intenso ad ali colorate,1,1,D1,D2,,Voce base,
+Colore,Giallo intenso ad ali colorate,2,1,D1,D2,,Voce base,
+Colore,Giallo intenso ad ali colorate,3,1,D5,D6,,Voce base,
+Colore,Giallo intenso ad ali bianche,C,1,D3,D4,,Ali bianche,
+Colore,Giallo intenso ad ali bianche,O,1,D3,D4,,Ali bianche,
+Colore,Giallo intenso ad ali bianche,1,1,D3,D4,,Ali bianche,
+Colore,Giallo intenso ad ali bianche,2,1,D3,D4,,Ali bianche,
+Colore,Giallo intenso ad ali bianche,3,1,D7,D8,,Ali bianche,
+Colore,Giallo brinato,C,1,D5,D6,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo brinato,C,1,D7,D8,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo brinato,O,1,D5,D6,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo brinato,O,1,D7,D8,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo brinato,1,1,D5,D6,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo brinato,1,1,D7,D8,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo brinato,2,1,D5,D6,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo brinato,2,1,D7,D8,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo brinato,3,1,D9,D10,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo brinato,3,1,D11,D12,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo brinato ad ali colorate,C,1,D5,D6,,Voce base,
+Colore,Giallo brinato ad ali colorate,O,1,D5,D6,,Voce base,
+Colore,Giallo brinato ad ali colorate,1,1,D5,D6,,Voce base,
+Colore,Giallo brinato ad ali colorate,2,1,D5,D6,,Voce base,
+Colore,Giallo brinato ad ali colorate,3,1,D9,D10,,Voce base,
+Colore,Giallo brinato ad ali bianche,C,1,D7,D8,,Ali bianche,
+Colore,Giallo brinato ad ali bianche,O,1,D7,D8,,Ali bianche,
+Colore,Giallo brinato ad ali bianche,1,1,D7,D8,,Ali bianche,
+Colore,Giallo brinato ad ali bianche,2,1,D7,D8,,Ali bianche,
+Colore,Giallo brinato ad ali bianche,3,1,D11,D12,,Ali bianche,
+Colore,Giallo mosaico,C,1,D9,D10,,Maschio,
+Colore,Giallo mosaico,C,1,D11,D12,,Femmina,
+Colore,Giallo mosaico,O,1,D9,D10,,Maschio,
+Colore,Giallo mosaico,O,1,D11,D12,,Femmina,
+Colore,Giallo mosaico,1,1,D9,D10,,Maschio,
+Colore,Giallo mosaico,1,1,D11,D12,,Femmina,
+Colore,Giallo mosaico,2,1,D9,D10,,Maschio,
+Colore,Giallo mosaico,2,1,D11,D12,,Femmina,
+Colore,Giallo mosaico,3,1,D13,D14,,Maschio,
+Colore,Giallo mosaico,3,1,D15,D16,,Femmina,
+Colore,Giallo avorio intenso,C,1,D13,D14,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio intenso,C,1,D15,D16,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio intenso,O,1,D13,D14,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio intenso,O,1,D15,D16,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio intenso,1,1,D13,D14,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio intenso,1,1,D15,D16,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio intenso,2,1,D13,D14,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio intenso,2,1,D15,D16,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio intenso,3,1,D17,D18,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio intenso,3,1,D19,D20,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio intenso ad ali colorate,C,1,D13,D14,,Voce base,
+Colore,Giallo avorio intenso ad ali colorate,O,1,D13,D14,,Voce base,
+Colore,Giallo avorio intenso ad ali colorate,1,1,D13,D14,,Voce base,
+Colore,Giallo avorio intenso ad ali colorate,2,1,D13,D14,,Voce base,
+Colore,Giallo avorio intenso ad ali colorate,3,1,D17,D18,,Voce base,
+Colore,Giallo avorio intenso ad ali bianche,C,1,D15,D16,,Ali bianche,
+Colore,Giallo avorio intenso ad ali bianche,O,1,D15,D16,,Ali bianche,
+Colore,Giallo avorio intenso ad ali bianche,1,1,D15,D16,,Ali bianche,
+Colore,Giallo avorio intenso ad ali bianche,2,1,D15,D16,,Ali bianche,
+Colore,Giallo avorio intenso ad ali bianche,3,1,D19,D20,,Ali bianche,
+Colore,Giallo avorio brinato,C,1,D17,D18,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio brinato,C,1,D19,D20,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio brinato,O,1,D17,D18,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio brinato,O,1,D19,D20,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio brinato,1,1,D17,D18,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio brinato,1,1,D19,D20,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio brinato,2,1,D17,D18,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio brinato,2,1,D19,D20,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio brinato,3,1,D21,D22,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio brinato,3,1,D23,D24,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Giallo avorio brinato ad ali colorate,C,1,D17,D18,,Voce base,
+Colore,Giallo avorio brinato ad ali colorate,O,1,D17,D18,,Voce base,
+Colore,Giallo avorio brinato ad ali colorate,1,1,D17,D18,,Voce base,
+Colore,Giallo avorio brinato ad ali colorate,2,1,D17,D18,,Voce base,
+Colore,Giallo avorio brinato ad ali colorate,3,1,D21,D22,,Voce base,
+Colore,Giallo avorio brinato ad ali bianche,C,1,D19,D20,,Ali bianche,
+Colore,Giallo avorio brinato ad ali bianche,O,1,D19,D20,,Ali bianche,
+Colore,Giallo avorio brinato ad ali bianche,1,1,D19,D20,,Ali bianche,
+Colore,Giallo avorio brinato ad ali bianche,2,1,D19,D20,,Ali bianche,
+Colore,Giallo avorio brinato ad ali bianche,3,1,D23,D24,,Ali bianche,
+Colore,Giallo avorio mosaico,C,1,D21,D22,,Maschio,
+Colore,Giallo avorio mosaico,C,1,D23,D24,,Femmina,
+Colore,Giallo avorio mosaico,O,1,D21,D22,,Maschio,
+Colore,Giallo avorio mosaico,O,1,D23,D24,,Femmina,
+Colore,Giallo avorio mosaico,1,1,D21,D22,,Maschio,
+Colore,Giallo avorio mosaico,1,1,D23,D24,,Femmina,
+Colore,Giallo avorio mosaico,2,1,D21,D22,,Maschio,
+Colore,Giallo avorio mosaico,2,1,D23,D24,,Femmina,
+Colore,Giallo avorio mosaico,3,1,D25,D26,,Maschio,
+Colore,Giallo avorio mosaico,3,1,D27,D28,,Femmina,
+Colore,Rosso intenso,C,1,D29,D30,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso intenso,C,1,D31,D32,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso intenso,O,1,D29,D30,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso intenso,O,1,D31,D32,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso intenso,1,1,D29,D30,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso intenso,1,1,D31,D32,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso intenso,2,1,D29,D30,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso intenso,2,1,D31,D32,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso intenso,3,1,D33,D34,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso intenso,3,1,D35,D36,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso intenso ad ali colorate,C,1,D29,D30,,Voce base,
+Colore,Rosso intenso ad ali colorate,O,1,D29,D30,,Voce base,
+Colore,Rosso intenso ad ali colorate,1,1,D29,D30,,Voce base,
+Colore,Rosso intenso ad ali colorate,2,1,D29,D30,,Voce base,
+Colore,Rosso intenso ad ali colorate,3,1,D33,D34,,Voce base,
+Colore,Rosso intenso ad ali bianche,C,1,D31,D32,,Ali bianche,
+Colore,Rosso intenso ad ali bianche,O,1,D31,D32,,Ali bianche,
+Colore,Rosso intenso ad ali bianche,1,1,D31,D32,,Ali bianche,
+Colore,Rosso intenso ad ali bianche,2,1,D31,D32,,Ali bianche,
+Colore,Rosso intenso ad ali bianche,3,1,D35,D36,,Ali bianche,
+Colore,Rosso brinato,C,1,D33,D34,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso brinato,C,1,D35,D36,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso brinato,O,1,D33,D34,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso brinato,O,1,D35,D36,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso brinato,1,1,D33,D34,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso brinato,1,1,D35,D36,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso brinato,2,1,D33,D34,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso brinato,2,1,D35,D36,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso brinato,3,1,D37,D38,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso brinato,3,1,D39,D40,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso brinato ad ali colorate,C,1,D33,D34,,Voce base,
+Colore,Rosso brinato ad ali colorate,O,1,D33,D34,,Voce base,
+Colore,Rosso brinato ad ali colorate,1,1,D33,D34,,Voce base,
+Colore,Rosso brinato ad ali colorate,2,1,D33,D34,,Voce base,
+Colore,Rosso brinato ad ali colorate,3,1,D37,D38,,Voce base,
+Colore,Rosso brinato ad ali bianche,C,1,D35,D36,,Ali bianche,
+Colore,Rosso brinato ad ali bianche,O,1,D35,D36,,Ali bianche,
+Colore,Rosso brinato ad ali bianche,1,1,D35,D36,,Ali bianche,
+Colore,Rosso brinato ad ali bianche,2,1,D35,D36,,Ali bianche,
+Colore,Rosso brinato ad ali bianche,3,1,D39,D40,,Ali bianche,
+Colore,Rosso mosaico,C,1,D37,D38,,Maschio,
+Colore,Rosso mosaico,C,1,D39,D40,,Femmina,
+Colore,Rosso mosaico,O,1,D37,D38,,Maschio,
+Colore,Rosso mosaico,O,1,D39,D40,,Femmina,
+Colore,Rosso mosaico,1,1,D37,D38,,Maschio,
+Colore,Rosso mosaico,1,1,D39,D40,,Femmina,
+Colore,Rosso mosaico,2,1,D37,D38,,Maschio,
+Colore,Rosso mosaico,2,1,D39,D40,,Femmina,
+Colore,Rosso mosaico,3,1,D41,D42,,Maschio,
+Colore,Rosso mosaico,3,1,D43,D44,,Femmina,
+Colore,Rosso avorio intenso,C,1,D41,D42,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio intenso,C,1,D43,D44,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio intenso,O,1,D41,D42,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio intenso,O,1,D43,D44,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio intenso,1,1,D41,D42,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio intenso,1,1,D43,D44,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio intenso,2,1,D41,D42,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio intenso,2,1,D43,D44,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio intenso,3,1,D45,D46,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio intenso,3,1,D47,D48,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio intenso ad ali colorate,C,1,D41,D42,,Voce base,
+Colore,Rosso avorio intenso ad ali colorate,O,1,D41,D42,,Voce base,
+Colore,Rosso avorio intenso ad ali colorate,1,1,D41,D42,,Voce base,
+Colore,Rosso avorio intenso ad ali colorate,2,1,D41,D42,,Voce base,
+Colore,Rosso avorio intenso ad ali colorate,3,1,D45,D46,,Voce base,
+Colore,Rosso avorio intenso ad ali bianche,C,1,D43,D44,,Ali bianche,
+Colore,Rosso avorio intenso ad ali bianche,O,1,D43,D44,,Ali bianche,
+Colore,Rosso avorio intenso ad ali bianche,1,1,D43,D44,,Ali bianche,
+Colore,Rosso avorio intenso ad ali bianche,2,1,D43,D44,,Ali bianche,
+Colore,Rosso avorio intenso ad ali bianche,3,1,D47,D48,,Ali bianche,
+Colore,Rosso avorio brinato,C,1,D45,D46,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio brinato,C,1,D47,D48,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio brinato,O,1,D45,D46,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio brinato,O,1,D47,D48,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio brinato,1,1,D45,D46,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio brinato,1,1,D47,D48,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio brinato,2,1,D45,D46,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio brinato,2,1,D47,D48,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio brinato,3,1,D49,D50,,Voce base,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio brinato,3,1,D51,D52,,Ali bianche,Scegli anche la voce relativa alle ali prima dell’iscrizione.
+Colore,Rosso avorio brinato ad ali colorate,C,1,D45,D46,,Voce base,
+Colore,Rosso avorio brinato ad ali colorate,O,1,D45,D46,,Voce base,
+Colore,Rosso avorio brinato ad ali colorate,1,1,D45,D46,,Voce base,
+Colore,Rosso avorio brinato ad ali colorate,2,1,D45,D46,,Voce base,
+Colore,Rosso avorio brinato ad ali colorate,3,1,D49,D50,,Voce base,
+Colore,Rosso avorio brinato ad ali bianche,C,1,D47,D48,,Ali bianche,
+Colore,Rosso avorio brinato ad ali bianche,O,1,D47,D48,,Ali bianche,
+Colore,Rosso avorio brinato ad ali bianche,1,1,D47,D48,,Ali bianche,
+Colore,Rosso avorio brinato ad ali bianche,2,1,D47,D48,,Ali bianche,
+Colore,Rosso avorio brinato ad ali bianche,3,1,D51,D52,,Ali bianche,
+Colore,Rosso avorio mosaico,C,1,D49,D50,,Maschio,
+Colore,Rosso avorio mosaico,C,1,D51,D52,,Femmina,
+Colore,Rosso avorio mosaico,O,1,D49,D50,,Maschio,
+Colore,Rosso avorio mosaico,O,1,D51,D52,,Femmina,
+Colore,Rosso avorio mosaico,1,1,D49,D50,,Maschio,
+Colore,Rosso avorio mosaico,1,1,D51,D52,,Femmina,
+Colore,Rosso avorio mosaico,2,1,D49,D50,,Maschio,
+Colore,Rosso avorio mosaico,2,1,D51,D52,,Femmina,
+Colore,Rosso avorio mosaico,3,1,D53,D54,,Maschio,
+Colore,Rosso avorio mosaico,3,1,D55,D56,,Femmina,
+Colore,Lutino intenso,C,1,D61,D62,,,
+Colore,Lutino intenso,O,1,D61,D62,,Categorie accorpate,
+Colore,Lutino intenso,1,1,D61,D62,,,
+Colore,Lutino intenso,2,1,D61,D62,,Categorie accorpate,
+Colore,Lutino intenso,3,1,D61,D62,,,
+Colore,Lutino intenso ad ali colorate,C,1,D61,D62,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino intenso ad ali colorate,O,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino intenso ad ali colorate,1,1,D61,D62,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino intenso ad ali colorate,2,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino intenso ad ali colorate,3,1,D61,D62,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino intenso ad ali bianche,C,1,D61,D62,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino intenso ad ali bianche,O,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino intenso ad ali bianche,1,1,D61,D62,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino intenso ad ali bianche,2,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino intenso ad ali bianche,3,1,D61,D62,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino brinato,C,1,D65,D66,,,
+Colore,Lutino brinato,O,1,D61,D62,,Categorie accorpate,
+Colore,Lutino brinato,1,1,D65,D66,,,
+Colore,Lutino brinato,2,1,D61,D62,,Categorie accorpate,
+Colore,Lutino brinato,3,1,D63,D64,,,
+Colore,Lutino brinato ad ali colorate,C,1,D65,D66,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino brinato ad ali colorate,O,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino brinato ad ali colorate,1,1,D65,D66,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino brinato ad ali colorate,2,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino brinato ad ali colorate,3,1,D63,D64,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino brinato ad ali bianche,C,1,D65,D66,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino brinato ad ali bianche,O,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino brinato ad ali bianche,1,1,D65,D66,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino brinato ad ali bianche,2,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino brinato ad ali bianche,3,1,D63,D64,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino mosaico,C,1,D69,D70,,,
+Colore,Lutino mosaico,O,1,D63,D64,,Categorie accorpate,
+Colore,Lutino mosaico,1,1,D69,D70,,,
+Colore,Lutino mosaico,2,1,D63,D64,,Categorie accorpate,
+Colore,Lutino mosaico,3,1,D65,D66,,Maschio,
+Colore,Lutino mosaico,3,1,D67,D68,,Femmina,
+Colore,Lutino avorio intenso,C,1,D63,D64,,,
+Colore,Lutino avorio intenso,O,1,D61,D62,,Categorie accorpate,
+Colore,Lutino avorio intenso,1,1,D63,D64,,,
+Colore,Lutino avorio intenso,2,1,D61,D62,,Categorie accorpate,
+Colore,Lutino avorio intenso,3,1,D69,D70,,,
+Colore,Lutino avorio intenso ad ali colorate,C,1,D63,D64,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio intenso ad ali colorate,O,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio intenso ad ali colorate,1,1,D63,D64,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio intenso ad ali colorate,2,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio intenso ad ali colorate,3,1,D69,D70,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio intenso ad ali bianche,C,1,D63,D64,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio intenso ad ali bianche,O,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio intenso ad ali bianche,1,1,D63,D64,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio intenso ad ali bianche,2,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio intenso ad ali bianche,3,1,D69,D70,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio brinato,C,1,D67,D68,,,
+Colore,Lutino avorio brinato,O,1,D61,D62,,Categorie accorpate,
+Colore,Lutino avorio brinato,1,1,D67,D68,,,
+Colore,Lutino avorio brinato,2,1,D61,D62,,Categorie accorpate,
+Colore,Lutino avorio brinato,3,1,D71,D72,,,
+Colore,Lutino avorio brinato ad ali colorate,C,1,D67,D68,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio brinato ad ali colorate,O,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio brinato ad ali colorate,1,1,D67,D68,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio brinato ad ali colorate,2,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio brinato ad ali colorate,3,1,D71,D72,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio brinato ad ali bianche,C,1,D67,D68,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio brinato ad ali bianche,O,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio brinato ad ali bianche,1,1,D67,D68,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio brinato ad ali bianche,2,1,D61,D62,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio brinato ad ali bianche,3,1,D71,D72,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Lutino avorio mosaico,C,1,D71,D72,,,
+Colore,Lutino avorio mosaico,O,1,D63,D64,,Categorie accorpate,
+Colore,Lutino avorio mosaico,1,1,D71,D72,,,
+Colore,Lutino avorio mosaico,2,1,D63,D64,,Categorie accorpate,
+Colore,Lutino avorio mosaico,3,1,D77,D78,,Maschio,
+Colore,Lutino avorio mosaico,3,1,D79,D80,,Femmina,
+Colore,Rubino intenso,C,1,D77,D78,,,
+Colore,Rubino intenso,O,1,D67,D68,,Categorie accorpate,
+Colore,Rubino intenso,1,1,D77,D78,,,
+Colore,Rubino intenso,2,1,D67,D68,,Categorie accorpate,
+Colore,Rubino intenso,3,1,D85,D86,,,
+Colore,Rubino intenso ad ali colorate,C,1,D77,D78,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino intenso ad ali colorate,O,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino intenso ad ali colorate,1,1,D77,D78,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino intenso ad ali colorate,2,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino intenso ad ali colorate,3,1,D85,D86,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino intenso ad ali bianche,C,1,D77,D78,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino intenso ad ali bianche,O,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino intenso ad ali bianche,1,1,D77,D78,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino intenso ad ali bianche,2,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino intenso ad ali bianche,3,1,D85,D86,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino brinato,C,1,D81,D82,,,
+Colore,Rubino brinato,O,1,D67,D68,,Categorie accorpate,
+Colore,Rubino brinato,1,1,D81,D82,,,
+Colore,Rubino brinato,2,1,D67,D68,,Categorie accorpate,
+Colore,Rubino brinato,3,1,D87,D88,,,
+Colore,Rubino brinato ad ali colorate,C,1,D81,D82,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino brinato ad ali colorate,O,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino brinato ad ali colorate,1,1,D81,D82,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino brinato ad ali colorate,2,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino brinato ad ali colorate,3,1,D87,D88,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino brinato ad ali bianche,C,1,D81,D82,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino brinato ad ali bianche,O,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino brinato ad ali bianche,1,1,D81,D82,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino brinato ad ali bianche,2,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino brinato ad ali bianche,3,1,D87,D88,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino mosaico,C,1,D85,D86,,,
+Colore,Rubino mosaico,O,1,D69,D70,,Categorie accorpate,
+Colore,Rubino mosaico,1,1,D85,D86,,,
+Colore,Rubino mosaico,2,1,D69,D70,,Categorie accorpate,
+Colore,Rubino mosaico,3,2,D89,D90,,Maschio,
+Colore,Rubino mosaico,3,2,D91,D92,,Femmina,
+Colore,Rubino avorio intenso,C,1,D79,D80,,,
+Colore,Rubino avorio intenso,O,1,D67,D68,,Categorie accorpate,
+Colore,Rubino avorio intenso,1,1,D79,D80,,,
+Colore,Rubino avorio intenso,2,1,D67,D68,,Categorie accorpate,
+Colore,Rubino avorio intenso,3,2,D93,D94,,,
+Colore,Rubino avorio intenso ad ali colorate,C,1,D79,D80,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio intenso ad ali colorate,O,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio intenso ad ali colorate,1,1,D79,D80,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio intenso ad ali colorate,2,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio intenso ad ali colorate,3,2,D93,D94,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio intenso ad ali bianche,C,1,D79,D80,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio intenso ad ali bianche,O,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio intenso ad ali bianche,1,1,D79,D80,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio intenso ad ali bianche,2,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio intenso ad ali bianche,3,2,D93,D94,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio brinato,C,1,D83,D84,,,
+Colore,Rubino avorio brinato,O,1,D67,D68,,Categorie accorpate,
+Colore,Rubino avorio brinato,1,1,D83,D84,,,
+Colore,Rubino avorio brinato,2,1,D67,D68,,Categorie accorpate,
+Colore,Rubino avorio brinato,3,2,D95,D96,,,
+Colore,Rubino avorio brinato ad ali colorate,C,1,D83,D84,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio brinato ad ali colorate,O,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio brinato ad ali colorate,1,1,D83,D84,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio brinato ad ali colorate,2,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio brinato ad ali colorate,3,2,D95,D96,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio brinato ad ali bianche,C,1,D83,D84,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio brinato ad ali bianche,O,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio brinato ad ali bianche,1,1,D83,D84,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio brinato ad ali bianche,2,1,D67,D68,,Categorie accorpate,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio brinato ad ali bianche,3,2,D95,D96,,,Le righe indicate non distinguono il colore delle ali. Confermare la combinazione con la mostra.
+Colore,Rubino avorio mosaico,C,1,D87,D88,,,
+Colore,Rubino avorio mosaico,O,1,D69,D70,,Categorie accorpate,
+Colore,Rubino avorio mosaico,1,1,D87,D88,,,
+Colore,Rubino avorio mosaico,2,1,D69,D70,,Categorie accorpate,
+Colore,Rubino avorio mosaico,3,2,D97,D98,,Maschio,
+Colore,Rubino avorio mosaico,3,2,D99,D100,,Femmina,
+Colore,Bianco dominante,C,1,D57,D58,,Bianco dominante,
+Colore,Bianco dominante,O,1,D57,D58,,Bianco dominante,
+Colore,Bianco dominante,1,1,D57,D58,,Bianco dominante,
+Colore,Bianco dominante,2,1,D57,D58,,Bianco dominante,
+Colore,Bianco dominante,3,1,D1,D2,,Bianco dominante,
+Colore,Bianco recessivo,C,1,D59,D60,,Bianco,"Il modulo abbrevia il nome in Bianco. La voce dominante, quando prevista, è separata."
+Colore,Bianco recessivo,O,1,D59,D60,,Bianco,"Il modulo abbrevia il nome in Bianco. La voce dominante, quando prevista, è separata."
+Colore,Bianco recessivo,1,1,D59,D60,,Bianco,"Il modulo abbrevia il nome in Bianco. La voce dominante, quando prevista, è separata."
+Colore,Bianco recessivo,2,1,D59,D60,,Bianco,"Il modulo abbrevia il nome in Bianco. La voce dominante, quando prevista, è separata."
+Colore,Bianco recessivo,3,1,D3,D4,,Bianco,"Il modulo abbrevia il nome in Bianco. La voce dominante, quando prevista, è separata."
+Colore,Albino dominante,C,1,D95,D96,,Albino dominante,Nelle mostre ordinarie e nell’alternativa 2 compare solo Albino. Verificare con la mostra il dominante.
+Colore,Albino dominante,1,1,D95,D96,,Albino dominante,Nelle mostre ordinarie e nell’alternativa 2 compare solo Albino. Verificare con la mostra il dominante.
+Colore,Albino dominante,3,1,D81,D82,,Albino dominante,Nelle mostre ordinarie e nell’alternativa 2 compare solo Albino. Verificare con la mostra il dominante.
+Colore,Albino recessivo,C,1,D93,D94,,Albino,"Il modulo abbrevia il nome in Albino. La voce dominante, quando prevista, è separata."
+Colore,Albino recessivo,O,1,D73,D74,,Albino,"Il modulo abbrevia il nome in Albino. La voce dominante, quando prevista, è separata."
+Colore,Albino recessivo,1,1,D93,D94,,Albino,"Il modulo abbrevia il nome in Albino. La voce dominante, quando prevista, è separata."
+Colore,Albino recessivo,2,1,D73,D74,,Albino,"Il modulo abbrevia il nome in Albino. La voce dominante, quando prevista, è separata."
+Colore,Albino recessivo,3,1,D83,D84,,Albino,"Il modulo abbrevia il nome in Albino. La voce dominante, quando prevista, è separata."
+Colore,Phaeo intenso rosso avorio maschio,C,3,D407,D408,,Sessi riuniti,
+Colore,Phaeo intenso rosso avorio maschio,O,2,D251,D252,,Sessi riuniti,
+Colore,Phaeo intenso rosso avorio maschio,1,4,D407,D408,,Sessi riuniti,
+Colore,Phaeo intenso rosso avorio maschio,2,3,D305,D306,,Sessi riuniti,
+Colore,Phaeo intenso rosso avorio maschio,3,7,D571,D572,,Maschio,
+Colore,Isabella jaspe S.F. mosaico rosso avorio maschio,C,6,D771,D772,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso avorio maschio,O,3,D453,D454,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso avorio maschio,1,8,D771,D772,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso avorio maschio,2,6,D587,D588,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso avorio maschio,3,14,D1255,D1256,,,
+Colore,Isabella jaspe S.F. brinato giallo,C,6,D761,D762,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato giallo,O,3,D447,D448,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato giallo,1,8,D761,D762,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato giallo,2,6,D579,D580,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato giallo,3,13,D1227,D1228,,,
+Colore,Isabella jaspe S.F. intenso rosso avorio,C,6,D767,D768,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso rosso avorio,O,3,D451,D452,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso rosso avorio,1,8,D767,D768,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso rosso avorio,2,6,D585,D586,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso rosso avorio,3,14,D1251,D1252,,,
+Colore,Isabella jaspe S.F. mosaico rosso avorio femmina,C,6,D773,D774,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso avorio femmina,O,3,D453,D454,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso avorio femmina,1,8,D773,D774,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso avorio femmina,2,6,D589,D590,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso avorio femmina,3,14,D1257,D1258,,,
+Colore,Isabella jaspe S.F. mosaico giallo femmina,C,6,D765,D766,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo femmina,O,3,D449,D450,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo femmina,1,8,D765,D766,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo femmina,2,6,D583,D584,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo femmina,3,14,D1231,D1232,,,
+Colore,Isabella jaspe S.F. mosaico giallo maschio,C,6,D763,D764,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo maschio,O,3,D449,D450,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo maschio,1,8,D763,D764,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo maschio,2,6,D581,D582,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo maschio,3,13,D1229,D1230,,,
+Colore,Isabella jaspe S.F. intenso giallo,C,6,D759,D760,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso giallo,O,3,D447,D448,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso giallo,1,8,D759,D760,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso giallo,2,6,D579,D580,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso giallo,3,13,D1225,D1226,,,
+Colore,Isabella jaspe S.F. brinato rosso,C,6,D769,D770,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato rosso,O,3,D451,D452,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato rosso,1,8,D769,D770,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato rosso,2,6,D585,D586,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato rosso,3,14,D1245,D1246,,,
+Colore,Isabella jaspe S.F. brinato giallo avorio,C,6,D761,D762,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato giallo avorio,O,3,D447,D448,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato giallo avorio,1,8,D761,D762,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato giallo avorio,2,6,D579,D580,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato giallo avorio,3,14,D1235,D1236,,,
+Colore,Isabella jaspe S.F. mosaico rosso femmina,C,6,D773,D774,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso femmina,O,3,D453,D454,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso femmina,1,8,D773,D774,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso femmina,2,6,D589,D590,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso femmina,3,14,D1249,D1250,,,
+Colore,Isabella jaspe S.F. intenso rosso,C,6,D767,D768,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso rosso,O,3,D451,D452,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso rosso,1,8,D767,D768,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso rosso,2,6,D585,D586,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso rosso,3,14,D1243,D1244,,,
+Colore,Isabella jaspe S.F. mosaico giallo avorio femmina,C,6,D765,D766,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo avorio femmina,O,3,D449,D450,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo avorio femmina,1,8,D765,D766,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo avorio femmina,2,6,D583,D584,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo avorio femmina,3,14,D1239,D1240,,,
+Colore,Isabella jaspe S.F. mosaico giallo avorio maschio,C,6,D763,D764,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo avorio maschio,O,3,D449,D450,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo avorio maschio,1,8,D763,D764,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo avorio maschio,2,6,D581,D582,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico giallo avorio maschio,3,14,D1237,D1238,,,
+Colore,Isabella jaspe S.F. mosaico rosso maschio,C,6,D771,D772,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso maschio,O,3,D453,D454,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso maschio,1,8,D771,D772,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso maschio,2,6,D587,D588,,Categorie accorpate,
+Colore,Isabella jaspe S.F. mosaico rosso maschio,3,14,D1247,D1248,,,
+Colore,Phaeo intenso rosso avorio femmina,C,3,D407,D408,,Sessi riuniti,
+Colore,Phaeo intenso rosso avorio femmina,O,2,D251,D252,,Sessi riuniti,
+Colore,Phaeo intenso rosso avorio femmina,1,4,D407,D408,,Sessi riuniti,
+Colore,Phaeo intenso rosso avorio femmina,2,3,D305,D306,,Sessi riuniti,
+Colore,Phaeo intenso rosso avorio femmina,3,7,D573,D574,,Femmina,
+Colore,Isabella jaspe S.F. brinato rosso avorio,C,6,D769,D770,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato rosso avorio,O,3,D451,D452,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato rosso avorio,1,8,D769,D770,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato rosso avorio,2,6,D585,D586,,Categorie accorpate,
+Colore,Isabella jaspe S.F. brinato rosso avorio,3,14,D1253,D1254,,,
+Colore,Isabella jaspe S.F. intenso giallo avorio,C,6,D759,D760,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso giallo avorio,O,3,D447,D448,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso giallo avorio,1,8,D759,D760,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso giallo avorio,2,6,D579,D580,,Categorie accorpate,
+Colore,Isabella jaspe S.F. intenso giallo avorio,3,14,D1233,D1234,,,
+Razza,Arricciato Padovano,C,10,E425,E426,,Testa liscia lipocromico 100%,
+Razza,Arricciato Padovano,C,10,E427,E428,,Testa liscia melaninico 100%,
+Razza,Arricciato Padovano,C,10,E429,E430,,Testa liscia fattore bianco (bianco-ardesia e loro pezzature),
+Razza,Arricciato Padovano,C,10,E431,E432,,Testa liscia lipocromico pezzato · lipocromo > 50%,
+Razza,Arricciato Padovano,C,10,E433,E434,,Testa liscia melaninico pezzato · melanina > 50%,
+Razza,Arricciato Padovano,C,10,E435,E436,,Testa ciuffata lipocromico,
+Razza,Arricciato Padovano,C,10,E437,E438,,Testa ciuffata melaninico,
+Razza,Arricciato Padovano,C,10,E439,E440,,Testa ciuffata fattore bianco (bianco-ardesia e loro pezzature),
+Razza,Arricciato Padovano,C,10,E441,E442,,Testa ciuffata lipocromico pezzato · lipocromo > 50%,
+Razza,Arricciato Padovano,C,10,E443,E444,,Testa ciuffata melaninico pezzato · melanina > 50%,
+Razza,Arricciato Padovano,C,10,E445,E446,,Adulto (anello 2025),
+Razza,Arricciato Padovano,O,5,E419,E420,,Testa liscia lipocromico 100%,
+Razza,Arricciato Padovano,O,5,E421,E422,,Testa liscia melaninico 100%,
+Razza,Arricciato Padovano,O,5,E423,E424,,Testa liscia pezzato,
+Razza,Arricciato Padovano,O,5,E425,E426,,Testa ciuffata lipocromico,
+Razza,Arricciato Padovano,O,5,E427,E428,,Testa ciuffata melaninico,
+Razza,Arricciato Padovano,O,5,E429,E430,,Testa ciuffata pezzato,
+Razza,Arricciato Padovano,O,5,E431,E432,,Adulto (anello 2025),
+Razza,Fife Fancy,C,8,E139,E140,,Lipocromico giallo brinato unicolore,
+Razza,Fife Fancy,C,8,E141,E142,,Melaninico brinato unicolore,
+Razza,Fife Fancy,C,8,E143,E144,,Brinato pezzato lipocromico giallo > 50%,
+Razza,Fife Fancy,C,8,E145,E146,,Brinato pezzato melaninico > 50%,
+Razza,Fife Fancy,C,8,E147,E148,,Lipocromico giallo intenso unicolore,
+Razza,Fife Fancy,C,8,E149,E150,,Melaninico intenso unicolore,
+Razza,Fife Fancy,C,8,E151,E152,,Intenso pezzato lipocromico giallo > 50%,
+Razza,Fife Fancy,C,8,E153,E154,,Intenso pezzato melaninico > 50%,
+Razza,Fife Fancy,C,8,E155,E156,,Fondo bianco lipocromico unicolore e pezzato lip. sup. al 50%,
+Razza,Fife Fancy,C,8,E157,E158,,Fondo bianco melaninico unicolore e pezzato melanina > 50%,
+Razza,Fife Fancy,O,4,E65,E66,,Brinato,
+Razza,Fife Fancy,O,4,E67,E68,,Intenso,
+Razza,Fife Fancy,O,4,E69,E70,,Fondo bianco lipocromico-melaninico e pezzato,
+Razza,Salentino,C,9,E303,E304,,Ciuffato brinato,
+Razza,Salentino,C,9,E305,E306,,Ciuffato intenso,
+Razza,Salentino,C,9,E307,E308,,Ciuffato fondo bianco lipocromico-melaninico unicolore e pezzato,
+Razza,Salentino,C,9,E309,E310,,Testa liscia brinato,
+Razza,Salentino,C,9,E311,E312,,Testa liscia intenso,
+Razza,Salentino,C,9,E313,E314,,Testa liscia fondo bianco lipocromico-melaninico unicolore e pezzato,
+Razza,Salentino,O,5,E139,E140,,Ciuffato,
+Razza,Salentino,O,5,E141,E142,,Ciuffato fondo bianco lipocromico-melaninico e pezzato,
+Razza,Salentino,O,5,E143,E144,,Testa liscia,
+Razza,Salentino,O,5,E145,E146,,Testa liscia fondo bianco lipocromico-melaninico e pezzato,
+Razza,Arricciato Gigante Italiano,C,9,E401,E402,,100% lipocromico,
+Razza,Arricciato Gigante Italiano,C,9,E403,E404,,100% melaninico,
+Razza,Arricciato Gigante Italiano,C,9,E405,E406,,Fattore bianco (bianco-ardesia e loro pezzature),
+Razza,Arricciato Gigante Italiano,C,9,E407,E408,,Lipocromico pezzato · lipocromo > 50%,
+Razza,Arricciato Gigante Italiano,C,9,E409,E410,,Melaninico pezzato · melanina > 50%,
+Razza,Arricciato Gigante Italiano,C,9,E411,E412,,Adulto (anello 2025),
+Razza,Arricciato Gigante Italiano,O,5,E401,E402,,100% lipocromico,
+Razza,Arricciato Gigante Italiano,O,5,E403,E404,,100% melaninico,
+Razza,Arricciato Gigante Italiano,O,5,E405,E406,,Pezzato,
+Razza,Arricciato Gigante Italiano,O,5,E407,E408,,Adulto (anello 2025),
+Razza,Timbrado Spagnolo,C,1,C1,C2,C3,Classico,I due prospetti citano il Classico. Non usare questi codici per il Floreado.
+Razza,Timbrado Spagnolo,O,1,C1,C2,C3,Classico,I due prospetti citano il Classico. Non usare questi codici per il Floreado.

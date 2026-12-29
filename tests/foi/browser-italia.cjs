@@ -350,6 +350,51 @@ let browser;
  });
  console.log('Estratti EFI',JSON.stringify(efi).slice(0,440));
  assert.deepEqual(efi,{blocks:{45:{docs:2,profiles:37,items:205,partial:2},46:{docs:3,profiles:25,items:103,partial:0,notices:2},47:{docs:4,profiles:21,items:117,partial:0,notices:3},48:{docs:4,profiles:10,items:103,partial:0,notices:5}},errors:[]});
+ const seasonCanary=await page.evaluate(async()=>{
+  const c=obStandardLibrary,errors=[],stats={breeds:0,profiles:0,selections:0,codes:0,couples:0,missing:0};
+  for(const doc of c.versions.filter(v=>v.metadata?.foi_italia_canary52)){
+   const d=doc.metadata.foi_italia_canary52;
+   const scratch=document.createElement('div');
+   obFOICanaryCompetition(scratch,{...doc,id:'wrong'});
+   if(scratch.children.length)errors.push(['cross',doc.id]);
+   for(const x of d.entries){
+    $('obStandardSpecies').value='Canarino';obStandardInputChanged('Species');
+    if(doc.breed_id){stats.breeds++;$('obStandardBreed').value=x.name;}
+    else{stats.profiles++;$('obStandardMutation').value=x.name;}
+    await obOpenStandard(doc.id);
+    const panel=$('obStandardDetail').querySelector('[data-foi-canary]'),select=panel?.querySelector('select');
+    if(!select||panel.dataset.foiCanary!==x.name||select.options.length!==(doc.breed_id?2:5)){
+     errors.push(['panel',x.name]);continue;
+    }
+    for(const option of select.options){
+     select.value=option.value;select.dispatchEvent(new Event('change'));
+     stats.selections++;
+     const expected=x.refs.filter(r=>r[0]===option.value);
+     const lines=[...panel.querySelectorAll('[data-foi-competition] p')];
+     stats.codes+=lines.length;
+     if(!expected.length){
+      stats.missing++;
+      if(x.name!=='Albino dominante'||!panel.textContent.includes('Non risulta una voce distinta'))errors.push(['missing',x.name]);
+     }
+     if(x.couple){
+      stats.couples++;
+      if(!panel.textContent.includes('Coppia '+x.couple))errors.push(['couple',x.name]);
+     }
+     if(expected.length!==lines.length||expected.some(([book,p,team,single,label],idx)=>{
+      const text=lines[idx].textContent;
+      return !text.includes(single+' · Stamm '+team+' · pag. '+p)||!text.includes(label)||
+       (team==='E319'&&!text.includes('da verificare'));
+     }))errors.push(['wrong',x.name,option.value]);
+     if(x.name==='Giallo intenso'&&option.value==='3'&&(!panel.textContent.includes('Singolo D6 ')||!panel.textContent.includes('Singolo D8 ')))errors.push(['yellow']);
+     if(x.name==='Bianco recessivo'&&option.value==='C'&&!panel.textContent.includes('Singolo D60 '))errors.push(['white']);
+     if(x.name==='Rasmi Persian'&&option.value==='C'&&(panel.textContent.includes('Singolo E320 ')||!panel.textContent.includes('stampa E330 ')))errors.push(['rasmi']);
+    }
+   }
+  }
+  return {stats,errors:errors.slice(0,5)};
+ });
+ console.log('Categorie canarini',JSON.stringify(seasonCanary).slice(0,510));
+ assert.deepEqual(seasonCanary,{stats:{breeds:40,profiles:78,selections:470,codes:843,couples:6,missing:2},errors:[]});
  const seasonOP=await page.evaluate(async()=>{
   const c=obStandardLibrary,fail=[],stats={taxa:0,mutations:0,variants:0,queries:0,pairs:0,excluded:0};
   for(const doc of c.versions.filter(v=>v.metadata?.foi_italia_op_block50)){
@@ -480,6 +525,13 @@ let browser;
   fs.writeFileSync(process.env.FOI_VARIANTS,[labels,...coverage.results].map(row=>row.map(quote).join(',')).join('\n')+'\n');
  }
  const uiCases=[
+ ['Canarino giallo intenso ad ali bianche',1,/Singolo D4 /],
+ ['Canarino Gloster Fancy',1,/Singolo E22 /],
+ ['Canarino Razza Spagnola',1,/Singolo E194 /],
+ ['Canarino Fife Fancy',1,/Singolo E140 /],
+ ['Canarino Rasmi Persian',1,/stampa E330 /],
+ ['Canarino rosso mosaico',1,/Singolo D40 /],
+ ['Canarino bianco recessivo',1,/Singolo D60 /],
  ['Agapornis fischeri Albino',0,/non viene giudicata/],
  ['Agapornis roseicollis Albino',1,/Singolo J-102/],
  ['Agapornis personatus Blu',1,/Singolo J-144/],
