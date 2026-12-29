@@ -63,6 +63,43 @@ let browser;
  }
  // UI_CASES
  assert.deepEqual(setup,[201,40,689,458]);
+ const proofEFI=await page.evaluate(async()=>{
+  const rows=window.fixtures.ob_standard_criteria.filter(c=>c.metadata?.foi_italia_page57);
+  const versions=new Set(rows.map(c=>c.standard_version_id)),items=new Set(),files=new Set();
+  const errors=[];let count=0,common=0,limits=0,exceptions=0;
+  for(const id of versions){
+   const v=obStandardLibrary.versions.find(x=>x.id===id);
+   $('obStandardSpecies').value=obStandardLibrary.taxa.get(v.taxon_id).common_name;
+   $('obStandardMutation').value='';$('obStandardBreed').value='';
+   await obOpenStandard(id);
+   const root=$('obStandardDetail'),box=root.querySelector('[data-foi-efi-sources]');
+   for(const c of rows.filter(x=>x.standard_version_id===id)){
+    const d=c.metadata.foi_italia_page57;
+    const cell=root.querySelector('[data-foi-efi-page="'+c.id+'"]');
+    if(!cell||cell.title!==d.document||!cell.textContent.includes(d.edition+' · pag. '+d.pages)||
+       !box?.textContent.includes(d.document)||obFOIEFIPage(v,{...c,id:'other'})||
+       obFOIEFIPage(v,{...c,metadata:{...c.metadata,foi_italia_page57:{...d,sha256:'wrong'}}}))errors.push([v.title,c.criterion_name]);
+    if(d.publication_item){
+     items.add(d.publication_item);
+     const links=[...box.querySelectorAll('a')],decision=[16,17,18,19,20,21,22,23,24,24,24,24,24,24,24,24][d.publication_item-1];
+     if(links.length!==4||links.some(a=>a.hostname!=='www.foi.it')||
+        !links[1].textContent.includes('EFI '+decision+'/2025')||!links[2].href.endsWith('verbale-cdf-11-novembre-2025.html')||
+        !links[3].textContent.endsWith('voce '+d.publication_item))errors.push(['delibera',v.title]);
+     if(box?.querySelector('a')?.textContent!=='Avviso FOI dell’8 aprile 2026 · voce '+d.publication_item)errors.push(['avviso',v.title]);
+    }
+    if(d.scope==='COMMON')common++;
+    if(cell)count++;
+    files.add(d.sha256);
+   }
+   const exception=root.querySelector('[data-foi-efi-exception]');
+   const limit=root.querySelector('[data-foi-efi-limit]');
+   if(exception){exceptions++;if(!v.title.includes('Albino')||!exception.textContent.includes('leggermente inferiore'))errors.push(v.title);}
+   if(limit){limits++;if(!/Fanello|Serinus canaria|Classico/.test(v.title))errors.push(v.title);}
+  }
+  return {versions:versions.size,files:files.size,count,common,items:items.size,limits,exceptions,errors:errors.slice(0,6)};
+ });
+ console.log('Fascicoli EFI',JSON.stringify(proofEFI));
+ assert.deepEqual(proofEFI,{versions:19,files:12,count:108,common:56,items:16,limits:3,exceptions:1,errors:[]});
  const matrix=await page.evaluate(async()=>{
   const c=obStandardLibrary, db=window.fixtures, errors=[], counts={}, required=new Set();
   const tally=(section,kind)=>{const row=counts[section]||={};row[kind]=(row[kind]||0)+1};
@@ -612,6 +649,10 @@ let browser;
   fs.writeFileSync(process.env.FOI_VARIANTS,[labels,...coverage.results].map(row=>row.map(quote).join(',')).join('\n')+'\n');
  }
  const uiCases=[
+ ['Tortora dal collare africana Albino',2,/leggermente inferiore/],
+ ['Diamante Mandarino Charcoal Grigio Diluito',2,/8 aprile 2026 · voce 3/],
+ ['Fanello',2,/difetto irreversibile/],
+ ['Serinus canaria',2,/26 aprile 2020/],
  ['Agapornis personatus Lutino',1,/Maschera troppo estesa/],
  ['Agapornis nigrigenis Diluito blu',1,/Diluizione irregolare o remiganti bianche/],
  ['Agapornis nigrigenis Pastello cobalto-viola',1,/Descrizione da verificare/],

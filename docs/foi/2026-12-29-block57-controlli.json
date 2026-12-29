@@ -1,0 +1,278 @@
+{
+  "tests/foi/block31-scale.sql": [
+    {
+      "ready": true,
+      "griglie": 142,
+      "campi": "639",
+      "taxa": 71,
+      "difformi": 0,
+      "registrate": 142,
+      "errori": null
+    }
+  ],
+  "tests/foi/block32-scale.sql": [
+    {
+      "ready": true,
+      "griglie": 393,
+      "campi": "2376",
+      "taxa": 384,
+      "difformi": 0,
+      "registrate": 393,
+      "errori": null
+    }
+  ],
+  "tests/foi/block33-bossu.sql": [
+    {
+      "ok": true
+    }
+  ],
+  "tests/foi/block33-scale.sql": [
+    {
+      "ready": true,
+      "griglie": 36,
+      "campi": "320",
+      "taxa": 1,
+      "difformi": 0,
+      "registrate": 36,
+      "errori": null
+    }
+  ],
+  "tests/foi/block34-documenti.sql": [
+    {
+      "ready": true,
+      "riferimenti": 147,
+      "riferimenti_annotati": 147,
+      "criteri": 109,
+      "criteri_annotati": 109,
+      "campi": 190
+    }
+  ],
+  "tests/foi/block35-descrizioni.sql": [
+    {
+      "taxa": true,
+      "fonti": true,
+      "criteri": true,
+      "avvisi": true,
+      "non_giudizio": 13,
+      "con_griglia": true
+    }
+  ],
+  "tests/foi/block36-colore.sql": [
+    {
+      "criteri": true,
+      "revisioni": 6,
+      "percorsi": 78,
+      "collegamenti": 576,
+      "mancanti": 0,
+      "duplicati": 0,
+      "griglie_errate": 0,
+      "varianti_colore": 18
+    }
+  ],
+  "tests/foi/block37-canto.sql": [
+    {
+      "ok": true,
+      "campi_canto": "65",
+      "campi_bossu": "6",
+      "solo_ratifica": 2
+    }
+  ],
+  "tests/foi/block39-forme.sql": [
+    {
+      "dati_coerenti": true,
+      "documenti_salvati": 12,
+      "profili": 27,
+      "sottospecie": 17,
+      "voci": 140,
+      "non_giudicabilita": 3
+    }
+  ],
+  "tests/foi/block40-inventario.sql": [
+    {
+      "differenze": 0,
+      "voci": 458,
+      "con_riferimenti": 119,
+      "senza_riferimenti": 339,
+      "documenti": "201",
+      "griglie": "576",
+      "massimi_corrispondenti": "572",
+      "profili_39": "27"
+    }
+  ],
+  "tests/foi/block41-agapornis.sql": [
+    {
+      "corrispondenze": true,
+      "libere_prima_dell_inserimento": false,
+      "versioni": 26,
+      "varieta_verificate": 26,
+      "criteri": 130
+    }
+  ],
+  "tests/foi/block43-ambito.sql": [
+    {
+      "ok": true,
+      "registrate": 47,
+      "taxa": 24,
+      "promozioni": 0
+    }
+  ],
+  "tests/foi/block44-verbali.sql": [
+    {
+      "ok": true,
+      "modelli": 4,
+      "voci": 54,
+      "nuove_conferme": 0
+    }
+  ],
+  "tests/foi/block45-profili.sql": [
+    {
+      "ok": true,
+      "documenti": 2,
+      "profili": 37,
+      "voci": 205,
+      "parziali": 2,
+      "mutazioni": 0,
+      "varieta": 37
+    }
+  ],
+  "tests/foi/block46-profili.sql": [
+    {
+      "ok": true,
+      "documenti": 3,
+      "profili": 25,
+      "avvisi": 2,
+      "voci": 103,
+      "parziali": 0,
+      "mutazioni": 0,
+      "varieta": 25
+    }
+  ],
+  "tests/foi/block47-profili.sql": [
+    {
+      "ok": true,
+      "documenti": 4,
+      "profili": 21,
+      "avvisi": 3,
+      "voci": 117,
+      "parziali": 0,
+      "mutazioni": 1,
+      "varieta": 20
+    }
+  ],
+  "tests/foi/block48-profili.sql": [
+    {
+      "ok": true,
+      "documenti": 4,
+      "profili": 10,
+      "avvisi": 5,
+      "voci": 103,
+      "parziali": 0,
+      "mutazioni": 1,
+      "varieta": 9
+    }
+  ],
+  "tests/foi/block49-organetto.sql": [
+    {
+      "ok": true,
+      "griglie": 2,
+      "varieta": 8,
+      "sottospecie": 5,
+      "aggiornate": 2
+    }
+  ],
+  "tests/foi/block50-op.sql": [
+    {
+      "ok": true,
+      "specie": 12,
+      "mutazioni": 156,
+      "varieta": 26,
+      "ricerche": 501,
+      "coppie_codici": 772,
+      "gia_presenti": 12
+    }
+  ],
+  "tests/foi/block51-efi.sql": [
+    {
+      "ok": true,
+      "varieta": 121,
+      "specie": 16,
+      "sottospecie": 5,
+      "riferimenti": 389,
+      "gia_presenti": 121
+    }
+  ],
+  "tests/foi/block52-canarini.sql": [
+    {
+      "ok": true,
+      "documenti": 41,
+      "razze": 40,
+      "profili": 78,
+      "riferimenti": 843,
+      "gia_presenti": 41
+    }
+  ],
+  "tests/foi/block53-taglie.sql": [
+    {
+      "ok": true,
+      "schede": 388,
+      "specie": 383,
+      "collegate": 380,
+      "righe": 762,
+      "gia_presenti": 388
+    }
+  ],
+  "tests/foi/block54-gruppi.sql": [
+    {
+      "ok": true,
+      "schede": 140,
+      "specie": 70,
+      "riferimenti": 217,
+      "gia_presenti": 140
+    }
+  ],
+  "tests/foi/block55-profili.sql": [
+    {
+      "ok": true,
+      "specie": 8,
+      "profili": 244,
+      "caratteri": 1364,
+      "difetti": 93,
+      "sospesi": 9,
+      "presenti": 8
+    }
+  ],
+  "tests/foi/block56-soggetti.sql": [
+    {
+      "ok": true,
+      "specie": 458,
+      "griglie": 576,
+      "campi": 3406,
+      "impronta": "97a8eee8763c417f6ab9957a0ba9fa6b",
+      "correnti": 4069,
+      "separati": 663,
+      "modelli_separati": 122,
+      "senza_campi": 18,
+      "specie_op": 12,
+      "voci_op": 501,
+      "non_giudicate": 71,
+      "in_elenco": 279
+    }
+  ],
+  "tests/foi/block57-fonti.sql": [
+    {
+      "ok": true,
+      "ready": true,
+      "criteri": 108,
+      "versioni": 19,
+      "specie": 4,
+      "fascicoli": 12,
+      "voci_avviso": 16,
+      "comuni": 56,
+      "specifici": 32,
+      "tolleranze": 1,
+      "non_giudizio": 2,
+      "ammissione": 1,
+      "presenti": 108
+    }
+  ]
+}

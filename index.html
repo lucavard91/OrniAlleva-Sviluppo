@@ -5897,6 +5897,62 @@ function obFOIFormChoices(parent,forms){
  }
  parent.append(box);
 }
+function obFOIEFIPage(v,c){
+ const d=c?.metadata?.foi_italia_page57;
+ if(!d||d.full_validation!==false||v.id!==d.version_id||d.criterion_id!==c.id||c.standard_version_id!==v.id||
+    d.taxon_id!==v.taxon_id||!v.is_current||v.organization_id!=='FOI'||d.document!==c.metadata.source_document||
+    obStandardLibrary.taxa.get(v.taxon_id)?.group_code!=='EFI'||!['COMMON','SPECIES','VARIETY'].includes(d.scope)||
+    (d.scope==='COMMON')!==(d.source_version_id!==v.id)||!d.pages||!d.sha256)return;
+ const source=obStandardLibrary.versions.find(b=>b.id===d.source_version_id&&b.taxon_id===v.taxon_id&&b.organization_id==='FOI'&&b.is_current);
+ const file=source?.metadata?.foi_italia_pdf_block34;
+ if(!file||file.sha256!==d.sha256||file.document!==d.document||file.edition!==d.edition)return;
+ if(d.publication_item!==undefined&&(!Number.isInteger(d.publication_item)||d.publication_item<1||d.publication_item>16||d.scope==='COMMON'))return;
+ return d;
+}
+function obFOIEFIReferences(root,v,sources){
+ const docs=[...sources.values()];
+ if(!docs.length)return;
+ const add=(parent,tag,s)=>{const el=document.createElement(tag);el.textContent=s;parent.append(el);return el;};
+ const files=new Set(docs.map(x=>x.document));
+ const items=new Set(docs.map(x=>x.publication_item).filter(Boolean));
+ const box=add(root,'div','');box.dataset.foiEfiSources=v.id;box.style.overflowWrap='anywhere';
+ if(files.size>1)add(box,'p','I caratteri comuni e la descrizione della varietà provengono da due fascicoli FOI. Sotto ogni voce trovi il riferimento pertinente.');
+ if(items.size===1){
+  const n=[...items][0];
+  const a=add(box,'a','Avviso FOI dell’8 aprile 2026 · voce '+n);
+  a.href='https://www.foi.it/news-documenti-pubblicazioni/news/nuovi-standard-efi.html';
+  a.target='_blank';a.rel='noopener noreferrer';
+  const evidence=add(box,'details','');
+  add(evidence,'summary','Ratifica e pubblicazione dello standard');
+  const decisions=[
+   ['Delibera CTN EFI '+(n<=8?n+15:24)+'/2025 · parere dell’Ordine dei Giudici','ordine-dei-giudici/verbale-odg-del-11-novembre-2025.html'],
+   ['Ratifica del Consiglio federale dell’11 novembre 2025 · punto 28/2025','consiglio-direttivo-federale/verbale-cdf-11-novembre-2025.html'],
+   ['Riepilogo dell’Ordine dei Giudici del 7 febbraio 2026 · voce '+n,'ordine-dei-giudici/verbale-odg-del-7-febbraio-2026.html']
+  ];
+  for(const [label,path] of decisions){
+   const link=add(add(evidence,'p',''),'a',label);
+   link.href='https://www.foi.it/news-documenti-pubblicazioni/verbali/'+path;
+   link.target='_blank';link.rel='noopener noreferrer';
+  }
+  add(box,'p','La FOI ha ratificato e pubblicato lo standard. La sintesi e la categoria di gara richiedono una verifica separata.');
+ }
+ const details=add(box,'details','');add(details,'summary',files.size===1?'Fascicolo consultato':'Fascicoli consultati');
+ for(const name of files)add(details,'p',name);
+ for(const x of docs){
+  const msg=x.non_judgment||x.admission;
+  if(!msg||x.scope!=='SPECIES')continue;
+  add(box,'h4',x.admission?'Limiti di ammissione indicati nel fascicolo':'Quando il soggetto non viene giudicato');
+  add(box,'p',msg+' · pag. '+x.pages).dataset.foiEfiLimit=x.criterion_id;
+ }
+}
+function obFOIEFICite(parent,d,detail=false){
+ if(!d)return;
+ const label={COMMON:'Caratteri comuni',VARIETY:'Varietà',SPECIES:'Specie'}[d.scope];
+ const line=document.createElement('small');
+ line.textContent=label+' · '+d.edition+' · pag. '+d.pages;
+ if(detail)line.dataset.foiEfiPage=d.criterion_id;
+ line.title=d.document;parent.append(line);
+}
 async function obOpenStandard(id){
  const request=++obStandardRequest,root=$('obStandardDetail'),v=obStandardLibrary.versions.find(x=>x.id===id);
  if(!v||!obItalianStandardAllowed(v,obStandardLibrary.sources))return;
@@ -6011,6 +6067,12 @@ async function obOpenStandard(id){
    add(root,'p',sourceRef.edition+' · '+(profile?'criteri selezionati':('pag. '+sourceRef.pages)));
    if(sourceRef.scope)add(root,'p',sourceRef.scope);
   }
+  const efiCitations=new Map();
+  for(const c of primary){
+   const evidence=obFOIEFIPage(v,c);
+   if(evidence)efiCitations.set(c.id,evidence);
+  }
+  obFOIEFIReferences(root,v,efiCitations);
   if(efiProfiles.length)obFOIEFIChoices(root,v,efiProfiles);
   if(forms.length){
    obFOIFormChoices(root,forms);
@@ -6059,13 +6121,21 @@ async function obOpenStandard(id){
   const measures=distinct(primary.filter(c=>/taglia|lunghezza|dimension/i.test(c.criterion_name||'')),'ideal');
   if(measures.length&&!profile){
    const box=card('Taglia e misure');
-   for(const c of measures)add(box,'p',c.ideal);
+   for(const c of measures){
+    add(box,'p',c.ideal);
+    const d=efiCitations.get(c.id);
+    obFOIEFICite(box,d);
+    if(d?.qualification&&d.exception_page===10&&d.scope==='COMMON'&&[...efiCitations.values()].some(x=>x.publication_item===11)){
+     add(box,'p',d.qualification+' · Fascicolo delle mutazioni, pag. 10').dataset.foiEfiException=c.id;
+    }
+   }
   }
   if(primary.length){
    const box=card(italyVerified?'Come deve essere il soggetto':'Caratteristiche descritte dalla fonte FOI (da verificare)');
    for(const c of distinct(primary,'ideal')){
     add(box,'h5',c.criterion_name);
     add(box,'p',c.ideal);
+    obFOIEFICite(box,efiCitations.get(c.id),true);
     const page=c.metadata?.foi_italia_pages_block36?.pages;
     if(page)add(box,'small','FOI Colore 2024 · pag. '+page);
    }
@@ -6092,7 +6162,7 @@ async function obOpenStandard(id){
   const defects=criteria.filter(c=>!supplemental(c)&&text(c.defects));
   if(defects.length){
    const box=card(italyVerified?'Difetti da riconoscere':'Difetti riportati nel documento (da verificare)');
-   for(const c of distinct(defects,'defects')){add(box,'h5',c.criterion_name);add(box,'p',c.defects);}
+   for(const c of distinct(defects,'defects')){add(box,'h5',c.criterion_name);add(box,'p',c.defects);obFOIEFICite(box,efiCitations.get(c.id));}
   }
   const exclusions=criteria.filter(c=>!supplemental(c)&&text(c.exclusions));
   if(exclusions.length){
@@ -6124,7 +6194,7 @@ async function obOpenStandard(id){
   const cited=new Set();
   const cite=(doc,pages)=>{if(/^https?:/i.test(doc||'')&&!/^https?:\/\/(?:www\.)?foi\.it\//i.test(doc))return;const key=[doc,pages].filter(Boolean).join(' · pag. ');if(key&&!cited.has(key)){cited.add(key);add(sources,'p',key);}};
   for(const c of profile?criteria:allCriteria){
-   const m=c.metadata||{};cite(m.source_document||m.document||m.source_url,m.source_pages||m.source_page||m.pdf_page);
+   const m=c.metadata||{};cite(m.source_document||m.document||m.source_url,efiCitations.get(c.id)?.pages||m.source_pages||m.source_page||m.pdf_page);
    for(const [key,info] of Object.entries(m))if(/^foi_italia_(content|correction)_block\d+$/.test(key)&&info&&typeof info==='object')cite(info.source_url,info.source_pages||info.source_page||info.source_scope);
   }
   for(const [,info] of historicalReviews)cite(info.source_url,info.source_pages||info.source_page||info.source_scope);
