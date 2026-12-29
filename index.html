@@ -5464,6 +5464,48 @@ function obFOIEFICompetition(parent,taxonId,variantId,form=null){
  add('Le categorie riguardano l’iscrizione. Lo standard descrittivo e la griglia mantengono le proprie verifiche.');
  parent.append(box);
 }
+function obFOIOPDescription(v,x){
+ if(x?.state!=='VOCE'||x.variant_id||obFOIOPEntry(v,x.name)?.name!==x.name)return;
+ const d=v.metadata.foi_italia_op_descriptions55,f=v.metadata.foi_italia_pdf_block34;
+ if(!d||d.issuer!=='FOI'||d.taxon_id!==v.taxon_id||d.version_id!==v.id||
+    (v.organization_id!=null&&v.organization_id!=='FOI')||d.full_validation!==false||
+    d.scientific!==obStandardLibrary.taxa.get(v.taxon_id)?.scientific_name||
+    !f?.sha256||d.sha256!==f.sha256||!f.edition||d.edition!==f.edition||!f.document||d.document!==f.document||
+    !Array.isArray(d.profiles)||!Array.isArray(d.pending))return;
+ const rows=d.profiles.filter(p=>p?.name===x.name);
+ if(d.pending.includes(x.name))return rows.length?undefined:{pending:true};
+ const p=rows[0];
+ if(rows.length!==1||!Number.isInteger(p.page)||p.page<2||!Number.isInteger(p.end)||p.end<p.page||p.end>p.page+1||
+    !p.title||typeof p.title!=='string'||!Array.isArray(p.items)||p.items.length<4||p.items.length>8||
+    !p.items.every(a=>Array.isArray(a)&&a.length===2&&a.every(s=>typeof s==='string'&&s.trim()))||
+    new Set(p.items.map(a=>a[0])).size!==p.items.length||(p.fault!==undefined&&typeof p.fault!=='string'))return;
+ return p;
+}
+function obFOIOPCharacters(root,v,x){
+ const p=obFOIOPDescription(v,x);
+ if(!p)return;
+ const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
+ if(p.pending){
+  const note=add(root,'p','Descrizione da verificare. La varietà è in elenco, ma il confronto con il fascicolo resta aperto.');
+  note.dataset.foiOpPending=x.name;return;
+ }
+ const d=v.metadata.foi_italia_op_descriptions55;
+ const card=add(root,'section','');card.className='card';card.dataset.foiOpDescription=p.name;
+ card.style.overflowWrap='anywhere';
+ add(card,'h4','Caratteri della varietà');
+ add(card,'p','Sintesi parziale FOI · '+d.edition+' · pag. '+p.page+(p.end!==p.page?'–'+p.end:''));
+ add(card,'small','Il fascicolo è precedente alla stagione 2026. La validità attuale della descrizione è da confermare.');
+ for(const [label,value] of p.items){
+  const row=add(card,'p','');row.dataset.foiOpTrait=label;
+  add(row,'strong',label+' · ');row.append(document.createTextNode(value));
+ }
+ if(p.fault){
+  add(card,'h5','Difetto segnalato nel fascicolo');
+  add(card,'p',p.fault).dataset.foiOpFault='1';
+ }
+ const info=add(card,'details','');add(info,'summary','Fascicolo e voce originale');
+ add(info,'p',d.document);add(info,'p',p.title);
+}
 function obFOIOPResult(parent,x){
  const labels={
   VOCE:'La varietà compare nell’elenco FOI 2026.',
@@ -5873,7 +5915,7 @@ async function obOpenStandard(id){
    root.replaceChildren();
    const h=document.createElement('h3');
    h.textContent=obStandardLibrary.taxa.get(v.taxon_id).common_name+' · '+op.name;
-   root.append(h);obFOIOPResult(root,op);
+   root.append(h);obFOIOPCharacters(root,v,op);obFOIOPResult(root,op);
    if(op.state==='NON_GIUDICATA')return;
    const details=document.createElement('details'),summary=document.createElement('summary'),grid=document.createElement('div');
    summary.textContent='Scheda generale del gruppo · verificare l’ammissione del soggetto';

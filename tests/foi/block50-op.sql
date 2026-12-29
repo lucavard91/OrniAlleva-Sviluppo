@@ -1,3 +1,4 @@
+-- Il blocco 55 aggiunge solo sintesi, controllate con impronte separate in block55-profili.sql.
 -- Controllo di sola lettura dopo l'applicazione. Impronte dei dati iniziali del catalogo di Sviluppo.
 WITH expected(vid,prev) AS (VALUES
  ('795773f0-3a71-42b3-90b9-c2d86065eb88'::uuid,'f18cdd1c80a1ee048f07565e68776eb0'),
@@ -23,7 +24,7 @@ WITH expected(vid,prev) AS (VALUES
  WHERE v.is_current AND (v.organization_id='FOI' OR v.organization_id IS NULL) AND v.exhibition_variant_id IS NULL
  AND v.mutation_id IS NULL AND v.breed_id IS NULL
  AND v.metadata#>>'{foi_italia_review,state}'='FOI_SOURCE_REVIEW_REQUIRED'
- AND md5((v.metadata-'foi_italia_op_block50')::text)=i.prev
+ AND md5((v.metadata-'foi_italia_op_block50'-'foi_italia_op_descriptions55')::text)=i.prev
  AND v.metadata#>>'{foi_italia_pdf_block34,sha256}'=i.doc->>'sha256'
  AND v.id::text=i.doc->>'version_id' AND v.taxon_id::text=i.doc->>'taxon_id'
  AND i.doc->>'season'='2026' AND i.doc->>'full_validation'='false'

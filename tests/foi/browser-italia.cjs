@@ -457,11 +457,22 @@ let browser;
  console.log('Categorie canarini',JSON.stringify(seasonCanary).slice(0,510));
  assert.deepEqual(seasonCanary,{stats:{breeds:40,profiles:78,selections:470,codes:843,couples:6,missing:2},errors:[]});
  const seasonOP=await page.evaluate(async()=>{
-  const c=obStandardLibrary,fail=[],stats={taxa:0,mutations:0,variants:0,queries:0,pairs:0,excluded:0};
+  const c=obStandardLibrary,fail=[],stats={taxa:0,mutations:0,variants:0,queries:0,pairs:0,excluded:0,described:0,traits:0,faults:0,held:0};
   for(const doc of c.versions.filter(v=>v.metadata?.foi_italia_op_block50)){
    const t=c.taxa.get(doc.taxon_id);
    stats.taxa++;
    if(obFOIOPEntries({...doc,taxon_id:'wrong'}).length||obFOIOPEntry(doc,'xxx blu')||obFOIOPEntry(doc,'albino xyz'))fail.push(t.common_name);
+   const info=doc.metadata.foi_italia_op_descriptions55;
+   if(info){
+    const first=info.profiles[0], key=obFOIOPEntry(doc,first.name);
+    for(const patch of [{taxon_id:'other'},{version_id:'other'},{issuer:'other'},{scientific:'other'},{sha256:'wrong'},
+      {full_validation:true},{edition:'wrong'},{document:'wrong'},{profiles:[first,first]},{profiles:[{...first,items:[]}]},
+      {profiles:[{...first,end:0}]},{pending:[first.name]}]){
+     const bad={...doc,metadata:{...doc.metadata,foi_italia_op_descriptions55:{...info,...patch}}};
+     if(obFOIOPDescription(bad,key))fail.push(['incoerenza non rilevata',first.name,Object.keys(patch)]);
+    }
+    if(obFOIOPDescription(doc,{...key,state:'NON_GIUDICATA'}))fail.push(['esclusione',first.name]);
+   }
    for(const x of doc.metadata.foi_italia_op_block50.entries){
     const query=t.scientific_name+' '+x.name;
     $('obStandardSpecies').value=query;obStandardInputChanged('Species');await obSearchStandard();
@@ -473,6 +484,21 @@ let browser;
        codes.length!==expected.length||expected.some((r,i)=>!codes[i].textContent.includes('Singolo '+r[3]+' · Stamm '+r[2]+' · pag. '+r[1]))||
        d.querySelectorAll('table').length!==(excluded?0:1)||(!x.variant_id&&d.querySelector('h3')?.textContent!==t.common_name+' · '+x.name))
      fail.push([query,op?.dataset.foiOpName,codes.length,d.querySelectorAll('table').length,d.querySelector('h3')?.textContent]);
+    const card=d.querySelector('[data-foi-op-description]'),pending=d.querySelector('[data-foi-op-pending]');
+    const profile=info?.profiles.find(p=>p.name===x.name);
+    if(profile){
+     const tags=[...(card?.querySelectorAll('[data-foi-op-trait]')||[])];
+     if(!card||card.dataset.foiOpDescription!==x.name||pending||x.variant_id||x.state!=='VOCE'||
+        tags.length!==profile.items.length||tags.some((r,i)=>r.textContent!==profile.items[i].join(' · '))||
+        card.querySelector('[data-foi-op-fault]')?.textContent!==profile.fault||!card.textContent.includes(profile.title)||
+        !card.textContent.includes(info.edition+' · pag. '+profile.page+(profile.end!==profile.page?'–'+profile.end:''))||
+        !card.textContent.includes('da confermare')||card.querySelector('table'))fail.push(['profilo',query]);
+     stats.described++;stats.traits+=tags.length;if(profile.fault)stats.faults++;
+    }else if(card)fail.push(['profilo improprio',query]);
+    if(info?.pending.includes(x.name)){
+     if(pending?.dataset.foiOpPending!==x.name||x.state!=='VOCE')fail.push(['sospeso',query]);
+     stats.held++;
+    }else if(pending)fail.push(['avviso improprio',query]);
     stats.queries++;stats.pairs+=codes.length;
     if(x.mutation_id)stats.mutations++;
     if(x.variant_id)stats.variants++;
@@ -492,7 +518,7 @@ let browser;
   return {stats,fail:fail.slice(0,5)};
  });
  console.log('Elenco OP',JSON.stringify(seasonOP).slice(0,630));
- assert.deepEqual(seasonOP,{stats:{taxa:12,mutations:156,variants:26,queries:501,pairs:772,excluded:71},fail:[]});
+ assert.deepEqual(seasonOP,{stats:{taxa:12,mutations:156,variants:26,queries:501,pairs:772,excluded:71,described:244,traits:1364,faults:93,held:9},fail:[]});
  const coverage=await page.evaluate(async()=>{
   const results=[],bad=[],c=obStandardLibrary;
   let efi=0,pairs=0,forms=0,checkOnly=0;
@@ -586,6 +612,16 @@ let browser;
   fs.writeFileSync(process.env.FOI_VARIANTS,[labels,...coverage.results].map(row=>row.map(quote).join(',')).join('\n')+'\n');
  }
  const uiCases=[
+ ['Agapornis personatus Lutino',1,/Maschera troppo estesa/],
+ ['Agapornis nigrigenis Diluito blu',1,/Diluizione irregolare o remiganti bianche/],
+ ['Agapornis nigrigenis Pastello cobalto-viola',1,/Descrizione da verificare/],
+ ['Agapornis roseicollis Pezzato cobalto-viola',1,/pag. 35–36/],
+ ['Agapornis roseicollis Albino',1,/iride rossa e pupilla carminio/],
+ ['Agapornis taranta Verde scuro',1,/Femmina · fronte e sottoala/],
+ ['Forpus coelestis Blu',1,/turchese brillante senza velature grigie/],
+ ['Forpus passerinus Verde oliva',1,/Femmina · fronte/],
+ ['Agapornis lilianae Blu',1,/bianco dalla fronte fin oltre gli occhi/],
+ ['Agapornis fischeri Opalino-Euwing blu',1,/triangolo grigio perla brillante/],
  ['Canarino giallo intenso ad ali bianche',1,/Singolo D4 /],
  ['Canarino Gloster Fancy',1,/Singolo E22 /],
  ['Canarino Razza Spagnola',1,/Singolo E194 /],
