@@ -123,7 +123,7 @@ let browser;
     if(sourceId&&type==='variants'&&found.mode==='EXACT'&&(found.rows.length!==1||found.rows[0].exhibition_variant_id!==sourceId))errors.push(['wrong variant',query]);
     const label={variants:'Varietà espositiva',mutations:'Mutazione',breeds:'Razza',profiles:'Profilo colore'}[type];
     if(type==='variants'&&found.mode.startsWith('EFI_')&&(obFOIEFINotice(found.rows[0],mutation)||obFOIEFISelected(found.rows[0],mutation))?.variant_id!==sourceId)errors.push(['wrong EFI variant',query]);
-    const mode={EFI_NOTICE:'Solo avviso EFI',EFI_HISTORY:'Estratto storico EFI',EFI_PARTIAL:'Riscontro parziale EFI',EFI_EXTRACT:'Estratto EFI da convalidare',GENERAL:'Riferimento per razza',PROFILE:'Profilo colore',EXACT:'Varietà corrispondente',RELATED:'Testo correlato',FALLBACK:'Riferimento generale',NONE:'Nessun testo',FORM:'Sottospecie'}[found.mode]||found.mode;
+    const mode={OP_LIST:'Elenco mostre OP 2026',EFI_NOTICE:'Solo avviso EFI',EFI_HISTORY:'Estratto storico EFI',EFI_PARTIAL:'Riscontro parziale EFI',EFI_EXTRACT:'Estratto EFI da convalidare',GENERAL:'Riferimento per razza',PROFILE:'Profilo colore',EXACT:'Varietà corrispondente',RELATED:'Testo correlato',FALLBACK:'Riferimento generale',NONE:'Nessun testo',FORM:'Sottospecie'}[found.mode]||found.mode;
     const selected=r.explicitChoice?(r.gridChoices||[]).map(g=>g.template.metadata.grid_code).join(' / '):r.template.metadata.grid_code||r.template.title;
     audit.push([label,sourceId||breedId||'',t.id,subject.specie,query,scientific.query,mode,found.rows.length,r.explicitChoice?'Scelta richiesta':'Proposta',selected,correct?'Sì':'No']);
    }
@@ -350,6 +350,43 @@ let browser;
  });
  console.log('Estratti EFI',JSON.stringify(efi).slice(0,440));
  assert.deepEqual(efi,{blocks:{45:{docs:2,profiles:37,items:205,partial:2},46:{docs:3,profiles:25,items:103,partial:0,notices:2},47:{docs:4,profiles:21,items:117,partial:0,notices:3},48:{docs:4,profiles:10,items:103,partial:0,notices:5}},errors:[]});
+ const seasonOP=await page.evaluate(async()=>{
+  const c=obStandardLibrary,fail=[],stats={taxa:0,mutations:0,variants:0,queries:0,pairs:0,excluded:0};
+  for(const doc of c.versions.filter(v=>v.metadata?.foi_italia_op_block50)){
+   const t=c.taxa.get(doc.taxon_id);
+   stats.taxa++;
+   if(obFOIOPEntries({...doc,taxon_id:'wrong'}).length||obFOIOPEntry(doc,'xxx blu')||obFOIOPEntry(doc,'albino xyz'))fail.push(t.common_name);
+   for(const x of doc.metadata.foi_italia_op_block50.entries){
+    const query=t.scientific_name+' '+x.name;
+    $('obStandardSpecies').value=query;obStandardInputChanged('Species');await obSearchStandard();
+    for(let i=0;i<36;i++)await Promise.resolve();
+    const d=$('obStandardDetail'),op=d.querySelector('[data-foi-op]');
+    const expected=x.refs||[],codes=op?.querySelectorAll('[data-foi-competition] p')||[];
+    const excluded=x.state==='NON_GIUDICATA';
+    if(op?.dataset.foiOpName!==x.name||op?.dataset.foiOp!==x.state||!op?.textContent.includes('pag. '+x.pages)||
+       codes.length!==expected.length||expected.some((r,i)=>!codes[i].textContent.includes('Singolo '+r[3]+' · Stamm '+r[2]+' · pag. '+r[1]))||
+       d.querySelectorAll('table').length!==(excluded?0:1)||(!x.variant_id&&d.querySelector('h3')?.textContent!==t.common_name+' · '+x.name))
+     fail.push([query,op?.dataset.foiOpName,codes.length,d.querySelectorAll('table').length,d.querySelector('h3')?.textContent]);
+    stats.queries++;stats.pairs+=codes.length;
+    if(x.mutation_id)stats.mutations++;
+    if(x.variant_id)stats.variants++;
+    if(excluded)stats.excluded++;
+   }
+  }
+  for(const [name,q,state,code] of [
+   ['Agapornis roseicollis','Albino','VOCE','J-102'],['Agapornis fischeri','Albino','NON_GIUDICATA'],
+   ['Agapornis fischeri','Ino','SERIE'],['Agapornis fischeri','Blu 2','PARZIALE'],
+   ['Forpus coelestis','Blu','VOCE','J-334'],['Forpus passerinus','Blu','NON_RISCONTRATA'],
+   ['Agapornis roseicollis','Isabella','NON_RICONOSCIUTA','J-106'],['Agapornis roseicollis','Faccia arancio avorio F.B.','NON_GIUDICATA'],
+   ['Agapornis taranta','verde misty D.F.','VOCE','J-212'],['Agapornis fischeri','Viola verde','NON_GIUDICATA']
+  ]){
+   const v=c.versions.find(x=>c.taxa.get(x.taxon_id)?.scientific_name===name&&x.metadata?.foi_italia_op_block50),x=obFOIOPEntry(v,q);
+   if(x?.state!==state||(code&&!x.refs?.some(r=>r[3]===code)))fail.push([name,q,state,code]);
+  }
+  return {stats,fail:fail.slice(0,5)};
+ });
+ console.log('Elenco OP',JSON.stringify(seasonOP).slice(0,630));
+ assert.deepEqual(seasonOP,{stats:{taxa:12,mutations:156,variants:26,queries:501,pairs:772,excluded:71},fail:[]});
  const coverage=await page.evaluate(async()=>{
   const results=[],bad=[],c=obStandardLibrary;
   const route=async q=>{

@@ -5242,6 +5242,7 @@ function obStandardSuggest(kind,showAll=false){
   if(!breed&&taxa.size===1){
    for(const v of obStandardLibrary.versions.filter(v=>taxa.has(v.taxon_id))){
     for(const p of obFOIForms(v))rows.push({name:p.name,aliases:p.aliases,exhibitionVariant:true});
+    for(const p of obFOIOPEntries(v))if(!p.mutation_id&&!p.variant_id)rows.push({name:p.name,aliases:p.aliases,exhibitionVariant:true});
    }
   }
   const ids=new Set([...obStandardLibrary.breeds.values()].filter(b=>obStandardNames("Breed",b).includes(breed)).map(b=>b.id));
@@ -5344,6 +5345,66 @@ function obStandardMatches(v,filters){
  if(names.length)return names.some(n=>n===key||obStandardPhrase(n,key));
  return obStandardPhrase(v.title,key)||(c.criteriaByStandard?.get(v.id)||[]).some(n=>obStandardPhrase(n,key));
 }
+function obFOIOPEntries(v){
+ const d=v?.metadata?.foi_italia_op_block50;
+ if(!d||!v.is_current||d.season!==2026||d.taxon_id!==v.taxon_id||d.version_id!==v.id||
+    d.full_validation!==false||!d.sha256||v.metadata.foi_italia_pdf_block34?.sha256!==d.sha256||
+    !Array.isArray(d.entries)||obStandardLibrary.taxa.get(v.taxon_id)?.group_code!=='PSITTACIFORMI')return [];
+ return d.entries.filter(x=>{
+  if(!x?.name||!['VOCE','NON_GIUDICATA','NON_RICONOSCIUTA','SERIE','PARZIALE','NON_RISCONTRATA','SENZA_SEZIONE'].includes(x.state))return false;
+  if(!x.mutation_id&&!x.variant_id)return true;
+  const r=x.mutation_id?obStandardLibrary.mutations.get(x.mutation_id):obStandardLibrary.variants.get(x.variant_id);
+  return r?.taxon_id===v.taxon_id&&r.name===x.name;
+ });
+}
+function obFOIOPEntry(v,term){
+ const norm=s=>obStandardWordKey(s).replace(/\bf ([ab])\b/g,'f$1').replace(/\bd f\b/g,'df');
+ const key=norm(term);
+ if(!key)return;
+ const rows=obFOIOPEntries(v).filter(x=>!x.variant_id&&[x.name,...(x.aliases||[])].some(n=>norm(n)===key));
+ if(rows.length===1)return rows[0];
+}
+function obFOIShowCodes(root,refs){
+ if(!Array.isArray(refs)||!refs.length)return;
+ const labels={C:'Campionati',O:'Mostre ornitologiche',B:'Tipo B'};
+ const section=document.createElement('section');
+ section.dataset.foiCompetition='2026';
+ const title=document.createElement('h5');title.textContent='Categorie di concorso FOI 2026';section.append(title);
+ for(const row of refs){
+  if(!Array.isArray(row))continue;
+  const [book,p,team,single,scope]=row;
+  if(!Object.hasOwn(labels,book)||!Number.isInteger(p)||p<1||![team,single].every(n=>/^[A-Z0-9]+-\d+$/.test(n)))continue;
+  const para=document.createElement('p'),label=document.createElement('strong');
+  label.textContent=labels[book]+(scope?' · '+scope:'');
+  para.append(label,document.createElement('br'),'Singolo '+single+' · Stamm '+team+' · pag. '+p);
+  section.append(para);
+ }
+ if(!section.querySelector('p'))return;
+ const link=document.createElement('a');
+ link.href='https://www.foi.it/mostre-ornitologiche-giudici/categorie-a-concorso-2026-campionati-mostre-ornitologiche-mostre-internazionali.html';
+ link.target='_blank';link.rel='noopener noreferrer';link.textContent='Tabelle ufficiali FOI 2026';
+ section.append(link);root.append(section);
+}
+function obFOIOPResult(parent,x){
+ const labels={
+  VOCE:'La varietà compare nell’elenco FOI 2026.',
+  SERIE:'La FOI indica una serie o una condizione da precisare.',
+  PARZIALE:'Il nome ha un riscontro parziale. Verifica il fenotipo prima di scegliere la categoria.',
+  NON_RISCONTRATA:'Nome non riscontrato nella sezione di questa specie. L’ammissione resta da verificare.',
+  SENZA_SEZIONE:'L’elenco non dedica una sezione a questa specie. L’ammissione resta da verificare.',
+  NON_GIUDICATA:'La FOI indica che questa combinazione non viene giudicata.',
+  NON_RICONOSCIUTA:'Categoria per mutazioni non ancora riconosciute.'
+ };
+ const box=document.createElement('section');box.className='card';box.dataset.foiOp=x.state;box.dataset.foiOpName=x.name;
+ const paragraph=t=>{const p=document.createElement('p');p.textContent=t;box.append(p);};
+ paragraph(labels[x.state]);
+ if(x.note)paragraph(x.note);
+ if(x.state==='VOCE'||x.state==='NON_RICONOSCIUTA')obFOIShowCodes(box,x.refs);
+ paragraph('Stagione 2026, escluse le mostre internazionali. Il riscontro espositivo non certifica lo standard descrittivo.');
+ const a=document.createElement('a');a.textContent='FOI · Varietà riconosciute, 30 luglio 2026 · pag. '+x.pages;
+ a.href='https://www.foi.it/standard-ondulati-ed-altri-psittaciformi-2026';a.target='_blank';a.rel='noopener noreferrer';
+ box.append(a);parent.append(box);
+}
 function obStandardSearchRows(filters){
  if(filters.taxa?.size===1&&filters.mutation&&!filters.breed){
   const scoped=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOISelectedForms(v,filters.mutation).length);
@@ -5364,6 +5425,8 @@ function obStandardSearchRows(filters){
  if(currentExact.length)return {rows:currentExact,mode:'EXACT'};
  if(exact.length)return {rows:exact,mode:'HISTORICAL_EXACT'};
  if(filters.taxa?.size===1&&filters.mutation&&!filters.breed){
+  const op=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOIOPEntry(v,filters.mutation));
+  if(op.length===1)return {rows:op,mode:'OP_LIST'};
   const notices=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOIEFINotice(v,filters.mutation));
   if(notices.length===1)return {rows:notices,mode:'EFI_NOTICE'};
   const docs=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOIEFISelected(v,filters.mutation));
@@ -5419,7 +5482,7 @@ function obRenderStandardLibrary(){
  }
  const result=obStandardSearchRows(filters);
  const rows=result.rows.sort((a,b)=>a.title.localeCompare(b.title,'it'));
- const labels={EFI_NOTICE:'Nessuna descrizione specifica convalidata. Consulta l’avviso e la griglia del gruppo.',EFI_PARTIAL:'Caratteri di serie. La corrispondenza con la varietà è parziale.',EFI_HISTORY:'Estratto storico FOI per la varietà selezionata.',EFI_EXTRACT:'Caratteri della varietà nel documento FOI. Edizione da confermare.',FORM:'Sottospecie riportata nel fascicolo FOI. Verifica edizione e categoria di mostra.',PROFILE:'Criteri pertinenti dal documento FOI di colore. La combinazione va verificata per la mostra.',EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
+ const labels={OP_LIST:'Riscontro nell’elenco FOI per le mostre italiane.',EFI_NOTICE:'Nessuna descrizione specifica convalidata. Consulta l’avviso e la griglia del gruppo.',EFI_PARTIAL:'Caratteri di serie. La corrispondenza con la varietà è parziale.',EFI_HISTORY:'Estratto storico FOI per la varietà selezionata.',EFI_EXTRACT:'Caratteri della varietà nel documento FOI. Edizione da confermare.',FORM:'Sottospecie riportata nel fascicolo FOI. Verifica edizione e categoria di mostra.',PROFILE:'Criteri pertinenti dal documento FOI di colore. La combinazione va verificata per la mostra.',EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
  root.replaceChildren();$('obStandardDetail').replaceChildren();
  const count=document.createElement('p');count.textContent=labels[result.mode]+(rows.length>1?' ('+rows.length+' documenti)':'');root.append(count);
  if(!rows.length&&filters.taxa.size===1){
@@ -5672,6 +5735,18 @@ async function obOpenStandard(id){
    const a=document.createElement('a');a.textContent='Ratifica del CDF del 3 e 4 febbraio 2023';a.href='https://www.foi.it/news-documenti-pubblicazioni/verbali/consiglio-direttivo-federale/verbale-cdf-3-e-4-febbraio-2023.html';a.target='_blank';a.rel='noopener noreferrer';
    root.append(h,p,a);return;
   }
+  const op=!$('obStandardBreed')?.value.trim()&&obFOIOPEntry(v,$('obStandardMutation')?.value);
+  if(op){
+   root.replaceChildren();
+   const h=document.createElement('h3');
+   h.textContent=obStandardLibrary.taxa.get(v.taxon_id).common_name+' · '+op.name;
+   root.append(h);obFOIOPResult(root,op);
+   if(op.state==='NON_GIUDICATA')return;
+   const details=document.createElement('details'),summary=document.createElement('summary'),grid=document.createElement('div');
+   summary.textContent='Scheda generale del gruppo · verificare l’ammissione del soggetto';
+   details.append(summary,grid);root.append(details);
+   await obRenderStandardJudging(id,grid,request);return;
+  }
   const efiProfiles=obFOIEFIProfiles(v);
   const efi=efiProfiles.length&&!$('obStandardBreed')?.value.trim()?obFOIEFISelected(v,$('obStandardMutation')?.value):null;
   const notice=efiProfiles.length&&!$('obStandardBreed')?.value.trim()?obFOIEFINotice(v,$('obStandardMutation')?.value):null;
@@ -5848,6 +5923,11 @@ async function obOpenStandard(id){
   if(missing.length){
    const box=card('Caratteristiche ancora da documentare');
    const list=add(box,'ul','');for(const c of missing)add(list,'li',c.criterion_name);
+  }
+  if(v.exhibition_variant_id){
+   const rows=obStandardLibrary.versions.filter(b=>b.taxon_id===v.taxon_id).flatMap(obFOIOPEntries)
+    .filter(x=>x.variant_id===v.exhibition_variant_id);
+   if(rows.length===1)obFOIOPResult(root,rows[0]);
   }
   const details=add(root,'details','');details.className='card';add(details,'summary','Consulta la scheda di giudizio FOI');
   const judging=add(details,'div','Caricamento scheda di giudizio…');

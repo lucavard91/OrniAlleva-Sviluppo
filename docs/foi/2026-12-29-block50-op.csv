@@ -1,0 +1,502 @@
+Specie,Ricerca,Tipo,Identificativo,Riscontro,Pagine elenco,Precisazione,Campionati,Mostre ornitologiche,Tipo B
+Agapornis canus,Ino,Mutazione,1b88a9eb-2033-4d67-833b-0503dc934567,SENZA_SEZIONE,1–5,,,,
+Agapornis canus,Pallid-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis canus,Dec-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis canus,Pastel-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis canus,Viola su fondo verde,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis canus,Verde mela,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis fischeri,Cobalto,Varietà,ccd73a8c-3e85-4f68-a7dd-87c9c43fbf3b,VOCE,2,,J-117 · J-118 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Cobalto viola,Varietà,7d494bec-dbdb-475b-9163-f81a375282f2,VOCE,2,,J-119 · J-120 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Malva,Varietà,fe4004da-cceb-478d-aabe-ab1f35ca5501,VOCE,2,,J-121 · J-122 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Verde oliva,Varietà,bc254933-9f85-4bab-8a75-ee416ab1dc8e,VOCE,2,,J-111 · J-112 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Verde scuro,Varietà,3ee6816d-5404-4283-a772-77f34bafd334,VOCE,2,,J-109 · J-110 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Ala Grigia,Mutazione,3aa56ae5-a077-4c66-8653-769e3b40d24c,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Ala Grigia Dominante Sesso-Legata,Mutazione,60ad6a80-5cb5-418f-a6e6-6023eb83850b,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Antracite,Mutazione,74c7bfc3-70b2-4cec-b9c9-373fea3e8ac8,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Aqua,Mutazione,7bf40d2a-06d0-48c9-aa2e-443d37c09afd,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Blu,Mutazione,94812a3e-e39c-4ff4-b6a2-9f0da4880713,VOCE,2,,J-115 · J-116 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Blu 1,Mutazione,45086d06-523c-457a-9667-d3334082cdb3,PARZIALE,2,"L’elenco distingue Blu, senza suddivisione in Blu 1 e Blu 2.",,,
+Agapornis fischeri,Blu 2,Mutazione,c0a00372-c56d-48b5-9cc8-149f959d538c,PARZIALE,2,"L’elenco distingue Blu, senza suddivisione in Blu 1 e Blu 2.",,,
+Agapornis fischeri,Bronze Fallow,Mutazione,90ff64c8-7fef-497e-af46-2f2f72a38f7e,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Cannella,Mutazione,bb878186-6b74-4633-9e83-6a638b1dd160,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Ciuffato,Mutazione,e8c162f6-930d-4d2d-a5d8-992d7d69db60,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,DEC,Mutazione,ff45586f-23a0-4523-8189-f230d633a335,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Diluito,Mutazione,3d802192-83f2-45e7-95bd-3784d94838dc,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Dun Fallow,Mutazione,b066e89f-43b8-4b6b-959d-3240224c8488,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Edged Dominante,Mutazione,800fed16-ed2c-4e72-a964-2db47c008841,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Euwing,Mutazione,08e772a0-e5cc-49e4-96e2-1211789e9e0f,SERIE,2,Indicare anche il colore per la voce di concorso.,,,
+Agapornis fischeri,Faccia Arancio,Mutazione,b786002e-3d8a-4b06-8282-5615af3bb1dc,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Fattore Scuro,Mutazione,699b6875-1346-46e6-87d8-8af029a3c2ac,PARZIALE,2,"L’elenco indica colori distinti, tra cui verde scuro e verde oliva.",,,
+Agapornis fischeri,Grigio,Mutazione,ace7d3c5-7ce5-486e-8770-be0100eec70a,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Ino,Mutazione,0a725191-140c-4fd4-ad5c-2a5b58d549d5,SERIE,2 e 5,Precisare la varietà. Lutino e Albino hanno una voce distinta.,,,
+Agapornis fischeri,Limone,Mutazione,3c21412e-89f7-4347-9df6-186842f99378,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Misty,Mutazione,90baab44-dace-4bb3-98f8-c496c5302a1e,SERIE,2,L’elenco specifica il verde a doppio fattore. Cerca Misty verde DF.,,,
+Agapornis fischeri,Opalino,Mutazione,2f5549a2-98ae-40c6-be68-64d16159cc2e,SERIE,2,Indicare anche il colore per la voce di concorso.,,,
+Agapornis fischeri,Pale,Mutazione,000d4fca-9638-4cd2-a32f-545dabf6114b,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Pale Fallow,Mutazione,536c4c6f-98eb-4542-8208-f7bfad76f432,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Pastello,Mutazione,ed66c6d8-f2e9-4946-9ddf-09245f49b160,SERIE,2,Indicare anche il colore per la voce di concorso.,,,
+Agapornis fischeri,Pezzato Dominante,Mutazione,9c706dd8-cd43-4ce4-b2c3-8777203ba131,PARZIALE,2,Pezzato è in elenco. Il qualificativo richiesto non è distinto nella tabella.,,,
+Agapornis fischeri,Pezzato Recessivo,Mutazione,7309bcb3-40a2-484b-a124-98a84ce654ff,PARZIALE,2,Pezzato è in elenco. Il qualificativo richiesto non è distinto nella tabella.,,,
+Agapornis fischeri,Slaty,Mutazione,ce7bbfce-fd0a-458a-9bc1-fbcad147c6b2,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Turchese,Mutazione,8360dcfa-8dc0-4234-b669-c0a4224626fa,NON_RISCONTRATA,2,,,,
+Agapornis fischeri,Viola,Mutazione,e76650bb-9e64-4363-b6ae-389b28bec240,PARZIALE,2 e 5,È indicato il cobalto-viola. Il viola su fondo verde non viene giudicato.,,,
+Agapornis fischeri,Pallid-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis fischeri,Dec-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis fischeri,Pastel-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis fischeri,Viola su fondo verde,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis fischeri,Verde mela,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis fischeri,Albino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis fischeri,Lutino,Ricerca FOI,,VOCE,2,,J-113 · J-114 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Pastello verde,Ricerca FOI,,VOCE,2,,J-123 · J-124 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Pastello verde scuro,Ricerca FOI,,VOCE,2,,J-123 · J-124 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Pastello verde oliva,Ricerca FOI,,VOCE,2,,J-123 · J-124 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Pastello blu,Ricerca FOI,,VOCE,2,,J-123 · J-124 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Pastello cobalto,Ricerca FOI,,VOCE,2,,J-123 · J-124 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Pastello cobalto-viola,Ricerca FOI,,VOCE,2,,J-123 · J-124 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Pastello malva,Ricerca FOI,,VOCE,2,,J-123 · J-124 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Pezzato verde,Ricerca FOI,,VOCE,2,,J-131 · J-132 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Pezzato verde scuro,Ricerca FOI,,VOCE,2,,J-131 · J-132 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Pezzato verde oliva,Ricerca FOI,,VOCE,2,,J-131 · J-132 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Pezzato blu,Ricerca FOI,,VOCE,2,,J-131 · J-132 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Pezzato cobalto,Ricerca FOI,,VOCE,2,,J-131 · J-132 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Pezzato cobalto-viola,Ricerca FOI,,VOCE,2,,J-131 · J-132 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Pezzato malva,Ricerca FOI,,VOCE,2,,J-131 · J-132 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Opalino verde,Ricerca FOI,,VOCE,2,,J-125 · J-126 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Opalino verde scuro,Ricerca FOI,,VOCE,2,,J-125 · J-126 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Opalino verde oliva,Ricerca FOI,,VOCE,2,,J-125 · J-126 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Opalino blu,Ricerca FOI,,VOCE,2,,J-127 · J-128 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Opalino cobalto,Ricerca FOI,,VOCE,2,,J-127 · J-128 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Opalino cobalto-viola,Ricerca FOI,,VOCE,2,,J-127 · J-128 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Opalino malva,Ricerca FOI,,VOCE,2,,J-127 · J-128 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Euwing verde,Ricerca FOI,,VOCE,2,,J-129 · J-130 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Euwing verde scuro,Ricerca FOI,,VOCE,2,,J-129 · J-130 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Euwing verde oliva,Ricerca FOI,,VOCE,2,,J-129 · J-130 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Euwing blu,Ricerca FOI,,VOCE,2,,J-129 · J-130 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Euwing cobalto,Ricerca FOI,,VOCE,2,,J-129 · J-130 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Euwing cobalto-viola,Ricerca FOI,,VOCE,2,,J-129 · J-130 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Euwing malva,Ricerca FOI,,VOCE,2,,J-129 · J-130 p. 23,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Opalino-Euwing verde,Ricerca FOI,,VOCE,2,Per il campionato verificare il raggruppamento della combinazione.,,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Opalino-Euwing verde scuro,Ricerca FOI,,VOCE,2,Per il campionato verificare il raggruppamento della combinazione.,,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Opalino-Euwing verde oliva,Ricerca FOI,,VOCE,2,Per il campionato verificare il raggruppamento della combinazione.,,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Opalino-Euwing blu,Ricerca FOI,,VOCE,2,Per il campionato verificare il raggruppamento della combinazione.,,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Opalino-Euwing cobalto,Ricerca FOI,,VOCE,2,Per il campionato verificare il raggruppamento della combinazione.,,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Opalino-Euwing cobalto-viola,Ricerca FOI,,VOCE,2,Per il campionato verificare il raggruppamento della combinazione.,,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Opalino-Euwing malva,Ricerca FOI,,VOCE,2,Per il campionato verificare il raggruppamento della combinazione.,,J-21 · J-22 p. 12,J-31 · J-32 p. 2
+Agapornis fischeri,Misty verde DF,Ricerca FOI,,VOCE,2,Doppio fattore.,J-131 · J-132 p. 23,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis fischeri,Opalino-lutino,Ricerca FOI,,VOCE,2,Verificare il raggruppamento del campionato.,,J-21 · J-22 p. 12,J-29 · J-30 p. 2
+Agapornis lilianae,Cobalto,Varietà,86326eac-2961-4623-bbbf-31c3b114a13e,VOCE,2,,J-189 · J-190 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis lilianae,Cobalto viola,Varietà,73dd7d12-9b32-44f4-968c-5d86c68264a7,VOCE,2,,J-191 · J-192 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis lilianae,Malva,Varietà,a008beae-0de1-4627-b915-da0f48dd1da1,VOCE,2,,J-193 · J-194 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis lilianae,Verde oliva,Varietà,96b5ad7d-d72b-4bc9-9460-c8a3d7da1b58,VOCE,2,,J-183 · J-184 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis lilianae,Verde scuro,Varietà,e893991f-ebb3-4109-8efe-3eaf02f5feeb,VOCE,2,,J-181 · J-182 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis lilianae,Blu,Mutazione,73d0e601-d4db-4dc4-a802-47b17d6b93d6,VOCE,2,,J-187 · J-188 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis lilianae,Bronze Fallow,Mutazione,be19fe70-8a16-4372-9e41-578af75a58dd,NON_RISCONTRATA,2,,,,
+Agapornis lilianae,Ciuffato,Mutazione,127e22fb-103a-4e15-9f99-a0d474a7b3ad,NON_RISCONTRATA,2,,,,
+Agapornis lilianae,DEC,Mutazione,f855d7c0-3d40-4122-8e8a-ad25c8e29a9b,NON_RISCONTRATA,2,,,,
+Agapornis lilianae,Diluito,Mutazione,1ff8d0da-5e95-4475-abb2-530b208a9b63,NON_RISCONTRATA,2,,,,
+Agapornis lilianae,Dun Fallow,Mutazione,99eac881-ff88-44ee-b227-85742ab3b8e4,NON_RISCONTRATA,2,,,,
+Agapornis lilianae,Edged Dominante,Mutazione,276125db-3365-4912-b9cd-65a19555769f,NON_RISCONTRATA,2,,,,
+Agapornis lilianae,Ewing,Mutazione,56c6f648-8a22-420c-9312-de3fbc428073,NON_RISCONTRATA,2,,,,
+Agapornis lilianae,Ino,Mutazione,e6567b62-a17d-4212-912f-67fd2d28e9e6,SERIE,2 e 5,Precisare la varietà. Lutino e Albino hanno una voce distinta.,,,
+Agapornis lilianae,Misty,Mutazione,3c547b85-9b06-4603-81d4-b03f590ab164,NON_RISCONTRATA,2,,,,
+Agapornis lilianae,Opalino,Mutazione,8be08926-84fb-4969-919c-62ec6d535314,NON_RISCONTRATA,2,,,,
+Agapornis lilianae,Pale,Mutazione,6f1f371e-41fb-41c3-82cc-0ce9581d7e2c,NON_RISCONTRATA,2,,,,
+Agapornis lilianae,Pale Fallow,Mutazione,9ba6afec-222f-4db4-bf79-a39fb45dc0ce,NON_RISCONTRATA,2,,,,
+Agapornis lilianae,Pastello,Mutazione,12463a62-bed0-4dca-b7db-f445b51e0ca9,NON_RISCONTRATA,2,,,,
+Agapornis lilianae,Pezzato Recessivo,Mutazione,c0ab83d4-e00a-4b4e-b460-f63c9f2ae792,PARZIALE,2,Pezzato è in elenco. Il qualificativo richiesto non è distinto nella tabella.,,,
+Agapornis lilianae,Turchese,Mutazione,c643bc57-2404-4b13-be03-3925c345c58e,NON_RISCONTRATA,2,,,,
+Agapornis lilianae,Pallid-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis lilianae,Dec-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis lilianae,Pastel-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis lilianae,Viola su fondo verde,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis lilianae,Verde mela,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis lilianae,Albino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis lilianae,Lutino,Ricerca FOI,,VOCE,2,,J-185 · J-186 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis lilianae,Pezzato verde,Ricerca FOI,,VOCE,2,,J-195 · J-196 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis lilianae,Pezzato verde scuro,Ricerca FOI,,VOCE,2,,J-195 · J-196 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis lilianae,Pezzato verde oliva,Ricerca FOI,,VOCE,2,,J-195 · J-196 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis lilianae,Pezzato blu,Ricerca FOI,,VOCE,2,,J-195 · J-196 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis lilianae,Pezzato cobalto,Ricerca FOI,,VOCE,2,,J-195 · J-196 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis lilianae,Pezzato cobalto-viola,Ricerca FOI,,VOCE,2,,J-195 · J-196 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis lilianae,Pezzato malva,Ricerca FOI,,VOCE,2,,J-195 · J-196 p. 23,J-25 · J-26 p. 12,J-39 · J-40 p. 2
+Agapornis nigrigenis,Cobalto,Varietà,7e034e83-5a0c-4279-877f-9e6aa76250b3,VOCE,2,,J-167 · J-168 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Cobalto viola,Varietà,38a1532d-0b46-4409-b66d-240ae625e965,VOCE,2,,J-169 · J-170 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Malva,Varietà,8bc54def-e135-4a74-acda-cc0d3d93b178,VOCE,2,,J-171 · J-172 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Verde oliva,Varietà,84c75fb5-7d80-47bd-a2cb-95ff09583363,VOCE,2,,J-161 · J-162 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Verde scuro,Varietà,5cfa6d78-aebc-429d-a9d3-0c87fa13df66,VOCE,2,,J-159 · J-160 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Blu,Mutazione,9358eddb-7652-4710-9f25-7b7f4b6cbdf1,VOCE,2,,J-165 · J-166 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Blu 1,Mutazione,93e748b7-39d3-4815-8504-05790c3257cf,PARZIALE,2,"L’elenco distingue Blu, senza suddivisione in Blu 1 e Blu 2.",,,
+Agapornis nigrigenis,Blu 2,Mutazione,a46a8b57-194f-476f-a8e1-73d268e60f69,PARZIALE,2,"L’elenco distingue Blu, senza suddivisione in Blu 1 e Blu 2.",,,
+Agapornis nigrigenis,DEC,Mutazione,56eef786-fd1a-4635-b0ff-55caf33055f9,NON_RISCONTRATA,2,,,,
+Agapornis nigrigenis,Diluito,Mutazione,75c7ee72-0b5a-401b-8fe8-20effe3e4903,SERIE,2,Indicare anche il colore per la voce di concorso.,,,
+Agapornis nigrigenis,Edged Dominante,Mutazione,5b00c84e-40a0-439b-8ec3-49c3df03fb8b,NON_RISCONTRATA,2,,,,
+Agapornis nigrigenis,Euwing,Mutazione,53393892-6b1c-4550-beaa-69766f2e7127,NON_RISCONTRATA,2,,,,
+Agapornis nigrigenis,Fattore Scuro,Mutazione,e878f61e-922a-435e-a8a8-78a3b74d87f3,PARZIALE,2,"L’elenco indica colori distinti, tra cui verde scuro e verde oliva.",,,
+Agapornis nigrigenis,Ino,Mutazione,2d7b1233-1e86-46ca-9377-4518c3738624,SERIE,2 e 5,Precisare la varietà. Lutino e Albino hanno una voce distinta.,,,
+Agapornis nigrigenis,Misty,Mutazione,d246e6ff-a35d-49c0-82ae-49f8c3b17529,NON_RISCONTRATA,2,,,,
+Agapornis nigrigenis,Opalino,Mutazione,52a62260-9105-4664-86a9-a72a5b86aef2,NON_RISCONTRATA,2,,,,
+Agapornis nigrigenis,Pastello,Mutazione,79e93025-f204-4308-b13b-1b91ee652651,SERIE,2,Indicare anche il colore per la voce di concorso.,,,
+Agapornis nigrigenis,Pezzato Dominante,Mutazione,975c283c-77c5-4c3b-9705-7d7d88e45549,PARZIALE,2,Pezzato è in elenco. Il qualificativo richiesto non è distinto nella tabella.,,,
+Agapornis nigrigenis,Pezzato Recessivo,Mutazione,014b60e2-885a-4c97-b46c-1672f7d4bdd7,PARZIALE,2,Pezzato è in elenco. Il qualificativo richiesto non è distinto nella tabella.,,,
+Agapornis nigrigenis,Slaty,Mutazione,0e097c27-4804-45a2-9fed-0fc52a2cca54,NON_RISCONTRATA,2,,,,
+Agapornis nigrigenis,Turchese,Mutazione,e80dee5f-da80-49c4-a1b1-2aba0244c2a0,NON_RISCONTRATA,2,,,,
+Agapornis nigrigenis,Viola,Mutazione,b47b2cad-2574-4cef-aaeb-183702cfa233,PARZIALE,2 e 5,È indicato il cobalto-viola. Il viola su fondo verde non viene giudicato.,,,
+Agapornis nigrigenis,Pallid-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis nigrigenis,Dec-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis nigrigenis,Pastel-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis nigrigenis,Viola su fondo verde,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis nigrigenis,Verde mela,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis nigrigenis,Albino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis nigrigenis,Lutino,Ricerca FOI,,VOCE,2,,J-163 · J-164 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pastello verde,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pastello verde scuro,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pastello verde oliva,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pastello blu,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pastello cobalto,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pastello cobalto-viola,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pastello malva,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Diluito verde,Ricerca FOI,,VOCE,2,,J-173 · J-174 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Diluito verde scuro,Ricerca FOI,,VOCE,2,,J-173 · J-174 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Diluito verde oliva,Ricerca FOI,,VOCE,2,,J-173 · J-174 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Diluito blu,Ricerca FOI,,VOCE,2,,J-173 · J-174 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Diluito cobalto,Ricerca FOI,,VOCE,2,,J-173 · J-174 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Diluito cobalto-viola,Ricerca FOI,,VOCE,2,,J-173 · J-174 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Diluito malva,Ricerca FOI,,VOCE,2,,J-173 · J-174 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pezzato verde,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pezzato verde scuro,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pezzato verde oliva,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pezzato blu,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pezzato cobalto,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pezzato cobalto-viola,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis nigrigenis,Pezzato malva,Ricerca FOI,,VOCE,2,,J-175 · J-176 p. 23,J-27 · J-28 p. 12,J-43 · J-44 p. 2
+Agapornis personatus,Cobalto,Varietà,e0a856a7-0901-425d-aa1c-195543af5f02,VOCE,2,,J-145 · J-146 p. 23,J-23 · J-24 p. 12,J-37 · J-38 p. 2
+Agapornis personatus,Cobalto viola,Varietà,a9934b53-4939-450d-8125-9c3913b1f25d,VOCE,2,,J-147 · J-148 p. 23,J-23 · J-24 p. 12,J-37 · J-38 p. 2
+Agapornis personatus,Malva,Varietà,e411ca98-1a2d-4766-a915-114466e75158,VOCE,2,,J-149 · J-150 p. 23,J-23 · J-24 p. 12,J-37 · J-38 p. 2
+Agapornis personatus,Verde oliva,Varietà,07581a23-2b0b-43f7-ab12-0211f151d5c5,VOCE,2,,J-139 · J-140 p. 23,J-23 · J-24 p. 12,J-35 · J-36 p. 2
+Agapornis personatus,Verde scuro,Varietà,739ff020-3f8f-4f6e-bb2b-5ee0dd8e5838,VOCE,2,,J-137 · J-138 p. 23,J-23 · J-24 p. 12,J-35 · J-36 p. 2
+Agapornis personatus,Blu,Mutazione,ef55a78f-b329-4bef-8d5c-a2d0817c5be1,VOCE,2,,J-143 · J-144 p. 23,J-23 · J-24 p. 12,J-37 · J-38 p. 2
+Agapornis personatus,Bronze Fallow,Mutazione,5fb1eaba-a46d-4253-bbb0-6b2be317b4b4,NON_RISCONTRATA,2,,,,
+Agapornis personatus,Cannella,Mutazione,0c6416cc-a30a-44ab-bede-dc55bf817d3b,NON_RISCONTRATA,2,,,,
+Agapornis personatus,Ciuffato,Mutazione,c0601f8b-a743-4daf-ab99-5ae6366b75df,NON_RISCONTRATA,2,,,,
+Agapornis personatus,DEC,Mutazione,e3aec394-3abc-4fcf-9b47-fd812b1b9d5a,NON_RISCONTRATA,2,,,,
+Agapornis personatus,Diluito,Mutazione,38240dcc-8afb-4bdf-903f-46a1807ebba3,NON_RISCONTRATA,2,,,,
+Agapornis personatus,Dun Fallow,Mutazione,563fbf5e-66f2-465d-849b-6052805d3ac7,NON_RISCONTRATA,2,,,,
+Agapornis personatus,Edged,Mutazione,e061327c-4446-4437-a887-2fab28fcde30,NON_RISCONTRATA,2,,,,
+Agapornis personatus,Euwing,Mutazione,9fad8935-da3b-4e5d-abb9-40ac717c66c6,NON_RISCONTRATA,2,,,,
+Agapornis personatus,Fattore Scuro,Mutazione,214ee301-dbb8-4f89-be23-fcd05b172e07,PARZIALE,2,"L’elenco indica colori distinti, tra cui verde scuro e verde oliva.",,,
+Agapornis personatus,Ino,Mutazione,f28c6d02-cbcb-40a2-b652-45beb7a6a0d5,SERIE,2 e 5,Precisare la varietà. Lutino e Albino hanno una voce distinta.,,,
+Agapornis personatus,Misty,Mutazione,9eb177a8-da2f-4119-9d3a-f3df28e1191c,NON_RISCONTRATA,2,,,,
+Agapornis personatus,Opalino,Mutazione,3f9f31fa-c947-4c67-9a93-2d1399f60f24,NON_RISCONTRATA,2,,,,
+Agapornis personatus,Pale,Mutazione,b5a19151-0cef-48c0-a0ec-3ddc297b04b5,NON_RISCONTRATA,2,,,,
+Agapornis personatus,Pastello,Mutazione,18c12045-1750-4de7-bc69-49756777db3e,SERIE,2,Indicare anche il colore per la voce di concorso.,,,
+Agapornis personatus,Pezzato Dominante,Mutazione,6375863d-1200-439f-9dbb-b44dd186cba2,PARZIALE,2,Pezzato è in elenco. Il qualificativo richiesto non è distinto nella tabella.,,,
+Agapornis personatus,Pezzato Recessivo,Mutazione,df043952-8c2b-4b42-af9f-c1b925233202,PARZIALE,2,Pezzato è in elenco. Il qualificativo richiesto non è distinto nella tabella.,,,
+Agapornis personatus,Turchese,Mutazione,c6170aab-daa8-405b-9c5b-b3426ab8a28b,NON_RISCONTRATA,2,,,,
+Agapornis personatus,Viola,Mutazione,c6aaff8d-933d-4795-b4b8-50e27761b544,PARZIALE,2 e 5,È indicato il cobalto-viola. Il viola su fondo verde non viene giudicato.,,,
+Agapornis personatus,Pallid-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis personatus,Dec-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis personatus,Pastel-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis personatus,Viola su fondo verde,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis personatus,Verde mela,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis personatus,Albino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis personatus,Lutino,Ricerca FOI,,VOCE,2,,J-141 · J-142 p. 23,J-23 · J-24 p. 12,J-35 · J-36 p. 2
+Agapornis personatus,Pastello verde,Ricerca FOI,,VOCE,2,,J-151 · J-152 p. 23,J-23 · J-24 p. 12,J-35 · J-36 p. 2
+Agapornis personatus,Pastello verde scuro,Ricerca FOI,,VOCE,2,,J-151 · J-152 p. 23,J-23 · J-24 p. 12,J-35 · J-36 p. 2
+Agapornis personatus,Pastello verde oliva,Ricerca FOI,,VOCE,2,,J-151 · J-152 p. 23,J-23 · J-24 p. 12,J-35 · J-36 p. 2
+Agapornis personatus,Pastello blu,Ricerca FOI,,VOCE,2,,J-151 · J-152 p. 23,J-23 · J-24 p. 12,J-37 · J-38 p. 2
+Agapornis personatus,Pastello cobalto,Ricerca FOI,,VOCE,2,,J-151 · J-152 p. 23,J-23 · J-24 p. 12,J-37 · J-38 p. 2
+Agapornis personatus,Pastello cobalto-viola,Ricerca FOI,,VOCE,2,,J-151 · J-152 p. 23,J-23 · J-24 p. 12,J-37 · J-38 p. 2
+Agapornis personatus,Pastello malva,Ricerca FOI,,VOCE,2,,J-151 · J-152 p. 23,J-23 · J-24 p. 12,J-37 · J-38 p. 2
+Agapornis personatus,Pezzato verde,Ricerca FOI,,VOCE,2,,J-153 · J-154 p. 23,J-23 · J-24 p. 12,J-35 · J-36 p. 2
+Agapornis personatus,Pezzato verde scuro,Ricerca FOI,,VOCE,2,,J-153 · J-154 p. 23,J-23 · J-24 p. 12,J-35 · J-36 p. 2
+Agapornis personatus,Pezzato verde oliva,Ricerca FOI,,VOCE,2,,J-153 · J-154 p. 23,J-23 · J-24 p. 12,J-35 · J-36 p. 2
+Agapornis personatus,Pezzato blu,Ricerca FOI,,VOCE,2,,J-153 · J-154 p. 23,J-23 · J-24 p. 12,J-37 · J-38 p. 2
+Agapornis personatus,Pezzato cobalto,Ricerca FOI,,VOCE,2,,J-153 · J-154 p. 23,J-23 · J-24 p. 12,J-37 · J-38 p. 2
+Agapornis personatus,Pezzato cobalto-viola,Ricerca FOI,,VOCE,2,,J-153 · J-154 p. 23,J-23 · J-24 p. 12,J-37 · J-38 p. 2
+Agapornis personatus,Pezzato malva,Ricerca FOI,,VOCE,2,,J-153 · J-154 p. 23,J-23 · J-24 p. 12,J-37 · J-38 p. 2
+Agapornis pullarius,Aqua,Mutazione,d2a8614a-8337-41c9-9e89-4ac85307c3f7,SENZA_SEZIONE,1–5,,,,
+Agapornis pullarius,Bronze Fallow,Mutazione,bba19570-7d37-40dd-b776-4aa836f99aaa,SENZA_SEZIONE,1–5,,,,
+Agapornis pullarius,Diluito,Mutazione,31b08b83-184f-4c72-8668-90096ae4b634,SENZA_SEZIONE,1–5,,,,
+Agapornis pullarius,Fattore Scuro,Mutazione,823935da-11a4-493d-9f2d-b67ef73b2aae,SENZA_SEZIONE,1–5,,,,
+Agapornis pullarius,Misty,Mutazione,e18b6afe-42bd-4f24-93c1-92b5672c9692,SENZA_SEZIONE,1–5,,,,
+Agapornis pullarius,Pale Fallow,Mutazione,da98403c-0f22-47d6-be8c-7a7606325f7e,SENZA_SEZIONE,1–5,,,,
+Agapornis pullarius,Pallid-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis pullarius,Dec-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis pullarius,Pastel-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis pullarius,Viola su fondo verde,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis pullarius,Verde mela,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis roseicollis,Avorio blu,Varietà,39f9d034-e4a6-4c54-8ab6-9ecba8b2383c,VOCE,3,,J-13 · J-14 p. 22,J-7 · J-8 p. 12,J-7 · J-8 p. 2
+Agapornis roseicollis,Avorio cobalto,Varietà,efe89463-257d-47f2-941d-a496681a0a24,VOCE,3,,J-15 · J-16 p. 22,J-7 · J-8 p. 12,J-7 · J-8 p. 2
+Agapornis roseicollis,Avorio cobalto viola,Varietà,bb7e0201-5ce5-4ade-9956-ffd794106d6d,VOCE,3,,J-17 · J-18 p. 22,J-7 · J-8 p. 12,J-7 · J-8 p. 2
+Agapornis roseicollis,Avorio malva,Varietà,14b65482-599d-4d03-96eb-f0a354891a2a,VOCE,3,,J-19 · J-20 p. 22,J-7 · J-8 p. 12,J-7 · J-8 p. 2
+Agapornis roseicollis,Verde oliva,Varietà,a1708934-3519-42d9-acfa-a4bdad998748,VOCE,2,,J-5 · J-6 p. 22,J-3 · J-4 p. 11,J-3 · J-4 p. 2
+Agapornis roseicollis,Verde scuro,Varietà,a55bcbaa-ee03-41bb-b03e-6737940994fb,VOCE,2,,J-3 · J-4 p. 22,J-3 · J-4 p. 11,J-3 · J-4 p. 2
+Agapornis roseicollis,Aqua,Mutazione,cd79b6af-8ab0-419d-9319-b1e6ea74ce55,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Blu,Mutazione,48ee4953-5ed8-439d-9b4f-fe4808d40593,VOCE,3,Solo selezione Blu**. Per la serie Avorio cerca Avorio blu.,J-21 · J-22 p. 22,J-9 · J-10 p. 12,J-11 · J-12 p. 2
+Agapornis roseicollis,Bronze Fallow,Mutazione,673c2c02-58e8-45ae-ab17-cf4eb7977389,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Cannella,Mutazione,2d94d20d-8bb5-45e2-878f-82b614dda21b,SERIE,2–3,Indicare anche il colore per la voce di concorso.,,,
+Agapornis roseicollis,Ciuffato,Mutazione,9dbaea0c-012a-4456-ac83-41671c7553cd,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Diluito,Mutazione,5d1cbffd-95c0-457c-b0a9-3f055d3545d4,SERIE,2–3,Indicare anche il colore per la voce di concorso.,,,
+Agapornis roseicollis,Faccia Pallida,Mutazione,0e78d182-adad-49f7-832e-3d4aea2323b6,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Fattore Scuro,Mutazione,21f4a070-0a11-424e-9d20-727ec1706a72,PARZIALE,2–3,"L’elenco indica colori distinti, tra cui verde scuro e verde oliva.",,,
+Agapornis roseicollis,Grigio,Mutazione,638a954c-001b-4a94-92b9-c1b3dcfb8a0c,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Ino,Mutazione,6a01ab67-6d66-4240-bfb4-935049835506,SERIE,2–3,Precisare la varietà. Lutino e Albino hanno una voce distinta.,,,
+Agapornis roseicollis,Jasp,Mutazione,b78bf137-16a0-49e5-b217-8fe30a5cf8b9,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Marbled,Mutazione,0f5ff309-97c4-4118-b6d9-8f6ddd708816,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Maschera Arancio,Mutazione,702f017e-16e1-480b-ab6c-57bca7203a3b,PARZIALE,2–3,Verificare il termine FOI e la serie cromatica. La sigla F.A. si applica al verde.,,,
+Agapornis roseicollis,Misty,Mutazione,f44cd44c-7508-4913-9a16-6fc0c7e83211,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Occhi Rossi,Mutazione,9349c962-96a3-425d-8fdc-328d787442f4,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Opalino,Mutazione,2912e378-3440-47fe-8dd4-25ede05fba3f,SERIE,2–3,Indicare anche il colore per la voce di concorso.,,,
+Agapornis roseicollis,Pale,Mutazione,34593a94-fc79-4f71-9ca9-ed6f1ac011d2,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Pale Fallow,Mutazione,ca04784a-7a82-43d5-a685-bd3a83c36f83,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Pallid,Mutazione,f554df28-8e59-4f03-af18-52c8bbb2ea0a,PARZIALE,2–3,Verificare il termine FOI e la serie cromatica. Il nome in elenco è Pallido.,,,
+Agapornis roseicollis,Pezzato Dominante,Mutazione,4f0075d2-8c51-4288-9ca0-943e722683bc,PARZIALE,2–3,Pezzato è in elenco. Il qualificativo richiesto non è distinto nella tabella.,,,
+Agapornis roseicollis,Pezzato Progressivo,Mutazione,207421ef-34e9-4113-96ab-17532641b49f,PARZIALE,2–3,Pezzato è in elenco. Il qualificativo richiesto non è distinto nella tabella.,,,
+Agapornis roseicollis,Pezzato Recessivo,Mutazione,3c77f70d-8132-43f4-9d16-19490b5a09b0,PARZIALE,2–3,Pezzato è in elenco. Il qualificativo richiesto non è distinto nella tabella.,,,
+Agapornis roseicollis,Quartz,Mutazione,4aa2c8de-5da9-4b3f-ae3f-6e599bb11e38,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Rubino,Mutazione,08ab59eb-55f3-47b5-8b0d-28db29179662,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Snowy,Mutazione,6246e607-1477-49f8-8ab8-7ef45284e604,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Suffusione Rossa,Mutazione,2c6bf888-da1e-4fcc-96cf-854581f30581,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Turchese,Mutazione,d62d9373-bb71-4190-b667-98e946a1302c,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Viola,Mutazione,98c70658-3404-4fc9-b678-407a5286bf58,PARZIALE,2–3 e 5,È indicato il cobalto-viola. Il viola su fondo verde non viene giudicato.,,,
+Agapornis roseicollis,Violet Tipo 2,Mutazione,257d40d7-6a80-4ad3-9b6c-04b86f22896e,NON_RISCONTRATA,2–3,,,,
+Agapornis roseicollis,Pallid-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis roseicollis,Dec-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis roseicollis,Pastel-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis roseicollis,Viola su fondo verde,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis roseicollis,Verde mela,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis roseicollis,Faccia arancio Avorio,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis roseicollis,Faccia arancio Avorio FB,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis roseicollis,Faccia arancio Blu,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis roseicollis,Isabella,Ricerca FOI,,NON_RICONOSCIUTA,5,La FOI la colloca tra le mutazioni non ancora riconosciute.,J-105 · J-106 p. 23,J-33 · J-34 p. 12,J-51 · J-52 p. 2
+Agapornis roseicollis,Albino,Ricerca FOI,,VOCE,3,Albino** della selezione Blu.,J-101 · J-102 p. 23,J-17 · J-18 p. 12,J-23 · J-24 p. 2
+Agapornis roseicollis,Lutino,Ricerca FOI,,VOCE,2,,J-89 · J-90 p. 23,J-17 · J-18 p. 12,J-21 · J-22 p. 2
+Agapornis roseicollis,Lutino FA,Ricerca FOI,,VOCE,3,,J-91 · J-92 p. 23,J-17 · J-18 p. 12,J-21 · J-22 p. 2
+Agapornis roseicollis,Opalino-Ino,Ricerca FOI,,VOCE,2,,J-93 · J-94 p. 23,J-17 · J-18 p. 12,J-21 · J-22 p. 2
+Agapornis roseicollis,Opalino-Ino FA,Ricerca FOI,,VOCE,3,,J-95 · J-96 p. 23,J-17 · J-18 p. 12,J-21 · J-22 p. 2
+Agapornis roseicollis,Avorio-Ino,Ricerca FOI,,VOCE,3,,J-97 · J-98 p. 23,J-17 · J-18 p. 12,J-23 · J-24 p. 2
+Agapornis roseicollis,Avorio Opalino-Ino,Ricerca FOI,,VOCE,3,,J-99 · J-100 p. 23,J-17 · J-18 p. 12,J-23 · J-24 p. 2
+Agapornis roseicollis,Verde FA,Ricerca FOI,,VOCE,3,Faccia arancio.,J-7 · J-8 p. 22,J-5 · J-6 p. 11,J-5 · J-6 p. 2
+Agapornis roseicollis,Verde scuro FA,Ricerca FOI,,VOCE,3,Faccia arancio.,J-9 · J-10 p. 22,J-5 · J-6 p. 11,J-5 · J-6 p. 2
+Agapornis roseicollis,Verde oliva FA,Ricerca FOI,,VOCE,3,Faccia arancio.,J-11 · J-12 p. 22,J-5 · J-6 p. 11,J-5 · J-6 p. 2
+Agapornis roseicollis,Cobalto,Ricerca FOI,,VOCE,3,Solo selezione Blu**.,J-23 · J-24 p. 22,J-9 · J-10 p. 12,J-11 · J-12 p. 2
+Agapornis roseicollis,Cobalto-viola,Ricerca FOI,,VOCE,3,Solo selezione Blu**.,J-25 · J-26 p. 22,J-9 · J-10 p. 12,J-11 · J-12 p. 2
+Agapornis roseicollis,Malva,Ricerca FOI,,VOCE,3,Solo selezione Blu**.,J-27 · J-28 p. 22,J-9 · J-10 p. 12,J-11 · J-12 p. 2
+Agapornis roseicollis,Avorio blu FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle mostre ornitologiche.,J-29 · J-30 p. 22,,J-9 · J-10 p. 2
+Agapornis roseicollis,Avorio cobalto FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle mostre ornitologiche.,J-29 · J-30 p. 22,,J-9 · J-10 p. 2
+Agapornis roseicollis,Avorio cobalto-viola FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle mostre ornitologiche.,J-29 · J-30 p. 22,,J-9 · J-10 p. 2
+Agapornis roseicollis,Avorio malva FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle mostre ornitologiche.,J-29 · J-30 p. 22,,J-9 · J-10 p. 2
+Agapornis roseicollis,Cannella verde,Ricerca FOI,,VOCE,2,,J-31 · J-32 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella verde scuro,Ricerca FOI,,VOCE,2,,J-31 · J-32 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella verde oliva,Ricerca FOI,,VOCE,2,,J-31 · J-32 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella verde FA,Ricerca FOI,,VOCE,3,,J-33 · J-34 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella verde scuro FA,Ricerca FOI,,VOCE,3,,J-33 · J-34 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella verde oliva FA,Ricerca FOI,,VOCE,3,,J-33 · J-34 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella avorio blu,Ricerca FOI,,VOCE,3,,J-35 · J-36 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella avorio cobalto,Ricerca FOI,,VOCE,3,,J-35 · J-36 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella avorio cobalto-viola,Ricerca FOI,,VOCE,3,,J-35 · J-36 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella avorio malva,Ricerca FOI,,VOCE,3,,J-35 · J-36 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella blu,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-37 · J-38 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella cobalto,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-37 · J-38 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella cobalto-viola,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-37 · J-38 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella malva,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-37 · J-38 p. 22,J-11 · J-12 p. 12,J-13 · J-14 p. 2
+Agapornis roseicollis,Cannella avorio blu FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Cannella avorio cobalto FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Cannella avorio cobalto-viola FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Cannella avorio malva FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Pallido verde,Ricerca FOI,,VOCE,2,,J-39 · J-40 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido verde scuro,Ricerca FOI,,VOCE,2,,J-39 · J-40 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido verde oliva,Ricerca FOI,,VOCE,2,,J-39 · J-40 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido verde FA,Ricerca FOI,,VOCE,3,,J-41 · J-42 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido verde scuro FA,Ricerca FOI,,VOCE,3,,J-41 · J-42 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido verde oliva FA,Ricerca FOI,,VOCE,3,,J-41 · J-42 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido avorio blu,Ricerca FOI,,VOCE,3,,J-43 · J-44 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido avorio cobalto,Ricerca FOI,,VOCE,3,,J-43 · J-44 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido avorio cobalto-viola,Ricerca FOI,,VOCE,3,,J-43 · J-44 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido avorio malva,Ricerca FOI,,VOCE,3,,J-43 · J-44 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido blu,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-45 · J-46 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido cobalto,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-45 · J-46 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido cobalto-viola,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-45 · J-46 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido malva,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-45 · J-46 p. 22,J-13 · J-14 p. 12,J-15 · J-16 p. 2
+Agapornis roseicollis,Pallido avorio blu FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Pallido avorio cobalto FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Pallido avorio cobalto-viola FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Pallido avorio malva FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Opalino verde,Ricerca FOI,,VOCE,2,,J-47 · J-48 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino verde scuro,Ricerca FOI,,VOCE,2,,J-47 · J-48 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino verde oliva,Ricerca FOI,,VOCE,2,,J-47 · J-48 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino verde FA,Ricerca FOI,,VOCE,3,,J-49 · J-50 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino verde scuro FA,Ricerca FOI,,VOCE,3,,J-49 · J-50 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino verde oliva FA,Ricerca FOI,,VOCE,3,,J-49 · J-50 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino avorio blu,Ricerca FOI,,VOCE,3,,J-51 · J-52 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino avorio cobalto,Ricerca FOI,,VOCE,3,,J-51 · J-52 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino avorio cobalto-viola,Ricerca FOI,,VOCE,3,,J-51 · J-52 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino avorio malva,Ricerca FOI,,VOCE,3,,J-51 · J-52 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino blu,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-53 · J-54 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino cobalto,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-53 · J-54 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino cobalto-viola,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-53 · J-54 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino malva,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-53 · J-54 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino avorio blu FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Opalino avorio cobalto FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Opalino avorio cobalto-viola FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Opalino avorio malva FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Opalino-cannella verde,Ricerca FOI,,VOCE,2,,J-55 · J-56 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella verde scuro,Ricerca FOI,,VOCE,2,,J-55 · J-56 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella verde oliva,Ricerca FOI,,VOCE,2,,J-55 · J-56 p. 22,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella verde FA,Ricerca FOI,,VOCE,3,,J-57 · J-58 p. 23,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella verde scuro FA,Ricerca FOI,,VOCE,3,,J-57 · J-58 p. 23,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella verde oliva FA,Ricerca FOI,,VOCE,3,,J-57 · J-58 p. 23,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella avorio blu,Ricerca FOI,,VOCE,3,,J-59 · J-60 p. 23,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella avorio cobalto,Ricerca FOI,,VOCE,3,,J-59 · J-60 p. 23,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella avorio cobalto-viola,Ricerca FOI,,VOCE,3,,J-59 · J-60 p. 23,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella avorio malva,Ricerca FOI,,VOCE,3,,J-59 · J-60 p. 23,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella blu,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-61 · J-62 p. 23,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella cobalto,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-61 · J-62 p. 23,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella cobalto-viola,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-61 · J-62 p. 23,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella malva,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-61 · J-62 p. 23,J-15 · J-16 p. 12,J-17 · J-18 p. 2
+Agapornis roseicollis,Opalino-cannella avorio blu FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Opalino-cannella avorio cobalto FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Opalino-cannella avorio cobalto-viola FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Opalino-cannella avorio malva FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Opalino-pallido verde,Ricerca FOI,,VOCE,2,,J-63 · J-64 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Opalino-pallido verde scuro,Ricerca FOI,,VOCE,2,,J-63 · J-64 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Opalino-pallido verde oliva,Ricerca FOI,,VOCE,2,,J-63 · J-64 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Opalino-pallido avorio blu,Ricerca FOI,,VOCE,3,,J-67 · J-68 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Opalino-pallido avorio cobalto,Ricerca FOI,,VOCE,3,,J-67 · J-68 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Opalino-pallido avorio cobalto-viola,Ricerca FOI,,VOCE,3,,J-67 · J-68 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Opalino-pallido avorio malva,Ricerca FOI,,VOCE,3,,J-67 · J-68 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Opalino-pallido blu,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-69 · J-70 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Opalino-pallido cobalto,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-69 · J-70 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Opalino-pallido cobalto-viola,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-69 · J-70 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Opalino-pallido malva,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-69 · J-70 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Opalino-pallido avorio blu FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Opalino-pallido avorio cobalto FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Opalino-pallido avorio cobalto-viola FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Opalino-pallido avorio malva FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Ala grigia verde,Ricerca FOI,,VOCE,2,,J-71 · J-72 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia verde scuro,Ricerca FOI,,VOCE,2,,J-71 · J-72 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia verde oliva,Ricerca FOI,,VOCE,2,,J-71 · J-72 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia verde FA,Ricerca FOI,,VOCE,3,,J-73 · J-74 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia verde scuro FA,Ricerca FOI,,VOCE,3,,J-73 · J-74 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia verde oliva FA,Ricerca FOI,,VOCE,3,,J-73 · J-74 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia avorio blu,Ricerca FOI,,VOCE,3,,J-75 · J-76 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia avorio cobalto,Ricerca FOI,,VOCE,3,,J-75 · J-76 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia avorio cobalto-viola,Ricerca FOI,,VOCE,3,,J-75 · J-76 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia avorio malva,Ricerca FOI,,VOCE,3,,J-75 · J-76 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia blu,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-77 · J-78 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia cobalto,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-77 · J-78 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia cobalto-viola,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-77 · J-78 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia malva,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-77 · J-78 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Ala grigia avorio blu FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Ala grigia avorio cobalto FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Ala grigia avorio cobalto-viola FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Ala grigia avorio malva FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Pezzato verde,Ricerca FOI,,VOCE,2,,J-81 · J-82 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato verde scuro,Ricerca FOI,,VOCE,2,,J-81 · J-82 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato verde oliva,Ricerca FOI,,VOCE,2,,J-81 · J-82 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato verde FA,Ricerca FOI,,VOCE,3,,J-83 · J-84 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato verde scuro FA,Ricerca FOI,,VOCE,3,,J-83 · J-84 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato verde oliva FA,Ricerca FOI,,VOCE,3,,J-83 · J-84 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato avorio blu,Ricerca FOI,,VOCE,3,,J-85 · J-86 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato avorio cobalto,Ricerca FOI,,VOCE,3,,J-85 · J-86 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato avorio cobalto-viola,Ricerca FOI,,VOCE,3,,J-85 · J-86 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato avorio malva,Ricerca FOI,,VOCE,3,,J-85 · J-86 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato blu,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-87 · J-88 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato cobalto,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-87 · J-88 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato cobalto-viola,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-87 · J-88 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato malva,Ricerca FOI,,VOCE,3,Selezione Blu**.,J-87 · J-88 p. 23,J-19 · J-20 p. 12,J-19 · J-20 p. 2
+Agapornis roseicollis,Pezzato avorio blu FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Pezzato avorio cobalto FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Pezzato avorio cobalto-viola FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Pezzato avorio malva FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Diluito verde,Ricerca FOI,,VOCE,2,,J-103 · J-104 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Diluito verde scuro,Ricerca FOI,,VOCE,2,,J-103 · J-104 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Diluito verde oliva,Ricerca FOI,,VOCE,2,,J-103 · J-104 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Diluito verde FA,Ricerca FOI,,VOCE,3,,J-103 · J-104 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Diluito verde scuro FA,Ricerca FOI,,VOCE,3,,J-103 · J-104 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Diluito verde oliva FA,Ricerca FOI,,VOCE,3,,J-103 · J-104 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Diluito avorio blu,Ricerca FOI,,VOCE,3,,J-103 · J-104 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Diluito avorio cobalto,Ricerca FOI,,VOCE,3,,J-103 · J-104 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Diluito avorio cobalto-viola,Ricerca FOI,,VOCE,3,,J-103 · J-104 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Diluito avorio malva,Ricerca FOI,,VOCE,3,,J-103 · J-104 p. 23,J-19 · J-20 p. 12,J-25 · J-26 p. 2
+Agapornis roseicollis,Diluito avorio blu FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Diluito avorio cobalto FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Diluito avorio cobalto-viola FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis roseicollis,Diluito avorio malva FB,Ricerca FOI,,VOCE,3,Verificare il raggruppamento nelle altre mostre.,J-79 · J-80 p. 23,,
+Agapornis taranta,Becco Arancione,Mutazione,41a9af8c-171a-4fd6-a80c-b64f412b9e0e,NON_RISCONTRATA,3,,,,
+Agapornis taranta,Blu,Mutazione,d16106aa-231d-4581-89a0-1acd6f4e6e3b,NON_RISCONTRATA,3,,,,
+Agapornis taranta,Bronze Fallow,Mutazione,27307dc0-2f44-4f78-aabf-07772239e07f,NON_RISCONTRATA,3,,,,
+Agapornis taranta,Fattore Scuro,Mutazione,7a881d5e-5ef4-4c3d-bb90-4c34cd1db112,PARZIALE,3,"L’elenco indica colori distinti, tra cui verde scuro e verde oliva.",,,
+Agapornis taranta,Giallo,Mutazione,47533746-e188-4f94-b942-6f4be8c79aba,NON_RISCONTRATA,3,,,,
+Agapornis taranta,Grigio,Mutazione,8fbf8c8b-63cf-4176-b2cf-d73366a11104,NON_RISCONTRATA,3,,,,
+Agapornis taranta,Misty,Mutazione,4ab7e249-c7b9-4c4c-a192-926f040a72dc,SERIE,3,L’elenco specifica il verde a doppio fattore. Cerca Misty verde DF.,,,
+Agapornis taranta,Pale Fallow,Mutazione,c621f236-e26e-4ae1-9a47-db1169423e4b,NON_RISCONTRATA,3,,,,
+Agapornis taranta,Pallid,Mutazione,ebfef326-5b8c-44ca-92eb-0de3b3366152,NON_RISCONTRATA,3,,,,
+Agapornis taranta,Teal,Mutazione,68fa6537-966f-4115-b3aa-0092c4bbeb19,NON_RISCONTRATA,3,,,,
+Agapornis taranta,Pallid-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis taranta,Dec-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis taranta,Pastel-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis taranta,Viola su fondo verde,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis taranta,Verde mela,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Agapornis taranta,Verde scuro,Ricerca FOI,,VOCE,3,,J-211 · J-212 p. 23,J-29 · J-30 p. 12,J-45 · J-46 p. 2
+Agapornis taranta,Verde oliva,Ricerca FOI,,VOCE,3,,J-211 · J-212 p. 23,J-29 · J-30 p. 12,J-45 · J-46 p. 2
+Agapornis taranta,Misty verde DF,Ricerca FOI,,VOCE,3,Doppio fattore.,J-211 · J-212 p. 23,J-29 · J-30 p. 12,J-45 · J-46 p. 2
+Forpus coelestis,Blu,Mutazione,af4db613-8d02-4a3f-9d89-57e2a6473521,VOCE,3,,Maschio J-331 · J-332 p. 24 / Femmina J-333 · J-334 p. 24,J-53 · J-54 p. 12,J-91 · J-92 p. 2
+Forpus coelestis,Cannella,Mutazione,0a1aa031-aa02-481d-a500-a2ff70fefdc2,NON_RISCONTRATA,3,,,,
+Forpus coelestis,Dun Fallow,Mutazione,d9f9e587-a503-4578-b3ab-0c759f524e45,NON_RISCONTRATA,3,,,,
+Forpus coelestis,Faded,Mutazione,74ed6a1a-cdbd-47f5-9998-314412f94001,NON_RISCONTRATA,3,,,,
+Forpus coelestis,Fallow,Mutazione,ec981df2-b720-4341-b047-a5d34bb158d5,NON_RISCONTRATA,3,,,,
+Forpus coelestis,Fattore Scuro,Mutazione,71855148-5fb0-4bf4-8617-7492d2dfd1a1,NON_RISCONTRATA,3,,,,
+Forpus coelestis,Grigio,Mutazione,ea06f906-2730-49c6-b206-993e2fb67222,NON_RISCONTRATA,3,,,,
+Forpus coelestis,Ino,Mutazione,70722008-dae8-4da9-a786-ac8c3a64cc6d,PARZIALE,3 e 5,Precisare la varietà. Lutino e Albino hanno una voce distinta.,,,
+Forpus coelestis,Marbled,Mutazione,e5a12127-185b-4814-87dd-9f1fc20e9a27,NON_RISCONTRATA,3,,,,
+Forpus coelestis,Misty,Mutazione,e1b95137-0cf1-4e18-8c30-e1c7dd408a86,NON_RISCONTRATA,3,,,,
+Forpus coelestis,Pezzato,Mutazione,e8443dac-c849-4c39-8ddb-913f6c762dc5,NON_RISCONTRATA,3,,,,
+Forpus coelestis,Pezzato Dominante,Mutazione,018db4a3-91ab-413b-bd3d-90369d5cf6e6,NON_RISCONTRATA,3,,,,
+Forpus coelestis,Pezzato Recessivo,Mutazione,e5b9fbb7-fd9b-4b40-af94-c77cd436a680,NON_RISCONTRATA,3,,,,
+Forpus coelestis,Turchese,Mutazione,6c234bc0-9ad4-435f-ae4d-5c5f0ec896b5,NON_RISCONTRATA,3,,,,
+Forpus coelestis,Viola,Mutazione,34733b80-3157-49fa-9421-7c1bbe58d122,NON_RISCONTRATA,3 e 5,Su fondo verde il viola non viene giudicato.,,,
+Forpus coelestis,Yellam,Mutazione,0314fb20-ca0e-4730-902f-598ccd222067,NON_RISCONTRATA,3,,,,
+Forpus coelestis,Pallid-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus coelestis,Dec-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus coelestis,Pastel-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus coelestis,Viola su fondo verde,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus coelestis,Verde mela,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus coelestis,Albino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus coelestis,Lutino,Ricerca FOI,,VOCE,3,,Maschio J-327 · J-328 p. 24 / Femmina J-329 · J-330 p. 24,J-53 · J-54 p. 12,J-89 · J-90 p. 2
+Forpus coelestis,Ala grigia verde,Ricerca FOI,,VOCE,3,,Maschio J-327 · J-328 p. 24 / Femmina J-329 · J-330 p. 24,J-53 · J-54 p. 12,J-89 · J-90 p. 2
+Forpus coelestis,Ala grigia blu,Ricerca FOI,,VOCE,3,,Maschio J-331 · J-332 p. 24 / Femmina J-333 · J-334 p. 24,J-53 · J-54 p. 12,J-91 · J-92 p. 2
+Forpus coelestis,Fulvo verde,Ricerca FOI,,VOCE,3,,Maschio J-327 · J-328 p. 24 / Femmina J-329 · J-330 p. 24,J-53 · J-54 p. 12,J-89 · J-90 p. 2
+Forpus coelestis,Fulvo blu,Ricerca FOI,,VOCE,3,,Maschio J-331 · J-332 p. 24 / Femmina J-333 · J-334 p. 24,J-53 · J-54 p. 12,J-91 · J-92 p. 2
+Forpus conspicillatus,Blu,Mutazione,e10410ef-67fd-4b37-9acc-57a9ecb0cbdc,SENZA_SEZIONE,1–5,,,,
+Forpus conspicillatus,Fattore Scuro,Mutazione,437446f6-f1ea-4888-99eb-76a7b81776a1,SENZA_SEZIONE,1–5,,,,
+Forpus conspicillatus,Ino,Mutazione,f5059f48-5baf-46c8-b2b6-7eb8e5e46541,SENZA_SEZIONE,1–5,,,,
+Forpus conspicillatus,Pezzato Dominante,Mutazione,90dc36df-735b-431b-b409-aaf77afae43f,SENZA_SEZIONE,1–5,,,,
+Forpus conspicillatus,Pallid-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus conspicillatus,Dec-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus conspicillatus,Pastel-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus conspicillatus,Viola su fondo verde,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus conspicillatus,Verde mela,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus conspicillatus,Albino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus passerinus,Blu,Mutazione,d61f5bf2-a4ba-4922-86a1-84ea2e05000a,NON_RISCONTRATA,4,,,,
+Forpus passerinus,Fallow,Mutazione,380bac22-f1d7-4f56-a664-6ba7e7da1a54,NON_RISCONTRATA,4,,,,
+Forpus passerinus,Fattore Scuro,Mutazione,5d19e212-8d11-446b-9079-013d1dc3abea,PARZIALE,4,"L’elenco indica colori distinti, tra cui verde scuro e verde oliva.",,,
+Forpus passerinus,Ino,Mutazione,9f10d1fb-a87d-4f1b-a026-019392c613a0,NON_RISCONTRATA,4,,,,
+Forpus passerinus,Misty,Mutazione,e92163c3-62be-42ed-955e-38de3388237b,NON_RISCONTRATA,4,,,,
+Forpus passerinus,Pallid-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus passerinus,Dec-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus passerinus,Pastel-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus passerinus,Viola su fondo verde,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus passerinus,Verde mela,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus passerinus,Albino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus passerinus,Verde scuro,Ricerca FOI,,VOCE,4,,Maschio J-335 · J-336 p. 24 / Femmina J-337 · J-338 p. 24,J-53 · J-54 p. 12,J-89 · J-90 p. 2
+Forpus passerinus,Verde oliva,Ricerca FOI,,VOCE,4,,Maschio J-335 · J-336 p. 24 / Femmina J-337 · J-338 p. 24,J-53 · J-54 p. 12,J-89 · J-90 p. 2
+Forpus xanthopterygius,Blu,Mutazione,402742bf-14d2-4fcd-b3dc-3e7c3cb197d8,SENZA_SEZIONE,1–5,,,,
+Forpus xanthopterygius,Fattore Scuro,Mutazione,34363555-e968-4ec2-8f3f-3c8ca402f488,SENZA_SEZIONE,1–5,,,,
+Forpus xanthopterygius,Ino,Mutazione,d63a00ae-4ca1-482b-a446-0056beb19740,SENZA_SEZIONE,1–5,,,,
+Forpus xanthopterygius,Pallid-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus xanthopterygius,Dec-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus xanthopterygius,Pastel-Ino,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus xanthopterygius,Viola su fondo verde,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus xanthopterygius,Verde mela,Ricerca FOI,,NON_GIUDICATA,5,,,,
+Forpus xanthopterygius,Albino,Ricerca FOI,,NON_GIUDICATA,5,,,,
