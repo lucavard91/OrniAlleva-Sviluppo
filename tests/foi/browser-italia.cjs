@@ -795,6 +795,179 @@ let browser;
  });
  console.log('Aperture della scheda',routeChecks.cases,JSON.stringify(routeChecks.anomalies));
  assert.deepEqual(routeChecks.anomalies,[]);
+ const completeForms=await page.evaluate(async()=>{
+  const c=obStandardLibrary,db=window.fixtures,oldRead=leggi,oldFrom=sb.from;
+  const fields=new Map(),seen=new Map(),errors=[],groups={};
+  const templates=db.ob_judging_sheet_templates.filter(t=>t.is_current&&t.official_sheet&&t.status==='VERIFIED'&&t.organization_id==='FOI');
+  for(const f of db.ob_judging_sheet_fields){
+   if(!fields.has(f.template_id))fields.set(f.template_id,[]);
+   fields.get(f.template_id).push(f);
+  }
+  for(const ff of fields.values())ff.sort((a,b)=>a.sort_order-b.sort_order);
+  let countIds=0,auto=0,choice=0,cases=0,descriptions=0,history=0,explicit=0,sourceAbsent=0;
+  const fail=(...args)=>{if(errors.length<6)errors.push(args)};
+  let fixture;
+  const open=async(t,razza='',mutazione='',extra={})=>{
+   fixture={id:'catalogue-only',taxon_id:t.id,specie:t.common_name||t.scientific_name,razza,mutazione,...extra};
+   await v19ApriSchedaGiudizio(fixture.id);
+   if(!$('v19JudgingModal').classList.contains('open')||v19JudgingSubject!==fixture||!v19JudgeAuto?.template||v19JudgeMode!=='history')fail('apertura',fixture.specie,razza,mutazione);
+  };
+  const render=(t,template)=>{
+   const picker=$('v19EFIGrid');
+   if(picker)picker.value=template.id;
+   $('v19JudgeNew').click();
+   const inputs=[...$('v19JudgingModal').querySelectorAll('#v19JudgingRows input[data-score]')];
+   const orig=fields.get(template.id)||[];
+   if(v19JudgeMode!=='new'||v19JudgingRoute?.template?.id!==template.id||!orig.length||inputs.length!==orig.length||
+      !templates.some(f=>f.id===template.id)||template.taxon_id!==t.id||
+      inputs.some((input,i)=>{
+       const row=orig[i],cells=input.closest('tr').cells;
+       return input.readOnly||input.value!==''||+input.dataset.i!==i||+input.min!==0||+input.max!==+row.official_max||
+        cells[1].textContent!==String(+row.official_max)||!cells[0].textContent.startsWith(row.criterion_name.trim())||
+        v19JudgingCriteria[i]?.id!==row.id;
+      }))fail('campi',t.common_name,template.title,orig.length,inputs.length);
+   if(!seen.has(template.id))seen.set(template.id,[template.id,t.id,t.scientific_name||t.common_name,template.title,template.metadata.grid_code||'',orig.length,orig.map(x=>+x.official_max).join(' / '),obFOIScaleProof(template)?.state||'']);
+  };
+  try{
+   leggi=async name=>name==='soggetti'?[fixture]:[];
+   const canary=c.versions.find(x=>x.metadata?.foi_italia_colour_block36).taxon_id;
+   for(const t of c.taxa.values()){
+    await open(t,t.id===canary?'Canarino di colore':'');
+    const r=v19JudgeAuto,selector=$('v19EFIGrid');
+    const expected=templates.filter(x=>x.taxon_id===t.id);
+    const targets=(r.gridChoices||r.efiChoices||[r]).map(x=>x.template);
+    if(r.explicitChoice){
+     choice++;
+     if(!selector||selector.value||selector.options.length!==targets.length+1)fail('scelta',t.common_name);
+     $('v19JudgeNew').click();
+     if(v19JudgeMode!=='history'||$('v19JudgingRows'))fail('scelta obbligatoria',t.common_name);
+    }else auto++;
+    if(t.id!==canary&&(targets.length!==expected.length||targets.some(j=>!expected.some(u=>u.id===j.id))))fail('modelli',t.common_name,targets.length,expected.length);
+    for(const target of targets){
+     render(t,target);
+     $('v19JudgeBack').click();
+    }
+    v19ChiudiSchedaGiudizio();
+   }
+   for(const b of c.breeds.values()){
+    const t=c.taxa.get(b.taxon_id);
+    await open(t,b.name);
+    const r=v19JudgeAuto;
+    for(const x of r.gridChoices||[r]){
+     if(r.taxon.group_code!=='CANTO'&&x.template.breed_id!==b.id)fail('razza',b.name);
+     render(r.taxon,x.template);
+     $('v19JudgeBack').click();
+    }
+    v19ChiudiSchedaGiudizio();
+   }
+   const linkGroups=[
+    ['breed_id',Array.from(c.breeds.values()),'razza'],
+    ['mutation_id',Array.from(c.mutations.values()),'mutazione'],
+    ['exhibition_variant_id',Array.from(c.variants.values()),'varieta_espositiva'],
+    ['form_id',db.ob_taxon_forms.filter(x=>x.active),'forma']
+   ];
+   for(const [key,rows,name] of linkGroups){
+    for(const x of rows){
+     const t=c.taxa.get(x.taxon_id);
+     const breed=key!=='breed_id'&&t.id===canary?c.breeds.get(x.breed_id)?.name||'Canarino di colore':'';
+     const plain={taxon_id:t.id,specie:t.common_name||t.scientific_name,razza:breed};
+     const onlyId={...plain,[key]:x.id};
+     const text={...plain,[name]:x.name};
+     const a=await v3092AutoResolve(onlyId),b=await v3092AutoResolve(text);
+     const fingerprint=r=>JSON.stringify([r?.template?.id,r?.explicitChoice,(r?.gridChoices||r?.efiChoices||[]).map(x=>x.template.id)]);
+     if(!a?.template||fingerprint(a)!==fingerprint(b)||onlyId[name]!==plain[name])fail('associazione',key,x.name,a?.reason,b?.reason);
+     countIds++;
+    }
+   }
+   for(const [key,rows,name] of linkGroups){
+    const x=rows[0],wrongTaxon=[...c.taxa.values()].find(t=>t.id!==x.taxon_id);
+    const bad=await v3092AutoResolve({taxon_id:wrongTaxon.id,specie:wrongTaxon.common_name||wrongTaxon.scientific_name,[key]:x.id});
+    if(bad?.template||bad?.reason!=='AMBIGUOUS')fail('ID di un altro taxon',key);
+    const other=rows.find(z=>z.taxon_id===x.taxon_id&&z.id!==x.id&&z.name!==x.name);
+    if(other){
+     const badText=await v3092AutoResolve({taxon_id:x.taxon_id,[key]:x.id,[name]:other.name});
+     if(badText?.template||badText?.reason!=='AMBIGUOUS')fail('testo contraddittorio',key,x.name,other.name);
+    }
+   }
+   if(countIds!==910)fail('conteggio legami',countIds);
+   const colourVariant=[...c.variants.values()].find(x=>x.taxon_id===canary&&x.name==='Bianco recessivo');
+   const white=await v3092AutoResolve({taxon_id:canary,varieta_espositiva:'Bianco recessivo'});
+   if(white?.template?.metadata?.grid_code!=='COLORE_BIANCO_RECESSIVO')fail('varietà bianco recessivo',colourVariant?.name);
+
+   // Nessuna visita preliminare alla biblioteca degli standard.
+   obStandardLibrary=null;
+   for(const doc of c.versions.filter(v=>v.metadata?.foi_italia_op_block50)){
+    const t=c.taxa.get(doc.taxon_id),info=doc.metadata.foi_italia_op_descriptions55;
+    for(const x of doc.metadata.foi_italia_op_block50.entries){
+     await open(t,'',x.name);
+     const excluded=x.state==='NON_GIUDICATA',expected=info?.profiles.find(p=>p.name===x.name);
+     const check=stage=>{
+      const section=$('v19JudgingContent').querySelector('[data-foi-subject-op]');
+      if(section?.dataset.foiSubjectOp!==x.state||!section.textContent.includes(x.name)||
+         !section.textContent.includes('pag. '+x.pages)||section.querySelectorAll('[data-foi-competition] p').length!==(x.refs||[]).length||
+         section.querySelector('[data-foi-op-description]')?.dataset.foiOpDescription!==expected?.name||
+         !!section.querySelector('[data-foi-op-pending]')!==!!info?.pending.includes(x.name)||
+         (excluded&&(!section.textContent.includes('non viene giudicata')||section.querySelector('[data-foi-competition]'))))
+       fail(stage,t.scientific_name,x.name,x.state,section?.dataset.foiSubjectOp);
+     };
+     check('storico');
+     if(excluded!==$('v19JudgeNew').textContent.includes('Trascrivi'))fail('azione',x.name);
+     render(t,v19JudgeAuto.template);check('trascrizione');
+     if(excluded!==$('v19JudgingContent').querySelector('h2').textContent.includes('Trascrizione'))fail('titolo',x.name);
+     if(excluded)explicit++;
+     if(expected)descriptions++;
+     groups[x.state]=(groups[x.state]||0)+1;cases++;
+     v19ChiudiSchedaGiudizio();
+    }
+   }
+   const bird=[...c.taxa.values()].find(t=>t.scientific_name==='Agapornis fischeri');
+   await open(bird,'','',{varieta:'Albino'});
+   if(v19JudgeAuto.opSeason?.entry?.state!=='NON_GIUDICATA')fail('varietà alternativa');
+   const old={id:'stored-56',mostra:'Prova',template_snapshot:{criteria:[{id:'original',criterion:'Campo storico',official_max:100}]},punteggi:[{field_id:'original',criterio:'Campo storico',punteggio:91,punteggio_max:100}]};
+   v19JudgingHistory=[old];
+   for(const editing of [false,true]){
+    v19CaricaSchedaSalvata(old.id,editing);
+    const input=$('v19JudgingRows')?.querySelector('[data-score]');
+    if(!input||input.readOnly===editing||input.value!=='91'||input.max!=='100'||$('v19JudgingContent').querySelector('[data-foi-subject-op]'))fail('storico alterato',editing);
+    history++;
+   }
+   v19ChiudiSchedaGiudizio();
+   sb.from=name=>{if(name==='ob_standard_versions')throw Error('fonte indisponibile');return oldFrom(name);};
+   await open(bird,'','Albino');
+   const el=$('v19JudgingContent').querySelector('[data-foi-subject-op]');
+   if(el?.dataset.foiSubjectOp!=='UNRESOLVED'||el.querySelector('[data-foi-op]'))fail('fonte indisponibile');
+   else sourceAbsent++;
+   v19ChiudiSchedaGiudizio();
+  }finally{obStandardLibrary=c;leggi=oldRead;sb.from=oldFrom;}
+  const grid=[...seen.values()].sort((a,b)=>a[0].localeCompare(b[0]));
+  return {grid,errors,stats:{countIds,auto,choice,templates:seen.size,fields:grid.reduce((a,x)=>a+x[5],0),cases,descriptions,explicit,history,sourceAbsent},groups};
+ });
+ console.log('Schede da soggetti simulati',JSON.stringify({stats:completeForms.stats,errors:completeForms.errors,groups:completeForms.groups}).slice(0,950));
+ assert.deepEqual(completeForms.errors,[]);
+ assert.deepEqual(completeForms.stats,{countIds:910,auto:384,choice:74,templates:576,fields:3406,cases:501,descriptions:244,explicit:71,history:2,sourceAbsent:1});
+ if(process.env.FOI_FORMS){
+  const quote=x=>{const s=String(x);if(/^\s*[=+\-@]/.test(s))throw Error('Valore CSV non testuale');return '"'+s.replace(/"/g,'""')+'"';};
+  const labels=['ID modello','ID taxon','Specie','Griglia','Codice','Campi verificati','Massimi a schermo','Confronto documentale'];
+  fs.writeFileSync(process.env.FOI_FORMS,[labels,...completeForms.grid].map(row=>row.map(quote).join(',')).join('\n')+'\n');
+ }
+ const navCheck=await page.evaluate(async()=>{
+  const read=leggi;
+  try{
+   const t=[...obStandardLibrary.taxa.values()].find(v=>v.scientific_name==='Agapornis fischeri');
+   leggi=async table=>table==='soggetti'?[{id:'nav',specie:t.common_name,mutazione:'Albino',taxon_id:t.id}]:[];
+   $('obStandardSpecies').value='Agapornis fischeri Blu';obStandardInputChanged('Species');
+   await obSearchStandard();
+   await v19ApriSchedaGiudizio('nav');
+   const script=document.createElement('script');
+   script.textContent=$('v254-home-fix-js').textContent;
+   document.head.append(script);script.remove();
+   return [!!document.querySelector('#obStandardDetail [data-foi-op-description]'),
+    !!document.querySelector('#v19JudgingModal [data-foi-subject-op]'),
+    document.querySelectorAll('#v19JudgingModal .v254-home-fixed,#obStandardDetail .v254-home-fixed').length,
+    !!document.querySelector('#standardFOI > .v254-home-fixed')];
+  }finally{v19ChiudiSchedaGiudizio();leggi=read;}
+ });
+ assert.deepEqual(navCheck,[true,true,0,true]);
  assert.deepEqual(errors,[]);
  console.log('OK');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>browser?.close());
