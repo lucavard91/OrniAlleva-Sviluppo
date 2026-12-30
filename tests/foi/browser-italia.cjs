@@ -74,6 +74,70 @@ let browser;
  }
  // UI_CASES
  assert.deepEqual(setup,[202,40,689,458]);
+ const checks69=await page.evaluate(async()=>{
+  const c=obStandardLibrary,src=c.sources.get(obFOIIndexId69),list=c.index69,root=$('obFOIIndex69'),data=await obFOILoadNames();
+  const [group,form]=root.querySelectorAll('select'),seen=new Set(),bad=[];
+  const change=(node,v)=>{node.value=v;node.dispatchEvent(new Event('change'));};
+  const stats={genera:0,entries:0,separate:0,warnings:0,empty:0,invalid:0,search:0};
+  if(root.hidden||root.open||!form?.disabled||group?.value||group?.options.length!==84)throw Error('Elenco non inizializzato');
+  root.open=true;
+  for(const opt of [...group.options].slice(2)){
+   change(group,opt.value);stats.genera++;
+   if(!form.options[1]||form.value||root.querySelector('[data-foi-entry69]'))bad.push(['selezione',opt.value]);
+   for(const item of [...form.options].slice(1)){
+    change(form,item.value);
+    const row=list[Number(item.value)], [name,updated,p,it,size,years,cage,id,diff]=row;
+    const pane=root.querySelector('[data-foi-entry69]'),label=pane?.textContent||'';
+    if(seen.has(item.value)||name.split(' ')[0].toLowerCase()!==opt.value||
+       root.querySelectorAll('[data-foi-entry69]').length!==1||pane?.dataset.foiEntry69!==name||
+       ![name,updated,it,'pag. '+p+'.','Taglia in elenco '+size+' · Gabbia '+cage+' · Anni di esposizione '+years].every(v=>label.includes(v))||
+       (!id)!==label.includes('Nessuna attribuzione automatica')||!!diff!==label.includes('Il selettore CTN indica')||
+       (diff&&!label.includes('la gabbia '+diff+' per la specie'))||pane?.querySelector('a')?.href!==obFOIIndexURL69||
+       pane?.querySelector('input,button,table')||!item.text.includes(name)||!item.text.includes(updated))bad.push(['voce',name]);
+    seen.add(item.value);stats.entries++;
+    if(!id)stats.separate++;
+    if(diff)stats.warnings++;
+    if(!it)stats.empty++;
+   }
+  }
+  change(group,'*');if(form.options.length!==777||form.value)bad.push(['elenco intero']);
+  change(form,'0');change(group,'');
+  if(!form.disabled||form.value||root.querySelector('[data-foi-entry69]'))bad.push(['azzeramento']);
+  const trial=async(source,items)=>{
+   if((await obFOIList69(source,c.taxa,items)).length)bad.push(['dati alterati',stats.invalid]);
+   stats.invalid++;
+  };
+  await trial(null,data);
+  for(const edit of [x=>x.rows.pop(),x=>x.rows[2][4]='31',x=>x.rows[0][3]='test',x=>x.scoring=true,x=>x.valid_from='2025']){
+   const doc=structuredClone(src);edit(doc.index69);await trial(doc,data);
+  }
+  for(const edit of [d=>d.lookup.rows[0][3]='Altro',d=>d.measures.rows[0][3]='1000',d=>d.cages[0][2]='9']){
+   const items=structuredClone(data);edit(items.find(d=>d.lookup));await trial(src,items);
+  }
+  if((await obFOIList69(src,c.taxa,[...data].reverse())).length!==776)bad.push(['ordine']);
+  const search=async name=>{$('obStandardSpecies').value=name;obStandardInputChanged('Species');await obSearchStandard();};
+  for(const [name,updated,,it,,,,id] of list){
+   if(id)continue;
+   for(const term of [name,updated,...(name.startsWith('Platycercus e.')?[]:[it])].filter(Boolean)){
+    await search(term);stats.search++;
+    const result=$('obStandardResults');
+    if(result.querySelector('[data-foi-entry69]')?.dataset.foiEntry69!==name||result.querySelector('table')||
+       $('obStandardDetail').children.length)bad.push(['ricerca',term]);
+   }
+  }
+  await search('Ara nobilis');
+  if($('obStandardResults').querySelectorAll('[data-foi-entry69]').length!==3)bad.push(['tre forme']);
+  $('obStandardMutation').value='non documentata';await obSearchStandard();
+  if($('obStandardResults').querySelector('[data-foi-entry69],table')||!$('obStandardResults').textContent.includes('Cancella razza'))bad.push(['varietà']);
+  $('obStandardSpecies').value='illiger';obStandardInputChanged('Species');obStandardSuggest('Species');
+  const option=[...$('obStandardSpeciesHints').querySelectorAll('button')].find(el=>el.textContent.includes('Elenco CTN'));
+  option?.click();await obSearchStandard();
+  if($('obStandardResults').querySelector('[data-foi-entry69]')?.dataset.foiEntry69!=='Ara Maracana')bad.push(['suggerimento']);
+  $('obStandardSpecies').value='';obStandardInputChanged('Species');
+  return {stats,bad:bad.slice(0,8)};
+ });
+ console.log('Elenco CTN',JSON.stringify(checks69));
+ assert.deepEqual(checks69,{stats:{genera:82,entries:776,separate:12,warnings:9,empty:7,invalid:9,search:28},bad:[]});
  const show66=await page.evaluate(()=>{
   const ids=new Set(),errors=[],different=new Set(),count={sheets:0,cages:0,G:0,H:0,conflicts:0,championships:0};
   const check=(t,x)=>{const d=document.createElement('div'),a=document.createElement('div');d.append(a);
@@ -1209,6 +1273,19 @@ let browser;
  ['Amazona festiva',1,/Verifica la sottospecie con l’organizzatore/],
  ['Pyrrhura calliptera',1,/Taglia in elenco 22 · Anni di esposizione 3/],
  ['Agapornis fischeri Blu',1,/Taglia in elenco 15 · Anni di esposizione 3/],
+ ['Amazone a becco giallo',0,/Taglia in elenco 28 · Gabbia 3 · Anni di esposizione 7/],
+ ['Orthopsittaca manilatus',0,/Ara ventre rosso/],
+ ['Ara di Illiger',0,/Primolius maracana/],
+ ['Ara nobilis',0,/Ara nobile meridionale/],
+ ['Diopsittaca n. longipennis',0,/Ara nobile maggiore/],
+ ['Conuro a testa gialla',0,/Aratinga Jandaya/],
+ ['Parrocchetto di Cloncurry',0,/Taglia in elenco 33 · Gabbia 2/],
+ ['Pappagallo notturno',0,/Taglia in elenco 23 · Gabbia 1/],
+ ['Platycercus e. subadelaidae',0,/Taglia in elenco 36 · Gabbia 3/],
+ ['Rosella guance blu',0,/Taglia in elenco 30 · Gabbia 2/],
+ ['Platycercus e. flaveolus',0,/Taglia in elenco 33 · Gabbia 2/],
+ ['Rosella di Adelaide',1,/Confronta la diversa denominazione/],
+ ['Rosella gialla',1,/Confronta la diversa denominazione/],
  ['Aratinga auricapillus',1,/Taglia in elenco 30 · Anni di esposizione 3/],
  ['Ara chloropterus',1,/Singolo J-416 · Stamm J-415/],
  ['Aratinga auricapilla',1,/Singolo J-366 · Stamm J-365/],
