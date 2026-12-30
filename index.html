@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.114"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.115"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3135,7 +3135,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.114";
+const OB_APP_VERSION="34.18.115";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3212,7 +3212,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.114","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["Per 37 specie di psittaciformi puoi consultare la scheda G o H e i codici per singoli e stamm dei Campionati 2026.","In Standard trovi il tipo di gabbia accanto a taglia e anni di esposizione per 762 voci.","Per Amazona autumnalis e Amazona festiva sono segnalate le differenze tra la specie e le sottospecie."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.115","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["Per altre 85 specie di pappagalli puoi consultare i codici dei Campionati FOI 2026. Per quattro amazzoni sono indicate le sottospecie verificate.","Per Deroptyus accipitrinus scegli la scheda G o H in base alle voci del giudice. La scheda H separa il ciuffo dal piumaggio.","Nella scheda dell’Organetto scegli la sottospecie ancestrale o la mutazione per confrontare i codici di campionati e mostre ornitologiche."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -5993,10 +5993,114 @@ function obFOIEFISpecies(container,taxon,sheets,term){
  obFOIShowCodes(block,d.refs,'Prospetti italiani');
  add(block,'p','Il codice riguarda l’iscrizione. Non certifica la descrizione individuale né la scelta della griglia.');
 }
+// Abbinamenti letti nella CTN e verificati nel prospetto 2026. Non inferire la categoria dal genere.
+// Ogni voce riporta stamm, gabbia, anni e numero di nomi riscontrati.
+const obFOIOP67=Object.freeze({"Aratinga nenday":[413,"2",3,1],
+ "Amazona barbadensis":[415,"3",7,2],
+ "Amazona farinosa":[415,"GP",7,5],
+ "Amazona leucocephala":[415,"3",7,5],
+ "Amazona mercenaria":[415,"3",7,2],
+ "Ara ambiguus":[415,"GP",7,1],
+ "Ara ararauna":[415,"GP",7,1],
+ "Ara auricollis":[415,"GP",7,1],
+ "Ara couloni":[415,"GP",7,1],
+ "Ara macao":[415,"GP",7,1],
+ "Ara militaris":[415,"GP",7,1],
+ "Ara rubrogenys":[415,"GP",7,1],
+ "Ara severa":[415,"GP",7,1],
+ "Coracopsis nigra":[413,"GP",7,1],
+ "Coracopsis vasa":[413,"GP",7,1],
+ "Cyanopsitta spixii":[415,"GP",7,1],
+ "Deroptyus accipitrinus":[415,"3",7,1],
+ "Eclectus roratus":[415,"GP",7,1],
+ "Enicognathus ferrugineus":[413,"2",3,1],
+ "Enicognathus leptorhynchus":[413,"2",3,1],
+ "Geoffroyus geoffroyi":[319,"1",3,1],
+ "Geoffroyus heteroclitus":[319,"1",3,1],
+ "Geoffroyus simplex":[319,"1",3,1],
+ "Geopsittacus flaviventris":[319,"1",2,1],
+ "Graydidascalus brachyurus":[413,"2",3,1],
+ "Gypopsitta vulturina":[413,"1",3,1],
+ "Hapalopsittaca amazonina":[413,"1",3,1],
+ "Hapalopsittaca melanotis":[413,"2",3,1],
+ "Leptosittaca branickii":[413,"3",3,1],
+ "Lorius chlorocercus":[411,"2",3,1],
+ "Lorius garrulus":[411,"2",3,1],
+ "Lorius hypoinochrous":[411,"2",3,1],
+ "Lorius lory":[411,"2",3,1],
+ "Micropsitta bruijnii":[319,"1",3,1],
+ "Micropsitta finschii":[319,"1",3,1],
+ "Micropsitta geelvinkiana":[319,"1",3,1],
+ "Micropsitta keiensis":[319,"1",3,1],
+ "Micropsitta meeki":[319,"1",3,1],
+ "Micropsitta pusio":[319,"1",3,1],
+ "Nannopsittaca panychlora":[413,"1",3,1],
+ "Nestor meridionalis":[415,"GP",7,1],
+ "Nestor notabilis":[415,"GP",7,1],
+ "Nestor productus":[415,"GP",7,1],
+ "Ognorhyncus icterotis":[413,"3",3,1],
+ "Opopsitta diophthalma":[319,"1",3,1],
+ "Opopsitta gulielmiterti":[319,"1",3,1],
+ "Opopsitta melanogenia":[319,"1",3,1],
+ "Pezoporus wallicus":[319,"2",3,1],
+ "Pionopsitta barrabandi":[413,"2",3,1],
+ "Pionopsitta caica":[413,"1",3,1],
+ "Pionopsitta haematotis":[413,"1",3,1],
+ "Pionopsitta pileata":[413,"1",3,1],
+ "Pionopsitta pulchra":[413,"1",3,1],
+ "Pionopsitta pyrilia":[413,"2",3,1],
+ "Prioniturus discurus":[319,"2",3,1],
+ "Prioniturus flavicans":[319,"3",3,1],
+ "Prioniturus luconensis":[319,"2",3,1],
+ "Prioniturus mada":[319,"2",3,1],
+ "Prioniturus mindorensis":[319,"2",3,1],
+ "Prioniturus montanus":[319,"2",3,1],
+ "Prioniturus platurus":[319,"3",3,1],
+ "Prioniturus verticalis":[319,"3",3,1],
+ "Prioniturus waterstradti":[319,"3",3,1],
+ "Prosopeia personata":[319,"3",5,1],
+ "Prosopeia tabuensis":[319,"3",5,1],
+ "Psittacella brehmii":[411,"2",3,1],
+ "Psittacella madaraszi":[411,"1",3,1],
+ "Psittacella modesta":[411,"1",3,1],
+ "Psittacella picta":[411,"1",3,1],
+ "Psittaculirostris desmarestii":[319,"1",3,1],
+ "Psittaculirostris edwardsii":[319,"1",3,1],
+ "Psittaculirostris salvadorii":[319,"1",3,1],
+ "Psittinus cyanurus":[319,"1",3,1],
+ "Psittrichas fulgidus":[319,"GP",7,1],
+ "Purpureicephalus spurius":[319,"3",3,1],
+ "Rhynchopsitta pachyrhyncha":[413,"GP",7,1],
+ "Strigops habroptilus":[319,"GP",5,1],
+ "Tanygnathus gramineus":[319,"3",7,1],
+ "Tanygnathus lucionensis":[319,"2",7,1],
+ "Tanygnathus sumatranus":[319,"2",7,1],
+ "Touit huetii":[413,"1",3,1],
+ "Touit melanotus":[413,"1",3,1],
+ "Touit surdus":[413,"1",3,1],
+ "Trichoglossus johnstoniae":[411,"1",3,1],
+ "Triclaria malachitacea":[413,"2",3,1]});
+function obFOIMatch67(d,extra,grid,base){
+ if(Object.hasOwn(d,'ctn')||extra?.taxon_id!==d.taxon_id||extra.scientific!==d.scientific||
+   extra.issuer!=='FOI'||extra.checked_on!=='2026-12-30'||extra.standard_confirmed!==false||
+   extra.admission_confirmed!==false||!Object.hasOwn(obFOIOP67,d.scientific)||grid.column!=='G')return;
+ const [code,cage,years,n]=obFOIOP67[d.scientific],c=extra.ctn;
+ const label={319:'Altri parrocchetti australiani',411:'Lori, loricoli, lorichetti, tricoglossi',413:'Altri psittacidi',415:'Grandi pappagalli'}[code];
+ const expected=['C',code===319?24:25,'J-'+code,'J-'+(code+1),label+' · ancestrali e mutati'];
+ const renamed=d.scientific==='Aratinga nenday';
+ if(renamed&&(base.scope!=='NUOVO_NOME'||JSON.stringify(base.rows)!=='[["Nandayus nenday","Aratinga nenday",12,"29",3]]'))return;
+ const names=n===1&&!renamed?[d.scientific]:d.cages.map(r=>r[0]);
+ const check=d.scientific==='Deroptyus accipitrinus';
+ if(!c||!label||c.cage!==cage||c.years!==years||c.sheet!==(check?'H':'G')||c.check_sheet!==check||
+   JSON.stringify(c.pair)!==JSON.stringify(expected)||names.length!==n||new Set(names).size!==n||
+   JSON.stringify(names)!==JSON.stringify(c.names))return;
+ return {...d,ctn:c};
+}
 // L'elenco CTN è valido da luglio 2026, ma le colonne dei codici sono intestate 2025.
 // Conserviamo separati il tipo di gabbia per riga e la ricerca per specie nei Campionati.
 function obFOIShow66Meta(taxon,t){
- const m=v3092Meta(t),base=m.foi_italia_op_table53,d=m.foi_italia_op_show66,grid=obFOIScaleProof(t);
+ const m=v3092Meta(t),base=m.foi_italia_op_table53,grid=obFOIScaleProof(t);
+ let d=m.foi_italia_op_show66;
  if(!taxon?.active||taxon.group_code!=='PSITTACIFORMI'||!t?.is_current||!v3092OfficialTemplate(t)||
     grid?.state!=='FOI_PRINTED_SCALE_CHECKED'||t.taxon_id!==taxon.id||d?.issuer!=='FOI'||
     d.taxon_id!==taxon.id||d.scientific!==taxon.scientific_name||d.standard_confirmed!==false||
@@ -6006,13 +6110,20 @@ function obFOIShow66Meta(taxon,t){
     !Array.isArray(base.rows)||!Array.isArray(d.cages)||!d.cages.length||d.cages.length!==base.rows.length||
     !d.cages.every((r,i)=>Array.isArray(r)&&r.length===3&&r[0]===base.rows[i]?.[0]&&
      r[1]===base.rows[i]?.[2]&&['1','2','3','G.P.'].includes(r[2])))return;
+ const update=Object.hasOwn(m,'foi_italia_op_show67');
+ if(update){
+  d=obFOIMatch67(d,m.foi_italia_op_show67,grid,base);
+  if(!d)return;
+ }
  if(!Object.hasOwn(d,'ctn'))return d;
  const c=d.ctn,scope=m.foi_italia_op_scope58;
  if(c?.season!==2026||c.source!=='https://www.ctnop.it/categorie/'||!['G','H'].includes(c.sheet)||
-    c.sheet!==grid.column||grid.document!=='Psittacidi_2022.pdf'||t.source_id!=='src:foi:psittacidi:scheda-2022'||
+    (!update&&c.sheet!==grid.column)||grid.document!=='Psittacidi_2022.pdf'||t.source_id!=='src:foi:psittacidi:scheda-2022'||
     scope?.group!=='APERTO'||scope.taxon_id!==taxon.id||scope.scientific!==d.scientific||
     scope.standard_confirmed!==false||scope.category_confirmed!==false||scope.refs?.length!==0||
-    !base.rows.every(r=>r[4]===c.years)||!['2','3','GP'].includes(c.cage))return;
+    !base.rows.every(r=>r[4]===c.years)||!['1','2','3','GP'].includes(c.cage))return;
+ if(update)return d;
+ if(c.cage==='1'||Object.hasOwn(obFOIOP67,d.scientific)||c.check_sheet||c.names)return;
  const other=d.scientific==='Eunymphichus cornutus';
  const expected=other?['C',24,'J-319','J-320','Altri parrocchetti australiani · ancestrali e mutati']:
    ['C',25,'J-415','J-416','Grandi pappagalli · ancestrali e mutati'];
@@ -6022,14 +6133,28 @@ function obFOIShow66Meta(taxon,t){
 function obFOIShow66Conflict(d,r){
  return !!d?.ctn&&r[2].replaceAll('.','')!==d.ctn.cage;
 }
+function obFOICrest67(){
+ return [['Colore e Disegno',35],['Portamento e struttura',20],['Taglia',15],['Piumaggio',10],
+  ['Ciuffo',5],['Zampe dita e unghie',10],['Condizioni generali',5]];
+}
 function obFOIShow66Card(root,d){
  const c=d.ctn,add=obFOIAdd63,box=add(root,'section','');
  box.dataset.foiCtn=d.taxon_id;box.className='v19-judge-note';
  add(box,'strong','Campionati regionali e italiano 2026 · Scheda '+c.sheet);
  const [,page,team,single,label]=c.pair;
  add(box,'p',label);
+ if(c.check_sheet){
+  add(box,'p','Il selettore CTN indica la H. Il catalogo contiene la G. Controlla se il giudice ha valutato il ciuffo separatamente.');
+  const panel=add(box,'details','');panel.dataset.foiCrest='H';
+  add(panel,'summary','Confronta le voci della scheda H');
+  const list=add(panel,'ul','');
+  for(const [label,max] of obFOICrest67())add(list,'li',label+' · '+max+' punti');
+  obFOILink63(panel,'https://www.foi.it/schede-di-giudizio','Modulo FOI Psittacidi · pagina 1');
+ }
+ if(c.names?.length===1&&c.names[0]!==d.scientific)add(box,'p','Nel selettore cerca '+c.names[0]+'. L’elenco CTN riporta il nuovo nome '+d.scientific+' a pagina 12.');
+ if(c.names?.length>1)add(box,'p','Solo per le sottospecie verificate · '+c.names.map(n=>n.split(' ').at(-1)).join(', ')+'.');
  add(box,'p','Singolo '+single+' · Stamm '+team+' · pag. '+page);
- add(box,'p','Il selettore CTN indica '+c.years+' anni di esposizione per la specie. Verifica la varietà e il programma della mostra prima di iscriverti.');
+ add(box,'p','Il selettore CTN indica '+c.years+' anni di esposizione '+(c.names?.length>1?'per queste sottospecie':'per la specie')+'. Verifica la varietà e il programma della mostra prima di iscriverti.');
  if(d.cages.some(r=>obFOIShow66Conflict(d,r)))add(box,'p','Gabbia da verificare per la sottospecie. Il selettore indica '+c.cage+' per la specie. Alcune righe dell’elenco riportano un tipo diverso.');
  obFOILink63(box,c.source,'Controlla nel selettore CTN OP');
 }
@@ -13381,6 +13506,40 @@ function v19CompetitionNotice(anchor,route,history){
  }
  if(history)anchor.before(section);else anchor.after(section);
 }
+// Il soggetto può essere aperto prima di Standard. La tabella riproduce le coppie
+// convalidate nel blocco 51 e controllate nei due prospetti FOI per la stagione 2026.
+function obFOIOrganetto67(box,taxon,proof){
+ if(taxon.scientific_name!=='Acanthis flammea'||proof?.taxon_id!==taxon.id||
+    proof.scientific_name!==taxon.scientific_name||proof.scope!=='HISTORICAL_MINUTES_ONLY'||
+    proof.category_confirmed!==false||proof.standard_confirmed!==false||
+    !Array.isArray(proof.forms)||!Array.isArray(proof.variants))return;
+ const forms={Cabaret:39,Flammea:39,Rostrata:41,Exilipes:41,Hornemanni:41};
+ const variants={Bruno:43,'Pastello Nero-Bruno':45,'Pastello Bruno':47,Phaeomelanico:49,Perlato:51,Scuro:53,'Altre mutazioni e combinazioni ammesse':55};
+ if(proof.forms.length!==5||proof.variants.length!==8||
+   !Object.keys(forms).every(name=>proof.forms.some(f=>f?.form_id&&f.name===name&&f.scientific_name===taxon.scientific_name+' '+name.toLowerCase()))||
+   !['Ancestrale',...Object.keys(variants)].every(name=>proof.variants.some(v=>v?.variant_id&&v.name===name)))return;
+ const add=obFOIAdd63,choices=new Map();
+ const label=add(box,'label','Organetto · consulta i codici di gara');
+ const menu=add(label,'select','');menu.dataset.foiOrganetto='2026';menu.style.maxWidth='100%';
+ menu.append(new Option('Scegli sottospecie o mutazione',''));
+ for(const x of [...proof.forms,...proof.variants.filter(v=>v.name!=='Ancestrale')]){
+  const key=x.form_id||x.variant_id,ancestral=!!x.form_id;
+  const title=ancestral?'Ancestrale · '+x.name:x.name==='Scuro'?'Scuro su base nero-bruna':x.name;
+  choices.set(key,[(ancestral?forms:variants)[x.name],ancestral?15:17,title]);
+  menu.append(new Option(title,key));
+ }
+ if(choices.size!==12){label.remove();return;}
+ const out=add(box,'div','');out.setAttribute('aria-live','polite');
+ menu.addEventListener('change',()=>{
+  out.replaceChildren();
+  if(!choices.has(menu.value))return;
+  const [camp,show,name]=choices.get(menu.value);
+  obFOIShowCodes(out,[['C',16,'GH'+camp,'GH'+(camp+1),name],
+    ['O',9,'GH'+show,'GH'+(show+1),show===15?'Organetto':'Organetto mutato']],'Categorie FOI 2026');
+  add(out,'p',camp===55?'Verifica che la combinazione sia ammessa dalla mostra.':'Verifica quale prospetto usa la mostra. La scelta serve solo alla consultazione.');
+  obFOILink63(out,'https://www.foi.it/mostre-ornitologiche-giudici/categorie-a-concorso-2026-campionati-mostre-ornitologiche-mostre-internazionali.html','Consulta i prospetti FOI 2026');
+ });
+}
 // Mostra solo il contesto della griglia, senza assegnare d'ufficio una categoria.
 function v19GroupReference64(anchor,route){
  const t=route?.template,taxon=route?.taxon,meta=v3092Meta(t);
@@ -13406,7 +13565,7 @@ function v19GroupReference64(anchor,route){
  const box=document.createElement('details'),add=obFOIAdd63;
  box.dataset.foiSubjectGroup=taxon.id;box.className='v19-judge-note';box.style.overflowWrap='anywhere';
  const details=op&&obFOIShow66Meta(taxon,t);
- add(box,'summary',refs.length||details?.ctn?'Griglia di gruppo e categorie FOI 2026':'Come leggere la griglia di gruppo');
+ add(box,'summary',refs.length||details?.ctn||special?'Griglia di gruppo e categorie FOI 2026':'Come leggere la griglia di gruppo');
  add(box,'strong',taxon.scientific_name);
  add(box,'p','Questa griglia è condivisa da più specie. Trascrivi i valori riportati dal giudice.');
  if(refs.length){
@@ -13419,6 +13578,7 @@ function v19GroupReference64(anchor,route){
  }else if(details?.ctn){
   obFOIShow66Card(box,details);
  }else{
+  if(special)obFOIOrganetto67(box,taxon,meta.foi_italia_organetto_block49);
   add(box,'p',special?'Per l’Organetto consulta i riferimenti storici per sottospecie e varietà nella pagina Standard.':
    'Nel prospetto esaminato la categoria non è stata individuata con certezza. Controlla il programma della mostra.');
  }
@@ -13429,7 +13589,16 @@ function v19GroupReference64(anchor,route){
 // Le copie alternative vengono conservate solo nello storico del soggetto.
 function v19PaperSource(t){
  const proof=obFOIScaleProof(t),m=v3092Meta(t).foi_italia_minutes_block44;
- if(!t?.is_current||!v3092OfficialTemplate(t)||m?.module_edition_confirmed!==false||proof?.page!==1)return;
+ if(!t?.is_current||!v3092OfficialTemplate(t)||proof?.page!==1)return;
+ if(t.taxon_id==='186c1b14-0483-4e26-aa83-d1a8cbd711c0'&&t.source_id==='src:foi:psittacidi:scheda-2022'&&
+    proof.state==='FOI_PRINTED_SCALE_CHECKED'&&proof.column==='G'&&proof.document==='Psittacidi_2022.pdf'&&
+    proof.sha256==='0fa08c5bc1a806c19631fecdf27c114f816cdbffceecf5fb53b029723e97ee86'&&
+    v3092Meta(t).foi_italia_op_scope58?.scientific==='Deroptyus accipitrinus'){
+  const rows=obFOICrest67();
+  return {kind:'deroptyus',proof,rows,label:'Deroptyus · quale scheda hai ricevuto?',
+   options:[['','Scegli la scheda del giudice'],['base','G · piumaggio 15'],['crest','H · piumaggio 10 e ciuffo 5']]};
+ }
+ if(m?.module_edition_confirmed!==false)return;
  if(t.source_id==='src:foi:cfpl:bossu:delibera-2022-2023'&&proof.state==='FOI_LABEL_CONFLICT'&&
     proof.sha256==='3c59ff3d0781e328116ab0148863493951c847353055ff62d00a45de5584cd47'&&
     proof.document==='Bossu_belga_08_2023.pdf'&&m.review==='FOI_TAIL_CONFLICT'&&
@@ -13465,11 +13634,17 @@ function v19PaperRoute(route,key){
   paper={kind:'timbrado',title:name,label:'Copia del club · '+name,
    note:'Manca il confronto con il modulo originale FOI. Voci e massimi provengono dalla copia del club. Trascrivi i punti solo se la scheda ricevuta corrisponde. Il totale va copiato dal giudizio.'};
  }else{
+  if(source?.kind==='deroptyus'&&!key)return null;
   if(!key||key==='base')return route;
   if(!source?.options.some(([k])=>k===key))return null;
   const {kind,rows,proof}=source;
   paper={kind,choice:key,document:proof.document,page:proof.page,sha256:proof.sha256};
-  if(kind==='bossu'){
+  if(kind==='deroptyus'){
+   if(key!=='crest'||criteria.length!==6||criteria.some((r,i)=>r.massimo!==[35,20,15,15,10,5][i]))return null;
+   fields=rows.map(([criterio,massimo],i)=>({id:null,criterio,massimo,sort_order:i+1,direction:'merit'}));
+   paper.title='Deroptyus accipitrinus';paper.label='Psittacidi · scheda H con ciuffo';
+   paper.note='Trascrizione della scheda H indicata dalla CTN. Usa questa colonna solo se la scheda del giudice separa piumaggio e ciuffo.';
+  }else if(kind==='bossu'){
    if(criteria.length!==6||criteria.some((r,i)=>r.massimo!==rows[i][1])||criteria[3].criterio!=='PIUMAGGIO'||criteria[5].criterio!=='ZAMPE/CODA')return null;
    fields=rows.map(([criterio,massimo],i)=>({id:null,criterio,massimo,sort_order:i+1,direction:'merit'}));
    paper.title='Bossù Belga';paper.label='Modulo di agosto 2023 · coda con il piumaggio';
@@ -13515,7 +13690,7 @@ function v19JudgeShowHistory(message=""){
  }
  $("v19JudgeNew").onclick=()=>{if(v19JudgeBusy)return;v19JudgeMode="new";v19JudgeRecord=null;const selected=choices.find(x=>x.template.id===$("v19EFIGrid")?.value);if(v19JudgeAuto?.explicitChoice&&!selected){v19JudgeMode="history";v19JudgeMessage("Seleziona la griglia di giudizio prima di continuare.");return;}const base=selected||(v19JudgeAuto?.template?v19JudgeAuto:null);
   v19JudgingRoute=v19PaperRoute(base,$('v19PaperChoice')?.value);
-  if(base&&!v19JudgingRoute){v19JudgeMode='history';v19JudgeMessage('Il modulo non corrisponde alla griglia. Riapri la scheda e controlla le voci.');return;}
+  if(base&&!v19JudgingRoute){v19JudgeMode='history';v19JudgeMessage(v19PaperSource(base.template)?.kind==='deroptyus'?'Scegli la scheda G o H che hai ricevuto.':'Il modulo non corrisponde alla griglia. Riapri la scheda e controlla le voci.');return;}
   v19JudgingCriteria=v19JudgingRoute?.criteria||[];v19RenderSchedaGiudizio();v19JudgeScrollTop();};
  v19JudgeScrollTop();
 }
@@ -13535,7 +13710,7 @@ function v3092BindManual(){const tax=$("v3092ManualTaxonText"),breed=$("v3092Man
  const input={specie:tax.value,razza:breed.value,mutazione:mut.value,sesso:$("v3092ManualSex")?.value};
  if(v3092NormKey(input.specie)!==v3092NormKey(current.specie)||v3092NormKey(input.razza)!==v3092NormKey(current.razza)||!obMutationDisplayMatches(input.mutazione,v3092SubjectMutation(current),current.specie)||v3092SubjectSex(input)!==v3092SubjectSex(current)){obAvviso("Per cambiare specie, razza, mutazione o sesso, modifica prima i dati del soggetto. La scheda di giudizio deve corrispondere al soggetto registrato.");return;}
  const resolved=await v19ResolveForTranscription(current);
- if(resolved?.explicitChoice){obAvviso("Torna allo storico e seleziona la griglia riportata sulla scheda ricevuta.");return;}
+ if(resolved?.explicitChoice||v19PaperSource(resolved?.template)?.kind==='deroptyus'){obAvviso("Torna allo storico e seleziona la griglia riportata sulla scheda ricevuta.");return;}
  if(!resolved?.template){obAvviso(resolved?.reason==="AMBIGUOUS"?"Più schede corrispondono ai dati inseriti.":"Nessuna scheda verificata disponibile per questa combinazione.");return;}
  v19JudgingRoute=v19PaperRoute({...resolved,mode:"MANUAL"});
  if(!v19JudgingRoute)return;v19JudgingCriteria=v19JudgingRoute.criteria;v19RenderSchedaGiudizio();
@@ -13557,7 +13732,8 @@ function v19RenderSchedaGiudizio(reason=""){
  box.innerHTML=v19JudgeHead("📋 "+title)+'<div class="v19-judge-actions"><button type="button" id="v19JudgeBack" class="secondary">← Torna allo storico</button></div>'+(templateTitle?'<div class="v19-judge-meta">Scheda: <b>'+v19Esc(templateTitle)+'</b> · '+(paper?'Trascrizione':'Standard')+' <b>'+v19Esc(version||"—")+'</b></div>':'')+
  (criteria.length?'<div class="v19-judge-grid">'+field(v19J("date"),"v19JudgeDate","date",record?.data_giudizio)+field(v19J("show"),"v19JudgeShow","text",record?.mostra)+field(v19J("judge"),"v19JudgeName","text",record?.giudice)+field(v19J("award"),"v19JudgeAward","text",record?.premio)+'</div><table class="v19-judge-table"><thead><tr><th>'+v19Esc(v19J("criterion"))+'</th><th>'+(paper?'Max copia':v19Esc(v19J("max")))+'</th><th>'+v19Esc(v19J("score"))+'</th></tr></thead><tbody id="v19JudgingRows">'+rows+'</tbody></table>'+(song?'<div class="v19-judge-note">Trascrivi i meriti e i demeriti come valori positivi. Inserisci il totale ufficiale attribuito dal giudice'+(individualMax?' (massimo individuale '+individualMax+' punti).':'.')+'</div><label>Totale ufficiale del giudice<input id="v19JudgeOfficialTotal" type="number" min="0" '+(individualMax?'max="'+individualMax+'" ':'')+'step="1" value="'+v19Esc(record?.totale??'')+'" '+(readonly?'readonly':'')+'></label>':'<div class="v19-judge-total"><span>'+v19Esc(v19J("total"))+'</span><span id="v19JudgingTotal">—</span><span>/ '+max+'</span></div>')+'<label><b>'+v19Esc(v19J("notes"))+'</b><textarea id="v19JudgeNotes" rows="4" '+(readonly?'readonly':'')+'>'+v19Esc(record?.note||"")+'</textarea></label>'+(readonly?'':'<div class="v19-judge-actions"><button id="v19JudgeSave" type="button" class="success">💾 '+v19Esc(edit?"Salva modifiche":v19J("save"))+'</button></div>'):'<div class="v19-judge-note">'+v19Esc(reason||(record?"Criteri storici non disponibili: questa scheda non può essere modificata in sicurezza.":"Scheda ufficiale verificata non ancora disponibile per il soggetto registrato."))+'</div>'+(record?'<p>Totale salvato: '+v19Esc(record.totale??"—")+'</p>':''));
  if(!record)v19CompetitionNotice($("v19JudgeBack").parentElement,route,false);
- if(!record)v19GroupReference64($("v19JudgingRows")?.closest("table"),route);
+ if(!record)v19GroupReference64($("v19JudgingRows")?.closest("table"),
+   paper?.kind==='deroptyus'&&v19JudgeAuto?.template?.id===paper.base_template_id?v19JudgeAuto:route);
  const notice=paper?.note||(!record&&obFOIManualNote(t));
  if(notice){
   const note=document.createElement('p');note.textContent=notice;

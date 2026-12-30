@@ -79,7 +79,7 @@ let browser;
   const check=(t,x)=>{const d=document.createElement('div'),a=document.createElement('div');d.append(a);
    v19GroupReference64(a,{template:t,taxon:x});return d.querySelector('[data-foi-ctn]');};
   for(const t of fixtures.ob_judging_sheet_templates){
-   const m=t.metadata||{},base=m.foi_italia_op_lookup59,d=m.foi_italia_op_show66,c=d?.ctn;
+   const m=t.metadata||{},base=m.foi_italia_op_lookup59,d=m.foi_italia_op_show66,c=m.foi_italia_op_show67?.ctn||d?.ctn;
    const x=obStandardLibrary.taxa.get(t.taxon_id);
    if(!base){if(d||obFOIShow66Meta(x,t))errors.push(['fuori ambito',t.id]);continue;}
    if(!obFOIShow66Meta(x,t)||d.cages.length!==base.rows.length){errors.push(['dati',t.id]);continue;}
@@ -98,22 +98,36 @@ let browser;
    count[c.sheet]++;count.championships++;
    const [,p,team,single,caption]=c.pair;
    const valid=box=>box?.dataset.foiCtn===x.id&&box.textContent.includes('Singolo '+single+' · Stamm '+team+' · pag. '+p)&&
-     box.textContent.includes(caption)&&box.textContent.includes('Scheda '+c.sheet)&&box.querySelector('a')?.href==='https://www.ctnop.it/categorie/';
+     box.textContent.includes(caption)&&box.textContent.includes('Scheda '+c.sheet)&&box.querySelector('a[href="https://www.ctnop.it/categorie/"]');
    const std=document.createElement('div');obFOIOPGroup(std,x,[t],'');
-   if(!valid(panel)||!valid(std.querySelector('[data-foi-ctn]'))||team==='J-411'||team==='J-317')errors.push(['ricerca',t.id]);
+   if(!valid(panel)||!valid(std.querySelector('[data-foi-ctn]'))||team==='J-411'&&!caption.startsWith('Lori,')||team==='J-317')errors.push(['ricerca',t.id]);
    std.replaceChildren();obFOIOPGroup(std,x,[t],'variante non documentata');
    if(std.querySelector('[data-foi-ctn]'))errors.push(['variante',t.id]);
    for(const k of ['season','sheet','pair','source']){
-    const alt=structuredClone(t);alt.metadata.foi_italia_op_show66.ctn[k]=k==='season'?2025:k==='pair'?['C',25,'J-411','J-412','Grandi pappagalli']:'errato';
+    const alt=structuredClone(t);(alt.metadata.foi_italia_op_show67||alt.metadata.foi_italia_op_show66).ctn[k]=k==='season'?2025:k==='pair'?['C',25,'J-411','J-412','Grandi pappagalli']:'errato';
     if(check(alt,x))errors.push(['fonte',k,x.scientific_name]);
+   }
+   if(m.foi_italia_op_show67){
+    if(x.scientific_name==='Aratinga nenday'){
+     const copied=structuredClone(t);copied.metadata.foi_italia_op_table53.rows[0][1]='';
+     if(check(copied,x))errors.push(['nomenclatura',t.id]);
+    }
+    if(c.names.length>1&&(!c.names.every(n=>panel.textContent.includes(n.split(' ').at(-1)))||panel.textContent.includes('festiva')))errors.push(['forme',t.id]);
+    if(c.check_sheet!==panel.textContent.includes('Il catalogo contiene la G.'))errors.push(['scelta',t.id]);
+    for(const k of ['names','cage','years','check_sheet']){
+     const alt=structuredClone(t);alt.metadata.foi_italia_op_show67.ctn[k]=k==='names'?['Altro']:null;
+     if(check(alt,x))errors.push(['CTN 67',k,t.id]);
+    }
+    const alt=structuredClone(t);alt.metadata.foi_italia_op_show66.ctn=c;
+    if(check(alt,x))errors.push(['duplicato',t.id]);
    }
    for(const row of rows)if(row.dataset.foiCageCheck){count.conflicts++;different.add(x.scientific_name);}
   }
   return {...count,taxa:ids.size,different:[...different].sort(),errors:errors.slice(0,5)};
  });
  console.log('CTN OP e gabbie',JSON.stringify(show66));
- assert.deepEqual(show66,{sheets:385,cages:762,G:22,H:15,conflicts:4,championships:37,taxa:380,
-  different:['Amazona autumnalis','Amazona festiva'],errors:[]});
+ assert.deepEqual(show66,{sheets:385,cages:762,G:106,H:16,conflicts:9,championships:122,taxa:380,
+  different:['Amazona autumnalis','Amazona festiva','Geoffroyus heteroclitus','Prioniturus platurus'],errors:[]});
  const group64=await page.evaluate(()=>{
   const seen=new Set(),errors=[];
   let grids=0,withRefs=0,references=0;
@@ -144,6 +158,39 @@ let browser;
  });
  console.log('Griglie di gruppo nella scheda',JSON.stringify(group64));
  assert.deepEqual(group64,{taxa:338,grids:379,withRefs:178,references:451,errors:[]});
+ const organetto67=await page.evaluate(()=>{
+  let tests=0,refs=new Set(),errors=[];
+  const library=obStandardLibrary;
+  try{
+   obStandardLibrary=null; // Apertura diretta della scheda del soggetto.
+   for(const t of fixtures.ob_judging_sheet_templates.filter(t=>t.metadata?.foi_italia_organetto_block49)){
+    const proof=t.metadata.foi_italia_organetto_block49,taxon=library.taxa.get(t.taxon_id);
+    const run=template=>{
+     const root=document.createElement('div'),anchor=obFOIAdd63(root,'div','');
+     v19GroupReference64(anchor,{taxon,template});return root;
+    };
+    const root=run(t),menu=root.querySelector('select[data-foi-organetto]');
+    const broken=structuredClone(t);broken.metadata.foi_italia_organetto_block49.forms.pop();
+    if(run(broken).querySelector('select')||!menu||menu.value||menu.options.length!==13||root.querySelector('[data-foi-competition]'))throw Error('Offerta Organetto');
+    for(const item of [...proof.forms,...proof.variants.filter(v=>v.name!=='Ancestrale')]){
+     const v=library.variants.get(item.variant_id||proof.variants.find(v=>v.name==='Ancestrale').variant_id);
+     const d=v.metadata.foi_italia_categories51,match=d.forms?.find(f=>f.id===item.form_id);
+     const pairs=d.refs.filter(r=>!match||r[0]==='O'||r[2]===match.team);
+     menu.value=item.form_id||item.variant_id;menu.dispatchEvent(new Event('change'));
+     const rows=[...root.querySelectorAll('[data-foi-competition] p')];
+     if(rows.length!==2||pairs.length!==2||!menu.selectedOptions[0]?.text.includes(item.name)||
+        !pairs.every(([book,p,a,b],i)=>rows[i]?.textContent.includes('Singolo '+b+' · Stamm '+a+' · pag. '+p)))errors.push(item.name);
+     for(const r of pairs)refs.add(r.slice(0,4).join());
+     tests++;
+    }
+    menu.value='';menu.dispatchEvent(new Event('change'));
+    if(root.querySelector('[data-foi-competition]'))errors.push('reset');
+   }
+  }finally{obStandardLibrary=library;}
+  return {tests,distinct:refs.size,errors};
+ });
+ console.log('Organetto',JSON.stringify(organetto67));
+ assert.deepEqual(organetto67,{tests:24,distinct:11,errors:[]});
  const paper65=await page.evaluate(async()=>{
   const read=leggi,from=sb.from,session=utenteCorrente,errors=[];
   let fixture,rows=[],inserts=0,updates=0,blocked=0,checked=0;
@@ -167,6 +214,7 @@ let browser;
     };return q;
    };
    for(const [breed,option,count] of [
+    ['Deroptyus accipitrinus','base',6],['Deroptyus accipitrinus','crest',7],
     ['Bossù Belga','base',6],['Bossù Belga','bossu',6],
     ['Malinois Waterslager','base',16],['Malinois Waterslager','schokkel',17],
     ['Malinois Waterslager','woutes',17],['Malinois Waterslager','both',18],
@@ -174,10 +222,20 @@ let browser;
    ]){
     const fail=msg=>errors.push([breed,option,msg]);
     const club=breed.startsWith('Timbrado'),bossu=breed.startsWith('Boss'),manual=option!=='base';
-    rows=[];fixture={id:'anonymous',specie:'Canarino',razza:breed};
+    const der=breed==='Deroptyus accipitrinus';
+    rows=[];fixture=der?{id:'anonymous',specie:breed}:{id:'anonymous',specie:'Canarino',razza:breed};
     await v19ApriSchedaGiudizio(fixture.id);
     const before=JSON.stringify(v19JudgeAuto);
-    if(club){
+    if(der){
+     const sel=$('v19PaperChoice');
+     if(!sel||sel.value||sel.options.length!==3)throw Error('Scelta G/H');
+     $('v19JudgeNew').click();
+     if(v19JudgeMode!=='history'||$('v19JudgingRows')||!$('v19JudgeStatus').textContent.includes('G o H'))fail('nessuna scelta');
+     const bad=structuredClone(v19JudgeAuto);
+     obFOIScaleProof(bad.template).sha256='incompatibile';
+     if(v19PaperRoute(bad,'crest')||v19PaperRoute(v19JudgeAuto,'altra'))fail('filtro H');
+     sel.value=option;
+    }else if(club){
      const sel=$('v19EFIGrid');
      sel.value=v19JudgeAuto.gridChoices.find(r=>r.template.metadata.grid_code===option).template.id;
      if(!sel.value||$('v19PaperChoice')||!$('v19JudgingContent').textContent.includes('Copia del club'))fail('scelta canto');
@@ -196,9 +254,16 @@ let browser;
     if(club&&(!copy.title.endsWith(option)||!$('v19JudgingContent').textContent.includes('Max copia')))fail('provenienza');
     if(option==='bossu'&&(criteria[3].criterio!=='Piumaggio e coda'||criteria[5].criterio!=='Zampe'||criteria.some(c=>c.id)))fail('coda');
     for(const input of inputs)input.value=input.max;
-    if(!bossu)$('v19JudgeOfficialTotal').value=club?'91':'120';
+    if(der&&manual){
+     if($('v19JudgingContent').querySelectorAll('[data-foi-crest] li').length!==7)fail('confronto H');
+     if(criteria.map(c=>c.massimo).join()!=='35,20,15,10,5,10,5'||criteria[4].criterio!=='Ciuffo'||criteria.some(c=>c.id))fail('colonna H');
+     inputs[4].value='6';await v19SalvaSchedaGiudizio();
+     if(rows.length||!$('v19JudgeStatus').textContent)fail('limite ciuffo');else blocked++;
+     inputs[4].value='5';
+    }
+    if(!bossu&&!der)$('v19JudgeOfficialTotal').value=club?'91':'120';
     const extra=inputs.filter(x=>+x.min===3);
-    if(!bossu&&!club){
+    if(!bossu&&!club&&!der){
      const names=extra.map(x=>criteria[x.dataset.i].criterio);
      const want=option==='base'?[]:option==='both'?['SCHOKKEL','WOUTES']:[option.toUpperCase()];
      if(names.join()!==want.join()||criteria[10+want.length].criterio!=='IMPRESSIONE')fail('ordine');
@@ -215,7 +280,7 @@ let browser;
     await v19SalvaSchedaGiudizio();
     const row=rows[0],snap=row?.template_snapshot;
     if(!row||v19JudgeMode!=='history')throw Error('Salvataggio simulato '+breed+' '+$('v19JudgeStatus').textContent);
-    if(row.totale!==(bossu?100:club?91:120)||snap.criteria.length!==count||row.punteggi.length!==count||
+    if(row.totale!==(bossu||der?100:club?91:120)||snap.criteria.length!==count||row.punteggi.length!==count||
        row.official_sheet!==!manual||snap.official_sheet!==!manual||!!snap.paper!==manual||
        manual&&(row.tipo!=='trascrizione_cartacea'||row.resolution_mode!=='MANUAL'||row.template_id||row.standard_version_id||
          !snap.paper.base_template_id||snap.paper.edition_confirmed!==false)||
@@ -234,14 +299,14 @@ let browser;
     $('v19JudgeNotes').value='Verifica simulata';
     await v19SalvaSchedaGiudizio();
     if(row.note!=='Verifica simulata'||JSON.stringify(row.template_snapshot)!==original||
-       (manual&&!club&&$('v19PaperChoice')?.value!=='base')||JSON.stringify(v19JudgeAuto)!==before)fail('modifica');
+       (manual&&!club&&$('v19PaperChoice')?.value!==(der?'':'base'))||JSON.stringify(v19JudgeAuto)!==before)fail('modifica');
     v19ChiudiSchedaGiudizio();checked++;
    }
   }finally{leggi=read;sb.from=from;utenteCorrente=session;v19ChiudiSchedaGiudizio();}
   return {checked,inserts,updates,blocked,errors};
  });
  console.log('Trascrizioni simulate',JSON.stringify(paper65));
- assert.deepEqual(paper65,{checked:8,inserts:8,updates:8,blocked:11,errors:[]});
+ assert.deepEqual(paper65,{checked:10,inserts:10,updates:10,blocked:12,errors:[]});
  const namesOP=await page.evaluate(async()=>{
   const keys=new Map(),ids=new Set(),errors=[];
   let labels=0,total=0;
@@ -1050,6 +1115,15 @@ let browser;
  ['Geopelia striata',2,/Singolo O10 /],
  ['Carduelis citrinella',2,/Singolo GH138 /],
  ['Amazona agilis',1,/Taglia in elenco 25 · Anni di esposizione 7/],
+ ['Aratinga nenday',1,/Nel selettore cerca Nandayus nenday/],
+ ['Nandayus nenday',1,/Singolo J-414 · Stamm J-413 · pag. 25/],
+ ['Ara ararauna',1,/Singolo J-416 · Stamm J-415 · pag. 25/],
+ ['Amazona farinosa',1,/Solo per le sottospecie verificate/],
+ ['Lorius garrulus',1,/Singolo J-412 · Stamm J-411 · pag. 25/],
+ ['Coracopsis vasa',1,/Singolo J-414 · Stamm J-413 · pag. 25/],
+ ['Prosopeia personata',1,/Singolo J-320 · Stamm J-319 · pag. 24/],
+ ['Geoffroyus heteroclitus',1,/Gabbia da verificare per la sottospecie/],
+ ['Deroptyus accipitrinus',1,/Il selettore CTN indica la H/],
  ['Cacatua haematuropygia',1,/Singolo J-416 · Stamm J-415 · pag. 25/],
  ['Eunymphichus cornutus',1,/Singolo J-320 · Stamm J-319 · pag. 24/],
  ['Amazona autumnalis',1,/Gabbia da verificare per la sottospecie/],
@@ -1234,6 +1308,7 @@ let browser;
   const render=(t,template)=>{
    const picker=$('v19EFIGrid');
    if(picker)picker.value=template.id;
+   if(t.scientific_name==='Deroptyus accipitrinus')$('v19PaperChoice').value='base';
    $('v19JudgeNew').click();
    const inputs=[...$('v19JudgingModal').querySelectorAll('#v19JudgingRows input[data-score]')];
    const orig=fields.get(template.id)||[];
@@ -1256,7 +1331,7 @@ let browser;
     const checkGroup=(x,step)=>{
      const m=x.metadata||{},expected=!!(m.foi_italia_op_scope58||m.foi_italia_efi_scope60);
      const panel=$('v19JudgingContent').querySelector('[data-foi-subject-group]');
-     if(!!panel?.querySelector('[data-foi-ctn]')!==!!m.foi_italia_op_show66?.ctn)fail('CTN OP',step,t.scientific_name);
+     if(!!panel?.querySelector('[data-foi-ctn]')!==!!(m.foi_italia_op_show67?.ctn||m.foi_italia_op_show66?.ctn))fail('CTN OP',step,t.scientific_name);
      if(!!panel!==expected||(panel&&panel.dataset.foiSubjectGroup!==t.id))fail('griglia di gruppo',step,t.scientific_name);
     };
     checkGroup(r.template,'storico');
