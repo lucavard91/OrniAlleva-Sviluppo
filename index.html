@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.113"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.114"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3135,7 +3135,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.113";
+const OB_APP_VERSION="34.18.114";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3212,7 +3212,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.113","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["Nella ricerca Standard trovi il Parrocchetto di Cloncurry, la Rosella guance blu e le note storiche sul colore per otto specie EFI.","Nelle schede di gruppo puoi consultare i riferimenti di gara FOI 2026 disponibili e verificare la categoria della mostra.","Per Bossù Belga e Malinois puoi scegliere le voci presenti sulla scheda ricevuta. Le copie del club per Timbrado Classico e Floreado sono indicate separatamente."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.114","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["Per 37 specie di psittaciformi puoi consultare la scheda G o H e i codici per singoli e stamm dei Campionati 2026.","In Standard trovi il tipo di gabbia accanto a taglia e anni di esposizione per 762 voci.","Per Amazona autumnalis e Amazona festiva sono segnalate le differenze tra la specie e le sottospecie."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -5993,6 +5993,46 @@ function obFOIEFISpecies(container,taxon,sheets,term){
  obFOIShowCodes(block,d.refs,'Prospetti italiani');
  add(block,'p','Il codice riguarda l’iscrizione. Non certifica la descrizione individuale né la scelta della griglia.');
 }
+// L'elenco CTN è valido da luglio 2026, ma le colonne dei codici sono intestate 2025.
+// Conserviamo separati il tipo di gabbia per riga e la ricerca per specie nei Campionati.
+function obFOIShow66Meta(taxon,t){
+ const m=v3092Meta(t),base=m.foi_italia_op_table53,d=m.foi_italia_op_show66,grid=obFOIScaleProof(t);
+ if(!taxon?.active||taxon.group_code!=='PSITTACIFORMI'||!t?.is_current||!v3092OfficialTemplate(t)||
+    grid?.state!=='FOI_PRINTED_SCALE_CHECKED'||t.taxon_id!==taxon.id||d?.issuer!=='FOI'||
+    d.taxon_id!==taxon.id||d.scientific!==taxon.scientific_name||d.standard_confirmed!==false||
+    d.admission_confirmed!==false||d.edition!=='2026-06-26'||d.checked_on!=='2026-12-30'||
+    d.sha256!=='33866ad307dbd7e845f34e0d1ca92bef55cfbf97edc813c47aca992dcff04eae'||
+    base?.sha256!==d.sha256||base.taxon_id!==taxon.id||base.scientific!==d.scientific||
+    !Array.isArray(base.rows)||!Array.isArray(d.cages)||!d.cages.length||d.cages.length!==base.rows.length||
+    !d.cages.every((r,i)=>Array.isArray(r)&&r.length===3&&r[0]===base.rows[i]?.[0]&&
+     r[1]===base.rows[i]?.[2]&&['1','2','3','G.P.'].includes(r[2])))return;
+ if(!Object.hasOwn(d,'ctn'))return d;
+ const c=d.ctn,scope=m.foi_italia_op_scope58;
+ if(c?.season!==2026||c.source!=='https://www.ctnop.it/categorie/'||!['G','H'].includes(c.sheet)||
+    c.sheet!==grid.column||grid.document!=='Psittacidi_2022.pdf'||t.source_id!=='src:foi:psittacidi:scheda-2022'||
+    scope?.group!=='APERTO'||scope.taxon_id!==taxon.id||scope.scientific!==d.scientific||
+    scope.standard_confirmed!==false||scope.category_confirmed!==false||scope.refs?.length!==0||
+    !base.rows.every(r=>r[4]===c.years)||!['2','3','GP'].includes(c.cage))return;
+ const other=d.scientific==='Eunymphichus cornutus';
+ const expected=other?['C',24,'J-319','J-320','Altri parrocchetti australiani · ancestrali e mutati']:
+   ['C',25,'J-415','J-416','Grandi pappagalli · ancestrali e mutati'];
+ if(c.years!==(other?5:7)||JSON.stringify(c.pair)!==JSON.stringify(expected))return;
+ return d;
+}
+function obFOIShow66Conflict(d,r){
+ return !!d?.ctn&&r[2].replaceAll('.','')!==d.ctn.cage;
+}
+function obFOIShow66Card(root,d){
+ const c=d.ctn,add=obFOIAdd63,box=add(root,'section','');
+ box.dataset.foiCtn=d.taxon_id;box.className='v19-judge-note';
+ add(box,'strong','Campionati regionali e italiano 2026 · Scheda '+c.sheet);
+ const [,page,team,single,label]=c.pair;
+ add(box,'p',label);
+ add(box,'p','Singolo '+single+' · Stamm '+team+' · pag. '+page);
+ add(box,'p','Il selettore CTN indica '+c.years+' anni di esposizione per la specie. Verifica la varietà e il programma della mostra prima di iscriverti.');
+ if(d.cages.some(r=>obFOIShow66Conflict(d,r)))add(box,'p','Gabbia da verificare per la sottospecie. Il selettore indica '+c.cage+' per la specie. Alcune righe dell’elenco riportano un tipo diverso.');
+ obFOILink63(box,c.source,'Controlla nel selettore CTN OP');
+}
 function obFOIOPGroup(container,taxon,sheets,term){
  if(taxon?.group_code!=='PSITTACIFORMI'||sheets.length!==1)return;
  const sheet=sheets[0],meta=sheet.metadata,d=meta?.foi_italia_op_scope58;
@@ -6007,7 +6047,9 @@ function obFOIOPGroup(container,taxon,sheets,term){
  const add=(parent,tag,t)=>{const el=document.createElement(tag);el.textContent=t;parent.append(el);return el;};
  const link=(parent,label,url)=>{const a=add(parent,'a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';};
  const box=add(container,'details','');box.className='card';box.dataset.foiOpScope=taxon.id;
- const useCodes=d.refs.length&&!obStandardWordKey(term)&&!$('obStandardBreed')?.value.trim();
+ const neutral=!obStandardWordKey(term)&&!$('obStandardBreed')?.value.trim();
+ const confirmed=neutral&&obFOIShow66Meta(taxon,sheet);
+ const useCodes=d.refs.length&&neutral;
  const warning=!!d.note&&d.state!=='RICERCA_APERTA';
  box.open=warning&&d.state!=='RANGO_DIVERSO';
  const title=({RANGO_DIVERSO:'Confronto storico · sottospecie',GRAFIA_DA_VERIFICARE:'Grafia da verificare',
@@ -6025,7 +6067,8 @@ function obFOIOPGroup(container,taxon,sheets,term){
   add(box,'p',(d.group==='LORI'?'Rinvio per denominazione italiana nell’elenco CTN. ':'Rinvio per genere. ')+
    'Controlla il prospetto della mostra e la varietà. I codici indicano il gruppo da consultare e non confermano l’ammissione del soggetto.');
   obFOIShowCodes(box,d.refs,'Gruppi di concorso FOI 2026');
- }else if(d.group==='APERTO')add(box,'p','Gruppo di concorso da verificare nel programma della mostra.');
+ }else if(confirmed?.ctn)obFOIShow66Card(container,confirmed);
+ else if(d.group==='APERTO')add(box,'p','Gruppo di concorso da verificare nel programma della mostra.');
  if(!meta.foi_italia_gap_block35&&!meta.foi_italia_scope_block43){
   const p=add(box,'p','La FOI raggruppa più specie in alcune categorie. ');
   link(p,'Elenco FOI degli psittaciformi','https://www.foi.it/generi-specie-razze-riconosciute/ondulati-ed-altri-psittaciformi.html');
@@ -6043,7 +6086,9 @@ function obFOITaxonMeasures(container,taxon,sheets){
      r[2]>0&&r[2]<=20&&/^\d+(,\d+)?$/.test(r[3])&&[2,3,4,5,7].includes(r[4])))return;
  const add=(parent,tag,t)=>{const el=document.createElement(tag);el.textContent=t;parent.append(el);return el;};
  const block=add(container,'details','');block.className='card';block.dataset.foiSize=taxon.id;
- const summary=add(block,'summary',d.rows.length?'Taglia e anni di esposizione · elenco FOI':'Taglia da verificare · elenco FOI');
+ const extra=obFOIShow66Meta(taxon,sheets[0]);
+ const cages=extra&&sheets.every(t=>JSON.stringify(obFOIShow66Meta(taxon,t))===JSON.stringify(extra));
+ const summary=add(block,'summary',d.rows.length?'Taglia'+(cages?', gabbia':'')+' e anni di esposizione'+' · elenco FOI':'Taglia da verificare · elenco FOI');
  if(d.rows.length>1)summary.append(' · '+d.rows.length+' voci');
  block.open=d.rows.length<=1;
  add(block,'p','Elenco CTN valido dal 15 luglio 2026. I valori riguardano le singole voci riportate. Non costituiscono uno standard descrittivo o una soglia di esclusione.');
@@ -6056,9 +6101,22 @@ function obFOITaxonMeasures(container,taxon,sheets){
   if(showNames&&lookup.rows[i][3])row.append(' · '+lookup.rows[i][3]);
   if(updated)row.append(document.createElement('br'),'Nuova nomenclatura · '+updated);
   row.append(document.createElement('br'),'Taglia in elenco '+size+' · Anni di esposizione '+years+' · pag. '+p);
+  if(cages){
+   const item=extra.cages[i],diff=obFOIShow66Conflict(extra,item);
+   const label=add(row,'span','Gabbia in elenco '+item[2]);
+   label.style.display='block';label.dataset.foiCage=item[2];
+   if(diff){
+    label.dataset.foiCageCheck='1';
+    add(row,'strong','Verifica la sottospecie con l’organizzatore. Per la specie il selettore indica '+extra.ctn.cage+'.');
+   }
+  }
  }
  const a=add(block,'a','Elenco specie, categorie, anelli e gabbia 2027 · edizione 26 giugno 2026');
  a.href='https://www.foi.it/standard-ondulati-ed-altri-psittaciformi-2026';a.target='_blank';a.rel='noopener noreferrer';
+ if(cages){
+  add(block,'p','Le colonne delle categorie di questo elenco riportano il 2025. Per il 2026 consulta i prospetti della mostra.');
+  obFOILink63(block,'https://www.ctnop.it/categorie/','Cerca la specie nel selettore CTN OP');
+ }
 }
 async function obRenderStandardJudging(id,container,request,standardOverride=null,profile=null){
  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
@@ -13347,7 +13405,8 @@ function v19GroupReference64(anchor,route){
  if(op&&((info.group==='APERTO')!==(refs.length===0)||!refs.every(r=>/^(?:C2[45]|O12|B[23])$/.test(r[0]+r[1]))))return;
  const box=document.createElement('details'),add=obFOIAdd63;
  box.dataset.foiSubjectGroup=taxon.id;box.className='v19-judge-note';box.style.overflowWrap='anywhere';
- add(box,'summary',refs.length?'Griglia di gruppo e categorie FOI 2026':'Come leggere la griglia di gruppo');
+ const details=op&&obFOIShow66Meta(taxon,t);
+ add(box,'summary',refs.length||details?.ctn?'Griglia di gruppo e categorie FOI 2026':'Come leggere la griglia di gruppo');
  add(box,'strong',taxon.scientific_name);
  add(box,'p','Questa griglia è condivisa da più specie. Trascrivi i valori riportati dal giudice.');
  if(refs.length){
@@ -13357,10 +13416,13 @@ function v19GroupReference64(anchor,route){
   if(efi&&info.note)add(box,'p',info.note);
   if(op&&info.note&&info.state!=='OMISSIONE_EDIZIONE')add(box,'p',info.note);
   obFOIShowCodes(box,refs,'Riferimenti italiani 2026');
+ }else if(details?.ctn){
+  obFOIShow66Card(box,details);
  }else{
   add(box,'p',special?'Per l’Organetto consulta i riferimenti storici per sottospecie e varietà nella pagina Standard.':
    'Nel prospetto esaminato la categoria non è stata individuata con certezza. Controlla il programma della mostra.');
  }
+ if(op&&!details?.ctn)obFOILink63(box,'https://www.ctnop.it/categorie/','Controlla la specie nel selettore CTN OP');
  anchor.before(box);
 }
 // Per le trascrizioni contano le voci presenti sulla scheda ricevuta.

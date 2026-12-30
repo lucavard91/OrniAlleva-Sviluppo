@@ -74,6 +74,46 @@ let browser;
  }
  // UI_CASES
  assert.deepEqual(setup,[202,40,689,458]);
+ const show66=await page.evaluate(()=>{
+  const ids=new Set(),errors=[],different=new Set(),count={sheets:0,cages:0,G:0,H:0,conflicts:0,championships:0};
+  const check=(t,x)=>{const d=document.createElement('div'),a=document.createElement('div');d.append(a);
+   v19GroupReference64(a,{template:t,taxon:x});return d.querySelector('[data-foi-ctn]');};
+  for(const t of fixtures.ob_judging_sheet_templates){
+   const m=t.metadata||{},base=m.foi_italia_op_lookup59,d=m.foi_italia_op_show66,c=d?.ctn;
+   const x=obStandardLibrary.taxa.get(t.taxon_id);
+   if(!base){if(d||obFOIShow66Meta(x,t))errors.push(['fuori ambito',t.id]);continue;}
+   if(!obFOIShow66Meta(x,t)||d.cages.length!==base.rows.length){errors.push(['dati',t.id]);continue;}
+   count.sheets++;
+   const panel=check(t,x);
+   if(!!c!==!!panel)errors.push(['storico',x.scientific_name]);
+   if(ids.has(x.id))continue;ids.add(x.id);
+   const root=document.createElement('div');obFOITaxonMeasures(root,x,[t]);
+   const rows=[...root.querySelectorAll('[data-foi-cage]')];
+   if(rows.length!==d.cages.length||rows.some((r,i)=>r.dataset.foiCage!==d.cages[i][2]||
+     r.closest('p').dataset.foiFormName!==d.cages[i][0]))errors.push(['gabbia',x.scientific_name]);
+   count.cages+=rows.length;
+   const dirty=structuredClone(t);dirty.metadata.foi_italia_op_show66.cages[0][0]='altra forma';
+   if(obFOIShow66Meta(x,dirty)||obFOIShow66Meta({...x,id:'altro'},t))errors.push(['identificazione',t.id]);
+   if(!c)continue;
+   count[c.sheet]++;count.championships++;
+   const [,p,team,single,caption]=c.pair;
+   const valid=box=>box?.dataset.foiCtn===x.id&&box.textContent.includes('Singolo '+single+' · Stamm '+team+' · pag. '+p)&&
+     box.textContent.includes(caption)&&box.textContent.includes('Scheda '+c.sheet)&&box.querySelector('a')?.href==='https://www.ctnop.it/categorie/';
+   const std=document.createElement('div');obFOIOPGroup(std,x,[t],'');
+   if(!valid(panel)||!valid(std.querySelector('[data-foi-ctn]'))||team==='J-411'||team==='J-317')errors.push(['ricerca',t.id]);
+   std.replaceChildren();obFOIOPGroup(std,x,[t],'variante non documentata');
+   if(std.querySelector('[data-foi-ctn]'))errors.push(['variante',t.id]);
+   for(const k of ['season','sheet','pair','source']){
+    const alt=structuredClone(t);alt.metadata.foi_italia_op_show66.ctn[k]=k==='season'?2025:k==='pair'?['C',25,'J-411','J-412','Grandi pappagalli']:'errato';
+    if(check(alt,x))errors.push(['fonte',k,x.scientific_name]);
+   }
+   for(const row of rows)if(row.dataset.foiCageCheck){count.conflicts++;different.add(x.scientific_name);}
+  }
+  return {...count,taxa:ids.size,different:[...different].sort(),errors:errors.slice(0,5)};
+ });
+ console.log('CTN OP e gabbie',JSON.stringify(show66));
+ assert.deepEqual(show66,{sheets:385,cages:762,G:22,H:15,conflicts:4,championships:37,taxa:380,
+  different:['Amazona autumnalis','Amazona festiva'],errors:[]});
  const group64=await page.evaluate(()=>{
   const seen=new Set(),errors=[];
   let grids=0,withRefs=0,references=0;
@@ -1010,6 +1050,10 @@ let browser;
  ['Geopelia striata',2,/Singolo O10 /],
  ['Carduelis citrinella',2,/Singolo GH138 /],
  ['Amazona agilis',1,/Taglia in elenco 25 · Anni di esposizione 7/],
+ ['Cacatua haematuropygia',1,/Singolo J-416 · Stamm J-415 · pag. 25/],
+ ['Eunymphichus cornutus',1,/Singolo J-320 · Stamm J-319 · pag. 24/],
+ ['Amazona autumnalis',1,/Gabbia da verificare per la sottospecie/],
+ ['Amazona festiva',1,/Verifica la sottospecie con l’organizzatore/],
  ['Pyrrhura calliptera',1,/Taglia in elenco 22 · Anni di esposizione 3/],
  ['Agapornis fischeri Blu',1,/Taglia in elenco 15 · Anni di esposizione 3/],
  ['Aratinga auricapillus',1,/Misura e anni non attribuiti/],
@@ -1212,6 +1256,7 @@ let browser;
     const checkGroup=(x,step)=>{
      const m=x.metadata||{},expected=!!(m.foi_italia_op_scope58||m.foi_italia_efi_scope60);
      const panel=$('v19JudgingContent').querySelector('[data-foi-subject-group]');
+     if(!!panel?.querySelector('[data-foi-ctn]')!==!!m.foi_italia_op_show66?.ctn)fail('CTN OP',step,t.scientific_name);
      if(!!panel!==expected||(panel&&panel.dataset.foiSubjectGroup!==t.id))fail('griglia di gruppo',step,t.scientific_name);
     };
     checkGroup(r.template,'storico');

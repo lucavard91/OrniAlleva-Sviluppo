@@ -3,7 +3,7 @@ WITH data AS (
  SELECT DISTINCT taxon_id,metadata->'foi_italia_op_table53' doc FROM public.ob_judging_sheet_templates
  WHERE metadata?'foi_italia_op_table53'
 ), valid AS (
- SELECT t.id,j.id template_id,d.doc,j.metadata->'foi_italia_op_table53' old,md5((j.metadata-'foi_italia_op_table53'-'foi_italia_op_scope58'-'foi_italia_op_lookup59')::text) as fingerprint
+ SELECT t.id,j.id template_id,d.doc,j.metadata->'foi_italia_op_table53' old,md5((j.metadata-'foi_italia_op_show66'-'foi_italia_op_table53'-'foi_italia_op_scope58'-'foi_italia_op_lookup59')::text) as fingerprint
  FROM data d JOIN public.ob_taxa t ON t.id=d.taxon_id AND t.active AND t.group_code='PSITTACIFORMI'
  JOIN public.ob_judging_sheet_templates j ON j.taxon_id=t.id AND j.is_current AND j.status='VERIFIED' AND j.official_sheet
  WHERE j.organization_id='FOI' AND j.metadata#>>'{foi_italia_grid_block32,state}'='FOI_PRINTED_SCALE_CHECKED'
