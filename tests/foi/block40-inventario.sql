@@ -1,11 +1,11 @@
--- Controllo di sola lettura del catalogo del 28/12/2026 dopo il blocco 41.
+-- Controllo di sola lettura del catalogo aggiornato al blocco 60, incluso il Diamante modesto.
 WITH atteso(id,refs,griglie,conformi,profili) AS (VALUES
 ('089be9e7-9f81-4f94-a550-b7843c0d78e3'::uuid,41,42,41,0),
 ('1b13fae4-b48a-4c0e-8563-57f84a87d352'::uuid,1,1,1,0),
 ('3abeb8c5-b73b-4939-8bab-8c8536b74802'::uuid,1,1,0,0),
 ('0ed7491d-e0a0-494b-962a-b6bdbfadb08b'::uuid,1,2,0,0),
 ('cefbb72d-3a74-4bdb-8eaf-c38a0702860d'::uuid,0,2,2,0),
-('e04d6d40-9164-4e52-b0c8-5d19d71bafcd'::uuid,0,2,2,0),
+('e04d6d40-9164-4e52-b0c8-5d19d71bafcd'::uuid,1,2,2,0),
 ('c513984d-b385-454c-9f85-69f466e61460'::uuid,1,2,2,0),
 ('bba28489-e0f9-45c3-ba2b-208d33b698ef'::uuid,0,2,2,0),
 ('95d7e99b-d1cb-4ca3-aff2-c636dca71738'::uuid,1,2,2,0),

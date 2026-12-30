@@ -31,6 +31,8 @@ WITH refs(tid,sci,grp,info) AS (VALUES
  WHERE ((r.grp='EFI' AND t.source_id='src:foi:efi:scheda-2026-09-07' AND t.metadata#>>'{foi_italia_grid_block31,state}'='FOI_PRINTED_SCALE_CHECKED')
  OR (r.grp='PSITTACIFORMI' AND t.source_id='src:foi:psittacidi:scheda-2022' AND t.metadata#>>'{foi_italia_grid_block32,state}'='FOI_PRINTED_SCALE_CHECKED'))
  AND NOT EXISTS(SELECT 1 FROM public.ob_standard_versions v WHERE v.taxon_id=r.tid AND v.is_current
+ -- Il blocco 60 verifica separatamente l'unico riferimento storico aggiunto per il Diamante modesto.
+ AND v.id<>'f7f814a0-7c2a-436e-9e97-ff717b61dd5b'
  AND v.metadata#>>'{foi_italia_review,state}' IN ('FOI_SOURCE_REVIEW_REQUIRED','FOI_VIGENTE_VERIFICATO'))
 ), gate AS (
  SELECT count(*)=47 AND count(DISTINCT taxon_id)=24 AND bool_and(previous IS NULL OR previous=info) AND

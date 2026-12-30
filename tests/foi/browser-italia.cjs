@@ -73,7 +73,7 @@ let browser;
   return page.locator('#standardFOI').innerText();
  }
  // UI_CASES
- assert.deepEqual(setup,[201,40,689,458]);
+ assert.deepEqual(setup,[202,40,689,458]);
  const namesOP=await page.evaluate(async()=>{
   const keys=new Map(),ids=new Set(),errors=[];
   let labels=0,total=0;
@@ -129,6 +129,57 @@ let browser;
  });
  console.log('Nomi in elenco OP',JSON.stringify(namesOP));
  assert.deepEqual(namesOP,{taxa:380,rows:762,labels:755,distinct:749,ambiguous:2,errors:[]});
+ const researchEFI=await page.evaluate(async()=>{
+  const errors=[],c=obStandardLibrary,doc=c.versions.find(v=>v.metadata?.foi_italia_pdf_block60);
+  let taxa=0,mentions=0;
+  $('obStandardMutation').value='';$('obStandardBreed').value='';
+  for(const t of c.taxa.values()){
+   if(t.group_code!=='EFI'||c.versions.some(v=>v.taxon_id===t.id))continue;
+   const sheets=fixtures.ob_judging_sheet_templates.filter(j=>j.taxon_id===t.id&&j.official_sheet&&j.is_current);
+   const mount=document.createElement('div'),test=document.createElement('div');
+   await obRenderStandardJudging(null,mount,obStandardRequest,{taxon_id:t.id,title:t.common_name});
+   const box=mount.querySelector('[data-foi-efi-scope]'),d=sheets[0]?.metadata?.foi_italia_efi_scope60;
+   if(!d||!box||box.dataset.foiEfiScope!==t.id||!box.textContent.includes(t.scientific_name)||box.querySelector('a')?.hostname!=='www.foi.it'||
+      mount.querySelectorAll('table').length!==2)errors.push(['griglie EFI',t.common_name]);
+   if(d?.state==='CITAZIONE_INDIRETTA'){
+    if(!box?.textContent.includes(d.note)||!box?.textContent.includes(d.document+' · pag. '+d.page))errors.push(['citazione',t.common_name]);
+    mentions++;
+   }
+   obFOIEFIResearch(test,{...t,id:'errato'},sheets);
+   obFOIEFIResearch(test,t,[sheets[0],sheets[0]]);
+   obFOIEFIResearch(test,t,[sheets[0],{...sheets[1],metadata:{}}]);
+   if(test.children.length)errors.push(['incongruente',t.common_name]);
+   taxa++;
+  }
+  const input=async name=>{
+   $('obStandardSpecies').value=name;obStandardInputChanged('Species');await obSearchStandard();
+   for(let i=0;i<36;i++)await Promise.resolve();
+   return $('obStandardDetail');
+  };
+  if(!doc||!obFOIEFIHistoricalSource(doc))errors.push(['fonte']);
+  const rows=fixtures.ob_standard_criteria.filter(r=>r.standard_version_id===doc.id);
+  for(const r of rows){
+   if(!obFOIEFIPage(doc,r)||obFOIEFIPage({...doc,id:'errato'},r)||obFOIEFIPage(doc,{...r,id:'errato'}))errors.push(['fonte',r.criterion_name]);
+  }
+  for(const term of ['Diamante modesto','Diamante zebrato','Neochmia modesta','Aidemosyne modesta Ancestrale']){
+   const box=await input(term),notes=box.querySelectorAll('[data-foi-efi-page]');
+   if(notes.length!==8||rows.some(r=>!box.textContent.includes(r.ideal)||!box.textContent.includes(r.defects)||
+      !box.querySelector('[data-foi-efi-page="'+r.id+'"]')?.textContent.includes('pag. '+r.metadata.source_page))||
+      box.textContent.includes('sfumatura rosata')||!box.textContent.includes('2008')||box.querySelectorAll('table').length!==2)errors.push([term,'base']);
+   const defects=[...box.querySelectorAll('div.card')].find(el=>el.querySelector('h4')?.textContent.includes('Difetti riportati'));
+   if(defects?.querySelectorAll('small').length!==8||[...defects.querySelectorAll('small')].some(s=>!s.textContent.endsWith('pag. 2')))errors.push([term,'difetti']);
+  }
+  const agata=await input('Diamante Zebrato Agata');
+  if(!agata.textContent.includes('sfumatura rosata')||agata.textContent.includes('La mandibola superiore è nera'))errors.push(['agata']);
+  const bruno=await input('Aidemosyne modesta Bruno');
+  if(!bruno.textContent.includes('Manca qui')||bruno.querySelector('h5')||bruno.textContent.includes('sfumatura rosata'))errors.push(['bruno']);
+  const other=await input('Diamante modesto Agata Bruno');
+  if(other.querySelector('h5')||other.textContent.includes('sfumatura rosata'))errors.push(['combinazione']);
+  $('obStandardSpecies').value='';obStandardInputChanged('Species');
+  return {taxa,mentions,criteria:rows.length,errors};
+ });
+ console.log('Ricerca EFI',JSON.stringify(researchEFI));
+ assert.deepEqual(researchEFI,{taxa:41,mentions:5,criteria:8,errors:[]});
  const proofEFI=await page.evaluate(async()=>{
   const rows=window.fixtures.ob_standard_criteria.filter(c=>c.metadata?.foi_italia_page57);
   const versions=new Set(rows.map(c=>c.standard_version_id)),items=new Set(),files=new Set();
@@ -357,8 +408,8 @@ let browser;
  assert.deepEqual(actualDOM.errors,[]);
  console.log('Ambito OP',JSON.stringify(actualDOM.scopeOP));
  assert.deepEqual(actualDOM.scopeOP,{taxa:297,groups:138,pairs:350,notes:17});
- assert.deepEqual([actualDOM.indexNotes,actualDOM.groupLinks],[24,286]);
- assert.deepEqual([actualDOM.docs,actualDOM.onlyDecision,actualDOM.profiles,actualDOM.grids,actualDOM.totalGap],[201,2,78,339,12]);
+ assert.deepEqual([actualDOM.indexNotes,actualDOM.groupLinks],[23,286]);
+ assert.deepEqual([actualDOM.docs,actualDOM.onlyDecision,actualDOM.profiles,actualDOM.grids,actualDOM.totalGap],[202,2,78,338,12]);
  const forms=await page.evaluate(async()=>{
   let n=0,items=0,choices=0;const bad=[];
   const input=async name=>{
@@ -475,7 +526,7 @@ let browser;
   return {blocks,errors};
  });
  console.log('Estratti EFI',JSON.stringify(efi).slice(0,440));
- assert.deepEqual(efi,{blocks:{45:{docs:2,profiles:37,items:205,partial:2},46:{docs:3,profiles:25,items:103,partial:0,notices:2},47:{docs:4,profiles:21,items:117,partial:0,notices:3},48:{docs:4,profiles:10,items:103,partial:0,notices:5}},errors:[]});
+ assert.deepEqual(efi,{blocks:{45:{docs:2,profiles:37,items:205,partial:2},46:{docs:3,profiles:25,items:103,partial:0,notices:2},47:{docs:4,profiles:21,items:117,partial:0,notices:3},48:{docs:4,profiles:10,items:103,partial:0,notices:5},60:{docs:1,profiles:1,items:7,partial:0,notices:1}},errors:[]});
  const groupsEFI=await page.evaluate(async()=>{
   const stats={species:0,refs:0,age:0,organetto:0},errors=[];
   $('obStandardMutation').value='';$('obStandardBreed').value='';
@@ -738,6 +789,15 @@ let browser;
   fs.writeFileSync(process.env.FOI_VARIANTS,[labels,...coverage.results].map(row=>row.map(quote).join(',')).join('\n')+'\n');
  }
  const uiCases=[
+ ['Diamante modesto',2,/10–11 cm/],
+ ['Diamante zebrato Agata',2,/sfumatura rosata/],
+ ['Aidemosyne modesta Bruno',2,/descrizione specifica della mutazione Bruno/],
+ ['Verzellino',2,/confronto di struttura/],
+ ['Gola tagliata',2,/stesso genere/],
+ ['Tordo bottaccio',2,/nidificazione/],
+ ['Becco di piombo',2,/documento sul Passero/],
+ ['Tortora zebrata',2,/scheda della Tortora diamantina/],
+ ['Merlo',2,/114 fascicoli EFI/],
  ['Conuro di Hispaniola',0,/Scegli il nome scientifico/],
  ['Pappagallo dei fichi petto giallo',0,/Scegli il nome scientifico/],
  ['Conuro dipinto cappuccio rosso',1,/Pyrrhura roseifrons parvifrons/],

@@ -10,7 +10,7 @@ WITH proof AS (SELECT '{"taxon_id":"cefbb72d-3a74-4bdb-8eaf-c38a0702860d","scien
  AND j.organization_id='FOI' AND j.is_current AND j.official_sheet AND j.status='VERIFIED'
  AND j.source_id='src:foi:efi:scheda-2026-09-07'
  AND j.metadata#>>'{foi_italia_scope_block43,scope}'='HISTORICAL_MINUTES_ONLY'
- AND md5((j.metadata-'foi_italia_organetto_block49')::text)=x.previous_hash
+ AND md5((j.metadata-'foi_italia_organetto_block49'-'foi_italia_efi_scope60')::text)=x.previous_hash
  AND (SELECT count(*)=CASE x.grid WHEN 'EFI_WHITE' THEN 4 ELSE 5 END AND sum(official_max)=100
    AND count(*) FILTER(WHERE lower(criterion_name)='piumaggio' AND official_max=15)=1
    FROM public.ob_judging_sheet_fields WHERE template_id=j.id)

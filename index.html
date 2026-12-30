@@ -5177,9 +5177,42 @@ function obFOIColourProfile(v,term){
  const hits=profiles.filter(p=>[p.name,...(p.aliases||[])].some(n=>clean(n)===key));
  return hits.length===1?hits[0]:null;
 }
+function obFOIEFIResearch(container,taxon,sheets){
+ if(taxon.group_code!=='EFI'||sheets.length!==2)return;
+ const d=sheets[0]?.metadata?.foi_italia_efi_scope60;
+ if(!d||d.issuer!=='FOI'||d.taxon_id!==taxon.id||d.scientific!==taxon.scientific_name||
+    d.standard_confirmed!==false||d.category_confirmed!==false||d.documents!==114||d.pages!==317||
+    !['RICERCA_APERTA','CITAZIONE_INDIRETTA'].includes(d.state)||
+    !sheets.every(t=>t.source_id==='src:foi:efi:scheda-2026-09-07'&&t.taxon_id===taxon.id&&
+     t.is_current&&v3092OfficialTemplate(t)&&JSON.stringify(t.metadata?.foi_italia_efi_scope60)===JSON.stringify(d))||
+    new Set(sheets.map(t=>t.metadata.grid_code)).size!==2)return;
+ const mention=d.state==='CITAZIONE_INDIRETTA';
+ if(mention&&(!d.document||!d.note||!Number.isInteger(d.page)||d.page<1||!/^[a-f0-9]{64}$/.test(d.sha256)))return;
+ const add=(parent,tag,t)=>{const el=document.createElement(tag);el.textContent=t;parent.append(el);return el;};
+ const block=add(container,'details','');block.className='card';block.dataset.foiEfiScope=taxon.id;
+ add(block,'summary',mention?'Citazione in un altro fascicolo FOI':'Ricerca dello standard individuale');
+ if(mention){
+  add(block,'p',d.note);
+  add(block,'p',d.document+' · pag. '+d.page).style.overflowWrap='anywhere';
+ }
+ add(block,'p','Nei 114 fascicoli EFI esaminati non è stata individuata una scheda descrittiva dedicata a '+d.scientific+'. Rimangono da verificare altri nomi ed edizioni.');
+ const a=add(block,'a','Consulta i fascicoli EFI sul sito FOI');
+ a.href='https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini';a.target='_blank';a.rel='noopener noreferrer';
+}
+function obFOIEFIHistoricalSource(v){
+ const f=v?.metadata?.foi_italia_pdf_block60,b=v?.metadata?.foi_italia_efi_profiles;
+ const taxon=obStandardLibrary?.taxa.get(v?.taxon_id);
+ if(!f||v.organization_id!=='FOI'||v.source_id!=='FOI_EFI_CURRENT'||!v.is_current||v.status!=='PARTIAL'||
+    taxon?.group_code!=='EFI'||taxon.scientific_name!=='Aidemosyne modesta'||b?.block!==60||b.dating!=='historical'||
+    b.version_id!==v.id||b.taxon_id!==taxon.id||b.edition_confirmed!==false||b.admission_confirmed!==false||
+    f.full_validation!==false||f.document!=='Diamante_Zebrato_scheda.pdf'||f.edition!=='CTN IEI · 2008'||
+    f.sha256!=='a164d7f3084e573acf4dcb331ebe650dfaa1c12451eec902307577af9f774a48'||
+    b.documents?.[b.base]?.sha256!==f.sha256||b.documents[b.base].pdf!==f.document)return;
+ return f;
+}
 function obFOIEFIProfiles(v){
  const bundle=v?.metadata?.foi_italia_efi_profiles;
- const ref=v?.metadata?.foi_italia_pdf_block34;
+ const ref=bundle?.block===60?obFOIEFIHistoricalSource(v):v?.metadata?.foi_italia_pdf_block34;
  const taxon=obStandardLibrary?.taxa.get(v?.taxon_id);
  if(!bundle||!v.is_current||taxon?.group_code!=='EFI'||bundle.scope!=='FOI_EXTRACT_REVIEW_REQUIRED'||
     bundle.version_id!==v.id||bundle.taxon_id!==taxon.id||!Array.isArray(bundle.profiles)||
@@ -5646,6 +5679,10 @@ function obStandardSearchRows(filters){
  if(currentExact.length)return {rows:currentExact,mode:'EXACT'};
  if(exact.length)return {rows:exact,mode:'HISTORICAL_EXACT'};
  if(filters.taxa?.size===1&&filters.mutation&&!filters.breed){
+  if(obStandardWordKey(filters.mutation)==='ancestrale'){
+   const historical=all.filter(obFOIEFIHistoricalSource);
+   if(historical.length===1)return {rows:historical,mode:'EFI_HISTORY'};
+  }
   const op=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOIOPEntry(v,filters.mutation));
   if(op.length===1)return {rows:op,mode:'OP_LIST'};
   const notices=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOIEFINotice(v,filters.mutation));
@@ -5918,7 +5955,7 @@ function obFOITaxonMeasures(container,taxon,sheets){
 async function obRenderStandardJudging(id,container,request,standardOverride=null,profile=null){
  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
  try{
-  const templates=id?await sb.from('ob_judging_sheet_templates').select('id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('standard_version_id',id).order('title'):{data:[],error:null};
+  const templates=id?await sb.from('ob_judging_sheet_templates').select('id,taxon_id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('standard_version_id',id).order('title'):{data:[],error:null};
   if(templates.error)throw templates.error;
   let rows=(templates.data||[]).filter(t=>t.status!=='SUPERSEDED');
   const standard=standardOverride||obStandardLibrary?.versions?.find(v=>String(v.id)===String(id));
@@ -5927,7 +5964,7 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
   const requested=obStandardWordKey($('obStandardMutation')?.value);
   // A previously linked version may have an archived sheet. Only follow an explicit current reference.
   if(standard?.breed_id&&taxon?.id&&!rows.some(t=>t.is_current&&v3092OfficialTemplate(t))){
-   const byBreed=await sb.from('ob_judging_sheet_templates').select('id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('taxon_id',taxon.id).eq('breed_id',standard.breed_id).eq('is_current',true);
+   const byBreed=await sb.from('ob_judging_sheet_templates').select('id,taxon_id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('taxon_id',taxon.id).eq('breed_id',standard.breed_id).eq('is_current',true);
    if(byBreed.error)throw byBreed.error;
    rows=(byBreed.data||[]).filter(t=>t.metadata?.foi_italia_grid_block33?.related_standard_id===id);
   }
@@ -5947,7 +5984,7 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
    }else sharedSources=['src:foi:psittacidi:scheda-2022'];
   }else if(taxon?.group_code==='CANARINI'&&standard?.source_id==='src:foi:canarini-colore:2024')sharedSources=['src:foi:canarini-colore:scheda-2026'];
   if(sharedTaxon?.id&&sharedSources.length){
-   const shared=await sb.from('ob_judging_sheet_templates').select('id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('taxon_id',sharedTaxon.id).in('source_id',sharedSources).eq('is_current',true);
+   const shared=await sb.from('ob_judging_sheet_templates').select('id,taxon_id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('taxon_id',sharedTaxon.id).in('source_id',sharedSources).eq('is_current',true);
    if(shared.error)throw shared.error;
    {const official=(shared.data||[]).filter(v3092OfficialTemplate);rows=[...official,...rows.filter(t=>!official.some(o=>o.id===t.id))];}
   }
@@ -5967,6 +6004,7 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
   const populated=rows.filter(t=>obFOICheckedCriteria(t,(fields.data||[]).filter(f=>f.template_id===t.id)).length>0);
   if(!populated.length){container.textContent='Scheda ufficiale di giudizio non confermata per questo riferimento. Nessun punteggio ricostruito o non verificato viene mostrato.';return;}
   if(!id&&standardOverride&&taxon&&!obStandardLibrary.versions.some(v=>v.taxon_id===taxon.id)){
+   obFOIEFIResearch(container,taxon,populated);
    const opGroup=obFOIOPGroup(container,taxon,populated,requested);
    const info=populated[0].metadata?.foi_italia_scope_block43;
    if(info&&populated.every(t=>t.metadata?.foi_italia_scope_block43?.taxon_id===taxon.id)){
@@ -6043,6 +6081,14 @@ function obFOIFormChoices(parent,forms){
  parent.append(box);
 }
 function obFOIEFIPage(v,c){
+ const m=c?.metadata,proof=m?.foi_italia_page60;
+ if(proof){
+  const pdf=obFOIEFIHistoricalSource(v);
+  if(!pdf||c.standard_version_id!==v.id||proof.version_id!==v.id||proof.taxon_id!==v.taxon_id||proof.criterion_id!==c.id||
+   proof.sha256!==pdf.sha256||m.source_document!==pdf.document||m.source_edition!==pdf.edition||
+   ![1,2].includes(m.source_page)||proof.defects_page!==2||c.official_max!=null)return;
+  return {criterion_id:c.id,scope:'SPECIES',edition:pdf.edition,document:pdf.document,pages:m.source_page,defectsPage:proof.defects_page};
+ }
  const d=c?.metadata?.foi_italia_page57;
  if(!d||d.full_validation!==false||v.id!==d.version_id||d.criterion_id!==c.id||c.standard_version_id!==v.id||
     d.taxon_id!==v.taxon_id||!v.is_current||v.organization_id!=='FOI'||d.document!==c.metadata.source_document||
@@ -6125,6 +6171,10 @@ async function obOpenStandard(id){
    details.append(summary,grid);root.append(details);
    await obRenderStandardJudging(id,grid,request);return;
   }
+  const historical=obFOIEFIHistoricalSource(v);
+  if((v.metadata?.foi_italia_pdf_block60||v.metadata?.foi_italia_efi_profiles?.block===60)&&!historical){
+   root.textContent='Identità del fascicolo storico da verificare.';return;
+  }
   const efiProfiles=obFOIEFIProfiles(v);
   const efi=efiProfiles.length&&!$('obStandardBreed')?.value.trim()?obFOIEFISelected(v,$('obStandardMutation')?.value):null;
   const notice=efiProfiles.length&&!$('obStandardBreed')?.value.trim()?obFOIEFINotice(v,$('obStandardMutation')?.value):null;
@@ -6187,7 +6237,7 @@ async function obOpenStandard(id){
   let criteria=allCriteria.filter(c=>obItalianCriterionReview(c).kind==='primary');
   const requested=obStandardNorm($('obStandardMutation')?.value);
   const profile=obFOIColourProfile(v,requested);
-  const sourceRef=v.metadata?.foi_italia_pdf_block41||v.metadata?.foi_italia_pdf_block35||v.metadata?.foi_italia_pdf_block34;
+  const sourceRef=historical||v.metadata?.foi_italia_pdf_block41||v.metadata?.foi_italia_pdf_block35||v.metadata?.foi_italia_pdf_block34;
   if(profile){
    const selected=profile.keys.map(k=>criteria.filter(c=>c.metadata?.foi_italia_pages_block36?.key===k));
    if(selected.some(list=>list.length!==1)){
@@ -6216,6 +6266,13 @@ async function obOpenStandard(id){
   for(const c of primary){
    const evidence=obFOIEFIPage(v,c);
    if(evidence)efiCitations.set(c.id,evidence);
+  }
+  if(historical){
+   if(primary.length!==8||efiCitations.size!==primary.length){
+    root.textContent='Riferimenti di pagina incompleti. Verifica il fascicolo prima della consultazione.';return;
+   }
+   const link=add(root,'a','Consulta i fascicoli EFI sul sito FOI');
+   link.href='https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini';link.target='_blank';link.rel='noopener noreferrer';
   }
   obFOIEFIReferences(root,v,efiCitations);
   if(efiProfiles.length)obFOIEFIChoices(root,v,efiProfiles);
@@ -6248,7 +6305,7 @@ async function obOpenStandard(id){
   if(!criteria.length||missing.length||v.status!=='VERIFIED'&&!sourceRef){
    add(card('Stato della documentazione'),'p',!criteria.length?'Descrizione specifica non ancora disponibile. La griglia di giudizio non sostituisce lo standard.':missing.length?'Descrizioni disponibili: '+described.length+' su '+criteria.length+'. Le voci mancanti non sono state ricostruite per supposizione.':'Descrizioni presenti; la verifica documentale complessiva non è ancora conclusa.');
   }
-  if(!profile&&requested&&!obStandardVariantNames(v).length){
+  if(!profile&&!historical&&requested&&!obStandardVariantNames(v).length){
    const focused=primary.filter(c=>obStandardPhrase(c.criterion_name,requested));
    if(focused.length){const box=card('Voci collegate alla varietà cercata');add(box,'p','Estratto dal documento generale: alcune voci possono raggruppare più varietà.');for(const c of focused){add(box,'h5',c.criterion_name);add(box,'p',c.ideal);if(text(c.defects))add(box,'p','Difetti: '+c.defects);}}
   }
@@ -6307,7 +6364,11 @@ async function obOpenStandard(id){
   const defects=criteria.filter(c=>!supplemental(c)&&text(c.defects));
   if(defects.length){
    const box=card(italyVerified?'Difetti da riconoscere':'Difetti riportati nel documento (da verificare)');
-   for(const c of distinct(defects,'defects')){add(box,'h5',c.criterion_name);add(box,'p',c.defects);obFOIEFICite(box,efiCitations.get(c.id));}
+   for(const c of distinct(defects,'defects')){
+    add(box,'h5',c.criterion_name);add(box,'p',c.defects);
+    const ref=efiCitations.get(c.id);
+    obFOIEFICite(box,ref?.defectsPage?{...ref,pages:ref.defectsPage}:ref);
+   }
   }
   const exclusions=criteria.filter(c=>!supplemental(c)&&text(c.exclusions));
   if(exclusions.length){
