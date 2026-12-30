@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.112"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.113"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3135,7 +3135,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.112";
+const OB_APP_VERSION="34.18.113";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3212,7 +3212,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.112","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["Puoi cercare gli psittaciformi con 749 nomi italiani dell’elenco FOI. Per i nomi condivisi puoi scegliere la specie con il nome scientifico.","Il Diamante modesto, detto anche Diamante zebrato, ha una descrizione storica del tipo ancestrale e della mutazione Agata.","Nei fascicoli EFI sono di nuovo visibili i rimandi alle pagine. Le note distinguono le citazioni di altre specie dalle descrizioni dedicate."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.113","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["Nella ricerca Standard trovi il Parrocchetto di Cloncurry, la Rosella guance blu e le note storiche sul colore per otto specie EFI.","Nelle schede di gruppo puoi consultare i riferimenti di gara FOI 2026 disponibili e verificare la categoria della mostra.","Per Bossù Belga e Malinois puoi scegliere le voci presenti sulla scheda ricevuta. Le copie del club per Timbrado Classico e Floreado sono indicate separatamente."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -5138,7 +5138,7 @@ async function obLoadStandardLibrary(){
  obStandardRows('ob_standard_versions','id,organization_id,title,taxon_id,breed_id,mutation_id,exhibition_variant_id,form_id,status,is_current,version_label,source_id,metadata'),
  obStandardRows('ob_taxa','id,common_name,scientific_name,aliases,rank,group_code,active,metadata'),
  obStandardRows('ob_breeds','id,taxon_id,name,aliases,status,metadata'),obStandardRows('ob_mutations','id,taxon_id,breed_id,name,aliases,status,metadata'),
- obStandardRows('ob_sources','id,title,url,status,version_label,organization_id'),
+ obStandardRows('ob_sources','id,title,url,status,version_label,organization_id,supplement:metadata->foi_italia_supplement63'),
  obStandardRows('ob_standard_criteria','id,standard_version_id,criterion_name,metadata'),
  obStandardRows('ob_exhibition_variants','id,taxon_id,form_id,name,aliases,active,metadata'),obFOILoadNames()]);
  const map=a=>new Map(a.map(x=>[x.id,x]));
@@ -5176,6 +5176,105 @@ function obFOIColourProfile(v,term){
  if(!key||!Array.isArray(profiles))return null;
  const hits=profiles.filter(p=>[p.name,...(p.aliases||[])].some(n=>clean(n)===key));
  return hits.length===1?hits[0]:null;
+}
+// Riferimenti FOI di consultazione, tenuti fuori da punteggi e selezione dei soggetti.
+function obFOISource63(id,kind,url){
+ const s=obStandardLibrary?.sources?.get(id),d=s?.supplement;
+ if(s?.id!==id||s.organization_id!=='FOI'||s.status!=='VERIFIED'||s.url!==url||
+    d?.id!==id||d.kind!==kind||d.issuer!=='FOI'||d.standard_confirmed!==false||
+    d.admission_confirmed!==false||d.scoring!==false)return null;
+ return d;
+}
+function obFOIAdd63(root,tag,text){
+ const node=document.createElement(tag);node.textContent=text;root.append(node);return node;
+}
+function obFOILink63(root,url,text){
+ const link=obFOIAdd63(root,'a',text);
+ link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+}
+function obFOIColourHistory63(container,taxon,sheets,term){
+ if(taxon.group_code!=='EFI'||sheets.length!==2||$('obStandardBreed')?.value.trim()||
+   !['','ancestrale','nominale','tipo selvatico'].includes(obStandardWordKey(term))||
+   new Set(sheets.map(s=>s.metadata?.grid_code)).size!==2||
+   !sheets.every(s=>s.is_current&&v3092OfficialTemplate(s)&&s.taxon_id===taxon.id&&
+    s.source_id==='src:foi:efi:scheda-2026-09-07'&&['EFI_STANDARD','EFI_WHITE'].includes(s.metadata?.grid_code)&&
+    s.metadata?.foi_italia_efi_scope60?.taxon_id===taxon.id&&s.metadata.foi_italia_efi_scope60.scientific===taxon.scientific_name))return;
+ const root='https://www.foi.it/',minutes=root+'news-documenti-pubblicazioni/verbali/';
+ const link=minutes+'consiglio-direttivo-federale/verbale-cdf-23-e-24-novembre-2018.html',later=root+'verbale-odg-2-febbraio-2019';
+ const ctn=obFOISource63('src:foi:efi:verbale:2018-06-09','CTN',root+'download.html?e=pdf&n=Verbale_CTN_EFI_2018_06_09');
+ const cdf=obFOISource63('src:foi:cdf:2018-11-23','CDF',link);
+ const odg=obFOISource63('src:foi:odg:2019-02-02','ODG',later);
+ if(!ctn||!cdf||cdf.ctn!==ctn.id||!Array.isArray(ctn.targets)||
+  ctn.web!==minutes+'verbali-commissioni-tecniche-nazionali/verbale-ctn-efi-n-1-2018.html')return;
+ const hits=ctn.targets.filter(t=>t?.id===taxon.id);
+ const scope=hits[0]?.scope,expected={
+   'Loxia curvirostra':'LOXIA','Acanthis flammea':'ORGANETTO','Pinicola enucleator':'PINICOLA',
+   'Carpodacus erythrinus':'CARPODACHI','Carpodacus roseus':'CARPODACHI','Carpodacus rubicilla':'CARPODACHI',
+   'Carpodacus sibiricus':'CARPODACHI','Rhodospiza obsoleta':'TROMBETTIERI'};
+ if(hits.length!==1||!scope||expected[taxon.scientific_name]!==scope||hits[0].scientific!==taxon.scientific_name)return;
+ const loxia=scope==='LOXIA';
+ if(loxia&&(!odg||cdf.odg!==odg.id||odg.cdf!==cdf.id))return;
+ const add=obFOIAdd63,box=add(container,'details','');
+ box.className='card';box.dataset.foiColourHistory=taxon.id;box.open=loxia;
+ add(box,'summary',loxia?'Crociere · colore nei verbali FOI 2018–2019':'Colore · indicazione storica FOI del 2018');
+ if(loxia){
+  add(box,'p','Maschio · La decisione di novembre considera sia la livrea rossa sia quella giallo-verde naturale. Supera la precedente indicazione che prevedeva solo il rosso.');
+  add(box,'p','Femmina · I verbali indicano la livrea naturale, senza colorazione artificiale.');
+  add(box,'p','Nel testo tecnico di giugno, la lieve sfumatura bruna sul bordo esterno delle penne alari del primo anno era tollerata in entrambi i sessi.');
+ }else{
+  const group=scope==='CARPODACHI'||scope==='TROMBETTIERI';
+  const subject=group?(scope==='CARPODACHI'?'i carpodachi':'i trombettieri'):('la specie '+taxon.common_name);
+  add(box,'p','La commissione includeva '+subject+' fra gli uccelli a fattore rosso. Per le femmine rinviava alle indicazioni della singola specie.'+
+    (group?' Il passaggio riguarda il gruppo nel suo insieme.':''));
+  add(box,'p','Il Consiglio ha eliminato il tetto automatico sotto i 90 punti legato alla sola presenza di un difetto grave. Il difetto va valutato nella voce pertinente.');
+ }
+ add(box,'small','Riferimento storico, con applicabilità alla stagione da verificare. Nessuna valutazione automatica.');
+ const refs=add(box,'details','');add(refs,'summary','Consulta i verbali FOI');
+ obFOILink63(add(refs,'p',''),ctn.web,'Commissione EFI · giugno 2018, punti 3 e 13');
+ obFOILink63(add(refs,'p',''),link,'Consiglio federale · 23 e 24 novembre 2018');
+ if(loxia)obFOILink63(add(refs,'p',''),later,'Ordine dei Giudici · 2 febbraio 2019');
+}
+function obFOIExtraOP63(){
+ const url='https://www.foi.it/standard-ondulati-ed-altri-psittaciformi-2026';
+ const out=[];
+ for(const [genus,sci,hash,page,n,keys] of [
+  ['Barnardius','Barnardius zonarius macgillivrayi','fc551a9828fbd4c539b3d044cf81ed0620a3de57fddfec58015a5be3c9eb3f83',5,3,
+   ['parrocchetto di cloncurry','parr di cloncurry','barnardius z macgillivrayi','b zonarius macgillivrayi']],
+  ['Platycercus','Platycercus adscitus adscitus','2c2c684d396a5d54207919fe93f306754f44c65fd8e1fad0bc77b2c098199bd3',14,7,
+   ['rosella guance blu','rosella a guance blu','platycercus a adscitus']]
+ ]){
+  const file='CTN_OP_STANDARD_'+genus+'_2025.pdf';
+  const doc=obFOISource63('src:foi:archive:'+file.toLowerCase(),'SOTTOSPECIE',url);
+  if(!doc||doc.standalone!==false||doc.document!==file||doc.page!==3||doc.scientific!==sci||
+   doc.index_page!==page||doc.sha256!==hash||doc.edition!=='01/09/2014 · v1.1'||
+   !Array.isArray(doc.names)||doc.names.length!==keys.length||!doc.names.every((v,i)=>obStandardWordKey(v)===keys[i])||
+   !Array.isArray(doc.characters)||doc.characters.length!==n||
+   !doc.characters.every(v=>Array.isArray(v)&&v.length===2&&v.every(x=>typeof x==='string'&&x.trim())))continue;
+  const terms=[obStandardWordKey(sci),...keys];
+  if(terms.some(key=>obStandardLibrary.opNames?.has(key))||[...obStandardLibrary.taxa.values()].some(t=>
+    t.active&&[t.scientific_name,t.common_name,...(t.aliases||[])].some(label=>terms.includes(obStandardWordKey(label)))))continue;
+  out.push({doc,terms,url});
+ }
+ return out;
+}
+function obFOIArchiveResult63(name){
+ const key=obStandardWordKey(name);
+ const hit=obFOIExtraOP63().find(x=>x.terms.includes(key));
+ if(!hit)return false;
+ const {doc,url}=hit,root=$('obStandardResults'),add=obFOIAdd63;
+ ++obStandardRequest;root.replaceChildren();$('obStandardDetail').replaceChildren();
+ const card=add(root,'article','');card.className='card';card.dataset.foiArchive=doc.scientific;
+ add(card,'h3',doc.names[0]);add(card,'strong',doc.scientific);
+ add(card,'p','Estratto storico del tipo selvatico · '+doc.edition+'. Sottospecie consultabile qui, senza abbinamento automatico a un soggetto o a una griglia.');
+ const extra=obStandardWordKey($('obStandardMutation').value);
+ if($('obStandardBreed').value.trim()||!['','ancestrale','tipo selvatico'].includes(extra)){
+  add(card,'p','La descrizione disponibile riguarda il solo tipo selvatico. Cancella razza e mutazione per consultarla.');
+  return true;
+ }
+ for(const [heading,body] of doc.characters){add(card,'h4',heading);add(card,'p',body);}
+ add(card,'p',doc.document+' · pag. '+doc.page+' · denominazione nell’elenco CTN, pag. '+doc.index_page).style.overflowWrap='anywhere';
+ obFOILink63(card,url,'Fascicoli FOI degli psittaciformi');
+ return true;
 }
 function obFOIEFIResearch(container,taxon,sheets){
  if(taxon.group_code!=='EFI'||sheets.length!==2)return;
@@ -5380,6 +5479,13 @@ function obStandardSuggest(kind,showAll=false){
   for(const [key,entries] of candidates||[])if(key.includes(keyPart))offer(entries);
  }
  const priority=k=>kind==='Species'&&opHits.has(unique.get(k)?.id)&&obStandardWordKey(opHits.get(unique.get(k).id).name)===keyPart?1:0;
+ const archive=kind==='Species'&&keyPart?obFOIExtraOP63().filter(x=>x.terms.some(term=>term.includes(keyPart))):[];
+ for(const {doc,terms} of archive){
+  const button=document.createElement('button');button.type='button';button.className='ob-inline-suggestion';
+  button.textContent=doc.names[0]+' · '+doc.scientific+' · Archivio FOI';
+  button.onclick=()=>{$('obStandardSpecies').value=doc.scientific;obStandardInputChanged('Species');};
+  box.append(button);
+ }
  const labels=[...unique.keys()].sort((a,b)=>priority(b)-priority(a)||a.localeCompare(b,'it'));
  for(const key of labels.slice(0,40)){
   const row=unique.get(key),label=obStandardLabel(kind,row),button=document.createElement('button');
@@ -5394,7 +5500,7 @@ function obStandardSuggest(kind,showAll=false){
   };
   box.append(button);
  }
- if(!labels.length)box.textContent="Nessuna voce corrispondente nel catalogo.";
+ if(!labels.length&&!archive.length)box.textContent="Nessuna voce corrispondente nel catalogo.";
  box.classList.remove('hidden');
 }
 function obStandardWordKey(v){
@@ -5717,6 +5823,7 @@ async function obSearchStandard(){
  obStandardLoading($('obStandardResults'),'Ricerca dello standard…');
  if(!obStandardLibrary)await obLoadStandardLibrary();
  if(obStandardLibrary){
+  if(obFOIArchiveResult63($('obStandardSpecies').value))return;
   const parsed=obStandardResolveCombined($('obStandardSpecies').value,$('obStandardBreed').value,$('obStandardMutation').value);
   $('obStandardSpecies').value=parsed.species;$('obStandardBreed').value=parsed.breed;$('obStandardMutation').value=parsed.mutation;
   obRenderStandardLibrary();
@@ -5853,6 +5960,7 @@ function obFOIPrintedComparison(sheet,section,add){
 }
 function obFOIManualNote(template){
  const meta=v3092Meta(template);
+ if(v19PaperSource(template)?.kind==='malinois')return 'La scheda FOI riporta anche Schokkel e Woutes. I criteri tecnici del 2023 li descrivono come scomparsi dal repertorio. Se il giudice li ha valutati, seleziona le voci nello storico prima di creare la scheda.';
  const scope=meta.foi_italia_scope_block43;
  if(scope?.section==='T'&&scope.taxon_id===template?.taxon_id)return scope.note;
  const op=meta.foi_italia_op_scope58;
@@ -6004,6 +6112,7 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
   const populated=rows.filter(t=>obFOICheckedCriteria(t,(fields.data||[]).filter(f=>f.template_id===t.id)).length>0);
   if(!populated.length){container.textContent='Scheda ufficiale di giudizio non confermata per questo riferimento. Nessun punteggio ricostruito o non verificato viene mostrato.';return;}
   if(!id&&standardOverride&&taxon&&!obStandardLibrary.versions.some(v=>v.taxon_id===taxon.id)){
+   obFOIColourHistory63(container,taxon,populated,requested);
    obFOIEFIResearch(container,taxon,populated);
    const opGroup=obFOIOPGroup(container,taxon,populated,requested);
    const info=populated[0].metadata?.foi_italia_scope_block43;
@@ -6024,7 +6133,7 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
    const meta=v3092Meta(sheet),proof=obFOIScaleProof(sheet),gap=meta.foi_italia_gap_block35;
    section.open=preferred?meta.grid_code===preferred:populated.length<=2;
    add(section,'summary','Scheda di giudizio · '+sheet.title);
-   if(proof?.note)add(section,'p',proof.note);
+   if(proof?.note)add(section,'p',v19PaperSource(sheet)?.kind==='malinois'?obFOIManualNote(sheet):proof.note);
    obFOIPrintedComparison(sheet,section,add);
    if(gap)add(section,'p',gap.note+' '+gap.document+', p. '+gap.page+'.');
    if(proof?.state==='FOI_PRINTED_SCALE_CHECKED'){
@@ -13146,7 +13255,7 @@ function v19JudgeHead(title){
 function v19JudgeStoredCriteria(x){
  const snap=x?.template_snapshot?.criteria,scores=Array.isArray(x?.punteggi)?x.punteggi:[];
  const raw=Array.isArray(snap)&&snap.length?snap:scores;
- const result=raw.map((c,i)=>({id:c.id||c.field_id||null,criterio:v19Norm(c.criterion||c.criterio),massimo:Number(c.official_max??c.punteggio_max),sort_order:c.sort_order??i,direction:c.direction==="demerit"?"demerit":"merit"}));
+ const result=raw.map((c,i)=>({id:c.id||c.field_id||null,criterio:v19Norm(c.criterion||c.criterio),massimo:Number(c.official_max??c.punteggio_max),sort_order:c.sort_order??i,direction:c.direction==="demerit"?"demerit":"merit",...(x?.template_snapshot?.paper?.kind==="malinois"&&c.paper_min===3?{paper_min:3}:{})}));
  if(!result.length||result.some(c=>!c.criterio||!Number.isFinite(c.massimo)||c.massimo<=0)||new Set(result.map(c=>v3092NormKey(c.criterio))).size!==result.length)return [];
  return result;
 }
@@ -13160,7 +13269,7 @@ function v19RenderStorico(){
  box.innerHTML=v19JudgingHistory.map(x=>{
  const id=v19Esc(x.id),max=x.template_snapshot?.score_kind==="song"?0:v19JudgeStoredCriteria(x).reduce((a,c)=>a+c.massimo,0);
  const buttons=v19JudgeDeleteId===String(x.id)?'<p>Eliminare definitivamente questa scheda di giudizio?</p><div class="v19-judge-actions"><button type="button" class="secondary" data-judge-action="cancel" data-judge-id="'+id+'">Annulla</button><button type="button" class="danger" data-judge-action="confirm" data-judge-id="'+id+'">Conferma elimina</button></div>':'<div class="v19-judge-actions"><button type="button" class="secondary" data-judge-action="view" data-judge-id="'+id+'">Apri</button><button type="button" class="primary" data-judge-action="edit" data-judge-id="'+id+'">Modifica</button><button type="button" class="danger" data-judge-action="delete" data-judge-id="'+id+'">Elimina</button></div>';
- return '<div class="v19-judge-history-item"><b>📋 '+v19Esc(x.mostra||v19J("sheet"))+'</b>'+(x.data_giudizio?'<div>'+v19Esc(x.data_giudizio)+'</div>':'')+(x.giudice?'<div>'+v19Esc(v19J("judgeLabel"))+': '+v19Esc(x.giudice)+'</div>':'')+'<h3>'+v19Esc(v19J("total"))+': '+v19Esc(x.totale??"—")+(max?' / '+max:'')+'</h3>'+(x.template_version_label?'<div class="small">Standard: '+v19Esc(x.template_version_label)+'</div>':'')+buttons+'</div>';
+ return '<div class="v19-judge-history-item"><b>📋 '+v19Esc(x.mostra||v19J("sheet"))+'</b>'+(x.data_giudizio?'<div>'+v19Esc(x.data_giudizio)+'</div>':'')+(x.giudice?'<div>'+v19Esc(v19J("judgeLabel"))+': '+v19Esc(x.giudice)+'</div>':'')+'<h3>'+v19Esc(v19J("total"))+': '+v19Esc(x.totale??"—")+(max?' / '+max:'')+'</h3>'+(x.template_version_label?'<div class="small">'+(x.template_snapshot?.paper?'Trascrizione · ':'Standard: ')+v19Esc(x.template_version_label)+'</div>':'')+buttons+'</div>';
  }).join("");
  box.querySelectorAll("[data-judge-action]").forEach(b=>b.onclick=()=>{if(v19JudgeBusy)return;const id=b.dataset.judgeId;switch(b.dataset.judgeAction){case "view":v19CaricaSchedaSalvata(id,false);break;case "edit":v19CaricaSchedaSalvata(id,true);break;case "delete":v19JudgeDeleteId=id;v19RenderStorico();break;case "cancel":v19JudgeDeleteId=null;v19RenderStorico();break;case "confirm":void v19EliminaScheda(id);break;}});
 }
@@ -13214,6 +13323,109 @@ function v19CompetitionNotice(anchor,route,history){
  }
  if(history)anchor.before(section);else anchor.after(section);
 }
+// Mostra solo il contesto della griglia, senza assegnare d'ufficio una categoria.
+function v19GroupReference64(anchor,route){
+ const t=route?.template,taxon=route?.taxon,meta=v3092Meta(t);
+ if(!anchor||!taxon?.active||!t?.is_current||!v3092OfficialTemplate(t)||t.taxon_id!==taxon.id||
+    obFOIScaleProof(t)?.state!=='FOI_PRINTED_SCALE_CHECKED')return;
+ const efi=taxon.group_code==='EFI',op=taxon.group_code==='PSITTACIFORMI';
+ if(!(efi&&t.source_id==='src:foi:efi:scheda-2026-09-07'||op&&t.source_id==='src:foi:psittacidi:scheda-2022'))return;
+ const scope=efi?meta.foi_italia_efi_scope60:meta.foi_italia_op_scope58;
+ const valid=d=>d?.issuer==='FOI'&&d.taxon_id===taxon.id&&d.scientific===taxon.scientific_name&&d.standard_confirmed===false;
+ if(!valid(scope)||scope.category_confirmed!==false)return;
+ const info=efi?meta.foi_italia_efi_group54:scope;
+ const special=efi&&taxon.scientific_name==='Acanthis flammea'&&!info&&
+  meta.foi_italia_organetto_block49?.taxon_id===taxon.id&&meta.foi_italia_organetto_block49?.standard_confirmed===false;
+ if(!special&&(!valid(info)||info.season!==2026||!Array.isArray(info.refs)))return;
+ const refs=info?.refs||[];
+ const codes=efi?/^(?:FH|GH|O|P)\d+$/:/^J-\d+$/;
+ if(refs.some(row=>!Array.isArray(row)||row.length!==5||typeof row[4]!=='string'||!Number.isInteger(row[1])||row[1]<1||
+   !(efi?['C','O']:['C','O','B']).includes(row[0])||typeof row[2]!=='string'||!codes.test(row[2])||
+   Number(row[2].match(/\d+$/)[0])%2!==1||row[3]!==row[2].replace(/\d+$/,x=>String(Number(x)+1))))return;
+ if(efi&&!special&&(!['SPECIE','GRUPPO','CONDIZIONE'].includes(info.scope)||
+    !['C','O'].every(k=>refs.some(r=>r[0]===k))))return;
+ if(op&&((info.group==='APERTO')!==(refs.length===0)||!refs.every(r=>/^(?:C2[45]|O12|B[23])$/.test(r[0]+r[1]))))return;
+ const box=document.createElement('details'),add=obFOIAdd63;
+ box.dataset.foiSubjectGroup=taxon.id;box.className='v19-judge-note';box.style.overflowWrap='anywhere';
+ add(box,'summary',refs.length?'Griglia di gruppo e categorie FOI 2026':'Come leggere la griglia di gruppo');
+ add(box,'strong',taxon.scientific_name);
+ add(box,'p','Questa griglia è condivisa da più specie. Trascrivi i valori riportati dal giudice.');
+ if(refs.length){
+  const level=efi?info.scope:'GRUPPO';
+  add(box,'p',({GRUPPO:'Le righe si riferiscono al gruppo.',SPECIE:'Le righe si riferiscono alla specie.',CONDIZIONE:'Controlla la denominazione o la forma sulla scheda.'})[level]+
+   ' La varietà può avere una categoria diversa. Verifica il programma della mostra prima dell’iscrizione.');
+  if(efi&&info.note)add(box,'p',info.note);
+  if(op&&info.note&&info.state!=='OMISSIONE_EDIZIONE')add(box,'p',info.note);
+  obFOIShowCodes(box,refs,'Riferimenti italiani 2026');
+ }else{
+  add(box,'p',special?'Per l’Organetto consulta i riferimenti storici per sottospecie e varietà nella pagina Standard.':
+   'Nel prospetto esaminato la categoria non è stata individuata con certezza. Controlla il programma della mostra.');
+ }
+ anchor.before(box);
+}
+// Per le trascrizioni contano le voci presenti sulla scheda ricevuta.
+// Le copie alternative vengono conservate solo nello storico del soggetto.
+function v19PaperSource(t){
+ const proof=obFOIScaleProof(t),m=v3092Meta(t).foi_italia_minutes_block44;
+ if(!t?.is_current||!v3092OfficialTemplate(t)||m?.module_edition_confirmed!==false||proof?.page!==1)return;
+ if(t.source_id==='src:foi:cfpl:bossu:delibera-2022-2023'&&proof.state==='FOI_LABEL_CONFLICT'&&
+    proof.sha256==='3c59ff3d0781e328116ab0148863493951c847353055ff62d00a45de5584cd47'&&
+    proof.document==='Bossu_belga_08_2023.pdf'&&m.review==='FOI_TAIL_CONFLICT'&&
+    JSON.stringify(m.printed_rows)===JSON.stringify([['Posizione',40],['Forma del corpo',25],['Testa e collo',15],['Piumaggio e coda',10],['Taglia',5],['Zampe',5]])){
+  return {kind:'bossu',proof,rows:m.printed_rows,label:'Dove compare la coda sulla tua scheda?',
+   options:[['base','Con le zampe · 5 punti'],['bossu','Con il piumaggio · 10 punti (modulo 2023)']]};
+ }
+ if(t.source_id==='src:foi:canto:malinois'&&proof.state==='FOI_PRINTED_SCOPE_DIFFERENCE'&&
+    proof.sha256==='67f38e56bb280ae922891c0cb7091950190444bf4ff518f8a985701fc3d7ba14'&&
+    proof.document==='Scheda_Malinois.pdf'&&m.review==='FOI_EXTRA_PRINTED_TOURS'&&
+    Array.isArray(m.printed_extra)&&m.printed_extra.length===2&&m.printed_extra.every((x,i)=>
+     x?.printed_min===3&&x.printed_max===[9,6][i]&&x.label===['SCHOKKEL','WOUTES'][i])){
+  return {kind:'malinois',proof,rows:m.printed_extra,label:'Quali di queste voci hanno un punteggio?',
+   options:[['base','Nessuna delle due'],['schokkel','Solo Schokkel'],['woutes','Solo Woutes'],['both','Schokkel e Woutes']]};
+ }
+}
+function v19PaperPicker(anchor,t){
+ const source=v19PaperSource(t);
+ if(!source||!anchor)return;
+ const label=document.createElement('label'),select=document.createElement('select');
+ label.textContent=source.label;select.id='v19PaperChoice';
+ for(const [key,text] of source.options)select.append(new Option(text,key));
+ label.append(select);anchor.before(label);
+}
+function v19PaperRoute(route,key){
+ const t=route?.template;
+ if(!t)return route;
+ const criteria=route.criteria,source=v19PaperSource(t);
+ let paper,fields=criteria;
+ if(t.source_id==='src:foi:canto:timbrado'){
+  const name=v3092Meta(t).selection_label;
+  if(!['Timbrado Classico','Timbrado Floreado'].includes(name))return null;
+  paper={kind:'timbrado',title:name,label:'Copia del club · '+name,
+   note:'Manca il confronto con il modulo originale FOI. Voci e massimi provengono dalla copia del club. Trascrivi i punti solo se la scheda ricevuta corrisponde. Il totale va copiato dal giudizio.'};
+ }else{
+  if(!key||key==='base')return route;
+  if(!source?.options.some(([k])=>k===key))return null;
+  const {kind,rows,proof}=source;
+  paper={kind,choice:key,document:proof.document,page:proof.page,sha256:proof.sha256};
+  if(kind==='bossu'){
+   if(criteria.length!==6||criteria.some((r,i)=>r.massimo!==rows[i][1])||criteria[3].criterio!=='PIUMAGGIO'||criteria[5].criterio!=='ZAMPE/CODA')return null;
+   fields=rows.map(([criterio,massimo],i)=>({id:null,criterio,massimo,sort_order:i+1,direction:'merit'}));
+   paper.title='Bossù Belga';paper.label='Modulo di agosto 2023 · coda con il piumaggio';
+   paper.note='Trascrizione del modulo di agosto 2023. Piumaggio e coda valgono insieme 10 punti. Le zampe valgono 5 punti. Il verbale del 2024 raggruppa le voci diversamente.';
+  }else{
+   if(criteria.length!==16||criteria[10].criterio!=='IMPRESSIONE'||criteria.some(c=>rows.some(r=>r.label===c.criterio)))return null;
+   const extra=rows.filter(r=>key==='both'||r.label.toLowerCase()===key).map(r=>({
+    id:null,criterio:r.label,massimo:r.printed_max,paper_min:r.printed_min,direction:'merit'
+   }));
+   fields=[...criteria.slice(0,10),...extra,...criteria.slice(10)].map((c,i)=>({...c,sort_order:i+1}));
+   paper.title='Malinois Waterslager';paper.label='Modulo con '+source.options.find(([k])=>k===key)[1].replace(/^Solo /,'');
+   paper.note='Trascrivi solo i tour valutati dal giudice. '+extra.map(c=>c.criterio+' da '+c.paper_min+' a '+c.massimo+' punti.').join(' ')+' Il totale va copiato dal giudizio.';
+  }
+ }
+ paper.base_template_id=t.id;paper.edition_confirmed=false;
+ return {...route,paper,criteria:fields,mode:'MANUAL',template:{...t,title:paper.title,version_label:paper.label,
+  status:'TRANSCRIPTION',standard_version_id:null,official_sheet:false}};
+}
 function v19JudgeShowHistory(message=""){
  v19JudgeMode="history";v19JudgeRecord=null;v19JudgeDeleteId=null;
  const box=$("v19JudgingContent");if(!box)return;
@@ -13222,20 +13434,27 @@ function v19JudgeShowHistory(message=""){
  const choices=v19JudgeAuto?.gridChoices||v19JudgeAuto?.efiChoices||[];
  const current=v19JudgeAuto?.template;
  v19CompetitionNotice($("v19JudgeNew").parentElement,v19JudgeAuto,true);
+ v19GroupReference64($("v19JudgeNew").parentElement,v19JudgeAuto);
  const warning=obFOIManualNote(current);
+ const club=current?.source_id==='src:foi:canto:timbrado';
+ if(club)$('v19JudgeNew').textContent='Trascrivi la scheda ricevuta';
  if(warning){
   const note=document.createElement('p');note.textContent=warning;
   $('v19JudgeNew').parentElement.before(note);
  }
+ if(choices.length<=1)v19PaperPicker($("v19JudgeNew").parentElement,current);
  if(choices.length>1){
-  const label=document.createElement("label");label.textContent="Griglia della nuova scheda";const sel=document.createElement("select");sel.id="v19EFIGrid";
-  if(v19JudgeAuto.explicitChoice){const p=document.createElement("option");p.value="";p.textContent="Seleziona la griglia ufficiale";sel.append(p);}
+  const label=document.createElement("label");label.textContent=club?"Copia del club da confrontare con la scheda":"Griglia della nuova scheda";const sel=document.createElement("select");sel.id="v19EFIGrid";
+  if(v19JudgeAuto.explicitChoice){const p=document.createElement("option");p.value="";p.textContent=club?"Seleziona la variante di canto":"Seleziona la griglia ufficiale";sel.append(p);}
   for(const x of choices){const opt=document.createElement("option");opt.value=x.template.id;opt.textContent=({C:"C – varietà ordinarie",D:"D – Ino, gialli, bianchi e pezzati recessivi"})[v3092Meta(x.template).grid_code]||v3092Meta(x.template).selection_label||v3092Meta(x.template).subject_scope||(v3092Meta(x.template).grid_code==="EFI_WHITE"?"Bianchi / apigmentati (Colore e Disegno insieme)":"Ordinaria");sel.append(opt);}
   sel.value=v19JudgeAuto.explicitChoice?"":v19JudgeAuto.template.id;label.append(sel);
   const note=document.createElement("p");note.className="small";note.textContent=v19JudgeAuto.explicitChoice?"Scegli la griglia riportata sulla scheda del giudice.":"Griglia proposta dai dati registrati. Se il soggetto è interamente bianco o apigmentato, verifica la scelta prima di compilare.";
   const actions=$("v19JudgeNew").parentElement;actions.before(label,note);
  }
- $("v19JudgeNew").onclick=()=>{if(v19JudgeBusy)return;v19JudgeMode="new";v19JudgeRecord=null;const selected=choices.find(x=>x.template.id===$("v19EFIGrid")?.value);if(v19JudgeAuto?.explicitChoice&&!selected){v19JudgeMode="history";v19JudgeMessage("Seleziona la griglia di giudizio prima di continuare.");return;}v19JudgingRoute=selected||(v19JudgeAuto?.template?v19JudgeAuto:null);v19JudgingCriteria=v19JudgingRoute?.criteria||[];v19RenderSchedaGiudizio();v19JudgeScrollTop();};
+ $("v19JudgeNew").onclick=()=>{if(v19JudgeBusy)return;v19JudgeMode="new";v19JudgeRecord=null;const selected=choices.find(x=>x.template.id===$("v19EFIGrid")?.value);if(v19JudgeAuto?.explicitChoice&&!selected){v19JudgeMode="history";v19JudgeMessage("Seleziona la griglia di giudizio prima di continuare.");return;}const base=selected||(v19JudgeAuto?.template?v19JudgeAuto:null);
+  v19JudgingRoute=v19PaperRoute(base,$('v19PaperChoice')?.value);
+  if(base&&!v19JudgingRoute){v19JudgeMode='history';v19JudgeMessage('Il modulo non corrisponde alla griglia. Riapri la scheda e controlla le voci.');return;}
+  v19JudgingCriteria=v19JudgingRoute?.criteria||[];v19RenderSchedaGiudizio();v19JudgeScrollTop();};
  v19JudgeScrollTop();
 }
 async function v19EliminaScheda(id){
@@ -13256,26 +13475,29 @@ function v3092BindManual(){const tax=$("v3092ManualTaxonText"),breed=$("v3092Man
  const resolved=await v19ResolveForTranscription(current);
  if(resolved?.explicitChoice){obAvviso("Torna allo storico e seleziona la griglia riportata sulla scheda ricevuta.");return;}
  if(!resolved?.template){obAvviso(resolved?.reason==="AMBIGUOUS"?"Più schede corrispondono ai dati inseriti.":"Nessuna scheda verificata disponibile per questa combinazione.");return;}
- v19JudgingRoute={...resolved,mode:"MANUAL"};v19JudgingCriteria=resolved.criteria;v19RenderSchedaGiudizio();
+ v19JudgingRoute=v19PaperRoute({...resolved,mode:"MANUAL"});
+ if(!v19JudgingRoute)return;v19JudgingCriteria=v19JudgingRoute.criteria;v19RenderSchedaGiudizio();
  };}
 function v19RenderSchedaGiudizio(reason=""){
  const box=$("v19JudgingContent"),s=v19JudgingSubject;if(!box||!s)return;
  if(v19JudgeMode==="history"){v19JudgeShowHistory();return;}
  const record=v19JudgeRecord,readonly=v19JudgeMode==="view",edit=v19JudgeMode==="edit",route=v19JudgingRoute,t=route?.template,criteria=v19JudgingCriteria;
  const title=readonly?"Scheda giudizio salvata":edit?"Modifica scheda giudizio":route?.opSeason?.entry?.state==="NON_GIUDICATA"?"Trascrizione scheda ricevuta":"Nuova scheda giudizio";
+ const paper=record?record.template_snapshot?.paper:route?.paper;
  const templateTitle=record?.template_snapshot?.title||t?.title||"";
  const version=record?.template_version_label||t?.version_label||"";
  const song=(record?.template_snapshot?.score_kind||v3092Meta(t).score_kind)==="song";
  const individualMax=v19OfficialIndividualMax(record,t);
  const max=criteria.reduce((a,c)=>a+c.massimo,0);
  const scores=Array.isArray(record?.punteggi)?record.punteggi:[];
- const rows=criteria.map((c,i)=>{const val=v19JudgeFindScore(c,scores)?.punteggio??"";return '<tr><td><b>'+v19Esc(v19CriterioDisplay(c.criterio))+(song?(c.direction==='demerit'?' (demerito)':' (merito)'):'')+'</b></td><td>'+c.massimo+'</td><td><input type="number" min="0" max="'+c.massimo+'" step="any" data-score data-i="'+i+'" value="'+v19Esc(val)+'" autocomplete="off" '+(readonly?'readonly':'')+'></td></tr>';}).join("");
+ const rows=criteria.map((c,i)=>{const val=v19JudgeFindScore(c,scores)?.punteggio??"";return '<tr><td><b>'+v19Esc(v19CriterioDisplay(c.criterio))+(song?(c.direction==='demerit'?' (demerito)':' (merito)'):'')+'</b></td><td>'+c.massimo+'</td><td><input type="number" min="'+(c.paper_min||0)+'" max="'+c.massimo+'" step="any" data-score data-i="'+i+'" value="'+v19Esc(val)+'" autocomplete="off" '+(readonly?'readonly':'')+'></td></tr>';}).join("");
  const field=(label,id,type,val)=>'<label>'+v19Esc(label)+'<input id="'+id+'" type="'+type+'" value="'+v19Esc(val||"")+'" autocomplete="off" '+(readonly?'readonly':'')+'></label>';
- box.innerHTML=v19JudgeHead("📋 "+title)+'<div class="v19-judge-actions"><button type="button" id="v19JudgeBack" class="secondary">← Torna allo storico</button></div>'+(templateTitle?'<div class="v19-judge-meta">Scheda: <b>'+v19Esc(templateTitle)+'</b> · Standard: <b>'+v19Esc(version||"—")+'</b></div>':'')+
- (criteria.length?'<div class="v19-judge-grid">'+field(v19J("date"),"v19JudgeDate","date",record?.data_giudizio)+field(v19J("show"),"v19JudgeShow","text",record?.mostra)+field(v19J("judge"),"v19JudgeName","text",record?.giudice)+field(v19J("award"),"v19JudgeAward","text",record?.premio)+'</div><table class="v19-judge-table"><thead><tr><th>'+v19Esc(v19J("criterion"))+'</th><th>'+v19Esc(v19J("max"))+'</th><th>'+v19Esc(v19J("score"))+'</th></tr></thead><tbody id="v19JudgingRows">'+rows+'</tbody></table>'+(song?'<div class="v19-judge-note">Trascrivi i meriti e i demeriti come valori positivi. Inserisci il totale ufficiale attribuito dal giudice'+(individualMax?' (massimo individuale '+individualMax+' punti).':'.')+'</div><label>Totale ufficiale del giudice<input id="v19JudgeOfficialTotal" type="number" min="0" '+(individualMax?'max="'+individualMax+'" ':'')+'step="1" value="'+v19Esc(record?.totale??'')+'" '+(readonly?'readonly':'')+'></label>':'<div class="v19-judge-total"><span>'+v19Esc(v19J("total"))+'</span><span id="v19JudgingTotal">—</span><span>/ '+max+'</span></div>')+'<label><b>'+v19Esc(v19J("notes"))+'</b><textarea id="v19JudgeNotes" rows="4" '+(readonly?'readonly':'')+'>'+v19Esc(record?.note||"")+'</textarea></label>'+(readonly?'':'<div class="v19-judge-actions"><button id="v19JudgeSave" type="button" class="success">💾 '+v19Esc(edit?"Salva modifiche":v19J("save"))+'</button></div>'):'<div class="v19-judge-note">'+v19Esc(reason||(record?"Criteri storici non disponibili: questa scheda non può essere modificata in sicurezza.":"Scheda ufficiale verificata non ancora disponibile per il soggetto registrato."))+'</div>'+(record?'<p>Totale salvato: '+v19Esc(record.totale??"—")+'</p>':''));
+ box.innerHTML=v19JudgeHead("📋 "+title)+'<div class="v19-judge-actions"><button type="button" id="v19JudgeBack" class="secondary">← Torna allo storico</button></div>'+(templateTitle?'<div class="v19-judge-meta">Scheda: <b>'+v19Esc(templateTitle)+'</b> · '+(paper?'Trascrizione':'Standard')+' <b>'+v19Esc(version||"—")+'</b></div>':'')+
+ (criteria.length?'<div class="v19-judge-grid">'+field(v19J("date"),"v19JudgeDate","date",record?.data_giudizio)+field(v19J("show"),"v19JudgeShow","text",record?.mostra)+field(v19J("judge"),"v19JudgeName","text",record?.giudice)+field(v19J("award"),"v19JudgeAward","text",record?.premio)+'</div><table class="v19-judge-table"><thead><tr><th>'+v19Esc(v19J("criterion"))+'</th><th>'+(paper?'Max copia':v19Esc(v19J("max")))+'</th><th>'+v19Esc(v19J("score"))+'</th></tr></thead><tbody id="v19JudgingRows">'+rows+'</tbody></table>'+(song?'<div class="v19-judge-note">Trascrivi i meriti e i demeriti come valori positivi. Inserisci il totale ufficiale attribuito dal giudice'+(individualMax?' (massimo individuale '+individualMax+' punti).':'.')+'</div><label>Totale ufficiale del giudice<input id="v19JudgeOfficialTotal" type="number" min="0" '+(individualMax?'max="'+individualMax+'" ':'')+'step="1" value="'+v19Esc(record?.totale??'')+'" '+(readonly?'readonly':'')+'></label>':'<div class="v19-judge-total"><span>'+v19Esc(v19J("total"))+'</span><span id="v19JudgingTotal">—</span><span>/ '+max+'</span></div>')+'<label><b>'+v19Esc(v19J("notes"))+'</b><textarea id="v19JudgeNotes" rows="4" '+(readonly?'readonly':'')+'>'+v19Esc(record?.note||"")+'</textarea></label>'+(readonly?'':'<div class="v19-judge-actions"><button id="v19JudgeSave" type="button" class="success">💾 '+v19Esc(edit?"Salva modifiche":v19J("save"))+'</button></div>'):'<div class="v19-judge-note">'+v19Esc(reason||(record?"Criteri storici non disponibili: questa scheda non può essere modificata in sicurezza.":"Scheda ufficiale verificata non ancora disponibile per il soggetto registrato."))+'</div>'+(record?'<p>Totale salvato: '+v19Esc(record.totale??"—")+'</p>':''));
  if(!record)v19CompetitionNotice($("v19JudgeBack").parentElement,route,false);
- const notice=obFOIManualNote(t);
- if(!record&&notice){
+ if(!record)v19GroupReference64($("v19JudgingRows")?.closest("table"),route);
+ const notice=paper?.note||(!record&&obFOIManualNote(t));
+ if(notice){
   const note=document.createElement('p');note.textContent=notice;
   $('v19JudgeBack').parentElement.after(note);
  }
@@ -13308,7 +13530,7 @@ async function v19SalvaSchedaGiudizio(){
  const punteggi=[];let totale=0;const inputs=[...document.querySelectorAll("#v19JudgingRows input[data-score]")];
  if(inputs.length!==v19JudgingCriteria.length){v19JudgeMessage("Scheda incompleta. Riapri la scheda prima di salvare.");return;}
  const seenIndices=new Set();
- for(const inp of inputs){const key=String(inp.dataset.i??""),i=Number(key);if(!/^(0|[1-9]\d*)$/.test(key)||!Number.isSafeInteger(i)||i>=v19JudgingCriteria.length||seenIndices.has(i)){v19JudgeMessage("Criteri duplicati o non validi. Riapri la scheda prima di salvare.");return;}seenIndices.add(i);const c=v19JudgingCriteria[i],raw=inp.value,n=Number(raw);if(!c||raw===""||!Number.isFinite(n)||n<0||n>c.massimo){v19JudgeMessage(v19J("checkScore")+" "+v19CriterioDisplay(c?.criterio||""));return;}totale+=n;punteggi.push({criterio:c.criterio,punteggio_max:c.massimo,punteggio:n,field_id:c.id||null,direction:c.direction||"merit"});}
+ for(const inp of inputs){const key=String(inp.dataset.i??""),i=Number(key);if(!/^(0|[1-9]\d*)$/.test(key)||!Number.isSafeInteger(i)||i>=v19JudgingCriteria.length||seenIndices.has(i)){v19JudgeMessage("Criteri duplicati o non validi. Riapri la scheda prima di salvare.");return;}seenIndices.add(i);const c=v19JudgingCriteria[i],raw=inp.value,n=Number(raw);if(!c||raw===""||!Number.isFinite(n)||n<(c.paper_min||0)||n>c.massimo){v19JudgeMessage(v19J("checkScore")+" "+v19CriterioDisplay(c?.criterio||""));return;}totale+=n;punteggi.push({criterio:c.criterio,punteggio_max:c.massimo,punteggio:n,field_id:c.id||null,direction:c.direction||"merit"});}
  const song=(record?.template_snapshot?.score_kind||v3092Meta(t).score_kind)==="song";if(song){const raw=$("v19JudgeOfficialTotal")?.value,n=Number(raw);const limit=v19OfficialIndividualMax(record,t);if(raw==null||raw===""||!Number.isInteger(n)||n<0||(limit!==null&&n>limit)){v19JudgeMessage(limit===null?"Inserisci il totale ufficiale del giudice.":"Inserisci il totale ufficiale del giudice da 0 a "+limit+".");return;}totale=n;}
  const changes={data_giudizio:$("v19JudgeDate")?.value||null,mostra:v19Norm($("v19JudgeShow")?.value),giudice:v19Norm($("v19JudgeName")?.value),premio:v19Norm($("v19JudgeAward")?.value),punteggi,totale,note:v19Norm($("v19JudgeNotes")?.value)};
  const token=v19JudgeRequest,subject=v19JudgingSubject.id,btn=$("v19JudgeSave");v19JudgeBusy=true;if(btn)btn.disabled=true;
@@ -13316,7 +13538,24 @@ async function v19SalvaSchedaGiudizio(){
  const u=await utenteCorrente();if(!u?.id)throw Error("Utente non autenticato.");
  let q;
  if(edit){q=await sb.from("schede_giudizio").update(changes).eq("id",record.id).eq("soggetto_id",subject).eq("user_id",u.id).select().single();}
- else{const payload={...changes,user_id:u.id,allevamento_id:allevamentoAttivo?.id||null,soggetto_id:subject,specie:v19Norm(v19JudgingSubject.specie),razza:v19Norm(v19JudgingSubject.razza),fonte:t.source_id,tipo:"ufficiale_trascritto",template_id:t.id,standard_version_id:t.standard_version_id||null,template_version_label:v19Norm(t.version_label),mutation_id:t.mutation_id||v19JudgingRoute.mutation?.id||null,template_snapshot:{template_id:t.id,title:t.title,version_label:t.version_label,source_id:t.source_id,status:t.status,official_sheet:t.official_sheet===true,variant_key:v3092Meta(t).variant_key||null,variant_name:v3092Meta(t).variant_name||null,score_kind:v3092Meta(t).score_kind||"morphology",official_individual_total_max:v19OfficialIndividualMax(null,t),criteria:v19JudgingCriteria.map(c=>({id:c.id,criterion:c.criterio,official_max:c.massimo,sort_order:c.sort_order,direction:c.direction||"merit"}))},resolution_mode:v19JudgingRoute.mode||"AUTO",official_sheet:t.official_sheet===true};q=await sb.from("schede_giudizio").insert(payload).select().single();}
+ else{
+  const paper=v19JudgingRoute.paper,templateId=paper?null:t.id;
+  const snapshot={
+   template_id:templateId,title:t.title,version_label:t.version_label,source_id:t.source_id,status:t.status,
+   official_sheet:t.official_sheet===true,variant_key:v3092Meta(t).variant_key||null,variant_name:v3092Meta(t).variant_name||null,
+   score_kind:v3092Meta(t).score_kind||"morphology",official_individual_total_max:v19OfficialIndividualMax(null,t),
+   ...(paper?{paper}:{}),
+   criteria:v19JudgingCriteria.map(c=>({id:c.id,criterion:c.criterio,official_max:c.massimo,sort_order:c.sort_order,
+    direction:c.direction||"merit",...(c.paper_min?{paper_min:c.paper_min}:{})}))
+  };
+  const payload={...changes,user_id:u.id,allevamento_id:allevamentoAttivo?.id||null,soggetto_id:subject,
+   specie:v19Norm(v19JudgingSubject.specie),razza:v19Norm(v19JudgingSubject.razza),
+   fonte:paper?(paper.document||paper.label):t.source_id,tipo:paper?"trascrizione_cartacea":"ufficiale_trascritto",
+   template_id:templateId,standard_version_id:t.standard_version_id||null,template_version_label:v19Norm(t.version_label),
+   mutation_id:t.mutation_id||v19JudgingRoute.mutation?.id||null,template_snapshot:snapshot,
+   resolution_mode:v19JudgingRoute.mode||"AUTO",official_sheet:t.official_sheet===true};
+  q=await sb.from("schede_giudizio").insert(payload).select().single();
+ }
  if(q.error||!q.data)throw Error("Salvataggio non riuscito. Riprova.");
  if(token!==v19JudgeRequest)return;
  try{v19JudgingHistory=await v19CaricaStoricoGiudizi(subject);v19JudgeHistoryError=false;}catch(_){v19JudgingHistory=[q.data,...v19JudgingHistory.filter(x=>String(x.id)!==String(q.data.id))];}
