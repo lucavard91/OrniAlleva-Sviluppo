@@ -3,7 +3,7 @@ WITH src AS (
  SELECT DISTINCT metadata->'foi_italia_op_show66' AS doc
  FROM public.ob_judging_sheet_templates WHERE metadata?'foi_italia_op_show66'
 ), valid AS (
- SELECT j.id,t.id taxon_id,doc,j.metadata->'foi_italia_op_show66' saved, j.metadata-'foi_italia_op_show67'-'foi_italia_op_show66' original
+ SELECT j.id,t.id taxon_id,doc,j.metadata->'foi_italia_op_show66' saved, j.metadata-'foi_italia_op_alias68'-'foi_italia_op_show67'-'foi_italia_op_show66' original
  FROM src JOIN public.ob_taxa t ON t.id=(doc->>'taxon_id')::uuid AND t.scientific_name=doc->>'scientific'
  JOIN public.ob_judging_sheet_templates j ON j.taxon_id=t.id
  WHERE t.active AND t.group_code='PSITTACIFORMI' AND j.is_current AND j.official_sheet AND j.status='VERIFIED'

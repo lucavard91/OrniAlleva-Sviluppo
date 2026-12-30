@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.115"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.116"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3135,7 +3135,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.115";
+const OB_APP_VERSION="34.18.116";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3212,7 +3212,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.115","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["Per altre 85 specie di pappagalli puoi consultare i codici dei Campionati FOI 2026. Per quattro amazzoni sono indicate le sottospecie verificate.","Per Deroptyus accipitrinus scegli la scheda G o H in base alle voci del giudice. La scheda H separa il ciuffo dal piumaggio.","Nella scheda dell’Organetto scegli la sottospecie ancestrale o la mutazione per confrontare i codici di campionati e mostre ornitologiche."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.116","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["Negli Standard e nella Scheda FOI puoi consultare 158 coppie di codici per gli altri psittaciformi, scegliendo il tipo di mostra e la categoria.","La ricerca riconosce nove sinonimi scientifici. Per il Conuro di Patagonia il confronto storico riguarda solo la forma nominale.","Aggiunte taglia, gabbia e anni di esposizione per il Conuro a testa dorata e il Conuro a fronte dorata."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -5064,7 +5064,7 @@ function obItalianCriterionAllowed(c){
 async function obFOILoadNames(){
  try{
   const result=await sb.from('ob_judging_sheet_templates')
-   .select('taxon_id,lookup:metadata->foi_italia_op_lookup59,measures:metadata->foi_italia_op_table53')
+   .select('taxon_id,lookup:metadata->foi_italia_op_lookup59,measures:metadata->foi_italia_op_table53,alias68:metadata->foi_italia_op_alias68')
    .eq('is_current',true).eq('group_code','PSITTACIFORMI').eq('organization_id','FOI')
    .eq('status','VERIFIED').eq('official_sheet',true).order('id').range(0,499);
   if(result.error)throw result.error;
@@ -5080,6 +5080,254 @@ function obFOICheckNames(t,lookup,measures){
    Number.isInteger(r[2])&&r[2]>=1&&r[2]<=20&&typeof r[3]==='string'&&
    [0,1,2].every(k=>r[k]===measures.rows[i]?.[k])));
 }
+// 2026 · sezione J, Altri Psittaciformi. Numero dispari per lo stamm, successivo per il singolo.
+const obFOIBooks68={"C":[[24,217,"NYMPHICUS HOLLANDICUS ANCESTRALE"],
+[24,219,"N. HOLLANDICUS GRIGIO F.B.#"],
+[24,221,"N. HOLLANDICUS GRIGIO CANNELLA E GRIGIO CANNELLA F.B #"],
+[24,223,"N. HOLLANDICUS OPALINO E OPALINO F.B. #"],
+[24,225,"N. HOLLANDICUS PEZZATA E PEZZATA F.B. #"],
+[24,227,"N. HOLLANDICUS LUTINO E ALBINO #"],
+[24,229,"N. HOLLANDICUS: ALTRE MUTAZIONI RICONOSCIUTE #"],
+[24,231,"N. HOLLANDICUS: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[24,233,"NEOPSEPHOTUS BOURKII ANCESTRALE"],
+[24,235,"N BOURKII OPALINO"],
+[24,237,"N. BOURKII LUTINO E OPALINO-INO"],
+[24,239,"N. BOURKII ALTRI MUTATI #"],
+[24,241,"NEOPSEPHOTUS: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[24,243,"NEOPHEMA SPLENDIDA MASCHIO ANCESTRALE"],
+[24,245,"N. SPLENDIDA FEMMINA ANCESTRALE"],
+[24,247,"N. SPLENDIDA MASCHIO MUTATO SERIE VERDE #"],
+[24,249,"N. SPLENDIDA FEMMINA MUTATA SERIE VERDE #"],
+[24,251,"N. SPLENDIDA MASCHIO MUTATO SERIE BLU #"],
+[24,253,"N. SPLENDIDA FEMMINA MUTATO SERIE BLU #"],
+[24,255,"N. PULCHELLA MASCHIO ANCESTRALE"],
+[24,257,"N. PULCHELLA FEMMINA ANCESTRALE"],
+[24,259,"N. PULCHELLA MASCHIO MUTATO #"],
+[24,261,"N. PULCHELLA FEMMINA MUTATO #"],
+[24,263,"N. ELEGANS ANCESTRALE E MUTATI #"],
+[24,265,"ALTRI NEOPHEMA ANCESTRALI E MUTATI #"],
+[24,267,"NEOPHEMA: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[24,269,"PSEPHOTUS HAEMATONOTUS MASCHIO ANCESTRALE"],
+[24,271,"P. HAEMATONOTUS FEMMINA ANCESTRALE"],
+[24,273,"P. HAEMATONOTUS BLU MASCHIO"],
+[24,275,"P. HAEMATONOTUS BLU FEMMINA"],
+[24,277,"P. HAEMATONOTUS MASCHIO MUTATO SERIE VERDE #"],
+[24,279,"P. HAEMATONOTUS FEMMINA MUTATA SERIE VERDE #"],
+[24,281,"P. HAEMATONOTUS MASCHIO MUTATO SERIE BLU #"],
+[24,283,"P. HAEMATONOTUS FEMMINA MUTATA SERIE BLU #"],
+[24,285,"NORTHIELLA, LATHAMUS , PSEPHOTUS E PSEPHOCELLUS ANCESTRALI"],
+[24,287,"NORTHIELLA, LATHAMUS , PSEPHOTUS E PSEPHOCELLUS: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[24,289,"CYANORAMPHUS NOVAEZELANDIAE ANCESTRALE"],
+[24,291,"CYANORAMPHUS NOVAEZELANDIAE MUTATI SERIE VERDE#"],
+[24,293,"CYANORAMPHUS NOVAEZELANDIAE TURCHESE"],
+[24,295,"CYANORAMPHUS: ALTRI ANCESTRALI"],
+[24,297,"CYANORAMPHUS: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[24,299,"PLATYCERCUS EXIMIUS ANCESTRALE"],
+[24,301,"PLATYCERCUS EXIMIUS MUTATI #"],
+[24,303,"PLATYCERCUS ELEGANS ANCESTRALE"],
+[24,305,"PLATYCERCUS ELEGANS MUTATI #"],
+[24,307,"PLATYCERCUS ICTEROTIS ANCESTRALE E MUTATI #"],
+[24,309,"PLATYCERCUS ALTRI ANCESTRALI"],
+[24,311,"POLYTELIS ANCESTRALI"],
+[24,313,"POLYTELIS MUTATI #"],
+[24,315,"BARNARDIUS ANCESTRALI E MUTATI #"],
+[24,317,"ALISTERUS E APROSMICTUS ANCESTRALI E MUTATI"],
+[24,319,"ALTRI PARROCCHETTI AUSTRALIANI ANCESTRALI E MUTATI"],
+[24,321,"AUSTRALIANI (dalla cat. J-299 alla cat. J-316): MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[24,323,"FORPUS COELESTIS MASCHIO ANCESTRALE"],
+[24,325,"F.COELESTIS FEMMINA ANCESTRALE"],
+[24,327,"F.COELESTIS MASCHIO MUTATO SERIE VERDE #"],
+[24,329,"F.COELESTIS FEMMINA MUTATO SERIE VERDE #"],
+[24,331,"F.COELESTIS MASCHIO MUTATO SERIE BLU #"],
+[24,333,"F.COELESTIS FEMMINA MUTATO SERIE BLU #"],
+[24,335,"F.PASSERINUS ANCESTRALE E MUTATO # MASCHIO"],
+[24,337,"F.PASSERINUS ANCESTRALE E MUTATA # FEMMINA"],
+[24,339,"ALTRI FORPUS MASCHI ANCESTRALI"],
+[24,341,"ALTRI FORPUS FEMMINE ANCESTRALI"],
+[24,343,"FORPUS: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[24,345,"BOLBORHYNCUS LINEOLA ANCESTRALE"],
+[24,347,"B. LINEOLA VERDE SCURO"],
+[24,349,"B. LINEOLA VERDE OLIVA"],
+[24,351,"B. LINEOLA TURCHESE BLU"],
+[25,353,"B. LINEOLA TURCHESE COBALTO"],
+[25,355,"B. LINEOLA TURCHESE MALVA"],
+[25,357,"B. LINEOLA LUTINO, TURCHESE-INO"],
+[25,359,"BOLBORHYNCUS LINEOLA ALTRI MUTATI #"],
+[25,361,"ALTRI BOLBORHYNCUS E PSILOPSIAGON ANCESTRALI E MUTATI"],
+[25,363,"BOLBORHYNCUS E PSILOPSIAGON: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[25,365,"ARATINGA E BROTOGERIS ANCESTRALI E MUTATI"],
+[25,367,"PYRRHURA MOLINAE ANCESTRALE"],
+[25,369,"P. MOLINAE MUTATI #"],
+[25,371,"P. MOLINAE HYPOXANTHA a FATTORE ROSSO: VERDE e VERDE CANNELLA"],
+[25,373,"ALTRI PYRRHURA ANCESTRALI"],
+[25,375,"PYRRHURA: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[25,377,"PSITTACULA KRAMERI ANCESTRALI"],
+[25,379,"P. KRAMERI MUTATI SERIE VERDE #"],
+[25,381,"P. KRAMERI MUTATI SERIE BLU #"],
+[25,383,"P. KRAMERI MUTATI SERIE INO #"],
+[25,385,"PSITTACULA KRAMERI: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE SEWRIE VERDE"],
+[25,387,"PSITTACULA KRAMERI: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE SERIE BLU"],
+[25,389,"P. CYANCEPHALA ANCESTRALE E MUTATI #"],
+[25,391,"P. DERBYANA ANCESTRALE"],
+[25,393,"P. EUPATRIA ANCESTRALE E MUTATI #"],
+[25,395,"ALTRI PSITTACULA ANCESTRALI E MUTATI #"],
+[25,397,"PSITTACULA: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[25,399,"MYIOPSITTA MONACHUS ANCESTRALE"],
+[25,401,"M. MONACHUS MUTATI SERIE VERDE #"],
+[25,403,"M. MONACHUS MUTATI SERIE BLU #"],
+[25,405,"M. MONACHUS: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[25,407,"POICEPHALUS ANCESTRALI E MUTATI"],
+[25,409,"PIONITES e PIONUS ANCESTRALI E MUTATI"],
+[25,411,"LORI, LORICOLI, LORICHETTI, TRICOGLOSSI ANCESTRALI E MUTATI"],
+[25,413,"ALTRI PSITTACIDI ANCESTRALI E MUTATI"],
+[25,415,"GRANDI PAPPAGALLI ANCESTRALI E MUTATI"]],"O":[[12,35,"NYMPHICUS HOLLANDICUS ANCESTRALE"],
+[12,37,"NYMPHICUS HOLLANDICUS MUTATI #"],
+[12,39,"NEOPSEPHOTUS ANCESTRALE E MUTATI #"],
+[12,41,"NEOPHEMA ANCESTRALE"],
+[12,43,"NEOPHEMA MUTATI #"],
+[12,45,"CYANORAMPHUS, LATHAMUS, NORTIELLA, PSEPHOTUS E PSEPHOCELLUS: ANCESTRALI E MUTATI #"],
+[12,47,"PLATYCERCUS EXIMIUS ANCESTRALI E MUTATI #"],
+[12,49,"PLATYCERCUS ELEGANS ANCESTRALI E MUTATI #"],
+[12,51,"ALTRI PARROCCHETTI AUSTRALIANI: ANCESTRALI E MUTATI #"],
+[12,53,"FORPUS ANCESTRALI E MUTATI #"],
+[12,55,"BOLBORHYNCUS E PSILOPSIAGON ANCESTRALI E MUTATI #"],
+[12,57,"MIYOPSITTA MONACUS ANCESTRALE E MUTATI #"],
+[12,59,"PYRRHURA ANCESTRALI E MUTATI #"],
+[12,61,"PSITTACULA KRAMERI ANCESTRALI"],
+[12,63,"PSITTACULA KRAMERI MUTATI #"],
+[12,65,"ALTRI PSITTACULA ANCESTRALI E MUTATI #"],
+[12,67,"LORI, LORICOLI, LORICHETTI, TRICOGLOSSI ANCESTRALI E MUTATI"],
+[12,69,"ALTRI PSITTACIDI ANCESTRALI E MUTATI"],
+[12,71,"GRANDI PAPPAGALLI ANCESTRALI E MUTATI"],
+[12,73,"PSITTACIFORMI: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"]],"B":[[2,53,"NYMPHICUS HOLLANDICUS ANCESTRALE"],
+[2,55,"N. HOLLANDICUS MUTATI #"],
+[2,57,"N. HOLLANDICUS: ALTRE MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[2,59,"NEOPSEPHOTUS ANCESTRALE"],
+[2,61,"NEOPSEPHOTUS MUTATI #"],
+[2,63,"NEOPSEPHOTUS: ALTRE MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[2,65,"NEOPHEMA ANCESTRALI"],
+[2,67,"NEOPHEMA MUTATI #"],
+[2,69,"NEOPHEMA: ALTRE MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[2,71,"PSEPHOTUS HAEMATONOTUS ANCESTRALE"],
+[2,73,"PSEPHOTUS HAEMATONOTUS MUTATI #"],
+[2,75,"CYANORAMPHUS, LATHAMUS, NORTIELLA, PSEPHOTUS E PSEPHOCELLUS: ANCESTRALI"],
+[2,77,"CYANORAMPHUS, LATHAMUS, NORTIELLA, PSEPHOTUS E PSEPHOCELLUS: MUTATI #"],
+[2,79,"PLATYCERCUS EXIMIUS ANCESTRALI E MUTATI #"],
+[2,81,"PLATYCERCUS ELEGANS ANCESTRALI E MUTATI #"],
+[2,83,"ALTRI PARROCCHETTI AUSTRALIANI: ANCESTRALI E MUTATI #"],
+[2,85,"AUSTRALIANI (dalla cat. J-71 alla cat. J-84): ALTRE MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[2,87,"FORPUS ANCESTRALI"],
+[2,89,"FORPUS MUTATI SERIE VERDE #"],
+[2,91,"FORPUS MUTATI SERIE BLU #"],
+[2,93,"FORPUS: ALTRE MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[2,95,"BOLBORHYNCUS E PSILOPSIAGON ANCESTRALI"],
+[2,97,"BOLBORHYNCUS MUTATI SERIE VERDE #"],
+[2,99,"BOLBORHYNCUS MUTATI SERIE TURCHESE #"],
+[2,101,"BOLBORHYNCUS: ALTRE MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[3,103,"ARATINGA e BROTOGERIS"],
+[3,105,"MIYOPSITTA MONACUS ANCESTRALE E MUTATI #"],
+[3,107,"PYRRHURA ANCESTRALI"],
+[3,109,"PYRRHURA MUTATI #"],
+[3,111,"PSITTACULA KRAMERI ANCESTRALI"],
+[3,113,"PSITTACULA KRAMERI MUTATI SERIE VERDE #"],
+[3,115,"PSITTACULA KRAMERI MUTATI SERIE BLU #"],
+[3,117,"ALTRI PSITTACULA ANCESTRALI E MUTATI #"],
+[3,119,"PSITTACULA: MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"],
+[3,121,"LORI, LORICOLI, LORICHETTI, TRICOGLOSSI ANCESTRALI E MUTATI"],
+[3,123,"GRANDI PAPPAGALLI ANCESTRALI E MUTATI"],
+[3,125,"ALTRI PSITTACIDI ANCESTRALI E MUTATI"],
+[3,127,"PSITTACIFORMI: ALTRE MUT. E/O SOMME DI MUT. NON RICONOSCIUTE"]]};
+const obFOITitles68={C:'Campionati regionali e italiano',O:'Mostre ornitologiche · tipo A',B:'Mostre di tipo B'};
+const obFOILink68='https://www.foi.it/mostre-ornitologiche-giudici/categorie-a-concorso-2026-campionati-mostre-ornitologiche-mostre-internazionali.html';
+function obFOIRow68(root,book,row){
+ const [page,n,label]=row,add=obFOIAdd63,p=add(root,'p','');
+ p.dataset.foiPair68=book+n;
+ add(p,'strong',obFOITitles68[book]);
+ p.append(document.createElement('br'),label.replace(/:\s*/g,' · '),document.createElement('br'),
+  'Singolo J-'+(n+1)+' · Stamm J-'+n+' · pag. '+page);
+ if(label.includes('#'))add(root,'p','Per il simbolo # verifica nello standard della specie quali mutazioni e combinazioni sono riconosciute dalla FOI.');
+}
+// Scelta locale di consultazione. Nessun dato entra nel salvataggio del giudizio.
+function obFOIManual68(root){
+ const add=obFOIAdd63,box=add(root,'details','');
+ box.dataset.foiManual68='2026';box.className='v19-judge-note';
+ add(box,'summary','Cerca un codice FOI 2026 · Altri psittaciformi');
+ add(box,'p','Consulta tutte le categorie di questa sezione. La scelta non assegna la categoria al soggetto. Verifica il programma della mostra.');
+ const select=title=>{
+  const label=add(box,'label',title),el=add(label,'select','');
+  label.style.display='block';el.style.cssText='display:block;width:100%;min-width:0;max-width:100%;margin:4px 0 10px;box-sizing:border-box';
+  el.append(new Option('Scegli…',''));return el;
+ };
+ const book=select('Tipo di mostra'),category=select('Categoria · stamm e singolo');
+ category.disabled=true;
+ for(const [id,text] of Object.entries(obFOITitles68))book.append(new Option(text,id));
+ const out=add(box,'div','');out.setAttribute('aria-live','polite');
+ book.onchange=()=>{
+  out.replaceChildren();category.options.length=1;category.value='';
+  const rows=obFOIBooks68[book.value];
+  category.disabled=!rows;
+  if(rows)for(const [,n,label] of rows)category.append(new Option('J-'+n+' / '+(n+1)+' · '+label.replace(/:\s*/g,' · '),String(n)));
+ };
+ category.onchange=()=>{
+  out.replaceChildren();
+  const row=obFOIBooks68[book.value]?.find(r=>String(r[1])===category.value);
+  if(row)obFOIRow68(out,book.value,row);
+ };
+ obFOILink63(box,obFOILink68,'Apri i prospetti ufficiali FOI 2026');
+}
+// I sinonimi risolvono la ricerca. Le uniche categorie ammesse sono quelle ricontrollate nei prospetti italiani.
+const obFOINames68={"Ara chloroptera":["Ara chloropterus",554898,"G",4,"8b471ec4-ad05-4740-97f8-1beb3ca8aabc",[["C",415],["O",71],["B",123]]],
+ "Aratinga auricapillus":["Aratinga auricapilla",714044,"G",4,"1e30d2d9-fd96-4a47-a04b-bb80999727ad",[["C",365],["O",69],["B",103],["B",125]]],
+ "Cacatua goffiniana":["Cacatua goffini",714024,"H",6,"70661f4f-c2c8-4905-9cd9-f8269faaad0d",[["C",415]]],
+ "Eolophus roseicapilla":["Eolophus roseicapillus",714023,"H",8,"3f5bea40-29f4-42fb-b968-f4c685b43f82",[["C",415]]],
+ "Lorius albidinucha":["Lorius albidinuchus",177438,"G",11,"cd36e0c2-871a-4dad-8762-7d59e83e88c2",[["C",411]]],
+ "Lorius domicella":["Lorius domicellus",554813,"G",11,"c1b297c6-a5ba-4cc2-9829-53256ac72afa",[["C",411]]],
+ "Touit batavicus":["Touit batavica",714057,"G",19,"0c496453-e706-480a-b88b-389ddd118a7c",[["C",413]]],
+ "Touit dilectissimus":["Touit dilectissima",714058,"G",19,"d7e781f4-f48c-4a75-b8a0-492adf1da3d1",[["C",413]]],
+ "Touit purpuratus":["Touit purpurata",714059,"G",19,"2b7a33b6-0ffa-4c55-88a5-8a37825971bd",[["C",413]]],
+ "Cyanoliseus patagonus":["Cyanoliseus patagonicus",0,"G",8,"6b9a9b9e-2b2a-4dde-9488-f6de0a249ac9",[["C",413]]]};
+const obFOIForms68=[["Aratinga auricapilla auricapilla","Conuro a testa dorata","30",3,"2"],["Aratinga auricapilla aurifrons","Conuro a fronte dorata","30",3,"2"]];
+function obFOICheck68(taxon,d,base){
+ const expected=obFOINames68[taxon?.scientific_name];
+ if(!Array.isArray(expected)||!taxon.active||taxon.group_code!=='PSITTACIFORMI'||!d||!base)return false;
+ const [selector,tsn,sheet,page,id,links]=expected,forms=tsn===714044?obFOIForms68:[];
+ if(taxon.id!==id||![base,d].every(x=>x.issuer==='FOI'&&x.taxon_id===id&&x.scientific===taxon.scientific_name&&x.standard_confirmed===false)||
+    d.source!=='https://www.ctnop.it/categorie/'||d.checked_on!=='2026-12-30'||d.season!==2026||d.admission_confirmed!==false||
+    d.selector!==selector||d.tsn!==tsn||d.sheet!==sheet||d.page!==page||d.scope!==(tsn?'SINONIMO':'CONFRONTO_STORICO')||
+    base.sha256!=='33866ad307dbd7e845f34e0d1ca92bef55cfbf97edc813c47aca992dcff04eae'||base.valid_from!=='2026-07-15'||
+    !Array.isArray(base.rows)||JSON.stringify(d.forms)!==JSON.stringify(forms)||
+    !Array.isArray(d.refs)||d.refs.length!==links.length)return false;
+ if(forms.length?(base.scope!=='VERIFICA'||base.rows.length):
+    (!base.rows.length||base.rows.some(r=>r?.[2]!==page||!(r[0]===d.scientific||r[0]?.startsWith?.(d.scientific+' ')))))return false;
+ if(!tsn&&!base.rows.some(r=>r[0]==='Cyanoliseus patagonus patagonus'))return false;
+ return links.every(([b,n],i)=>{
+  const row=obFOIBooks68[b].find(r=>r[1]===n);
+  return row&&JSON.stringify(d.refs[i])===JSON.stringify([b,row[0],'J-'+n,'J-'+(n+1)]);
+ });
+}
+function obFOIAlias68(taxon,t){
+ const m=v3092Meta(t),d=m.foi_italia_op_alias68,g=obFOIScaleProof(t),scope=m.foi_italia_op_scope58;
+ if(!obFOICheck68(taxon,d,m.foi_italia_op_table53)||!t?.is_current||!v3092OfficialTemplate(t)||t.taxon_id!==taxon.id||
+    t.source_id!=='src:foi:psittacidi:scheda-2022'||g?.state!=='FOI_PRINTED_SCALE_CHECKED'||g.column!==d.sheet||
+    scope?.issuer!=='FOI'||scope.taxon_id!==taxon.id||scope.scientific!==d.scientific||scope.season!==d.season||
+    scope.standard_confirmed!==false||scope.category_confirmed!==false||scope.group!=='APERTO'||
+    !Array.isArray(scope.refs)||scope.refs.length||m.foi_italia_op_show66?.ctn||m.foi_italia_op_show67)return;
+ return d;
+}
+function obFOICard68(root,d){
+ const add=obFOIAdd63,history=d.scope==='CONFRONTO_STORICO';
+ const box=add(root,history?'details':'section','');
+ box.className='v19-judge-note';box.dataset.foiAlias68=d.taxon_id;
+ if(history){
+  add(box,'summary','Confronto storico · solo Cyanoliseus patagonus patagonus');
+  add(box,'p','Verifica la forma nominale con la CTN. Il confronto non si estende ad andinus, bloxami o conlara.');
+ }else add(box,'strong','Riferimenti di gara FOI 2026');
+ add(box,'p','Nel selettore CTN cerca '+d.selector+' · Scheda '+d.sheet+'.');
+ if(d.tsn===714044)add(box,'p','Per il tipo B il selettore propone due alternative. Controlla quale voce prevede il programma. Il gruppo generico è indicato come Altri psittacidi nel prospetto.');
+ for(const [b,,team] of d.refs)obFOIRow68(box,b,obFOIBooks68[b].find(r=>'J-'+r[1]===team));
+ add(box,'p','Verifica la varietà e il programma della mostra prima dell’iscrizione. I codici non confermano l’ammissione.');
+ obFOILink63(box,d.source,'Controlla nel selettore CTN OP');
+}
 function obFOIIndexNames(taxa,rows){
  const names=new Map(),groups=new Map();
  for(const r of rows){
@@ -5087,7 +5335,19 @@ function obFOIIndexNames(taxa,rows){
   groups.get(r.taxon_id).push(r);
  }
  for(const [id,entries] of groups){
-  const taxon=taxa.get(id),doc=entries[0].lookup;
+  const taxon=taxa.get(id),doc=entries[0].lookup,alias=entries[0].alias68;
+  if(entries.length===1&&obFOICheck68(taxon,alias,entries[0].measures)){
+   const offer=(name,rows)=>{
+    const key=obStandardWordKey(name);
+    if(!names.has(key))names.set(key,new Map());
+    names.get(key).set(id,{taxon,name,rows,alias68:alias.scope});
+   };
+   offer(alias.selector,[[alias.selector,'',alias.page,'']]);
+   for(const [form,it] of alias.forms){
+    const rows=[[form,'',alias.page,it]];
+    offer(form,rows);offer(it,rows);
+   }
+  }
   if(!entries.every(x=>obFOICheckNames(taxon,x.lookup,x.measures)&&JSON.stringify(x.lookup.rows)===JSON.stringify(doc.rows)))continue;
   for(const row of doc.rows){
    const [original,updated,,it]=row;
@@ -5124,6 +5384,12 @@ function obFOINameResults(root,filters){
  const {taxon,rows}=matches[0];
  if(obStandardNames('Species',taxon).includes(filters.species))return false;
  const box=add(root,'div','');box.dataset.foiMatch=taxon.id;
+ if(matches[0].alias68){
+  add(box,'strong',taxon.scientific_name);
+  add(box,'p',matches[0].alias68==='CONFRONTO_STORICO'?'Confronto storico limitato alla forma nominale.':
+   'Denominazione collegata alla specie · '+matches[0].name+'. Controlla la sottospecie in elenco.');
+  return false;
+ }
  add(box,'strong',taxon.scientific_name+' · elenco FOI');
  for(const [name,updated,p,it] of rows)add(box,'p',[it,name,updated,'pag. '+p].filter(Boolean).join(' · '));
  add(box,'p','I documenti seguenti riguardano la specie. Verifica la sottospecie e la varietà prima di usare la scheda.');
@@ -6174,6 +6440,7 @@ function obFOIOPGroup(container,taxon,sheets,term){
  const box=add(container,'details','');box.className='card';box.dataset.foiOpScope=taxon.id;
  const neutral=!obStandardWordKey(term)&&!$('obStandardBreed')?.value.trim();
  const confirmed=neutral&&obFOIShow66Meta(taxon,sheet);
+ const alias=neutral&&obFOIAlias68(taxon,sheet);
  const useCodes=d.refs.length&&neutral;
  const warning=!!d.note&&d.state!=='RICERCA_APERTA';
  box.open=warning&&d.state!=='RANGO_DIVERSO';
@@ -6193,16 +6460,24 @@ function obFOIOPGroup(container,taxon,sheets,term){
    'Controlla il prospetto della mostra e la varietà. I codici indicano il gruppo da consultare e non confermano l’ammissione del soggetto.');
   obFOIShowCodes(box,d.refs,'Gruppi di concorso FOI 2026');
  }else if(confirmed?.ctn)obFOIShow66Card(container,confirmed);
+ else if(alias){
+  const query=obStandardWordKey($('obStandardSpecies')?.value||'');
+  const otherForm=!alias.tsn&&meta.foi_italia_op_lookup59?.rows?.some(([name,,,it])=>
+   name!=='Cyanoliseus patagonus patagonus'&&query&&[name,it].some(v=>obStandardWordKey(v)===query));
+  if(!otherForm)obFOICard68(container,alias);
+  else add(box,'p','Per questa sottospecie verifica la categoria con la CTN.');
+ }
  else if(d.group==='APERTO')add(box,'p','Gruppo di concorso da verificare nel programma della mostra.');
  if(!meta.foi_italia_gap_block35&&!meta.foi_italia_scope_block43){
   const p=add(box,'p','La FOI raggruppa più specie in alcune categorie. ');
   link(p,'Elenco FOI degli psittaciformi','https://www.foi.it/generi-specie-razze-riconosciute/ondulati-ed-altri-psittaciformi.html');
  }
+ if(neutral)obFOIManual68(container);
  return true;
 }
 function obFOITaxonMeasures(container,taxon,sheets){
  if(taxon?.group_code!=='PSITTACIFORMI'||!sheets.length)return;
- const d=sheets[0].metadata?.foi_italia_op_table53;
+ let d=sheets[0].metadata?.foi_italia_op_table53;
  if(!d||d.issuer!=='FOI'||d.standard_confirmed!==false||d.taxon_id!==taxon.id||d.scientific!==taxon.scientific_name||
     d.sha256!=='33866ad307dbd7e845f34e0d1ca92bef55cfbf97edc813c47aca992dcff04eae'||d.valid_from!=='2026-07-15'||
     !sheets.every(t=>JSON.stringify(t.metadata?.foi_italia_op_table53)===JSON.stringify(d))||
@@ -6211,9 +6486,12 @@ function obFOITaxonMeasures(container,taxon,sheets){
      r[2]>0&&r[2]<=20&&/^\d+(,\d+)?$/.test(r[3])&&[2,3,4,5,7].includes(r[4])))return;
  const add=(parent,tag,t)=>{const el=document.createElement(tag);el.textContent=t;parent.append(el);return el;};
  const block=add(container,'details','');block.className='card';block.dataset.foiSize=taxon.id;
+ const alias=sheets.length===1?obFOIAlias68(taxon,sheets[0]):null;
+ const forms=alias?.forms?.length?alias.forms:null;
+ if(forms)d={...d,note:'',rows:forms.map(([name,,size,years])=>[name,'',alias.page,size,years])};
  const extra=obFOIShow66Meta(taxon,sheets[0]);
  const cages=extra&&sheets.every(t=>JSON.stringify(obFOIShow66Meta(taxon,t))===JSON.stringify(extra));
- const summary=add(block,'summary',d.rows.length?'Taglia'+(cages?', gabbia':'')+' e anni di esposizione'+' · elenco FOI':'Taglia da verificare · elenco FOI');
+ const summary=add(block,'summary',d.rows.length?'Taglia'+(cages||forms?', gabbia':'')+' e anni di esposizione'+' · elenco FOI':'Taglia da verificare · elenco FOI');
  if(d.rows.length>1)summary.append(' · '+d.rows.length+' voci');
  block.open=d.rows.length<=1;
  add(block,'p','Elenco CTN valido dal 15 luglio 2026. I valori riguardano le singole voci riportate. Non costituiscono uno standard descrittivo o una soglia di esclusione.');
@@ -6223,11 +6501,12 @@ function obFOITaxonMeasures(container,taxon,sheets){
  for(const [i,[name,updated,p,size,years]] of d.rows.entries()){
   const row=add(block,'p','');row.dataset.foiFormName=name;
   add(row,'strong',name);
-  if(showNames&&lookup.rows[i][3])row.append(' · '+lookup.rows[i][3]);
+  if(forms)row.append(' · '+forms[i][1]);
+  else if(showNames&&lookup.rows[i][3])row.append(' · '+lookup.rows[i][3]);
   if(updated)row.append(document.createElement('br'),'Nuova nomenclatura · '+updated);
   row.append(document.createElement('br'),'Taglia in elenco '+size+' · Anni di esposizione '+years+' · pag. '+p);
-  if(cages){
-   const item=extra.cages[i],diff=obFOIShow66Conflict(extra,item);
+  if(cages||forms){
+   const item=forms?[name,p,forms[i][4]]:extra.cages[i],diff=!forms&&obFOIShow66Conflict(extra,item);
    const label=add(row,'span','Gabbia in elenco '+item[2]);
    label.style.display='block';label.dataset.foiCage=item[2];
    if(diff){
@@ -13564,8 +13843,8 @@ function v19GroupReference64(anchor,route){
  if(op&&((info.group==='APERTO')!==(refs.length===0)||!refs.every(r=>/^(?:C2[45]|O12|B[23])$/.test(r[0]+r[1]))))return;
  const box=document.createElement('details'),add=obFOIAdd63;
  box.dataset.foiSubjectGroup=taxon.id;box.className='v19-judge-note';box.style.overflowWrap='anywhere';
- const details=op&&obFOIShow66Meta(taxon,t);
- add(box,'summary',refs.length||details?.ctn||special?'Griglia di gruppo e categorie FOI 2026':'Come leggere la griglia di gruppo');
+ const details=op&&obFOIShow66Meta(taxon,t),alias=op&&obFOIAlias68(taxon,t);
+ add(box,'summary',refs.length||details?.ctn||alias||special?'Griglia di gruppo e categorie FOI 2026':'Come leggere la griglia di gruppo');
  add(box,'strong',taxon.scientific_name);
  add(box,'p','Questa griglia è condivisa da più specie. Trascrivi i valori riportati dal giudice.');
  if(refs.length){
@@ -13577,12 +13856,15 @@ function v19GroupReference64(anchor,route){
   obFOIShowCodes(box,refs,'Riferimenti italiani 2026');
  }else if(details?.ctn){
   obFOIShow66Card(box,details);
+ }else if(alias){
+  obFOICard68(box,alias);
  }else{
   if(special)obFOIOrganetto67(box,taxon,meta.foi_italia_organetto_block49);
   add(box,'p',special?'Per l’Organetto consulta i riferimenti storici per sottospecie e varietà nella pagina Standard.':
    'Nel prospetto esaminato la categoria non è stata individuata con certezza. Controlla il programma della mostra.');
  }
- if(op&&!details?.ctn)obFOILink63(box,'https://www.ctnop.it/categorie/','Controlla la specie nel selettore CTN OP');
+ if(op)obFOIManual68(box);
+ if(op&&!details?.ctn&&!alias)obFOILink63(box,'https://www.ctnop.it/categorie/','Controlla la specie nel selettore CTN OP');
  anchor.before(box);
 }
 // Per le trascrizioni contano le voci presenti sulla scheda ricevuta.

@@ -307,6 +307,82 @@ let browser;
  });
  console.log('Trascrizioni simulate',JSON.stringify(paper65));
  assert.deepEqual(paper65,{checked:10,inserts:10,updates:10,blocked:12,errors:[]});
+ const checks68=await page.evaluate(()=>{
+  const stats={taxa:0,synonyms:0,history:0,refs:0,open:0,choices:0,keys:0,invalid:0},errors=[];
+  const render=(x,t,term='')=>{
+   const a=document.createElement('div'),b=document.createElement('div'),anchor=document.createElement('span');
+   b.append(anchor);v19GroupReference64(anchor,{taxon:x,template:t});
+   obFOIOPGroup(a,x,[t],term);return [a,b];
+  };
+  const key='foi_italia_op_alias68',select=(el,value)=>{el.value=value;el.dispatchEvent(new Event('change'));};
+  const before=$('obStandardSpecies').value;$('obStandardSpecies').value='';
+  for(const t of fixtures.ob_judging_sheet_templates){
+   const m=t.metadata||{},d=m[key],scope=m.foi_italia_op_scope58;
+   if(!scope)continue;
+   const x=obStandardLibrary.taxa.get(t.taxon_id),roots=render(x,t);
+   stats.taxa++;
+   if(d){
+    if(d.tsn)stats.synonyms++;else stats.history++;
+    stats.refs+=d.refs.length;
+    for(const name of [d.selector,...d.forms.flatMap(f=>f.slice(0,2))]){
+     const hits=obStandardLibrary.opNames.get(obStandardWordKey(name));stats.keys++;
+     if(hits?.size!==1||hits.get(x.id)?.alias68!==d.scope)errors.push(['indice',name]);
+    }
+    for(const k of ['selector','page','tsn','sheet','scope','forms','refs','season','source','taxon_id','admission_confirmed','standard_confirmed']){
+     const copy=structuredClone(t);copy.metadata[key][k]=null;
+     if(render(x,copy).some(r=>r.querySelector('[data-foi-alias68]')))errors.push(['alterato',x.scientific_name,k]);
+     stats.invalid++;
+    }
+    if(render(x,t,'varietà sconosciuta')[0].querySelector('[data-foi-alias68],[data-foi-manual68]'))errors.push(['varietà',x.scientific_name]);
+    if(!d.tsn){
+     for(const [n,,,it] of m.foi_italia_op_lookup59.rows.slice(1))for(const v of [n,it]){
+      $('obStandardSpecies').value=v;
+      if(render(x,t)[0].querySelector('[data-foi-alias68]'))errors.push(['altra sottospecie',v]);
+     }
+     $('obStandardSpecies').value='';
+    }
+    if(d.forms.length){
+     const a=document.createElement('div');obFOITaxonMeasures(a,x,[t]);
+     if(a.querySelectorAll('[data-foi-cage="2"]').length!==2||a.textContent.includes('non attribuiti')||
+       d.forms.some(f=>!a.textContent.includes(f[0]+' · '+f[1])))errors.push(['misure',x.id]);
+     const broken=structuredClone(t);broken.metadata[key].forms[0][2]='0';a.replaceChildren();obFOITaxonMeasures(a,x,[broken]);
+     if(a.querySelector('[data-foi-form-name]')||!a.textContent.includes('non attribuiti'))errors.push(['misure alterate',x.id]);
+    }
+   }else if(!scope.refs.length&&!m.foi_italia_op_show66?.ctn&&!m.foi_italia_op_show67?.ctn){
+    stats.open++;
+    if(roots.some(r=>r.querySelector('[data-foi-pair68],[data-foi-alias68],[data-foi-competition],[data-foi-ctn]')))errors.push(['aperta',x.id]);
+   }
+   for(const root of roots){
+    const card=root.querySelector('[data-foi-alias68]');
+    if(!!d!==!!card||d&&(card.dataset.foiAlias68!==x.id||!card.textContent.includes(d.selector)||
+       card.querySelectorAll('[data-foi-pair68]').length!==d.refs.length||d.refs.some(([b,p,team,single])=>
+        !card.querySelector('[data-foi-pair68="'+b+team.slice(2)+'"]')?.textContent.includes('Singolo '+single+' · Stamm '+team+' · pag. '+p))||
+       !d.tsn&&(!card.matches('details:not([open])')||!card.textContent.includes('solo Cyanoliseus patagonus patagonus'))))errors.push(['riferimenti',x.id]);
+    const manual=root.querySelector('[data-foi-manual68]'),[book,cat]=manual?.querySelectorAll('select')||[];
+    if(!cat||book.value||cat.value||!cat.disabled||book.options.length!==4||manual.querySelector('[data-foi-pair68]')){
+     errors.push(['inizio',x.id]);continue;
+    }
+    if(x.scientific_name!=='Aratinga auricapillus')continue;
+    for(const [b,first,count] of [['C',217,100],['O',35,20],['B',53,38]]){
+     select(book,b);
+     if(cat.disabled||cat.value||cat.options.length!==count+1||manual.querySelector('[data-foi-pair68]'))errors.push(['prospetto',b]);
+     for(let i=0;i<count;i++){
+      const n=first+2*i,p=b==='C'?(n<=351?24:25):b==='O'?12:n<=101?2:3;
+      select(cat,String(n));stats.choices++;
+      const line=manual.querySelector('[data-foi-pair68]');
+      if(!line||line.dataset.foiPair68!==b+n||!line.textContent.includes('Singolo J-'+(n+1)+' · Stamm J-'+n+' · pag. '+p)||
+        manual.querySelectorAll('[data-foi-pair68]').length!==1||cat.selectedOptions[0].textContent.includes('#')!==manual.textContent.includes('simbolo #'))errors.push(['codice',b,n]);
+     }
+    }
+    select(book,'');
+    if(cat.value||!cat.disabled||manual.querySelector('[data-foi-pair68]'))errors.push(['cancellazione',x.id]);
+   }
+  }
+  $('obStandardSpecies').value=before;
+  return {stats,errors:errors.slice(0,8)};
+ });
+ console.log('Ricerche CTN e consultazione manuale',JSON.stringify(checks68));
+ assert.deepEqual(checks68,{stats:{taxa:297,synonyms:9,history:1,refs:15,open:27,choices:316,keys:14,invalid:120},errors:[]});
  const namesOP=await page.evaluate(async()=>{
   const keys=new Map(),ids=new Set(),errors=[];
   let labels=0,total=0;
@@ -842,7 +918,10 @@ let browser;
   for(const t of obStandardLibrary.taxa.values()){
    if(t.group_code!=='PSITTACIFORMI'||!t.active)continue;
    const sheets=fixtures.ob_judging_sheet_templates.filter(j=>j.taxon_id===t.id&&j.metadata?.foi_italia_op_table53);
-   const meta=sheets[0]?.metadata.foi_italia_op_table53;
+   let meta=sheets[0]?.metadata.foi_italia_op_table53;
+   if(t.scientific_name==='Aratinga auricapillus'&&sheets[0].metadata.foi_italia_op_alias68){
+    meta={...meta,note:'',rows:[['Aratinga auricapilla auricapilla','',4,'30',3],['Aratinga auricapilla aurifrons','',4,'30',3]]};
+   }
    const root=document.createElement('div');
    await obRenderStandardJudging(null,root,obStandardRequest,{taxon_id:t.id,title:t.common_name});
    const box=root.querySelector('[data-foi-size]'),lines=[...root.querySelectorAll('[data-foi-form-name]')];
@@ -863,7 +942,7 @@ let browser;
   return {stats,errors:errors.slice(0,5)};
  });
  console.log('Taglie OP',JSON.stringify(sizeOP));
- assert.deepEqual(sizeOP,{stats:{taxa:383,forms:762,unmatched:3,newNames:108},errors:[]});
+ assert.deepEqual(sizeOP,{stats:{taxa:383,forms:764,unmatched:2,newNames:108},errors:[]});
  const seasonCanary=await page.evaluate(async()=>{
   const c=obStandardLibrary,errors=[],stats={breeds:0,profiles:0,selections:0,codes:0,couples:0,missing:0};
   for(const doc of c.versions.filter(v=>v.metadata?.foi_italia_canary52)){
@@ -1130,7 +1209,21 @@ let browser;
  ['Amazona festiva',1,/Verifica la sottospecie con l’organizzatore/],
  ['Pyrrhura calliptera',1,/Taglia in elenco 22 · Anni di esposizione 3/],
  ['Agapornis fischeri Blu',1,/Taglia in elenco 15 · Anni di esposizione 3/],
- ['Aratinga auricapillus',1,/Misura e anni non attribuiti/],
+ ['Aratinga auricapillus',1,/Taglia in elenco 30 · Anni di esposizione 3/],
+ ['Ara chloropterus',1,/Singolo J-416 · Stamm J-415/],
+ ['Aratinga auricapilla',1,/Singolo J-366 · Stamm J-365/],
+ ['Aratinga auricapilla auricapilla',1,/Per il tipo B il selettore propone due alternative/],
+ ['Conuro a testa dorata',1,/Per il tipo B il selettore propone due alternative/],
+ ['Aratinga auricapilla aurifrons',1,/Per il tipo B il selettore propone due alternative/],
+ ['Conuro a fronte dorata',1,/Per il tipo B il selettore propone due alternative/],
+ ['Cacatua goffini',1,/Singolo J-416 · Stamm J-415/],
+ ['Eolophus roseicapillus',1,/Singolo J-416 · Stamm J-415/],
+ ['Lorius albidinuchus',1,/Singolo J-412 · Stamm J-411/],
+ ['Lorius domicellus',1,/Singolo J-412 · Stamm J-411/],
+ ['Touit batavica',1,/Singolo J-414 · Stamm J-413/],
+ ['Touit dilectissima',1,/Singolo J-414 · Stamm J-413/],
+ ['Touit purpurata',1,/Singolo J-414 · Stamm J-413/],
+ ['Cyanoliseus patagonicus',1,/solo Cyanoliseus patagonus patagonus/],
  ['Agapornis fischeri Albino',0,/non viene giudicata/],
  ['Agapornis roseicollis Albino',1,/Singolo J-102/],
  ['Agapornis personatus Blu',1,/Singolo J-144/],
@@ -1332,6 +1425,8 @@ let browser;
      const m=x.metadata||{},expected=!!(m.foi_italia_op_scope58||m.foi_italia_efi_scope60);
      const panel=$('v19JudgingContent').querySelector('[data-foi-subject-group]');
      if(!!panel?.querySelector('[data-foi-ctn]')!==!!(m.foi_italia_op_show67?.ctn||m.foi_italia_op_show66?.ctn))fail('CTN OP',step,t.scientific_name);
+     if(!!panel?.querySelector('[data-foi-manual68]')!==!!m.foi_italia_op_scope58||
+        !!panel?.querySelector('[data-foi-alias68]')!==!!m.foi_italia_op_alias68)fail('prospetti OP',step,t.scientific_name);
      if(!!panel!==expected||(panel&&panel.dataset.foiSubjectGroup!==t.id))fail('griglia di gruppo',step,t.scientific_name);
     };
     checkGroup(r.template,'storico');

@@ -2,7 +2,7 @@
 WITH src AS (
  SELECT metadata->'foi_italia_op_show67' AS doc FROM public.ob_judging_sheet_templates WHERE metadata?'foi_italia_op_show67'
 ), sheets AS (
- SELECT id, taxon_id, metadata-'foi_italia_op_show67' AS original, metadata->'foi_italia_op_show67' AS saved
+ SELECT id, taxon_id, metadata-'foi_italia_op_alias68'-'foi_italia_op_show67' AS original, metadata->'foi_italia_op_show67' AS saved
  FROM public.ob_judging_sheet_templates WHERE metadata?'foi_italia_op_show66'
 ), valid AS (
  SELECT s.id,s.taxon_id,s.original,s.saved,doc
