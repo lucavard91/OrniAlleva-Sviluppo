@@ -1,0 +1,62 @@
+Ambito,ID taxon se collegato,Specie se collegata,Righe in elenco,Nome nel selettore,Mostra,Colore e mutazione CTN,Stamm,Singolo,Pagina prospetto,Gabbia CTN,Anni,Scheda CTN,Fonte
+SOLO_CTN,,,,Psittacus eritacus,Campionati,Ancestrale e mutati,J-415,J-416,25,2,7,G,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Psittacus eritacus,Tipo A,Ancestrale e mutati,J-71,J-72,12,2,7,G,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Psittacus eritacus,Tipo B,Ancestrale e mutati,J-123,J-124,3,2,7,G,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Psittacus eritacus timneh,Campionati,Ancestrale e mutati,J-415,J-416,25,2,7,G,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Psittacus eritacus timneh,Tipo A,Ancestrale e mutati,J-71,J-72,12,2,7,G,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Psittacus eritacus timneh,Tipo B,Ancestrale e mutati,J-123,J-124,3,2,7,G,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Amazona auropaliata,Campionati,Ancestrale e mutati,J-415,J-416,25,GP,7,G,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Amazona auropaliata,Tipo A,Ancestrale e mutati,J-71,J-72,12,GP,7,G,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Amazona auropaliata,Tipo B,Ancestrale e mutati,J-123,J-124,3,GP,7,G,https://www.ctnop.it/categorie/
+FORMA,ceb30a89-31dc-4f4e-a6ad-e1afcae92a57,Amazona ochrocephala,Amazona ochrocephala belizensis,Amazona ochrocephala belizensis,Campionati,Ancestrale e mutati,J-415,J-416,25,GP,7,G,https://www.ctnop.it/categorie/
+FORMA,ceb30a89-31dc-4f4e-a6ad-e1afcae92a57,Amazona ochrocephala,Amazona ochrocephala belizensis,Amazona ochrocephala belizensis,Tipo A,Ancestrale e mutati,J-71,J-72,12,GP,7,G,https://www.ctnop.it/categorie/
+FORMA,ceb30a89-31dc-4f4e-a6ad-e1afcae92a57,Amazona ochrocephala,Amazona ochrocephala belizensis,Amazona ochrocephala belizensis,Tipo B,Ancestrale e mutati,J-123,J-124,3,GP,7,G,https://www.ctnop.it/categorie/
+FORMA,b3ce743e-3cd7-4d10-b348-4dc51e7d38e5,Amazona auropalliata,Amazona auropalliata parvipes,Amazona ochrocephala parvipes,Campionati,Ancestrale e mutati,J-415,J-416,25,GP,7,G,https://www.ctnop.it/categorie/
+FORMA,b3ce743e-3cd7-4d10-b348-4dc51e7d38e5,Amazona auropalliata,Amazona auropalliata parvipes,Amazona ochrocephala parvipes,Tipo A,Ancestrale e mutati,J-71,J-72,12,GP,7,G,https://www.ctnop.it/categorie/
+FORMA,b3ce743e-3cd7-4d10-b348-4dc51e7d38e5,Amazona auropalliata,Amazona auropalliata parvipes,Amazona ochrocephala parvipes,Tipo B,Ancestrale e mutati,J-123,J-124,3,GP,7,G,https://www.ctnop.it/categorie/
+FORMA,ce68e5ad-f4db-4edb-83e6-aab1abf13899,Amazona oratrix,Amazona oratrix tresmariae,Amazona ochrocephala tresmariae,Campionati,Ancestrale e mutati,J-415,J-416,25,GP,7,G,https://www.ctnop.it/categorie/
+FORMA,ce68e5ad-f4db-4edb-83e6-aab1abf13899,Amazona oratrix,Amazona oratrix tresmariae,Amazona ochrocephala tresmariae,Tipo A,Ancestrale e mutati,J-71,J-72,12,GP,7,G,https://www.ctnop.it/categorie/
+FORMA,ce68e5ad-f4db-4edb-83e6-aab1abf13899,Amazona oratrix,Amazona oratrix tresmariae,Amazona ochrocephala tresmariae,Tipo B,Ancestrale e mutati,J-123,J-124,3,GP,7,G,https://www.ctnop.it/categorie/
+SPECIE,186c1b14-0483-4e26-aa83-d1a8cbd711c0,Deroptyus accipitrinus,Deroptyus accipitrinus accipitrinus | Deroptyus accipitrinus fuscifrons,Deroptyus accipitrinus,Campionati,Ancestrale e mutati,J-415,J-416,25,3,7,H,https://www.ctnop.it/categorie/
+SPECIE,186c1b14-0483-4e26-aa83-d1a8cbd711c0,Deroptyus accipitrinus,Deroptyus accipitrinus accipitrinus | Deroptyus accipitrinus fuscifrons,Deroptyus accipitrinus,Tipo A,Ancestrale e mutati,J-71,J-72,12,3,7,H,https://www.ctnop.it/categorie/
+SPECIE,186c1b14-0483-4e26-aa83-d1a8cbd711c0,Deroptyus accipitrinus,Deroptyus accipitrinus accipitrinus | Deroptyus accipitrinus fuscifrons,Deroptyus accipitrinus,Tipo B,Ancestrale e mutati,J-123,J-124,3,3,7,H,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Prosopeia speldens,Campionati,Ancestrale e mutati,J-319,J-320,24,3,5,G,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Prosopeia speldens,Tipo A,Ancestrale e mutati,J-51,J-52,12,3,5,G,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Prosopeia speldens,Tipo B,Ancestrale e mutati,J-83,J-84,2,3,5,G,https://www.ctnop.it/categorie/
+STORICO,1cb2773e-b2bb-499d-b236-f2326e64b110,Tanygnathus megalorynchos,Tanygnathus megalorynchos affinis | Tanygnathus megalorynchos djampeae | Tanygnathus megalorynchos floris | Tanygnathus megalorynchos hellmayri | Tanygnathus megalorynchos magalorynchos | Tanygnathus megalorynchos subaffinis | Tanygnathus megalorynchos sumbensis,Tanygnathus magalorynchos,Campionati,Ancestrale e mutati,J-319,J-320,24,3,7,G,https://www.ctnop.it/categorie/
+STORICO,1cb2773e-b2bb-499d-b236-f2326e64b110,Tanygnathus megalorynchos,Tanygnathus megalorynchos affinis | Tanygnathus megalorynchos djampeae | Tanygnathus megalorynchos floris | Tanygnathus megalorynchos hellmayri | Tanygnathus megalorynchos magalorynchos | Tanygnathus megalorynchos subaffinis | Tanygnathus megalorynchos sumbensis,Tanygnathus magalorynchos,Tipo A,Ancestrale e mutati,J-51,J-52,12,3,7,G,https://www.ctnop.it/categorie/
+STORICO,1cb2773e-b2bb-499d-b236-f2326e64b110,Tanygnathus megalorynchos,Tanygnathus megalorynchos affinis | Tanygnathus megalorynchos djampeae | Tanygnathus megalorynchos floris | Tanygnathus megalorynchos hellmayri | Tanygnathus megalorynchos magalorynchos | Tanygnathus megalorynchos subaffinis | Tanygnathus megalorynchos sumbensis,Tanygnathus magalorynchos,Tipo B,Ancestrale e mutati,J-83,J-84,2,3,7,G,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Touit stictiptera,Campionati,Ancestrale e mutati,J-413,J-414,25,1,3,G,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Touit stictiptera,Tipo A,Ancestrale e mutati,J-69,J-70,12,1,3,G,https://www.ctnop.it/categorie/
+SOLO_CTN,,,,Touit stictiptera,Tipo B,Ancestrale e mutati,J-125,J-126,3,1,3,G,https://www.ctnop.it/categorie/
+ELENCO,,,Amazona Collaria,Amazona collaria,Campionati,Ancestrale e mutati,J-415,J-416,25,3,7,G,https://www.ctnop.it/categorie/
+ELENCO,,,Amazona Collaria,Amazona collaria,Tipo A,Ancestrale e mutati,J-71,J-72,12,3,7,G,https://www.ctnop.it/categorie/
+ELENCO,,,Amazona Collaria,Amazona collaria,Tipo B,Ancestrale e mutati,J-123,J-124,3,3,7,G,https://www.ctnop.it/categorie/
+ELENCO,,,Ara Manilata,Ara manilata,Campionati,Ancestrale e mutati,J-415,J-416,25,GP,7,G,https://www.ctnop.it/categorie/
+ELENCO,,,Ara Manilata,Ara manilata,Tipo A,Ancestrale e mutati,J-71,J-72,12,GP,7,G,https://www.ctnop.it/categorie/
+ELENCO,,,Ara Manilata,Ara manilata,Tipo B,Ancestrale e mutati,J-123,J-124,3,GP,7,G,https://www.ctnop.it/categorie/
+ELENCO,,,Ara Maracana,Ara maracana,Campionati,Ancestrale e mutati,J-415,J-416,25,GP,7,G,https://www.ctnop.it/categorie/
+ELENCO,,,Ara Maracana,Ara maracana,Tipo A,Ancestrale e mutati,J-71,J-72,12,GP,7,G,https://www.ctnop.it/categorie/
+ELENCO,,,Ara Maracana,Ara maracana,Tipo B,Ancestrale e mutati,J-123,J-124,3,GP,7,G,https://www.ctnop.it/categorie/
+BINOMIO,,,ara nobilis cumanensis | ara nobilis longipennis | ara nobilis nobilis,Ara nobilis,Campionati,Ancestrale e mutati,J-415,J-416,25,3,7,G,https://www.ctnop.it/categorie/
+BINOMIO,,,ara nobilis cumanensis | ara nobilis longipennis | ara nobilis nobilis,Ara nobilis,Tipo A,Ancestrale e mutati,J-71,J-72,12,3,7,G,https://www.ctnop.it/categorie/
+BINOMIO,,,ara nobilis cumanensis | ara nobilis longipennis | ara nobilis nobilis,Ara nobilis,Tipo B,Ancestrale e mutati,J-123,J-124,3,3,7,G,https://www.ctnop.it/categorie/
+ELENCO,,,Aratinga Jandaya,Aratinga jandaya,Campionati,Ancestrale e mutati,J-365,J-366,25,2,3,G,https://www.ctnop.it/categorie/
+ELENCO,,,Aratinga Jandaya,Aratinga jandaya,Tipo A,Ancestrale e mutati,J-69,J-70,12,2,3,G,https://www.ctnop.it/categorie/
+ELENCO,,,Aratinga Jandaya,Aratinga jandaya,Tipo B,Ancestrale e mutati,J-103,J-104,3,2,3,G,https://www.ctnop.it/categorie/
+ELENCO,,,Aratinga Jandaya,Aratinga jandaya,Tipo B,Ancestrale e mutati,J-125,J-126,3,2,3,G,https://www.ctnop.it/categorie/
+ELENCO,,,barnardius z. macgillivrayi,B. z. macgillivrayi,Campionati,Ancestrale,J-315,J-316,24,3,3,G,https://www.ctnop.it/categorie/
+ELENCO,,,barnardius z. macgillivrayi,Barnardius zonarius macgillivrayi,Tipo A,Ancestrale,J-51,J-52,12,2,3,G,https://www.ctnop.it/categorie/
+ELENCO,,,barnardius z. macgillivrayi,Barnardius z. macgillivrayi,Tipo B,Ancestrale,J-83,J-84,2,3,3,G,https://www.ctnop.it/categorie/
+ELENCO,,,geopsittacus occidentalis,Geopsittacus occidentalis,Campionati,Ancestrale e mutati,J-319,J-320,24,1,2,G,https://www.ctnop.it/categorie/
+ELENCO,,,geopsittacus occidentalis,Geopsittacus occidentalis,Tipo A,Ancestrale e mutati,J-51,J-52,12,1,2,G,https://www.ctnop.it/categorie/
+ELENCO,,,geopsittacus occidentalis,Geopsittacus occidentalis,Tipo B,Ancestrale e mutati,J-83,J-84,2,1,2,G,https://www.ctnop.it/categorie/
+CONFRONTO,,,Platycercus e. subadelaidae,Platycercus adelaidae,Campionati,Ancestrale,J-309,J-310,24,3,3,G,https://www.ctnop.it/categorie/
+CONFRONTO,,,Platycercus e. subadelaidae,Platycercus adelaidae,Tipo A,Ancestrale,J-51,J-52,12,3,3,G,https://www.ctnop.it/categorie/
+CONFRONTO,,,Platycercus e. subadelaidae,Platycercus adelaidae,Tipo B,Ancestrale,J-83,J-84,2,3,3,G,https://www.ctnop.it/categorie/
+BINOMIO,,,Platycercus adscitus adscitus,Platycercus adscitus,Campionati,Ancestrale,J-309,J-310,24,2,3,G,https://www.ctnop.it/categorie/
+BINOMIO,,,Platycercus adscitus adscitus,Platycercus adscitus,Tipo A,Ancestrale,J-51,J-52,12,2,3,G,https://www.ctnop.it/categorie/
+BINOMIO,,,Platycercus adscitus adscitus,Platycercus adscitus,Tipo B,Ancestrale,J-83,J-84,2,2,3,G,https://www.ctnop.it/categorie/
+CONFRONTO,,,Platycercus e. flaveolus,Platycercus flaveolus,Campionati,Ancestrale,J-309,J-310,24,2,3,G,https://www.ctnop.it/categorie/
+CONFRONTO,,,Platycercus e. flaveolus,Platycercus flaveolus,Tipo A,Ancestrale,J-51,J-52,12,2,3,G,https://www.ctnop.it/categorie/
+CONFRONTO,,,Platycercus e. flaveolus,Platycercus flaveolus,Tipo B,Ancestrale,J-83,J-84,2,2,3,G,https://www.ctnop.it/categorie/

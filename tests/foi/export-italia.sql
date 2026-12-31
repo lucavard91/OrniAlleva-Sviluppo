@@ -17,7 +17,7 @@ select id,taxon_id,name,scientific_name,aliases,active,status
 from public.ob_taxon_forms order by id;
 
 select id,organization_id,title,url,status,version_label,
- jsonb_strip_nulls(jsonb_build_object('foi_italia_supplement63',metadata->'foi_italia_supplement63','foi_italia_op_index69',metadata->'foi_italia_op_index69')) metadata
+ jsonb_strip_nulls(jsonb_build_object('foi_italia_supplement63',metadata->'foi_italia_supplement63','foi_italia_op_index69',metadata->'foi_italia_op_index69','foi_italia_op_ctn70',metadata->'foi_italia_op_ctn70')) metadata
 from public.ob_sources order by id;
 
 select organization_id,id,title,taxon_id,breed_id,mutation_id,exhibition_variant_id,form_id,status,is_current,version_label,source_id,(select jsonb_object_agg(e.key,e.value) from jsonb_each(metadata) e where e.key in ('foi_italia_review','foi_phase1_scope','foi_italia_pdf_block34','foi_italia_pdf_block60','foi_italia_pdf_block35','foi_italia_pdf_block41','foi_italia_colour_block36','foi_italia_forms_block39','foi_italia_efi_profiles','foi_italia_op_block50','foi_italia_op_descriptions55','foi_italia_canary52','official_description_document','description_scope','current_edition_confirmed','foi_phase1_inventory_note') or e.key like 'foi_italia_content_block%') metadata

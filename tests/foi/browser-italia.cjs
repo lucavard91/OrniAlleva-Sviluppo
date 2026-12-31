@@ -138,6 +138,115 @@ let browser;
  });
  console.log('Elenco CTN',JSON.stringify(checks69));
  assert.deepEqual(checks69,{stats:{genera:82,entries:776,separate:12,warnings:9,empty:7,invalid:9,search:28},bad:[]});
+ const changes70=await page.evaluate(async()=>{
+  const lib=obStandardLibrary,src=lib.sources.get(obFOISource70),list=lib.ctn70;
+  const stats={names:0,pairs:0,forms:0,distinct:0,unlinked:0,invalid:0,direct:0,excluded:0};
+  const problems=[];
+  const fail=(...info)=>problems.push(info);
+  if(list?.length!==20)throw Error('Fonte CTN 2026');
+  const check=(root,d)=>{
+   const card=root.querySelector('[data-foi-ctn70]');
+   const expected=d.pairs.filter(p=>d.level!=='SPECIE'||p[0]!=='C');
+   if(card?.dataset.foiCtn70!==d.level||card.querySelectorAll('[data-foi-pair70]').length!==expected.length||
+      !card.querySelector('a[href="https://www.ctnop.it/categorie/"]')||card.querySelector('input,button,table')||
+      !card.textContent.includes(d.pairs[0][2])||!card.textContent.toUpperCase().includes('SCHEDA '+d.sheet))return fail('scheda',d.species,d.pairs[0][2]);
+   for(const [b,n,name,cage] of expected){
+    const p=card.querySelector('[data-foi-pair70="'+b+n+'"]');
+    const page=b==='C'?(n<=351?24:25):b==='O'?12:n<=101?2:3;
+    if(!p?.textContent.includes('Singolo J-'+(n+1)+' · Stamm J-'+n+' · pag. '+page)||
+       !card.textContent.includes(name)||!card.textContent.includes('gabbia '+cage))fail('codici',name,n);
+   }
+   if(d.ancestral&&!card.textContent.includes('solo riscontro per l’ancestrale'))fail('ancestrale',d.pairs[0]);
+   if(d.pairs[0][2]==='B. z. macgillivrayi'&&(!card.open||!card.querySelector('[data-foi-cage70="2/3"]')))fail('gabbia');
+  };
+  const change=(x,v)=>{x.value=v;x.dispatchEvent(new Event('change'));};
+  const picker=$('obFOIIndex69'),[group,form,menu]=picker.querySelectorAll('select');
+  if(menu?.options.length!==6||menu.value)throw Error('Menu CTN');
+  const search=async(query)=>{
+   $('obStandardSpecies').value=query;obStandardInputChanged('Species');await obSearchStandard();
+   for(let i=0;i<32;i++)await Promise.resolve();
+   return $('obStandardResults');
+  };
+  for(const d of list){
+   stats.names++;stats.pairs+=d.pairs.length;
+   if(d.level==='SOLO_CTN'){
+    stats.unlinked++;
+    if(d.id||d.forms.length||d.species)fail('identità',d.pairs[0]);
+    const q=d.pairs[0][2];change(menu,q);check(picker,d);
+    const root=await search(q);check(root,d);
+    if(root.querySelector('table')||$('obStandardDetail').children.length)fail('falsa griglia',q);
+    $('obStandardMutation').value='non verificata';await obSearchStandard();
+    if(root.querySelector('[data-foi-pair70]'))fail('mutazione',q);
+    $('obStandardMutation').value='';
+    change(group,'*');if(menu.value||picker.querySelector('[data-foi-ctn70]'))fail('reset',q);
+   }
+   if(!d.id)continue;
+   const taxon=lib.taxa.get(d.id),t=fixtures.ob_judging_sheet_templates.find(t=>t.is_current&&t.taxon_id===d.id&&t.status==='VERIFIED');
+   const root=document.createElement('div');
+   if(d.level==='FORMA')stats.forms++;
+   if(!obFOIMatch70(taxon,t))fail('riscontro',d.species);
+   for(const alter of [copy=>copy.source_id='estero',copy=>copy.metadata.foi_italia_op_lookup59.rows[0][0]='altro',
+     copy=>copy.metadata.foi_italia_op_show66.cages.pop(),copy=>copy.metadata.foi_italia_op_scope58.category_confirmed=true]){
+    const copy=structuredClone(t);alter(copy);
+    if(obFOIMatch70(taxon,copy))fail('alterazione',d.species);
+    stats.invalid++;
+   }
+   const first=d.forms[0][0];
+   $('obStandardSpecies').value=first;obFOIOPGroup(root,taxon,[t],'');check(root,d);
+   root.replaceChildren();obFOIOPGroup(root,taxon,[t],'varietà sconosciuta');
+   if(root.querySelector('[data-foi-ctn70]'))fail('varietà',d.species);
+   if(d.level==='FORMA'){
+    for(const [name,,,it] of t.metadata.foi_italia_op_lookup59.rows){
+     if(name===first)continue;
+     for(const query of [name,it]){
+      if(obFOIMatch70(taxon,t,query))fail('altra sottospecie',query);
+      stats.excluded++;
+     }
+    }
+    const match=await search(d.pairs[0][2]);check(match,d);
+    if(obStandardTaxa().length!==1||obStandardTaxa()[0].id!==d.id)fail('sinonimo',first);
+   }
+  }
+  for(const [i,row] of lib.index69.entries()){
+   const d=list.find(r=>r.forms.some(x=>x[0]===row[0]));
+   if(!d)continue;
+   if(!row[7])stats.distinct++;
+   change(group,'*');change(form,String(i));
+   const node=picker.querySelector('[data-foi-entry69]');
+   const panel=node?.querySelector('[data-foi-ctn70]');
+   if(!panel||panel.dataset.foiCtn70!==d.level||(!row[7]&&node.querySelector('table')))fail('elenco',row[0]);
+   if(!row[7])check(node,d);
+  }
+  change(group,'');
+  for(const alter of [x=>x.status='PARTIAL',x=>x.organization_id='COM',x=>x.url='http://invalid',x=>x.ctn70.season=2025,
+    x=>x.ctn70.scoring=true,x=>x.ctn70.admission_confirmed=true,x=>x.ctn70.standard_confirmed=true,x=>x.ctn70.entries.pop(),
+    x=>x.ctn70.entries[3].id='altro',x=>x.ctn70.entries[2].pairs[1][1]=71+2,x=>x.ctn70.entries[4].forms.pop(),
+    x=>x.ctn70.entries[15].pairs[0][3]='2',x=>x.ctn70.entries[6].sheet='G',x=>x.ctn70.entries[0].level='FORMA']){
+   const copy=structuredClone(src);alter(copy);if((await obFOIRead70(copy)).length)fail('fonte',stats.invalid);stats.invalid++;
+  }
+  try{
+   obStandardLibrary=null;
+   for(const d of list.filter(r=>r.id)){
+    obFOISubject70=null;
+    const route=await v3092AutoResolve({id:'simulata',taxon_id:d.id,specie:d.species});
+    const p=document.createElement('div'),anchor=obFOIAdd63(p,'p','');
+    v19GroupReference64(anchor,route);check(p,d);stats.direct++;
+    if(d.level==='FORMA'){
+     for(const forma of [d.forms[0][0].split(' ').at(-1),'altra forma']){
+      const test=await v3092AutoResolve({id:'simulata',taxon_id:d.id,specie:d.species,forma});
+      const panel=document.createElement('div'),target=obFOIAdd63(panel,'p','');
+      v19GroupReference64(target,test);
+      if(!panel.querySelector('[data-foi-subject-group]')||!!panel.querySelector('[data-foi-ctn70]')!==(forma!=='altra forma'))fail('forma del soggetto',d.species,forma);
+      stats.direct++;
+     }
+    }
+   }
+  }finally{obStandardLibrary=lib;obFOISubject70=null;}
+  $('obStandardSpecies').value='';obStandardInputChanged('Species');
+  return {stats,problems:problems.slice(0,12)};
+ });
+ console.log('CTN OP 70–71',JSON.stringify(changes70));
+ assert.deepEqual(changes70,{stats:{names:20,pairs:61,forms:3,distinct:12,unlinked:5,invalid:34,direct:11,excluded:18},problems:[]});
  const show66=await page.evaluate(()=>{
   const ids=new Set(),errors=[],different=new Set(),count={sheets:0,cages:0,G:0,H:0,conflicts:0,championships:0};
   const check=(t,x)=>{const d=document.createElement('div'),a=document.createElement('div');d.append(a);
@@ -1208,6 +1317,29 @@ let browser;
   fs.writeFileSync(process.env.FOI_VARIANTS,[labels,...coverage.results].map(row=>row.map(quote).join(',')).join('\n')+'\n');
  }
  const uiCases=[
+ ['Amazona ochrocephala parvipes',1,/Solo Amazona auropalliata parvipes/],
+ ['Amazona ochrocephala tresmariae',1,/Solo Amazona oratrix tresmariae/],
+ ['Amazona oratrix tresmariae',1,/Singolo J-124 · Stamm J-123/],
+ ['Amazona ochrocephala belizensis',1,/L’elenco distingue/],
+ ['Amazona oratrix belizensis',1,/Amazzone testa gialla del Belize/],
+ ['Amazona auropalliata caribae',1,/Amazone a nuca gialla caraibica/],
+ ['Tanygnathus megalorynchos',1,/sette forme/],
+ ['Tanygnathus magalorynchos',1,/Confronto storico · Tanygnathus magalorynchos/],
+ ['Tanygnathus everetti',1,/quattro forme/],
+ ['Touit stictopterus',1,/grafia diversa/],
+ ['Psittacus timneh',1,/una sottospecie e l’elenco una specie/],
+ ['Prosopeia splendens',1,/grafia diversa/],
+ ['Psittacus eritacus',0,/Solo nel selettore/],
+ ['Psittacus eritacus timneh',0,/Nessuna scheda associata/],
+ ['Prosopeia speldens',0,/Singolo J-84 · Stamm J-83/],
+ ['Amazona auropaliata',0,/Singolo J-416 · Stamm J-415/],
+ ['Touit stictiptera',0,/Singolo J-126 · Stamm J-125/],
+ ['Aratinga Jandaya',0,/Nel tipo B compaiono due alternative/],
+ ['BARNARDIUS Z. MACGILLIVRAYI',0,/Campionati e mostre B · gabbia 3/],
+ ['Rosella di Adelaide',1,/Confronto fra nomi diversi/],
+ ['Rosella gialla',1,/Confronto fra nomi diversi/],
+ ['Pappagallo notturno',0,/Singolo J-320 · Stamm J-319/],
+ ['Pappagallo cenerino',1,/Psittacus erithacus/],
  ['Crociere comune',2,/giallo-verde naturale/],
  ['Loxia curvirostra',2,/senza colorazione artificiale/],
  ['Carpodaco del Pallas',2,/i carpodachi/],
@@ -1371,6 +1503,8 @@ let browser;
     const root=$('standardFOI'),tables=[...root.querySelectorAll('table')];
     return {content:root.innerText,tableCount:tables.length,overflow:root.scrollWidth-root.clientWidth,points:tables.map(t=>[...t.querySelectorAll('tbody tr')].map(r=>Number(r.lastElementChild.textContent)))};
    });
+   if(['Pappagallo cenerino','Amazona auropalliata caribae','Amazona oratrix belizensis'].includes(name))assert.doesNotMatch(info.content,/Singolo J-416/);
+   if(name==='Deroptyus accipitrinus')assert.match(info.content,/Singolo J-124 · Stamm J-123/);
    assert.equal(info.tableCount,num,name);
    assert.ok(expected.test(info.content),name+' · '+expected);
    assert.ok(!/undefined|NaN|\[object Object\]|NBVV|KBOF/.test(info.content),name+' · testo non atteso');

@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.117"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.118"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3141,7 +3141,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.117";
+const OB_APP_VERSION="34.18.118";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3218,7 +3218,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.117","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["In Standard FOI puoi sfogliare le 776 voci dell’elenco CTN degli psittaciformi per genere e nome, senza digitare.","Per ogni voce trovi taglia, gabbia, anni di esposizione e pagina del documento. Le differenze fra elenco e selettore sono segnalate.","Le 12 voci senza abbinamento sono consultabili a parte, senza assegnare una scheda al soggetto."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.118","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["In Standard FOI trovi i codici di gara per le dodici voci separate dell’elenco CTN. Per Cloncurry controlla la gabbia secondo il tipo di mostra.","Le amazzoni parvipes e tresmariae hanno riferimenti dedicati. Cinque grafie da confermare restano consultabili a parte.","Per Deroptyus trovi anche i riferimenti delle mostre A e B. Prima di trascrivere il giudizio verifica la scheda G o H ricevuta."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -5334,6 +5334,157 @@ function obFOICard68(root,d){
  add(box,'p','Verifica la varietà e il programma della mostra prima dell’iscrizione. I codici non confermano l’ammissione.');
  obFOILink63(box,d.source,'Controlla nel selettore CTN OP');
 }
+// Le risposte CTN sono documenti di consultazione, indipendenti dalla griglia e dallo storico.
+const obFOISource70='src:foi:op:ctn-categorie-2026-12-31';
+const obFOIUrl70='https://www.ctnop.it/categorie/';
+const obFOIFields70='id,organization_id,status,url,ctn70:metadata->foi_italia_op_ctn70';
+const obFOIHistory70='https://www.foi.it/download.html?e=pdf&n=Elenco_OeaP_2019#page=11';
+let obFOISubject70=null;
+async function obFOIRead70(src){
+ const d=src?.ctn70;
+ if(src?.id!==obFOISource70||src.status!=='VERIFIED'||src.organization_id!=='FOI'||src.url!==obFOIUrl70||
+    d?.issuer!=='FOI'||d.season!==2026||d.checked_on!=='2026-12-31'||d.scoring!==false||d.standard_confirmed!==false||
+    d.admission_confirmed!==false||!Array.isArray(d.entries)||d.entries.length!==20||!globalThis.crypto?.subtle)return [];
+ // Ordine esplicito perché jsonb può riordinare i campi di un oggetto.
+ const input=d.entries.map(r=>[r.level,r.id,r.species,r.forms,r.years,r.sheet,r.ancestral,r.pairs]);
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(input)));
+ if(Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')!=='a6d58decdb5c3ee5586d38927cf89fa15fffaf7c54318f2e5e003ffb152583e9')return [];
+ if(d.entries.some(r=>r.pairs.some(([b,n])=>!obFOIBooks68[b]?.some(row=>row[1]===n))))return [];
+ return d.entries;
+}
+async function obFOILoadSubject70(){
+ if(obStandardLibrary||obFOISubject70?.length)return;
+ try{
+  const result=await sb.from('ob_sources').select(obFOIFields70).eq('id',obFOISource70).range(0,0);
+  if(!result.error&&result.data?.length===1)obFOISubject70=await obFOIRead70(result.data[0]);
+ }catch(e){console.warn('Confronto CTN non disponibile',e);}
+}
+function obFOINames70(taxa,names,rows,ctn){
+ // Due trinomi documentati e un confronto storico. Le grafie incerte restano fuori dai sinonimi.
+ for(const d of ctn){
+  const key=obStandardWordKey(d.pairs[0][2]);
+  if(!['FORMA','STORICO'].includes(d.level)||names.has(key)||d.pairs[0][2]===d.forms[0][0])continue;
+  const t=taxa.get(d.id),matches=rows.filter(x=>x.taxon_id===d.id);
+  if(t?.scientific_name!==d.species||matches.length!==1||!obFOICheckNames(t,matches[0].lookup,matches[0].measures))continue;
+  const found=matches[0].lookup.rows.filter(r=>d.forms.some(f=>r[0]===f[0]&&r[2]===f[1]));
+  if(found.length===d.forms.length&&new Set(found.map(r=>r[0])).size===found.length)
+   names.set(key,new Map([[d.id,{taxon:t,name:d.pairs[0][2],rows:found,scope70:d.level}]]));
+ }
+ return names;
+}
+function obFOIMatch70(taxon,t,query=''){
+ const list=obStandardLibrary?.ctn70??obFOISubject70;
+ const d=list?.find(r=>r.id&&r.id===taxon?.id);
+ if(!d||d.species!==taxon.scientific_name||t?.source_id!=='src:foi:psittacidi:scheda-2022')return;
+ const m=v3092Meta(t),lookup=m.foi_italia_op_lookup59,base=m.foi_italia_op_table53,scope=m.foi_italia_op_scope58;
+ const extra=obFOIShow66Meta(taxon,t);
+ if(!extra||!obFOICheckNames(taxon,lookup,base)||obFOIScaleProof(t)?.column!=='G'||
+    scope?.issuer!=='FOI'||scope.season!==2026||scope.group!=='APERTO'||scope.refs?.length!==0||
+    scope.taxon_id!==d.id||scope.scientific!==d.species||scope.standard_confirmed!==false||
+    scope.category_confirmed!==false||m.foi_italia_op_alias68)return;
+ if(extra.ctn){
+  if(extra.ctn.sheet!==d.sheet||extra.ctn.pair[2]!=='J-'+d.pairs[0][1]||
+     extra.ctn.cage!==d.pairs[0][3]||extra.ctn.years!==d.years)return;
+ }else if(d.sheet!=='G'||d.species==='Amazona ochrocephala')return;
+ const forms=new Set(d.forms.map(f=>f[0]));
+ if(d.level!=='FORMA'&&forms.size!==base.rows.length)return;
+ for(const [name,page,cage] of d.forms){
+  const i=base.rows.findIndex(v=>v[0]===name&&v[2]===page&&v[4]===d.years);
+  if(i<0||extra.cages[i]?.[2]!==cage||d.pairs.some(r=>r[3]!==cage.replaceAll('.','')))return;
+ }
+ if(d.level==='FORMA'&&query){
+  const key=obStandardWordKey(query);
+  const hits=lookup.rows.filter(([name,,,it])=>[name,it].some(v=>obStandardWordKey(v)===key));
+  if(hits.some(([name])=>!forms.has(name)))return;
+ }
+ return d;
+}
+function obFOIFormAllowed70(t,d,filter){
+ if(!d||d.level!=='FORMA'||!filter)return true;
+ const name=d.forms[0][0],printed=t.metadata.foi_italia_op_lookup59.rows.find(r=>r[0]===name);
+ return [name,name.split(' ').at(-1),printed?.[3],d.pairs[0][2]].some(n=>n&&obStandardWordKey(n)===obStandardWordKey(filter));
+}
+function obFOIWarning70(root,x,t){
+ const m=v3092Meta(t);
+ if(!x?.active||t?.taxon_id!==x.id||!t.is_current||!v3092OfficialTemplate(t)||t.source_id!=='src:foi:psittacidi:scheda-2022'||
+    m.foi_italia_op_scope58?.scientific!==x.scientific_name||m.foi_italia_op_scope58?.group!=='APERTO')return;
+ const printed={
+  'Psittacus erithacus':'Psittacus eritacus','Psittacus timneh':'Psittacus eritacus timneh',
+  'Prosopeia splendens':'Prosopeia speldens','Touit stictopterus':'Touit stictiptera',
+  'Amazona auropalliata':'Amazona auropaliata'
+ }[x.scientific_name];
+ let note='';
+ if(printed)note='La voce '+printed+' del selettore ha una grafia diversa. Puoi cercarla separatamente in Standard FOI. Verifica la corrispondenza con la CTN.';
+ if(x.scientific_name==='Psittacus timneh')note+=' Il selettore riporta una sottospecie e l’elenco una specie distinta.';
+ if(x.scientific_name==='Amazona oratrix')note='A pagina 3 compaiono sia Amazona oratrix belizensis sia Amazona ochrocephala belizensis. Tieni separate le due voci.';
+ if(x.scientific_name==='Tanygnathus everetti')note='L’elenco FOI del 2019 riportava queste quattro forme sotto Tanygnathus sumatranus. Il relativo codice di gara non si trasferisce a everetti.';
+ if(!note)return;
+ const p=obFOIAdd63(root,'p',note);p.dataset.foiNote70=x.id;
+ if(x.scientific_name==='Tanygnathus everetti')obFOILink63(p,obFOIHistory70,' Elenco FOI 2019 · pag. 11');
+}
+function obFOICard70(root,d,moreOnly=false){
+ const add=obFOIAdd63,box=add(root,'details','');
+ box.className='v19-judge-note';box.style.overflowWrap='anywhere';box.dataset.foiCtn70=d.level;
+ const term=d.pairs[0][2],form=d.forms[0]?.[0],cloncurry=term==='B. z. macgillivrayi';
+ const subtitle={FORMA:'Solo '+form,STORICO:'Confronto storico · nome da verificare',SPECIE:'Mostre A e B · scheda H',
+   SOLO_CTN:'Solo nel selettore · nome da verificare',BINOMIO:'Riferimento alla specie',CONFRONTO:'Confronto fra nomi diversi',ELENCO:cloncurry?'Gabbia da verificare':'Riferimenti di gara'};
+ add(box,'summary',subtitle[d.level]+' · FOI 2026');
+ if(d.level==='FORMA'){
+  add(box,'p','Elenco CTN · '+form+' a pagina '+d.forms[0][1]+'. Il rimando vale solo per questa sottospecie.');
+  if(form.endsWith('belizensis'))add(box,'p','L’elenco distingue Amazona ochrocephala belizensis da Amazona oratrix belizensis.');
+ }else if(d.level==='STORICO'){
+  add(box,'p','L’elenco FOI del 2019 usa magalorynchos per le sette forme che a pagina 19 dell’elenco attuale compaiono sotto megalorynchos. Conferma il nome con la CTN.');
+  obFOILink63(box,obFOIHistory70,'Elenco FOI 2019 · pag. 11');
+ }else if(d.level==='SOLO_CTN'){
+  add(box,'p','Grafia riportata dal selettore. La corrispondenza con una specie del catalogo resta da confermare. Nessuna scheda associata.');
+ }else if(d.level==='CONFRONTO'){
+  add(box,'p','L’elenco e il selettore usano nomi diversi. Verifica la corrispondenza con la CTN prima di utilizzare i codici.');
+ }else if(d.level==='BINOMIO'){
+  add(box,'p','La ricerca CTN riguarda la specie. Verifica la sottospecie riportata sul tuo documento.');
+ }
+ if(cloncurry){
+  const warning=add(box,'p','Elenco e mostre A · gabbia 2. Campionati e mostre B · gabbia 3. Chiedi conferma all’organizzatore.');
+  warning.dataset.foiCage70='2/3';box.open=true;
+ }else add(box,'p','Nome nel selettore · '+term+' · gabbia '+d.pairs[0][3]+'.');
+ if(d.sheet==='H')add(box,'p','Tutti e tre i prospetti del selettore indicano la H. Nel foglio H il ciuffo ha una voce da 5 punti e il piumaggio da 10. Trascrivi il foglio ricevuto.');
+ else add(box,'p','Scheda G · '+d.years+' anni di esposizione · '+(d.ancestral?'solo riscontro per l’ancestrale':'ancestrale e mutati')+'.');
+ if(term==='Aratinga jandaya')add(box,'p','Nel tipo B compaiono due alternative. Verifica la categoria prevista dal programma.');
+ if(term==='Aratinga jandaya'||term==='Touit stictiptera')add(box,'p','La voce generica delle mostre A e B si chiama Altri psittaciformi nel selettore e Altri psittacidi nei prospetti.');
+ let note=false;
+ for(const [book,n,name,cage] of d.pairs){
+  if(moreOnly&&book==='C')continue;
+  const [page,,label]=obFOIBooks68[book].find(row=>row[1]===n);
+  const p=add(box,'p','');p.dataset.foiPair70=book+n;
+  add(p,'strong',obFOITitles68[book]);
+  if(cloncurry)p.append(document.createElement('br'),name+' · gabbia '+cage);
+  p.append(document.createElement('br'),label.replace(/:\s*/g,' · '),document.createElement('br'),
+    'Singolo J-'+(n+1)+' · Stamm J-'+n+' · pag. '+page);
+  note=note||label.includes('#');
+ }
+ if(note)add(box,'p','Per # verifica nello standard della specie le mutazioni e le combinazioni riconosciute.');
+ add(box,'p','La consultazione non conferma l’ammissione. Controlla la varietà e il programma della mostra.');
+ obFOILink63(box,obFOIUrl70,'Verifica nel selettore CTN OP');
+ obFOILink63(add(box,'p',''),obFOILink68,'Consulta i prospetti FOI 2026');
+ return box;
+}
+function obFOIRecord70(root,row){
+ const d=obStandardLibrary?.ctn70?.find(d=>d.id===row[7]&&d.forms.some(f=>f[0]===row[0]&&f[1]===row[2]&&f[2]===row[6]));
+ if(d&&d.years===row[5])obFOICard70(root,d);
+}
+function obFOIUnlinked70(){
+ return (obStandardLibrary?.ctn70||[]).filter(d=>d.level==='SOLO_CTN');
+}
+function obFOISeparate70(name){
+ const key=obStandardWordKey(name),d=obFOIUnlinked70().find(x=>obStandardWordKey(x.pairs[0][2])===key);
+ if(!d||obStandardLibrary.opNames.has(key)||[...obStandardLibrary.taxa.values()].some(t=>t.active&&obStandardNames('Species',t).some(s=>obStandardWordKey(s)===key)))return false;
+ ++obStandardRequest;
+ const root=$('obStandardResults');root.replaceChildren();$('obStandardDetail').replaceChildren();
+ obFOIAdd63(root,'h3',d.pairs[0][2]+' · selettore CTN');
+ if($('obStandardBreed').value.trim()||$('obStandardMutation').value.trim()){
+  obFOIAdd63(root,'p','Cancella razza e varietà per consultare la sola voce del selettore CTN.');
+ }else obFOICard70(root,d).open=true;
+ return true;
+}
 // L'elenco è indipendente dalle ammissioni e dai modelli di giudizio.
 const obFOIIndexId69='src:foi:op:elenco-2026-06-26';
 const obFOIIndexURL69='https://www.foi.it/standard-ondulati-ed-altri-psittaciformi-2026';
@@ -5385,6 +5536,7 @@ function obFOIRecord69(root,row){
  if(!id)add(panel,'p','Voce consultabile separatamente. Nessuna attribuzione automatica a una specie o a una scheda del catalogo.');
  add(panel,'p','Elenco CTN valido dal 15 luglio 2026 · pag. '+page+'. Verifica la categoria sul programma della mostra.');
  obFOILink63(panel,obFOIIndexURL69,'Elenco originale FOI · edizione 26 giugno 2026');
+ obFOIRecord70(panel,row);
 }
 function obFOIPicker69(rows){
  const box=$('obFOIIndex69'),add=obFOIAdd63;
@@ -5403,6 +5555,23 @@ function obFOIPicker69(rows){
  group.append(new Option('Tutti i generi','*'));
  for(const g of groups)group.append(new Option(g[0].toUpperCase()+g.slice(1),g));
  const result=add(box,'div','');result.setAttribute('aria-live','polite');form.disabled=true;
+ const unlinked=obFOIUnlinked70();
+ if(unlinked.length){
+  const aside=add(box,'details','');
+  add(aside,'summary','Cinque grafie del selettore CTN da verificare');
+  add(aside,'p','Queste voci si consultano a parte. I loro codici non vengono assegnati alle specie in elenco.');
+  const label=add(aside,'label','Nome nel selettore'),menu=add(label,'select','');
+  menu.dataset.foiUnlinked70='1';menu.style.cssText=form.style.cssText;
+  menu.append(new Option('Scegli una voce…',''));
+  for(const d of unlinked)menu.append(new Option(d.pairs[0][2],d.pairs[0][2]));
+  const output=add(aside,'div','');output.setAttribute('aria-live','polite');
+  menu.onchange=()=>{
+   output.replaceChildren();
+   const d=unlinked.find(r=>r.pairs[0][2]===menu.value);
+   if(d){group.value='';group.onchange();obFOICard70(output,d).open=true;}
+  };
+  group.addEventListener('change',()=>{menu.value='';output.replaceChildren();aside.open=false;});
+ }
  group.onchange=()=>{
   result.replaceChildren();form.options.length=1;form.value='';form.disabled=!group.value;
   for(const [i,row] of rows.entries())if(group.value==='*'||genus(row)===group.value)form.append(new Option(obFOILabel69(row),String(i)));
@@ -5497,6 +5666,11 @@ function obFOINameResults(root,filters){
  const {taxon,rows}=matches[0];
  if(obStandardNames('Species',taxon).includes(filters.species))return false;
  const box=add(root,'div','');box.dataset.foiMatch=taxon.id;
+ if(matches[0].scope70==='STORICO'){
+  add(box,'strong','Confronto storico · '+matches[0].name);
+  add(box,'p','La ricerca mostra le sette forme elencate sotto '+taxon.scientific_name+'. Verifica con la CTN la grafia valida per la gara.');
+  return false;
+ }
  if(matches[0].alias68){
   add(box,'strong',taxon.scientific_name);
   add(box,'p',matches[0].alias68==='CONFRONTO_STORICO'?'Confronto storico limitato alla forma nominale.':
@@ -5517,7 +5691,7 @@ async function obLoadStandardLibrary(){
  obStandardRows('ob_standard_versions','id,organization_id,title,taxon_id,breed_id,mutation_id,exhibition_variant_id,form_id,status,is_current,version_label,source_id,metadata'),
  obStandardRows('ob_taxa','id,common_name,scientific_name,aliases,rank,group_code,active,metadata'),
  obStandardRows('ob_breeds','id,taxon_id,name,aliases,status,metadata'),obStandardRows('ob_mutations','id,taxon_id,breed_id,name,aliases,status,metadata'),
- obStandardRows('ob_sources','id,title,url,status,version_label,organization_id,supplement:metadata->foi_italia_supplement63,index69:metadata->foi_italia_op_index69'),
+ obStandardRows('ob_sources',obFOIFields70+',title,version_label,supplement:metadata->foi_italia_supplement63,index69:metadata->foi_italia_op_index69'),
  obStandardRows('ob_standard_criteria','id,standard_version_id,criterion_name,metadata'),
  obStandardRows('ob_exhibition_variants','id,taxon_id,form_id,name,aliases,active,metadata'),obFOILoadNames()]);
  const map=a=>new Map(a.map(x=>[x.id,x]));
@@ -5525,7 +5699,9 @@ async function obLoadStandardLibrary(){
  for(const c of criterionIndex.filter(obItalianCriterionAllowed)){const key=c.standard_version_id;if(!criteriaByStandard.has(key))criteriaByStandard.set(key,[]);criteriaByStandard.get(key).push(obStandardNorm(c.criterion_name));}
  const sourceMap=map(sources),taxonMap=map(taxa);
  const index69=await obFOIList69(sourceMap.get(obFOIIndexId69),taxonMap,opRows).catch(()=>[]);
- obStandardLibrary={index69,opNames:obFOIIndexNames(taxonMap,opRows),criteriaByStandard,versions:versions.filter(v=>obItalianStandardAllowed(v,sourceMap)),taxa:taxonMap,breeds:map(breeds.filter(b=>b.status!=='HISTORICAL'&&b.status!=='SUPERSEDED')),mutations:map(mutations.filter(m=>m.status!=='SUPERSEDED')),variants:map(variants.filter(v=>v.active)),sources:sourceMap};
+ const ctn70=await obFOIRead70(sourceMap.get(obFOISource70)).catch(()=>[]);
+ const opNames=obFOINames70(taxonMap,obFOIIndexNames(taxonMap,opRows),opRows,ctn70);
+ obStandardLibrary={index69,opNames,ctn70,criteriaByStandard,versions:versions.filter(v=>obItalianStandardAllowed(v,sourceMap)),taxa:taxonMap,breeds:map(breeds.filter(b=>b.status!=='HISTORICAL'&&b.status!=='SUPERSEDED')),mutations:map(mutations.filter(m=>m.status!=='SUPERSEDED')),variants:map(variants.filter(v=>v.active)),sources:sourceMap};
  obFOIPicker69(index69);
  }
  obStandardInputChanged();
@@ -5890,7 +6066,13 @@ function obStandardSuggest(kind,showAll=false){
   button.type='button';button.className='ob-inline-suggestion';
   button.onclick=()=>{$('obStandardSpecies').value=row[0];obStandardInputChanged('Species');};
  }
- if(!labels.length&&!archive.length&&!list.length)box.textContent="Nessuna voce corrispondente nel catalogo.";
+ const unlinked=kind==='Species'&&keyPart.length>=4?obFOIUnlinked70().filter(r=>obStandardWordKey(r.pairs[0][2]).includes(keyPart)):[];
+ for(const d of unlinked){
+  const name=d.pairs[0][2],button=obFOIAdd63(box,'button',name+' · solo selettore CTN');
+  button.type='button';button.className='ob-inline-suggestion';
+  button.onclick=()=>{$('obStandardSpecies').value=name;obStandardInputChanged('Species');};
+ }
+ if(!labels.length&&!archive.length&&!list.length&&!unlinked.length)box.textContent="Nessuna voce corrispondente nel catalogo.";
  box.classList.remove('hidden');
 }
 function obStandardWordKey(v){
@@ -6216,7 +6398,8 @@ async function obSearchStandard(){
  obStandardLoading($('obStandardResults'),'Ricerca dello standard…');
  if(!obStandardLibrary)await obLoadStandardLibrary();
  if(obStandardLibrary){
-  if(obFOIArchiveResult63($('obStandardSpecies').value)||obFOISeparateResult69($('obStandardSpecies').value))return;
+  const raw=$('obStandardSpecies').value;
+  if(obFOIArchiveResult63(raw)||obFOISeparateResult69(raw)||obFOISeparate70(raw))return;
   const parsed=obStandardResolveCombined($('obStandardSpecies').value,$('obStandardBreed').value,$('obStandardMutation').value);
   $('obStandardSpecies').value=parsed.species;$('obStandardBreed').value=parsed.breed;$('obStandardMutation').value=parsed.mutation;
   obRenderStandardLibrary();
@@ -6537,7 +6720,7 @@ function obFOIShow66Card(root,d){
  const [,page,team,single,label]=c.pair;
  add(box,'p',label);
  if(c.check_sheet){
-  add(box,'p','Il selettore CTN indica la H. Il catalogo contiene la G. Controlla se il giudice ha valutato il ciuffo separatamente.');
+  add(box,'p','Il selettore CTN indica la H. Il catalogo contiene la G. Se il giudice ha valutato il ciuffo separatamente, scegli H. Controlla il foglio ricevuto.');
   const panel=add(box,'details','');panel.dataset.foiCrest='H';
   add(panel,'summary','Confronta le voci della scheda H');
   const list=add(panel,'ul','');
@@ -6568,6 +6751,7 @@ function obFOIOPGroup(container,taxon,sheets,term){
  const neutral=!obStandardWordKey(term)&&!$('obStandardBreed')?.value.trim();
  const confirmed=neutral&&obFOIShow66Meta(taxon,sheet);
  const alias=neutral&&obFOIAlias68(taxon,sheet);
+ const ctn=neutral&&obFOIMatch70(taxon,sheet,$('obStandardSpecies')?.value);
  const useCodes=d.refs.length&&neutral;
  const warning=!!d.note&&d.state!=='RICERCA_APERTA';
  box.open=warning&&d.state!=='RANGO_DIVERSO';
@@ -6594,12 +6778,13 @@ function obFOIOPGroup(container,taxon,sheets,term){
   if(!otherForm)obFOICard68(container,alias);
   else add(box,'p','Per questa sottospecie verifica la categoria con la CTN.');
  }
- else if(d.group==='APERTO')add(box,'p','Gruppo di concorso da verificare nel programma della mostra.');
+ else if(!ctn&&d.group==='APERTO')add(box,'p','Gruppo di concorso da verificare nel programma della mostra.');
+ if(ctn)obFOICard70(container,ctn,ctn.level==='SPECIE');
  if(!meta.foi_italia_gap_block35&&!meta.foi_italia_scope_block43){
   const p=add(box,'p','La FOI raggruppa più specie in alcune categorie. ');
   link(p,'Elenco FOI degli psittaciformi','https://www.foi.it/generi-specie-razze-riconosciute/ondulati-ed-altri-psittaciformi.html');
  }
- if(neutral)obFOIManual68(container);
+ if(neutral){obFOIWarning70(box,taxon,sheet);obFOIManual68(container);}
  return true;
 }
 function obFOITaxonMeasures(container,taxon,sheets){
@@ -6731,6 +6916,7 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
    const meta=v3092Meta(sheet),proof=obFOIScaleProof(sheet),gap=meta.foi_italia_gap_block35;
    section.open=preferred?meta.grid_code===preferred:populated.length<=2;
    add(section,'summary','Scheda di giudizio · '+sheet.title);
+   if(v19PaperSource(sheet)?.kind==='deroptyus')add(section,'p','Qui sotto trovi la griglia G. Se sul foglio compare la voce Ciuffo, confronta la scheda H nella ricerca per specie senza varietà.');
    if(proof?.note)add(section,'p',v19PaperSource(sheet)?.kind==='malinois'?obFOIManualNote(sheet):proof.note);
    obFOIPrintedComparison(sheet,section,add);
    if(gap)add(section,'p',gap.note+' '+gap.document+', p. '+gap.page+'.');
@@ -13813,7 +13999,13 @@ async function v3092AutoResolve(record){
  if(s.taxon_id&&taxon&&String(s.taxon_id)!==String(taxon.id)&&!(taxon.group_code==='CANTO'&&v19ManualCatalog.taxa.some(t=>t.group_code==='CANARINI'&&String(t.id)===String(s.taxon_id))))return {reason:'AMBIGUOUS'};
  if(!taxon)return {reason:"AMBIGUOUS"};
  const efi=await v3092ResolveEFI(s,taxon);if(efi)return efi;
- const shared=await v3092ResolveSharedJudging(s,taxon);if(shared)return shared;
+ if(taxon.group_code==='PSITTACIFORMI'&&['Amazona auropalliata','Amazona oratrix','Amazona ochrocephala','Tanygnathus megalorynchos','Deroptyus accipitrinus'].includes(taxon.scientific_name))await obFOILoadSubject70();
+ const shared=await v3092ResolveSharedJudging(s,taxon);
+ if(shared){
+  const form=v19Norm(s.forma||s.sottospecie);
+  if(form&&taxon.group_code==='PSITTACIFORMI'&&shared.template)return {...shared,ctnForm70:form};
+  return shared;
+ }
  const within=x=>String(x.taxon_id)===String(taxon.id);
  const catalog=v19ManualCatalog;
  if(["canarino di colore","canarini di colore"].includes(v3092NormKey(breedName))||(!breedName&&taxon.group_code==='CANARINI'&&mutName)){
@@ -13980,7 +14172,9 @@ function v19GroupReference64(anchor,route){
  const box=document.createElement('details'),add=obFOIAdd63;
  box.dataset.foiSubjectGroup=taxon.id;box.className='v19-judge-note';box.style.overflowWrap='anywhere';
  const details=op&&obFOIShow66Meta(taxon,t),alias=op&&obFOIAlias68(taxon,t);
- add(box,'summary',refs.length||details?.ctn||alias||special?'Griglia di gruppo e categorie FOI 2026':'Come leggere la griglia di gruppo');
+ const offer=op&&obFOIMatch70(taxon,t);
+ const ctn=offer&&obFOIFormAllowed70(t,offer,route.ctnForm70)?offer:null;
+ add(box,'summary',refs.length||details?.ctn||alias||special||ctn?'Griglia di gruppo e categorie FOI 2026':'Come leggere la griglia di gruppo');
  add(box,'strong',taxon.scientific_name);
  add(box,'p','Questa griglia è condivisa da più specie. Trascrivi i valori riportati dal giudice.');
  if(refs.length){
@@ -13994,13 +14188,14 @@ function v19GroupReference64(anchor,route){
   obFOIShow66Card(box,details);
  }else if(alias){
   obFOICard68(box,alias);
- }else{
+ }else if(!ctn){
   if(special)obFOIOrganetto67(box,taxon,meta.foi_italia_organetto_block49);
   add(box,'p',special?'Per l’Organetto consulta i riferimenti storici per sottospecie e varietà nella pagina Standard.':
    'Nel prospetto esaminato la categoria non è stata individuata con certezza. Controlla il programma della mostra.');
  }
- if(op)obFOIManual68(box);
- if(op&&!details?.ctn&&!alias)obFOILink63(box,'https://www.ctnop.it/categorie/','Controlla la specie nel selettore CTN OP');
+ if(ctn)obFOICard70(box,ctn,ctn.level==='SPECIE');
+ if(op){obFOIWarning70(box,taxon,t);obFOIManual68(box);}
+ if(op&&!ctn&&!details?.ctn&&!alias)obFOILink63(box,'https://www.ctnop.it/categorie/','Controlla la specie nel selettore CTN OP');
  anchor.before(box);
 }
 // Per le trascrizioni contano le voci presenti sulla scheda ricevuta.
