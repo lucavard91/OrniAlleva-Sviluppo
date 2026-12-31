@@ -74,6 +74,86 @@ let browser;
  }
  // UI_CASES
  assert.deepEqual(setup,[202,40,689,458]);
+ const report74=await page.evaluate(async()=>{
+  const c=obStandardLibrary,errors=[],forms=[],docs=c.historical72;
+  const guide=$('obFOIHelp73').querySelector('[data-foi-guide73]');
+  if(guide?.querySelectorAll('details').length!==6||guide.querySelectorAll('a').length!==7||
+    !guide.textContent.includes('corregge e giudica')||!guide.textContent.includes('deve astenersi')||
+    guide.querySelector('input,button,table')||[...guide.querySelectorAll('a')].some(a=>a.hostname!=='www.foi.it'||a.rel!=='noopener noreferrer'))errors.push('guida');
+  const search=async(query,variant='')=>{
+   $('obStandardSpecies').value=query;obStandardInputChanged('Species');$('obStandardMutation').value=variant;
+   await obSearchStandard();
+   await new Promise(resolve=>setTimeout(resolve,6));
+   return $('obStandardResults');
+  };
+  const names=new Set();
+  for(const t of c.taxa.values())if(t.active)for(const name of obStandardNames('Species',t))names.add(obStandardWordKey(name));
+  const known=new Set(names),variants=new Map();
+  for(const t of fixtures.ob_judging_sheet_templates){
+   if(!t.is_current)continue;
+   for(const [name,update,page,it] of t.metadata?.foi_italia_op_lookup59?.rows||[]){
+    const full=it.replace(/^Insep\.\s*/i,'Inseparabile ').replace(/^Papp\.\s+/i,'Pappagallo ').replace(/^Parr\.\s+/i,'Parrocchetto ');
+    for(const n of [name,update,it,full])known.add(obStandardWordKey(n));
+    for(const n of obFOINamesIT72(it))variants.set(obStandardWordKey(n),[t.taxon_id,n,it,name,page]);
+   }
+  }
+  for(const [key,[id,n,it,name,page]] of variants){
+   if(known.has(key))continue;
+   const hit=c.opNames.get(key);
+   $('obStandardSpecies').value=n;obStandardInputChanged('Species');
+   const res=obStandardResolveCombined(n,'',''),taxa=obStandardTaxa();
+   if(hit?.size!==1||!hit.has(id)||res.mutation||res.breed||taxa.length!==1||taxa[0].id!==id)errors.push(['nome',n]);
+   forms.push([n,it,name,page,c.taxa.get(id).scientific_name]);
+  }
+  for(const {name,key,ref} of docs){
+   const t=fixtures.ob_judging_sheet_templates.find(x=>x.is_current&&x.taxon_id===ref.id);
+   $('obStandardSpecies').value=name;obStandardSuggest('Species');
+   const option=[...$('obStandardSpeciesHints').children].find(x=>x.textContent===name+' · Archivio FOI');
+   if(!option)errors.push(['suggerimento',name]);else option.click();
+   const r=await search(name);
+   if(names.has(key)||c.opNames.has(key)||r.querySelector('[data-foi-archive72]')?.dataset.foiArchive72!==ref.id||
+     r.querySelector('a')?.title!==ref.document||!r.textContent.includes('pag. '+ref.page)||!r.textContent.includes(ref.species)||r.querySelector('table')||
+     $('obStandardMutation').value||$('obStandardBreed').value||$('obStandardDetail').textContent)errors.push(['archivio',name]);
+   r.querySelector('button')?.click();await new Promise(resolve=>setTimeout(resolve,8));
+   if($('obStandardSpecies').value!==ref.species||r.querySelector('[data-foi-archive72]')||r.querySelectorAll('table').length!==1)errors.push(['catalogo',name]);
+   for(const [term,variant] of [[name+' Blu',''],[name,'Blu']]){
+    const node=await search(term,variant);
+    if(!node.textContent.includes('Rimuovi')||node.querySelector('table,a')||$('obStandardDetail').textContent)errors.push(['variante',term]);
+   }
+   for(const k of ['sha256','standard_confirmed','note','page']){
+    const bad=structuredClone(t);
+    if(k==='note'&&ref.state==='SOLO_ECHO')bad.metadata.foi_italia_scope_block43.details.push('non verificato');
+    else bad.metadata.foi_italia_op_scope58[k]='non verificato';
+    if(await obFOIHistoricalEvidence72(ref,[bad]))errors.push(['metadati',name,k]);
+   }
+   if(await obFOIHistoricalEvidence72(ref,[t,t]))errors.push(['doppio',name]);
+  }
+  for(const [species,match] of [['Cyanoramphus cookii','banda oculare più chiara'],['Cyanoramphus saissetti','petto e ventre più giallastri'],['Psittacula eques','50 cm']]){
+   const t=fixtures.ob_judging_sheet_templates.find(x=>x.is_current&&x.metadata?.foi_italia_op_scope58?.scientific===species);
+   for(const [term,variant,ok] of [[species,'',true],[species,'Blu',false],[species+' Blu','',false]]){
+    const r=await search(term,variant);
+    if(r.textContent.includes(match)!==ok||r.querySelectorAll('table').length!==1)errors.push(['ambito',term,variant]);
+   }
+   const el=document.createElement('div'),anchor=document.createElement('div');el.append(anchor);
+   v19GroupReference64(anchor,{template:t,taxon:c.taxa.get(t.taxon_id),variant:'Blu'});
+   if(el.textContent.includes(match))errors.push(['soggetto',species]);
+  }
+  for(const [breed_id,rule] of Object.entries(obFOIRules74)){
+   await search('Canarino '+rule.name);
+   const nodes=$('standardFOI').querySelectorAll('[data-foi-breed74]');
+   if(nodes.length!==1||nodes[0].dataset.foiBreed74!==rule.name||nodes[0].querySelectorAll('a').length!==rule.refs.length||
+      [...nodes[0].querySelectorAll('a')].some(a=>a.hostname!=='www.foi.it'))errors.push(['razza',rule.name]);
+   const t=structuredClone(fixtures.ob_judging_sheet_templates.find(x=>x.is_current&&x.breed_id===breed_id));
+   const el=document.createElement('div');obFOIScaleProof(t).sha256='errore';obFOIBreed74(el,t,true);
+   if(el.children.length)errors.push(['griglia',rule.name]);
+  }
+  $('obStandardSpecies').value='';obStandardInputChanged('Species');
+  return {forms,errors,names:docs.length,subjects:new Set(docs.map(x=>x.ref.id)).size};
+ });
+ console.log('Nomi estesi, varianti di ricerca, specie, problemi',report74.forms.length,report74.names,report74.subjects,report74.errors.slice(0,8));
+ if(process.env.FOI_NAMES72)fs.writeFileSync(process.env.FOI_NAMES72,JSON.stringify(report74.forms));
+ assert.deepEqual(report74.errors,[]);
+ assert.deepEqual([report74.names,report74.subjects,report74.forms.length,new Set(report74.forms.map(r=>r[4])).size],[7,5,105,60]);
  const checks69=await page.evaluate(async()=>{
   const c=obStandardLibrary,src=c.sources.get(obFOIIndexId69),list=c.index69,root=$('obFOIIndex69'),data=await obFOILoadNames();
   const [group,form]=root.querySelectorAll('select'),seen=new Set(),bad=[];
@@ -1317,6 +1397,18 @@ let browser;
   fs.writeFileSync(process.env.FOI_VARIANTS,[labels,...coverage.results].map(row=>row.map(quote).join(',')).join('\n')+'\n');
  }
  const uiCases=[
+ ['Cyanoramphus novaezelandiae cookii',0,/banda oculare più chiara/],
+ ['Cyanoramphus novaezelandiae saissetti',0,/Variante di ricerca/],
+ ['Cyanoramphus novaezelandiae cooki Blu',0,/Rimuovi la razza/],
+ ['Cyanoramphus cookii Blu',1,/non descrive la varietà/],
+ ['Forpus xanthopterygius spengeli',0,/manca il testo/],
+ ['Pyrrhura snethlegeae',0,/Grafia da confermare/],
+ ['Psittacula echo',0,/50 cm/],
+ ['Psittacula eques Blu',1,/sottospecie/],
+ ['Kakariki fronte rossa di Nuova Caledonia',1,/Cyanoramphus saissetti/],
+ ['Canarino London Fancy Bruno',0,/La mutazione Bruno non è ammessa/],
+ ['Canarino Lizard',1,/supercalotta/],
+ ['Canarino Salentino',1,/posizione passa da 25 a 20/],
  ['Amazona ochrocephala parvipes',1,/Solo Amazona auropalliata parvipes/],
  ['Amazona ochrocephala tresmariae',1,/Solo Amazona oratrix tresmariae/],
  ['Amazona oratrix tresmariae',1,/Singolo J-124 · Stamm J-123/],
@@ -1609,12 +1701,19 @@ let browser;
    await v19ApriSchedaGiudizio(fixture.id);
    if(!$('v19JudgingModal').classList.contains('open')||v19JudgingSubject!==fixture||!v19JudgeAuto?.template||v19JudgeMode!=='history')fail('apertura',fixture.specie,razza,mutazione);
   };
+  const assertGuide=template=>{
+   const el=$('v19JudgingContent'),details=el.querySelectorAll('[data-foi-guide73]'),breed=el.querySelectorAll('[data-foi-breed74]');
+   const rule=obFOIRules74[template.breed_id];
+   if(details.length!==1||details[0].querySelectorAll('details').length!==6||details[0].querySelector('input,button,table')||
+      breed.length!==(rule?1:0)||breed[0]?.dataset.foiBreed74!==rule?.name)fail('guida',template.title,v19JudgeMode);
+  };
   const render=(t,template)=>{
    const picker=$('v19EFIGrid');
    if(picker)picker.value=template.id;
    if(t.scientific_name==='Deroptyus accipitrinus')$('v19PaperChoice').value='base';
    $('v19JudgeNew').click();
    const inputs=[...$('v19JudgingModal').querySelectorAll('#v19JudgingRows input[data-score]')];
+   assertGuide(template);
    const orig=fields.get(template.id)||[];
    if(v19JudgeMode!=='new'||v19JudgingRoute?.template?.id!==template.id||!orig.length||inputs.length!==orig.length||
       !templates.some(f=>f.id===template.id)||template.taxon_id!==t.id||
@@ -1631,6 +1730,7 @@ let browser;
    const canary=c.versions.find(x=>x.metadata?.foi_italia_colour_block36).taxon_id;
    for(const t of c.taxa.values()){
     await open(t,t.id===canary?'Canarino di colore':'');
+    assertGuide(v19JudgeAuto.template);
     const r=v19JudgeAuto,selector=$('v19EFIGrid');
     const checkGroup=(x,step)=>{
      const m=x.metadata||{},expected=!!(m.foi_italia_op_scope58||m.foi_italia_efi_scope60);
@@ -1658,7 +1758,7 @@ let browser;
    }
    for(const b of c.breeds.values()){
     const t=c.taxa.get(b.taxon_id);
-    await open(t,b.name);
+    await open(t,b.name);assertGuide(v19JudgeAuto.template);
     const r=v19JudgeAuto;
     for(const x of r.gridChoices||[r]){
      if(r.taxon.group_code!=='CANTO'&&x.template.breed_id!==b.id)fail('razza',b.name);

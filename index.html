@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.118"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.119"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -463,6 +463,11 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .v19-judge-table th{background:#f8fafc}.v19-judge-table input{width:90px;margin:0}
 .v19-judge-total{display:flex;justify-content:flex-end;gap:12px;align-items:center;font-size:20px;font-weight:900;margin:12px 0}
 .v19-judge-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ob-foi-help{overflow-wrap:anywhere;line-height:1.45;color:#1c3440;text-align:left}
+.ob-foi-help summary{cursor:pointer;font-size:14px;font-weight:650;padding:5px 0}
+.ob-foi-help details{border-top:1px solid #d5e0dc;padding:5px 0}
+.ob-foi-help p{margin:6px 0 10px}
+.ob-foi-help a{color:#145c4c;text-decoration:underline}
 .v19-judge-note{padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e5e7eb;margin:10px 0;font-size:13px}
 .v19-judge-history{margin-top:18px}.v19-judge-history-item{border:1px solid #e5e7eb;border-radius:12px;padding:10px;margin-top:8px}
 @media(max-width:650px){.v19-judge-grid{grid-template-columns:1fr}.v19-judge-table{font-size:12px}.v19-judge-table th,.v19-judge-table td{padding:6px}.v19-judge-table input{width:70px}}
@@ -2147,6 +2152,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
     <div id="obStandardMutationHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti mutazione / varietà (facoltativa)"></div>
     </div>
     <button type="button" class="secondary" onclick="obSearchStandard()">Cerca standard</button>
+    <div id="obFOIHelp73"></div>
     <details hidden id="obFOIIndex69" class="v19-judge-note"></details>
     <div id="obStandardResults" aria-live="polite"></div>
     <article id="obStandardDetail" aria-live="polite"></article>
@@ -3141,7 +3147,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.118";
+const OB_APP_VERSION="34.18.119";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3218,7 +3224,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.118","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["In Standard FOI trovi i codici di gara per le dodici voci separate dell’elenco CTN. Per Cloncurry controlla la gabbia secondo il tipo di mostra.","Le amazzoni parvipes e tresmariae hanno riferimenti dedicati. Cinque grafie da confermare restano consultabili a parte.","Per Deroptyus trovi anche i riferimenti delle mostre A e B. Prima di trascrivere il giudizio verifica la scheda G o H ricevuta."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.119","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["Puoi cercare più nomi italiani per esteso. Sette grafie degli psittaciformi portano al confronto storico con la fonte FOI.","In Standard e Scheda FOI trovi le regole su ingabbio, cartellino, foto e giudizi.","Sei razze di canarini hanno note dedicate, compresi il Lizard, il London Fancy e la scala 2026 del Salentino."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -5394,7 +5400,7 @@ function obFOIMatch70(taxon,t,query=''){
  }
  if(d.level==='FORMA'&&query){
   const key=obStandardWordKey(query);
-  const hits=lookup.rows.filter(([name,,,it])=>[name,it].some(v=>obStandardWordKey(v)===key));
+  const hits=lookup.rows.filter(([name,,,it])=>[name,...obFOINamesIT72(it)].some(v=>obStandardWordKey(v)===key));
   if(hits.some(([name])=>!forms.has(name)))return;
  }
  return d;
@@ -5402,7 +5408,7 @@ function obFOIMatch70(taxon,t,query=''){
 function obFOIFormAllowed70(t,d,filter){
  if(!d||d.level!=='FORMA'||!filter)return true;
  const name=d.forms[0][0],printed=t.metadata.foi_italia_op_lookup59.rows.find(r=>r[0]===name);
- return [name,name.split(' ').at(-1),printed?.[3],d.pairs[0][2]].some(n=>n&&obStandardWordKey(n)===obStandardWordKey(filter));
+ return [name,name.split(' ').at(-1),...obFOINamesIT72(printed?.[3]),d.pairs[0][2]].some(n=>n&&obStandardWordKey(n)===obStandardWordKey(filter));
 }
 function obFOIWarning70(root,x,t){
  const m=v3092Meta(t);
@@ -5610,6 +5616,281 @@ function obFOISeparateResult69(raw){
  for(const {row} of items)obFOIRecord69(out,row);
  return true;
 }
+// I nomi italiani estesi sono chiavi di ricerca. Nell'elenco restano le grafie stampate.
+function obFOINamesIT72(it){
+ if(!it)return [];
+ const full=it.replace(/^Insep\.\s*/i,'Inseparabile ').replace(/^Papp\.\s+/i,'Pappagallo ').replace(/^Parr\.\s+/i,'Parrocchetto ');
+ const long=full.replace(/^Papp\.tto\b/i,'Pappagalletto').replace(/^Papp\.llo\b/i,'Pappagallo')
+  .replace(/^Papp\.(?=nano|coda|dei)/i,'Pappagallo ').replace(/^Parr\.(?:tto|etto)\b/i,'Parrocchetto')
+  .replace(/^Parroc(?:ch|h)?\.(?=Reale|ali)/i,'Parrocchetto ').replace(/^Lorich\.a /i,'Lorichetto a ')
+  .replace(/^Tricog\.di /i,'Tricoglosso di ').replace(/^Dom\. capp\.nero /i,'Domicella cappuccio nero ')
+  .replace(/\bfr\.rossa\b/i,'fronte rossa').replace(/\bciuf\.giallo\b/i,'ciuffo giallo')
+  .replace(/\bgropp\.verde\b/i,'groppone verde').replace(/\bspat\.schiena\b/i,'spatola schiena')
+  .replace(/\bfacc\.bruna\b/i,'faccia bruna').replace(/\bN\.Guinea\b/,'Nuova Guinea')
+  .replace(/\bS\.Marta\b/,'Santa Marta').replace(/\bsett(?:en|ent)?\.$/i,'settentrionale')
+  .replace(/\bmerid\.$/i,'meridionale').replace(/\borient\.$/i,'orientale').replace(/\boccid(?:ent)?\.$/i,'occidentale');
+ return [...new Set([it,full,long,long.replace(/\bNew Caledonia\b/i,'Nuova Caledonia')])];
+}
+// Un nome di un vecchio fascicolo può avere come prefisso il nome di un'altra specie attiva.
+// Non passare questi nomi al risolutore delle mutazioni o a quello dei soggetti.
+const obFOIHistorical72=[
+ {
+  "id": "1c6291c1-91e3-411d-9bb4-529dd3707c52",
+  "species": "Psittacula eques",
+  "names": [
+   "Psittacula echo"
+  ],
+  "notesHash": "7ab3d969a87cb3ee8769bb23148730b4f464ecaf3c0f234fa400ea306f463a02",
+  "sha256": "8c5bea0fc8d7fb54f1c1fe9346ef8eace86821768080813e584bb702c4d804ef",
+  "document": "CTN_OP_STANDARD_Psittacula_2025.pdf",
+  "page": 10,
+  "edition": "01/09/2019 v1.1",
+  "state": "SOLO_ECHO"
+ },
+ {
+  "id": "db4cd79a-b329-4b38-a3ea-52268e86fcb2",
+  "species": "Forpus spengeli",
+  "names": [
+   "Forpus xanthopterygius spengeli"
+  ],
+  "notesHash": "bd3cbd001272bd2ecccd986a30c3d21c305d3515f82600461aedca2cd7d92494",
+  "sha256": "bc771ac3238abbbac7b8029ec0582bdebdf02f50d53fc0c95c3e71e6f7e23735",
+  "document": "CTN_OP_STANDARD_Forpus_2025.pdf",
+  "page": 8,
+  "edition": "01/09/2014 v1.1",
+  "state": "RANGO_DIVERSO"
+ },
+ {
+  "id": "ab81b1b3-6bee-465f-9be8-06850d9be8bd",
+  "species": "Pyrrhura snethlageae",
+  "names": [
+   "Pyrrhura snethlegeae"
+  ],
+  "notesHash": "c5f928972f98f5a46dc2f1f811776819b023ac6a4e74bcabaafcc40a64993fd7",
+  "sha256": "36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019",
+  "document": "CTN_OP_STANDARD_Pyrrhura_2025.pdf",
+  "page": 18,
+  "edition": "16/05/2022 v1.1",
+  "state": "GRAFIA_DA_VERIFICARE"
+ },
+ {
+  "id": "b289caa5-9087-4ea4-8d05-4a5ca0c0af88",
+  "species": "Cyanoramphus saissetti",
+  "names": [
+   "Cyanoramphus novaezelandiae saisseti",
+   "Cyanoramphus novaezelandiae saissetti"
+  ],
+  "notesHash": "2368f972d4f7adc10d233fc0947ccf0a8f01ecad98b04adc7aeb28eee59ee266",
+  "sha256": "7167d9c36ce7927c31e89f241d98017e325232fafda2226609f893624cb508a2",
+  "document": "CTN_OP_STANDARD_Cyanoramphus_2025.pdf",
+  "page": 3,
+  "edition": "01/07/2015 v1.1",
+  "state": "RANGO_DIVERSO"
+ },
+ {
+  "id": "8700296a-9a5e-414c-bfcc-f875ff6bf819",
+  "species": "Cyanoramphus cookii",
+  "names": [
+   "Cyanoramphus novaezelandiae cooki",
+   "Cyanoramphus novaezelandiae cookii"
+  ],
+  "notesHash": "0c434062bd0a5afd81f2fea63a9b38328733f1745c77bd7e3a50fa9a7374653f",
+  "sha256": "7167d9c36ce7927c31e89f241d98017e325232fafda2226609f893624cb508a2",
+  "document": "CTN_OP_STANDARD_Cyanoramphus_2025.pdf",
+  "page": 3,
+  "edition": "01/07/2015 v1.1",
+  "state": "RANGO_DIVERSO"
+ }
+];
+function obFOIArchiveNames72(){
+ const c=obStandardLibrary;
+ if(!c)return [];
+ const occupied=new Set(c.opNames.keys());
+ for(const t of c.taxa.values())if(t.active)for(const name of obStandardNames('Species',t))occupied.add(obStandardWordKey(name));
+ return obFOIHistorical72.flatMap(ref=>{
+  const taxon=c.taxa.get(ref.id);
+  if(!taxon?.active||taxon.group_code!=='PSITTACIFORMI'||taxon.scientific_name!==ref.species)return [];
+  return ref.names.map(name=>({name,key:obStandardWordKey(name),ref})).filter(({key})=>!occupied.has(key));
+ });
+}
+async function obFOIHistoricalEvidence72(ref,rows){
+ if(rows?.length!==1)return null;
+ const t=rows[0],m=t.metadata,d=m?.foi_italia_op_scope58,echo=m?.foi_italia_scope_block43;
+ if(!t.is_current||!v3092OfficialTemplate(t)||t.taxon_id!==ref.id||t.source_id!=='src:foi:psittacidi:scheda-2022'||
+    d?.issuer!=='FOI'||d.category_confirmed!==false||d.standard_confirmed!==false||d.state!==ref.state||
+    d.scientific!==ref.species||d.taxon_id!==ref.id||d.page!==ref.page||d.edition!==ref.edition||
+    d.document!==ref.document||d.sha256!==ref.sha256||!globalThis.crypto?.subtle)return null;
+ if(ref.state==='SOLO_ECHO'&&(echo?.scope!=='ECHO_ONLY'||echo.taxon_id!==ref.id||echo.label!=='Psittacula echo'||
+    echo.standard_confirmed!==false||echo.refs?.[0]?.sha256!==ref.sha256||echo.refs[0].page!==ref.page))return null;
+ const notes=ref.state==='SOLO_ECHO'?echo.details:[d.note];
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(notes)));
+ return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')===ref.notesHash?notes:null;
+}
+async function obFOIArchiveResult72(raw){
+ const key=obStandardWordKey(raw),hit=obStandardLibrary.historical72?.find(x=>key===x.key||key.startsWith(x.key+' '));
+ if(!hit)return false;
+ const {name,ref}=hit,request=++obStandardRequest,root=$('obStandardResults'),add=obFOIAdd63;
+ root.replaceChildren();$('obStandardDetail').replaceChildren();
+ const block=add(root,'section','');block.className='card';block.style.overflowWrap='anywhere';block.dataset.foiArchive72=ref.id;
+ add(block,'h3',name);
+ if(name==='Cyanoramphus novaezelandiae saissetti')add(block,'p','Variante di ricerca. Nel fascicolo la sottospecie compare come saisseti.');
+ const variant=obStandardWordKey($('obStandardMutation').value),suffix=key.slice(hit.key.length).trim();
+ if($('obStandardBreed').value.trim()||[variant,suffix].some(x=>x&&!['ancestrale','tipo selvatico'].includes(x))){
+  add(block,'p','La ricerca riguarda un nome storico. Rimuovi la razza o la varietà per consultare il riferimento originale.');
+  return true;
+ }
+ const status=add(block,'p','Verifica del riferimento FOI…');
+ let notes=null;
+ try{
+  const {data,error}=await sb.from('ob_judging_sheet_templates').select('id,taxon_id,is_current,official_sheet,organization_id,status,source_id,metadata')
+   .eq('source_id','src:foi:psittacidi:scheda-2022').eq('taxon_id',ref.id).eq('is_current',true)
+   .eq('organization_id','FOI').eq('official_sheet',true).eq('status','VERIFIED').range(0,1);
+  if(!error)notes=await obFOIHistoricalEvidence72(ref,data);
+ }catch(e){console.warn('Confronto fra denominazioni FOI non disponibile',e);}
+ if(request!==obStandardRequest)return true;
+ if(!notes){status.textContent='Riferimento storico non disponibile. Riprova dalla ricerca per specie.';return true;}
+ status.textContent=ref.state==='GRAFIA_DA_VERIFICARE'?'Grafia da confermare nel fascicolo.':
+  ref.species==='Forpus spengeli'?'Nel fascicolo manca il testo per questa sottospecie.':'Confronto storico · solo tipo selvatico';
+ add(block,'p','Nel catalogo attuale trovi '+ref.species+'. La consultazione storica non assegna una categoria o una scheda al soggetto.');
+ for(const note of notes)add(block,'p',note);
+ const source=add(block,'p','');
+ obFOILink63(source,obFOIIndexURL69,'Indice FOI · fascicolo '+ref.species.split(' ')[0]);
+ source.querySelector('a').title=ref.document;
+ add(source,'br','');add(source,'small','Ed. '+ref.edition+' · pag. '+ref.page);
+ if(ref.state==='SOLO_ECHO')obFOILink63(add(block,'p',''),'https://www.foi.it/ondulati-ed-altri-psittaciformi','Indice FOI · Psittacula echo');
+ const button=add(block,'button','Consulta '+ref.species+' nel catalogo');
+ button.type='button';button.className='secondary';
+ button.onclick=()=>{$('obStandardSpecies').value=ref.species;obStandardInputChanged('Species');void obSearchStandard();};
+ return true;
+}
+function obFOIBase72(term){
+ return ['','ancestrale','tipo selvatico'].includes(obStandardWordKey(term));
+}
+// Regolamenti e verbali italiani. Solo lettura, anche senza una scheda salvata.
+const obFOIShowSources73={
+ "rgm": "https://www.foi.it/federazione-contatti/statuto-e-regolamenti/regolamento-generale-mostre-109.html",
+ "foto": "https://www.foi.it/news-documenti-pubblicazioni/news/stralcio-verbale-cdf-del-12112026.html",
+ "odg": "https://www.foi.it/federazione-contatti/statuto-e-regolamenti/regolamento-ordine-dei-giudici.html",
+ "odg25": "https://www.foi.it/news-documenti-pubblicazioni/verbali/ordine-dei-giudici/verbale-odg-del-31-gennaio-2025.html",
+ "cdf25": "https://www.foi.it/news-documenti-pubblicazioni/verbali/consiglio-direttivo-federale/verbale-cdf-15-maggio-2025.html",
+ "odg26": "https://www.foi.it/news-documenti-pubblicazioni/verbali/ordine-dei-giudici/verbale-odg-del-7-febbraio-2026.html",
+ "cdf26": "https://www.foi.it/news-documenti-pubblicazioni/verbali/consiglio-direttivo-federale/verbale-cdf-10-11-e-12-aprile-2026.html"
+};
+function obFOIGuide73(){
+ const box=document.createElement('details'),add=obFOIAdd63;
+ box.dataset.foiGuide73='mostre';box.className='v19-judge-note ob-foi-help';
+ add(box,'summary','Mostre FOI · ammissione e giudizio');
+ const topic=(title,body,sources)=>{
+  const part=add(box,'details','');add(part,'summary',title);add(part,'p',body);
+  for(const [id,label] of sources)obFOILink63(add(part,'p',''),obFOIShowSources73[id],label);
+ };
+ topic('Cosa controllo prima dell’ingabbio?',
+  'Verifica il programma della mostra, la provenienza dal tuo allevamento, l’anello federale personale inamovibile e l’annata prevista. Il microchip da solo non basta. Evita segni di riconoscimento. Un’irregolarità può comportare l’esclusione dalla gara o dalla premiazione.',
+  [['rgm','Regolamento generale mostre · artt. 22 e 31']]);
+ topic('Categoria errata o cartellino incompleto?',
+  'Se la categoria è sbagliata, il giudice consulta gli eventuali colleghi della sezione, la corregge e giudica. Se mancano dati obbligatori, deve astenersi. Controlla numero della gabbia, descrizione, categoria e indicazioni richieste dalla commissione tecnica, compresi i parentali per gli ibridi.',
+  [['rgm','Regolamento generale mostre · art. 26'],['odg','Regolamento dell’Ordine dei Giudici · art. 45']]);
+ topic('Quando il giudice deve astenersi?',
+  'Tra i motivi figurano salute precaria, cecità anche parziale, dita che non afferrano il posatoio, mancanza di un arto, un dito o un’unghia e perdita importante o evidente di remiganti o timoniere. Contano anche abilitazione del giudice, specie o razza in concorso, segni identificativi e condizioni ambientali.',
+  [['rgm','Regolamento generale mostre · art. 45']]);
+ topic('Posso pubblicare foto e video sui social?',
+  'Attendi la conclusione dei giudizi prima di pubblicare immagini dei soggetti ingabbiati con numero di gabbia e riferimenti della mostra visibili. La violazione comporta la mancata ammissione o l’esclusione immediata, disposta dal giudice o dal responsabile di giuria.',
+  [['foto','Consiglio direttivo federale · 12 novembre 2026, punto 1']]);
+ topic('Cosa verifico sulla scheda ricevuta?',
+  'Sul modulo federale o sul modello del club autorizzato dalla commissione, controlla numero della gabbia, soggetto, punteggio, data, timbro e firma. Trascrivi i dati ricevuti.',
+  [['rgm','Regolamento generale mostre · artt. 35 e 42']]);
+ topic('Chi può correggere il giudizio?',
+  'Prima dell’ufficializzazione, solo il giudice che ha valutato il soggetto può rettificarne la definizione o la valutazione. Per somme o armonia dello stamm, il comitato interviene anche dopo, d’accordo con il responsabile di giuria o, se assente, con il direttore della mostra.',
+  [['rgm','Regolamento generale mostre · art. 43']]);
+ add(box,'small','Sintesi per le mostre italiane. Consulta i regolamenti e il programma della singola mostra. Fonti verificate il 31 dicembre 2026.');
+ return box;
+}
+// La nota è vincolata alla razza. Il verbale non modifica né il modulo né i punteggi.
+const obFOIRules74={
+ "4a00a2c9-2a71-4d73-a7ae-7bef6947aa68": {
+  "name": "Fife Fancy",
+  "sha256": "d607c332c63962ecc7f312dde152176aa2eca9cb960334f38e0a8fab19a4e721",
+  "title": "Disegno di riferimento",
+  "note": "La commissione ha deliberato di aggiornare il disegno il 17 novembre 2025. Nel verbale di febbraio 2026 riferiva di attendere le tavole complete. La comunicazione riguarda il disegno e lascia invariata la scala dei punti.",
+  "refs": [
+   "odg26"
+  ]
+ },
+ "325389ef-eac4-4d87-9db6-4d47324d674e": {
+  "name": "Lizard",
+  "sha256": "580cfece14dc911018f1de2d0032a60a027c1edaacb15261f4bb3f71d8bb56b4",
+  "open": true,
+  "title": "Unghie e calotta",
+  "note": "Il giudice non valuta il soggetto se le unghie sono bianche, se ci sono pezzature chiare fuori dalla calotta o in caso di supercalotta. Le unghie color carne comportano solo una penalità.",
+  "refs": [
+   "odg25",
+   "cdf25"
+  ]
+ },
+ "7b1c6c3b-58d5-4b84-8c44-14e6abf54170": {
+  "name": "Salentino",
+  "sha256": "5957ab71761fab4ef3d7f1ec1c9aae3cda51e5559baafc09c42771221158c79d",
+  "open": true,
+  "title": "Scala 2026",
+  "note": "Il massimo per la posizione passa da 25 a 20 punti. I primi tre massimi sono 25 per la taglia, 20 per la posizione e 20 per la forma del corpo.",
+  "refs": [
+   "odg26",
+   "cdf26"
+  ]
+ },
+ "c1c7dcb3-ac00-479d-be4e-6de265c10306": {
+  "name": "Ciuffato Tedesco",
+  "sha256": "2c51c90a7b5d591a39fc99ff3164638e5277c96ae1f9cd2099aae2d96f6ac856",
+  "title": "Controllo della taglia",
+  "note": "La commissione ha richiamato i giudici a valutare con attenzione la taglia. Il richiamo di febbraio 2026 non introduce una nuova misura limite.",
+  "refs": [
+   "odg26"
+  ]
+ },
+ "b8927c22-5e39-430a-9099-4b1386798218": {
+  "name": "Gloster Fancy",
+  "sha256": "8ed37c3321e571c6c51dec756dcec0011af245288149a981a7e0e6a4cb60861d",
+  "title": "Portamento delle ali",
+  "note": "Il verbale di febbraio 2026 segnala ali basse, molto lunghe o tenute aperte. La commissione prevede un confronto con i club. Il verbale non fissa una nuova penalità.",
+  "refs": [
+   "odg26"
+  ]
+ },
+ "0ae4f747-e688-46c4-92a7-50d93033182b": {
+  "name": "London Fancy",
+  "sha256": "8a47f0870611dce71e03c08eefd3bef7b63afc9a4fe8d77b881baf70563f9eb1",
+  "open": true,
+  "title": "Ammissione al concorso",
+  "note": "La mutazione Bruno non è ammessa a concorso. La ratifica del 2025 supera la precedente prassi di applicare una penalità.",
+  "refs": [
+   "odg25",
+   "cdf25"
+  ]
+ }
+};
+function obFOIBreed74(root,item,template=false){
+ const entry=obFOIRules74[item?.breed_id];
+ if(!entry||item.taxon_id!=='089be9e7-9f81-4f94-a550-b7843c0d78e3'||item.title!=='Standard FOI - '+entry.name)return;
+ if(template){
+  const grid=obFOIScaleProof(item);
+  if(!item.is_current||!v3092OfficialTemplate(item)||grid?.state!=='FOI_PRINTED_SCALE_CHECKED'||
+     grid.section!=='CFPL'||grid.breed!==entry.name||grid.code!==item.breed_id||grid.sha256!==entry.sha256)return;
+ }else if(!item.is_current||item.source_id!=='src:foi:cfpl:standard-2020')return;
+ const add=obFOIAdd63,box=add(root,'details','');box.dataset.foiBreed74=entry.name;
+ box.className='v19-judge-note ob-foi-help';box.open=!!entry.open;
+ add(box,'summary',entry.name+' · '+entry.title);
+ add(box,'p',entry.note);
+ for(const id of entry.refs){
+  const title={odg25:'Ordine dei Giudici · 31 gennaio 2025',cdf25:'Ratifica federale · 15 maggio 2025',
+   odg26:'Ordine dei Giudici · 7 febbraio 2026',cdf26:'Ratifica federale · 10–12 aprile 2026'}[id];
+  obFOILink63(add(box,'p',''),obFOIShowSources73[id],title);
+ }
+}
+function v19ShowGuide73(anchor,template){
+ if(!anchor)return;
+ const wrap=document.createDocumentFragment();
+ obFOIBreed74(wrap,template,true);wrap.append(obFOIGuide73());anchor.before(wrap);
+}
 function obFOIIndexNames(taxa,rows){
  const names=new Map(),groups=new Map();
  for(const r of rows){
@@ -5633,9 +5914,8 @@ function obFOIIndexNames(taxa,rows){
   if(!entries.every(x=>obFOICheckNames(taxon,x.lookup,x.measures)&&JSON.stringify(x.lookup.rows)===JSON.stringify(doc.rows)))continue;
   for(const row of doc.rows){
    const [original,updated,,it]=row;
-   const expanded=it.replace(/^Insep\.\s*/i,'Inseparabile ').replace(/^Papp\.\s+/i,'Pappagallo ').replace(/^Parr\.\s+/i,'Parrocchetto ');
    // Una singola parte di un nome scientifico non identifica la specie.
-   for(const name of new Set([original,/^[A-Z]\S+\s+\S/.test(updated)?updated:'',it,expanded])){
+   for(const name of new Set([original,/^[A-Z]\S+\s+\S/.test(updated)?updated:'',...obFOINamesIT72(it)])){
     const key=obStandardWordKey(name);
     if(!key)continue;
     if(!names.has(key))names.set(key,new Map());
@@ -5702,6 +5982,8 @@ async function obLoadStandardLibrary(){
  const ctn70=await obFOIRead70(sourceMap.get(obFOISource70)).catch(()=>[]);
  const opNames=obFOINames70(taxonMap,obFOIIndexNames(taxonMap,opRows),opRows,ctn70);
  obStandardLibrary={index69,opNames,ctn70,criteriaByStandard,versions:versions.filter(v=>obItalianStandardAllowed(v,sourceMap)),taxa:taxonMap,breeds:map(breeds.filter(b=>b.status!=='HISTORICAL'&&b.status!=='SUPERSEDED')),mutations:map(mutations.filter(m=>m.status!=='SUPERSEDED')),variants:map(variants.filter(v=>v.active)),sources:sourceMap};
+ obStandardLibrary.historical72=obFOIArchiveNames72();
+ $('obFOIHelp73').replaceChildren(obFOIGuide73());
  obFOIPicker69(index69);
  }
  obStandardInputChanged();
@@ -6040,6 +6322,12 @@ function obStandardSuggest(kind,showAll=false){
  }
  const priority=k=>kind==='Species'&&opHits.has(unique.get(k)?.id)&&obStandardWordKey(opHits.get(unique.get(k).id).name)===keyPart?1:0;
  const archive=kind==='Species'&&keyPart?obFOIExtraOP63().filter(x=>x.terms.some(term=>term.includes(keyPart))):[];
+ const historical=kind==='Species'&&keyPart.length>=4?(obStandardLibrary.historical72||[]).filter(e=>e.key.includes(keyPart)):[];
+ for(const {name} of historical){
+  const button=obFOIAdd63(box,'button',name+' · Archivio FOI');
+  button.type='button';button.className='ob-inline-suggestion';
+  button.onclick=()=>{$('obStandardSpecies').value=name;obStandardInputChanged('Species');};
+ }
  for(const {doc,terms} of archive){
   const button=document.createElement('button');button.type='button';button.className='ob-inline-suggestion';
   button.textContent=doc.names[0]+' · '+doc.scientific+' · Archivio FOI';
@@ -6072,7 +6360,7 @@ function obStandardSuggest(kind,showAll=false){
   button.type='button';button.className='ob-inline-suggestion';
   button.onclick=()=>{$('obStandardSpecies').value=name;obStandardInputChanged('Species');};
  }
- if(!labels.length&&!archive.length&&!list.length&&!unlinked.length)box.textContent="Nessuna voce corrispondente nel catalogo.";
+ if(!labels.length&&!historical.length&&!archive.length&&!list.length&&!unlinked.length)box.textContent="Nessuna voce corrispondente nel catalogo.";
  box.classList.remove('hidden');
 }
 function obStandardWordKey(v){
@@ -6399,6 +6687,7 @@ async function obSearchStandard(){
  if(!obStandardLibrary)await obLoadStandardLibrary();
  if(obStandardLibrary){
   const raw=$('obStandardSpecies').value;
+  if(await obFOIArchiveResult72(raw))return;
   if(obFOIArchiveResult63(raw)||obFOISeparateResult69(raw)||obFOISeparate70(raw))return;
   const parsed=obStandardResolveCombined($('obStandardSpecies').value,$('obStandardBreed').value,$('obStandardMutation').value);
   $('obStandardSpecies').value=parsed.species;$('obStandardBreed').value=parsed.breed;$('obStandardMutation').value=parsed.mutation;
@@ -6434,6 +6723,7 @@ function obRenderStandardLibrary(){
    const judging=document.createElement('div');root.append(judging);void obRenderStandardJudging(null,judging,obStandardRequest,{taxon_id:taxon.id,title:taxon.common_name});
   }
  }
+ if(rows.length===1&&result.mode==='FALLBACK')obFOIBreed74(root,rows[0]);
  if(rows.length===1&&result.mode!=='FALLBACK'){void obOpenStandard(rows[0].id);return;}
  for(const v of rows){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=v.title+' — '+(v.metadata?.learning_reference?.edition||v.version_label||'Edizione non indicata')+' — '+obStandardScopeLabel(v);b.onclick=()=>obOpenStandard(v.id);const p=document.createElement('p');p.append(b);root.append(p);}
 }
@@ -6484,7 +6774,7 @@ function obFOIHistoricalNames(taxon,sheets,term,container){
   }
  }
 }
-function obFOIIndexNotice(info,taxon,container){
+function obFOIIndexNotice(info,taxon,container,term=''){
  if(!info||info.taxon_id!==taxon?.id||info.scientific_name!==taxon?.scientific_name||
     info.standard_confirmed!==false||info.category_confirmed!==false)return;
  const box=document.createElement('section');
@@ -6497,7 +6787,7 @@ function obFOIIndexNotice(info,taxon,container){
  add(box,'h4','Riscontro nell’elenco FOI · '+info.label);
  add(box,'p',info.note);
  link(box,'Apri l’elenco della Federazione',info.index_url);
- if(info.details?.length){
+ if(info.details?.length&&(info.scope!=='ECHO_ONLY'||(obFOIBase72(term)&&!$('obStandardBreed')?.value.trim()))){
   const details=add(box,'details','');
   add(details,'summary',info.scope==='ECHO_ONLY'?'Solo per la forma echo · misure discordanti':'Verbali storici FOI · 2018 e 2020');
   add(details,'p','Queste note restano separate dallo standard corrente e non determinano il punteggio.');
@@ -6761,7 +7051,9 @@ function obFOIOPGroup(container,taxon,sheets,term){
  if(d.state==='RICERCA_APERTA'){
   add(box,'p','Nei 23 fascicoli FOI esaminati non è stato identificato un testo individuale per '+d.scientific+'. La ricerca resta aperta.');
  }
- if(d.note)add(box,'p',d.note);
+ if(d.state==='RANGO_DIVERSO'&&(!obFOIBase72(term)||$('obStandardBreed')?.value.trim()))
+  add(box,'p','Il riferimento storico alla sottospecie non descrive la varietà cercata.');
+ else if(d.note)add(box,'p',d.note);
  if(d.state==='SOLO_ECHO')add(box,'p','Il riferimento riguarda solo echo. Verifica la sottospecie del soggetto.');
  if(d.document){
   link(box,d.document+' · ed. '+d.edition+' · pag. '+d.page,'https://www.foi.it/standard-ondulati-ed-altri-psittaciformi-2026');
@@ -6901,7 +7193,7 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
    const info=populated[0].metadata?.foi_italia_scope_block43;
    if(info&&populated.every(t=>t.metadata?.foi_italia_scope_block43?.taxon_id===taxon.id)){
     if(info.scope==='HISTORICAL_MINUTES_ONLY')obFOIHistoricalNames(taxon,populated,requested,container);
-    obFOIIndexNotice(info,taxon,container);
+    obFOIIndexNotice(info,taxon,container,requested);
    }
    else if(!opGroup&&taxon.group_code==='PSITTACIFORMI'&&!populated[0].metadata?.foi_italia_gap_block35){
     const p=add(container,'p','La FOI prevede anche categorie che raggruppano più specie. Il solo modulo di gruppo non dimostra che manchi uno standard individuale. ');
@@ -7151,6 +7443,7 @@ async function obOpenStandard(id){
   const primary=described.filter(c=>!supplemental(c));
   const supplementary=described.filter(supplemental);
   add(root,'h3',profile?'Canarino di colore · '+profile.name:v.title);
+  if(!profile&&!$('obStandardResults').querySelector('[data-foi-breed74]'))obFOIBreed74(root,v);
   if(sourceRef){
    add(root,'p',sourceRef.edition+' · '+(profile?'criteri selezionati':('pag. '+sourceRef.pages)));
    if(sourceRef.scope)add(root,'p',sourceRef.scope);
@@ -14182,7 +14475,8 @@ function v19GroupReference64(anchor,route){
   add(box,'p',({GRUPPO:'Le righe si riferiscono al gruppo.',SPECIE:'Le righe si riferiscono alla specie.',CONDIZIONE:'Controlla la denominazione o la forma sulla scheda.'})[level]+
    ' La varietà può avere una categoria diversa. Verifica il programma della mostra prima dell’iscrizione.');
   if(efi&&info.note)add(box,'p',info.note);
-  if(op&&info.note&&info.state!=='OMISSIONE_EDIZIONE')add(box,'p',info.note);
+  if(op&&info.note&&info.state!=='OMISSIONE_EDIZIONE'&&
+     (info.state!=='RANGO_DIVERSO'||(obFOIBase72(route.variant)&&!route.ctnForm70)))add(box,'p',info.note);
   obFOIShowCodes(box,refs,'Riferimenti italiani 2026');
  }else if(details?.ctn){
   obFOIShow66Card(box,details);
@@ -14285,6 +14579,7 @@ function v19JudgeShowHistory(message=""){
  const current=v19JudgeAuto?.template;
  v19CompetitionNotice($("v19JudgeNew").parentElement,v19JudgeAuto,true);
  v19GroupReference64($("v19JudgeNew").parentElement,v19JudgeAuto);
+ v19ShowGuide73($("v19JudgeNew").parentElement,current);
  const warning=obFOIManualNote(current);
  const club=current?.source_id==='src:foi:canto:timbrado';
  if(club)$('v19JudgeNew').textContent='Trascrivi la scheda ricevuta';
@@ -14347,6 +14642,7 @@ function v19RenderSchedaGiudizio(reason=""){
  if(!record)v19CompetitionNotice($("v19JudgeBack").parentElement,route,false);
  if(!record)v19GroupReference64($("v19JudgingRows")?.closest("table"),
    paper?.kind==='deroptyus'&&v19JudgeAuto?.template?.id===paper.base_template_id?v19JudgeAuto:route);
+ if(!record)v19ShowGuide73($("v19JudgingRows")?.closest("table"),t);
  const notice=paper?.note||(!record&&obFOIManualNote(t));
  if(notice){
   const note=document.createElement('p');note.textContent=notice;
