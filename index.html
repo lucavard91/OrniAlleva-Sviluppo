@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.119"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.120"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -3147,7 +3147,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.119";
+const OB_APP_VERSION="34.18.120";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3224,7 +3224,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.119","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["Puoi cercare più nomi italiani per esteso. Sette grafie degli psittaciformi portano al confronto storico con la fonte FOI.","In Standard e Scheda FOI trovi le regole su ingabbio, cartellino, foto e giudizi.","Sei razze di canarini hanno note dedicate, compresi il Lizard, il London Fancy e la scala 2026 del Salentino."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.120","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["Per 338 specie trovi lo stato della ricerca FOI e un accesso diretto alle griglie di gruppo.","Per il Bossù Belga indica dove compare la coda. Per il Malinois scegli se il giudice ha valutato Schokkel o Woutes.","Per il Timbrado Classico e Floreado distingui lo standard ratificato dalla scheda del club."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -6136,7 +6136,7 @@ function obFOIEFIResearch(container,taxon,sheets){
   add(block,'p',d.note);
   add(block,'p',d.document+' · pag. '+d.page).style.overflowWrap='anywhere';
  }
- add(block,'p','Nei 114 fascicoli EFI esaminati non è stata individuata una scheda descrittiva dedicata a '+d.scientific+'. Rimangono da verificare altri nomi ed edizioni.');
+ add(block,'p','Nei 115 fascicoli EFI esaminati, inclusa la tavola del Padda, non è stata individuata una scheda descrittiva dedicata a '+d.scientific+'. Rimangono da verificare altri nomi ed edizioni.');
  const a=add(block,'a','Consulta i fascicoli EFI sul sito FOI');
  a.href='https://www.foi.it/standard-estrildidi-fringillidi-ibridi-ed-affini';a.target='_blank';a.rel='noopener noreferrer';
 }
@@ -6719,7 +6719,7 @@ function obRenderStandardLibrary(){
  if(!rows.length&&filters.taxa.size===1){
   const taxon=obStandardLibrary.taxa.get([...filters.taxa][0]);
   if(taxon&&['EFI','PSITTACIFORMI'].includes(taxon.group_code)){
-   const note=document.createElement('p');note.textContent='Qui puoi consultare la griglia del gruppo. La categoria di concorso della varietà va verificata a parte.';root.append(note);
+   if(result.mode==='NONE')count.textContent='Griglia di gruppo FOI · Descrizione individuale da verificare';
    const judging=document.createElement('div');root.append(judging);void obRenderStandardJudging(null,judging,obStandardRequest,{taxon_id:taxon.id,title:taxon.common_name});
   }
  }
@@ -7187,6 +7187,7 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
   const populated=rows.filter(t=>obFOICheckedCriteria(t,(fields.data||[]).filter(f=>f.template_id===t.id)).length>0);
   if(!populated.length){container.textContent='Scheda ufficiale di giudizio non confermata per questo riferimento. Nessun punteggio ricostruito o non verificato viene mostrato.';return;}
   if(!id&&standardOverride&&taxon&&!obStandardLibrary.versions.some(v=>v.taxon_id===taxon.id)){
+   obFOIGroup75(container,taxon,populated);
    obFOIColourHistory63(container,taxon,populated,requested);
    obFOIEFIResearch(container,taxon,populated);
    const opGroup=obFOIOPGroup(container,taxon,populated,requested);
@@ -7206,6 +7207,7 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
    if(sheet.source_id==='src:foi:canto:timbrado')continue;
    const section=add(container,'details','');
    const meta=v3092Meta(sheet),proof=obFOIScaleProof(sheet),gap=meta.foi_italia_gap_block35;
+   if(container.querySelector('[data-foi-group75]'))section.dataset.grid75=populated.indexOf(sheet);
    section.open=preferred?meta.grid_code===preferred:populated.length<=2;
    add(section,'summary','Scheda di giudizio · '+sheet.title);
    if(v19PaperSource(sheet)?.kind==='deroptyus')add(section,'p','Qui sotto trovi la griglia G. Se sul foglio compare la voce Ciuffo, confronta la scheda H nella ricerca per specie senza varietà.');
@@ -14441,6 +14443,40 @@ function obFOIOrganetto67(box,taxon,proof){
  });
 }
 // Mostra solo il contesto della griglia, senza assegnare d'ufficio una categoria.
+function obFOIScope75(taxon,t){
+ const efi=taxon?.group_code==='EFI',m=v3092Meta(t);
+ const d=efi?m.foi_italia_efi_scope60:m.foi_italia_op_scope58;
+ if(!taxon?.active||!t?.is_current||!v3092OfficialTemplate(t)||t.taxon_id!==taxon.id||
+    !(efi||taxon.group_code==='PSITTACIFORMI')||t.source_id!==(efi?'src:foi:efi:scheda-2026-09-07':'src:foi:psittacidi:scheda-2022')||
+    obFOIScaleProof(t)?.state!=='FOI_PRINTED_SCALE_CHECKED'||d?.issuer!=='FOI'||d.taxon_id!==taxon.id||
+    d.scientific!==taxon.scientific_name||d.standard_confirmed!==false||d.category_confirmed!==false)return;
+ const notes=new Map([
+  ['RICERCA_APERTA','La ricerca di una descrizione FOI specifica resta aperta.'],
+  ['CITAZIONE_INDIRETTA','Il fascicolo cita questa specie nel testo dedicato a un’altra specie.'],
+  ['OMISSIONE_EDIZIONE','La specie manca nell’edizione indicata. Verifica le altre edizioni.'],
+  ['RANGO_DIVERSO','La fonte usa un rango tassonomico diverso. La corrispondenza resta da confermare.'],
+  ['GRAFIA_DA_VERIFICARE','La grafia nella fonte richiede una verifica prima di associare la descrizione.'],
+  ['SOLO_ECHO','Il riferimento riguarda soltanto la forma echo. Non si estende automaticamente alle altre forme.']
+ ]);
+ if(notes.has(d.state))return {state:d.state,note:notes.get(d.state)};
+}
+function obFOIGroup75(container,taxon,sheets){
+ const scope=obFOIScope75(taxon,sheets[0]);
+ if(!scope||sheets.length!==(taxon.group_code==='EFI'?2:1)||!sheets.every(t=>obFOIScope75(taxon,t)?.state===scope.state))return;
+ const box=document.createElement('div');
+ box.dataset.foiGroup75=taxon.id;box.dataset.scope=scope.state;
+ obFOIAdd63(box,'strong',taxon.common_name+' · '+taxon.scientific_name);
+ obFOIAdd63(box,'p',scope.note+' Verifica la categoria nel programma della mostra.');
+ sheets.forEach((t,i)=>{
+  const button=obFOIAdd63(box,'button',sheets.length===1?'Vai alla griglia di gruppo':'Vai alla griglia · '+t.title);
+  button.type='button';button.className='secondary';button.style.whiteSpace='normal';
+  button.onclick=()=>{
+   const section=container.querySelector('[data-grid75="'+i+'"]');
+   if(section){section.open=true;section.tabIndex=-1;section.focus({preventScroll:true});section.scrollIntoView({block:'start'});}
+  };
+ });
+ container.prepend(box);
+}
 function v19GroupReference64(anchor,route){
  const t=route?.template,taxon=route?.taxon,meta=v3092Meta(t);
  if(!anchor||!taxon?.active||!t?.is_current||!v3092OfficialTemplate(t)||t.taxon_id!==taxon.id||
@@ -14469,6 +14505,7 @@ function v19GroupReference64(anchor,route){
  const ctn=offer&&obFOIFormAllowed70(t,offer,route.ctnForm70)?offer:null;
  add(box,'summary',refs.length||details?.ctn||alias||special||ctn?'Griglia di gruppo e categorie FOI 2026':'Come leggere la griglia di gruppo');
  add(box,'strong',taxon.scientific_name);
+ const scope75=obFOIScope75(taxon,t);if(scope75)add(box,'p',scope75.note);
  add(box,'p','Questa griglia è condivisa da più specie. Trascrivi i valori riportati dal giudice.');
  if(refs.length){
   const level=efi?info.scope:'GRUPPO';
@@ -14511,7 +14548,7 @@ function v19PaperSource(t){
     proof.document==='Bossu_belga_08_2023.pdf'&&m.review==='FOI_TAIL_CONFLICT'&&
     JSON.stringify(m.printed_rows)===JSON.stringify([['Posizione',40],['Forma del corpo',25],['Testa e collo',15],['Piumaggio e coda',10],['Taglia',5],['Zampe',5]])){
   return {kind:'bossu',proof,rows:m.printed_rows,label:'Dove compare la coda sulla tua scheda?',
-   options:[['base','Con le zampe · 5 punti'],['bossu','Con il piumaggio · 10 punti (modulo 2023)']]};
+   options:[['','Scegli la voce con la coda'],['base','Con le zampe · 5 punti'],['bossu','Con il piumaggio · 10 punti (modulo 2023)']]};
  }
  if(t.source_id==='src:foi:canto:malinois'&&proof.state==='FOI_PRINTED_SCOPE_DIFFERENCE'&&
     proof.sha256==='67f38e56bb280ae922891c0cb7091950190444bf4ff518f8a985701fc3d7ba14'&&
@@ -14519,7 +14556,7 @@ function v19PaperSource(t){
     Array.isArray(m.printed_extra)&&m.printed_extra.length===2&&m.printed_extra.every((x,i)=>
      x?.printed_min===3&&x.printed_max===[9,6][i]&&x.label===['SCHOKKEL','WOUTES'][i])){
   return {kind:'malinois',proof,rows:m.printed_extra,label:'Quali di queste voci hanno un punteggio?',
-   options:[['base','Nessuna delle due'],['schokkel','Solo Schokkel'],['woutes','Solo Woutes'],['both','Schokkel e Woutes']]};
+   options:[['','Confronta la scheda ricevuta'],['base','Nessuna delle due'],['schokkel','Solo Schokkel'],['woutes','Solo Woutes'],['both','Schokkel e Woutes']]};
  }
 }
 function v19PaperPicker(anchor,t){
@@ -14539,9 +14576,9 @@ function v19PaperRoute(route,key){
   const name=v3092Meta(t).selection_label;
   if(!['Timbrado Classico','Timbrado Floreado'].includes(name))return null;
   paper={kind:'timbrado',title:name,label:'Copia del club · '+name,
-   note:'Manca il confronto con il modulo originale FOI. Voci e massimi provengono dalla copia del club. Trascrivi i punti solo se la scheda ricevuta corrisponde. Il totale va copiato dal giudizio.'};
+   note:'La FOI ha ratificato lo standard. Manca il confronto con il modulo originale FOI. Voci e massimi provengono dalla copia del club. Trascrivi i punti solo se la scheda ricevuta corrisponde. Il totale va copiato dal giudizio.'};
  }else{
-  if(source?.kind==='deroptyus'&&!key)return null;
+  if(source&&!key)return null;
   if(!key||key==='base')return route;
   if(!source?.options.some(([k])=>k===key))return null;
   const {kind,rows,proof}=source;
@@ -14598,7 +14635,7 @@ function v19JudgeShowHistory(message=""){
  }
  $("v19JudgeNew").onclick=()=>{if(v19JudgeBusy)return;v19JudgeMode="new";v19JudgeRecord=null;const selected=choices.find(x=>x.template.id===$("v19EFIGrid")?.value);if(v19JudgeAuto?.explicitChoice&&!selected){v19JudgeMode="history";v19JudgeMessage("Seleziona la griglia di giudizio prima di continuare.");return;}const base=selected||(v19JudgeAuto?.template?v19JudgeAuto:null);
   v19JudgingRoute=v19PaperRoute(base,$('v19PaperChoice')?.value);
-  if(base&&!v19JudgingRoute){v19JudgeMode='history';v19JudgeMessage(v19PaperSource(base.template)?.kind==='deroptyus'?'Scegli la scheda G o H che hai ricevuto.':'Il modulo non corrisponde alla griglia. Riapri la scheda e controlla le voci.');return;}
+  if(base&&!v19JudgingRoute){v19JudgeMode='history';v19JudgeMessage(v19PaperSource(base.template)?.kind==='deroptyus'?'Scegli la scheda G o H che hai ricevuto.':({bossu:'Indica se la coda compare con le zampe o con il piumaggio.',malinois:'Indica quali voci hanno un punteggio oppure scegli Nessuna delle due.'})[v19PaperSource(base.template)?.kind]||'Il modulo non corrisponde alla griglia. Riapri la scheda e controlla le voci.');return;}
   v19JudgingCriteria=v19JudgingRoute?.criteria||[];v19RenderSchedaGiudizio();v19JudgeScrollTop();};
  v19JudgeScrollTop();
 }
@@ -14618,7 +14655,7 @@ function v3092BindManual(){const tax=$("v3092ManualTaxonText"),breed=$("v3092Man
  const input={specie:tax.value,razza:breed.value,mutazione:mut.value,sesso:$("v3092ManualSex")?.value};
  if(v3092NormKey(input.specie)!==v3092NormKey(current.specie)||v3092NormKey(input.razza)!==v3092NormKey(current.razza)||!obMutationDisplayMatches(input.mutazione,v3092SubjectMutation(current),current.specie)||v3092SubjectSex(input)!==v3092SubjectSex(current)){obAvviso("Per cambiare specie, razza, mutazione o sesso, modifica prima i dati del soggetto. La scheda di giudizio deve corrispondere al soggetto registrato.");return;}
  const resolved=await v19ResolveForTranscription(current);
- if(resolved?.explicitChoice||v19PaperSource(resolved?.template)?.kind==='deroptyus'){obAvviso("Torna allo storico e seleziona la griglia riportata sulla scheda ricevuta.");return;}
+ if(resolved?.explicitChoice||v19PaperSource(resolved?.template)){obAvviso("Torna allo storico e seleziona la griglia riportata sulla scheda ricevuta.");return;}
  if(!resolved?.template){obAvviso(resolved?.reason==="AMBIGUOUS"?"Più schede corrispondono ai dati inseriti.":"Nessuna scheda verificata disponibile per questa combinazione.");return;}
  v19JudgingRoute=v19PaperRoute({...resolved,mode:"MANUAL"});
  if(!v19JudgingRoute)return;v19JudgingCriteria=v19JudgingRoute.criteria;v19RenderSchedaGiudizio();

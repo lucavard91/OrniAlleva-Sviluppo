@@ -74,6 +74,32 @@ let browser;
  }
  // UI_CASES
  assert.deepEqual(setup,[202,40,689,458]);
+ const checks83=await page.evaluate(async()=>{
+  const c=obStandardLibrary,errors=[];
+  let species=0,grids=0;
+  for(const t of c.taxa.values()){
+   if(c.versions.some(v=>v.taxon_id===t.id))continue;
+   species++;
+   $('obStandardSpecies').value=t.scientific_name;obStandardInputChanged('Species');await obSearchStandard();
+   await new Promise(resolve=>setTimeout(resolve,0));
+   const root=$('obStandardResults'),box=root.querySelector('[data-foi-group75]');
+   const buttons=box?.querySelectorAll('button')||[];
+   if(box?.dataset.foiGroup75!==t.id||buttons.length!==(t.group_code==='EFI'?2:1)){
+    errors.push([t.scientific_name,root.textContent.slice(0,64)]);continue;
+   }
+   buttons.forEach((b,i)=>{
+    const s=root.querySelector('[data-grid75="'+i+'"]');
+    if(!s){errors.push([t.scientific_name,i]);return;}
+    s.open=false;b.click();
+    if(!s.open||document.activeElement!==s||!s.querySelector('table'))errors.push([t.scientific_name,i,'apertura']);
+    grids++;
+   });
+  }
+  $('obStandardSpecies').value='';obStandardInputChanged('Species');
+  return {species,grids,errors};
+ });
+ console.log('Griglie dai nomi scientifici',checks83.species,checks83.grids,checks83.errors.length,checks83.errors.slice(0,6));
+ assert.deepEqual(checks83,{species:338,grids:379,errors:[]});
  const report74=await page.evaluate(async()=>{
   const c=obStandardLibrary,errors=[],forms=[],docs=c.historical72;
   const guide=$('obFOIHelp73').querySelector('[data-foi-guide73]');
@@ -494,7 +520,9 @@ let browser;
      if(!sel.value||$('v19PaperChoice')||!$('v19JudgingContent').textContent.includes('Copia del club'))fail('scelta canto');
     }else{
      const sel=$('v19PaperChoice');
-     if(!sel||sel.value!=='base'||sel.options.length!==(bossu?2:4))throw Error('Selettore '+breed);
+     if(!sel||sel.value||sel.options.length!==(bossu?3:5))throw Error('Selettore '+breed);
+     $('v19JudgeNew').click();
+     if(v19JudgeMode!=='history'||$('v19JudgingRows')||!$('v19JudgeStatus').textContent.includes('Indica'))fail('scelta richiesta');
      const bad=structuredClone(v19JudgeAuto);
      obFOIScaleProof(bad.template).sha256='incompatibile';
      if(v19PaperSource(bad.template)||v19PaperRoute(bad,bossu?'bossu':'both'))fail('impronta');
@@ -552,7 +580,7 @@ let browser;
     $('v19JudgeNotes').value='Verifica simulata';
     await v19SalvaSchedaGiudizio();
     if(row.note!=='Verifica simulata'||JSON.stringify(row.template_snapshot)!==original||
-       (manual&&!club&&$('v19PaperChoice')?.value!==(der?'':'base'))||JSON.stringify(v19JudgeAuto)!==before)fail('modifica');
+       (manual&&!club&&$('v19PaperChoice')?.value!=='')||JSON.stringify(v19JudgeAuto)!==before)fail('modifica');
     v19ChiudiSchedaGiudizio();checked++;
    }
   }finally{leggi=read;sb.from=from;utenteCorrente=session;v19ChiudiSchedaGiudizio();}
@@ -1448,7 +1476,7 @@ let browser;
  ['Tordo bottaccio',2,/nidificazione/],
  ['Becco di piombo',2,/documento sul Passero/],
  ['Tortora zebrata',2,/scheda della Tortora diamantina/],
- ['Merlo',2,/114 fascicoli EFI/],
+ ['Merlo',2,/115 fascicoli EFI/],
  ['Conuro di Hispaniola',0,/Scegli il nome scientifico/],
  ['Pappagallo dei fichi petto giallo',0,/Scegli il nome scientifico/],
  ['Conuro dipinto cappuccio rosso',1,/Pyrrhura roseifrons parvifrons/],
@@ -1670,6 +1698,7 @@ let browser;
      ok=ok&&!auto?.explicitChoice&&(typeof expected==='string'?auto?.template?.metadata?.grid_code===expected:expected.test(auto?.template?.title));
     }
     const chosen=sel?.value||auto?.template?.id;
+    if($('v19PaperChoice'))$('v19PaperChoice').value='base';
     $('v19JudgeNew').click();
     const fields=modal.querySelectorAll('input[data-score]').length;
     if(!ok||!chosen||v19JudgingRoute?.template?.id!==chosen||!fields||fields!==v19JudgingCriteria.length||(note&&!note.test(modal.textContent))){
@@ -1710,7 +1739,7 @@ let browser;
   const render=(t,template)=>{
    const picker=$('v19EFIGrid');
    if(picker)picker.value=template.id;
-   if(t.scientific_name==='Deroptyus accipitrinus')$('v19PaperChoice').value='base';
+   if($('v19PaperChoice'))$('v19PaperChoice').value='base';
    $('v19JudgeNew').click();
    const inputs=[...$('v19JudgingModal').querySelectorAll('#v19JudgingRows input[data-score]')];
    assertGuide(template);
