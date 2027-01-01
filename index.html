@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.120"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.121"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2132,7 +2132,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_056_963496f37a.jpg" alt=""> <span>Standard FOI</span></h2></div>
   <div class="card">
     <h3>Ricerca standard per specie, razza e varietà</h3>
-    <p>Puoi scrivere il nome completo, per esempio Canarino giallo intenso, oppure scegliere specie, razza e varietà. Premi Cerca standard per leggere le caratteristiche e consultare la scheda FOI disponibile.</p>
+    <p>Cerca per nome completo, ad esempio «Canarino giallo intenso», oppure scegli specie, razza e varietà. Se trovi solo la griglia di gruppo, la descrizione individuale resta da verificare.</p>
     <label for="obStandardSpecies">Specie</label>
     <div class="ob-catalog-field">
       <input id="obStandardSpecies" type="text" autocomplete="off" placeholder="Specie o nome completo" oninput="obStandardInputChanged('Species');obStandardSuggest('Species')" onfocus="obStandardSuggest('Species')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardSpeciesHints').classList.add('hidden')">
@@ -3147,7 +3147,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.120";
+const OB_APP_VERSION="34.18.121";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3224,7 +3224,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.120","title":"OrniAlleva Sviluppo — Standard e schede FOI","notes":["Per 338 specie trovi lo stato della ricerca FOI e un accesso diretto alle griglie di gruppo.","Per il Bossù Belga indica dove compare la coda. Per il Malinois scegli se il giudice ha valutato Schokkel o Woutes.","Per il Timbrado Classico e Floreado distingui lo standard ratificato dalla scheda del club."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.121","title":"OrniAlleva Sviluppo — Standard e schede FOI Italia","notes":["In Standard FOI puoi cercare il nome completo e distinguere le descrizioni individuali dalle griglie di gruppo.","Consulta le fonti italiane, le categorie di mostra e le griglie di giudizio collegate ai soggetti.","Per Bossù e Malinois scegli le voci della scheda ricevuta. Per il Timbrado trovi indicata la provenienza del modulo."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
