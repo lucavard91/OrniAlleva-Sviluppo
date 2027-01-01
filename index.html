@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.121"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.122"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -2132,10 +2132,10 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
   <div class="page-title"><h2 class="ob-icon-title"><img class="ob-section-icon" src="assets_embedded/assets_embedded/ob_asset_056_963496f37a.jpg" alt=""> <span>Standard FOI</span></h2></div>
   <div class="card">
     <h3>Ricerca standard per specie, razza e varietà</h3>
-    <p>Cerca per nome completo, ad esempio «Canarino giallo intenso», oppure scegli specie, razza e varietà. Se trovi solo la griglia di gruppo, la descrizione individuale resta da verificare.</p>
-    <label for="obStandardSpecies">Specie</label>
+    <p>Cerca una razza, ad esempio «Bossù Belga», oppure il nome completo, come «Canarino giallo intenso». Se trovi solo la griglia di gruppo, la descrizione individuale resta da verificare.</p>
+    <label for="obStandardSpecies">Specie o nome completo</label>
     <div class="ob-catalog-field">
-      <input id="obStandardSpecies" type="text" autocomplete="off" placeholder="Specie o nome completo" oninput="obStandardInputChanged('Species');obStandardSuggest('Species')" onfocus="obStandardSuggest('Species')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardSpeciesHints').classList.add('hidden')">
+      <input id="obStandardSpecies" type="text" autocomplete="off" placeholder="Specie, razza o nome completo" oninput="obStandardInputChanged('Species');obStandardSuggest('Species')" onfocus="obStandardSuggest('Species')" onkeydown="if(event.key==='Escape')document.getElementById('obStandardSpeciesHints').classList.add('hidden')">
       <button type="button" class="ob-catalog-open" onclick="obStandardSuggest('Species',true)" aria-label="Seleziona specie">›</button>
     <div id="obStandardSpeciesHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti specie"></div>
     </div>
@@ -3147,7 +3147,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.121";
+const OB_APP_VERSION="34.18.122";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3224,7 +3224,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.121","title":"OrniAlleva Sviluppo — Standard e schede FOI Italia","notes":["In Standard FOI puoi cercare il nome completo e distinguere le descrizioni individuali dalle griglie di gruppo.","Consulta le fonti italiane, le categorie di mostra e le griglie di giudizio collegate ai soggetti.","Per Bossù e Malinois scegli le voci della scheda ricevuta. Per il Timbrado trovi indicata la provenienza del modulo."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.122","title":"OrniAlleva Sviluppo — Standard e schede FOI Italia","notes":["In Standard FOI puoi scrivere direttamente una delle 40 razze, ad esempio Bossù Belga o Fife Fancy.","Per il Bossù trovi sei voci con pregi e difetti. Puoi cercare separatamente Timbrado Classico e Timbrado Floreado.","Per il Malinois consulta le fasce dei 10 tour e i suggerimenti mentre trascrivi il giudizio. Il totale resta quello del giudice."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -5970,7 +5970,7 @@ async function obLoadStandardLibrary(){
  const [versions,taxa,breeds,mutations,sources,criterionIndex,variants,opRows]=await Promise.all([
  obStandardRows('ob_standard_versions','id,organization_id,title,taxon_id,breed_id,mutation_id,exhibition_variant_id,form_id,status,is_current,version_label,source_id,metadata'),
  obStandardRows('ob_taxa','id,common_name,scientific_name,aliases,rank,group_code,active,metadata'),
- obStandardRows('ob_breeds','id,taxon_id,name,aliases,status,metadata'),obStandardRows('ob_mutations','id,taxon_id,breed_id,name,aliases,status,metadata'),
+ obStandardRows('ob_breeds','id,taxon_id,name,aliases,status,metadata,group_code'),obStandardRows('ob_mutations','id,taxon_id,breed_id,name,aliases,status,metadata'),
  obStandardRows('ob_sources',obFOIFields70+',title,version_label,supplement:metadata->foi_italia_supplement63,index69:metadata->foi_italia_op_index69'),
  obStandardRows('ob_standard_criteria','id,standard_version_id,criterion_name,metadata'),
  obStandardRows('ob_exhibition_variants','id,taxon_id,form_id,name,aliases,active,metadata'),obFOILoadNames()]);
@@ -6291,7 +6291,15 @@ function obStandardSuggest(kind,showAll=false){
     for(const p of obFOIOPEntries(v))if(!p.mutation_id&&!p.variant_id)rows.push({name:p.name,aliases:p.aliases,exhibitionVariant:true});
    }
   }
-  const ids=new Set([...obStandardLibrary.breeds.values()].filter(b=>obStandardNames("Breed",b).includes(breed)).map(b=>b.id));
+  const ids=new Set([...obStandardLibrary.breeds.values()].filter(b=>taxa.has(b.taxon_id)&&obStandardNames("Breed",b).includes(breed)).map(b=>b.id));
+  const song=obStandardLibrary.taxa.get([...taxa][0]);
+  if(taxa.size===1){
+   for(const e of obFOIBreedEntries84()){
+    const direct=!breed&&song?.group_code==='CANTO'&&obStandardNames('Species',song).some(n=>e.keys.has(obStandardWordKey(n+' '+e.mutation)));
+    if(!e.mutation||(!ids.has(e.id)&&!direct))continue;
+    rows.push({name:e.mutation,exhibitionVariant:true});
+   }
+  }
   rows=rows.filter(r=>!r.breed_id||ids.has(r.breed_id));
   if(!breed||/canarin[oi] di colore/.test(breed))rows.push(...[...(obStandardLibrary.variants?.values()||[])].filter(r=>taxa.has(r.taxon_id)).map(r=>({...r,exhibitionVariant:true})));
  }
@@ -6334,6 +6342,7 @@ function obStandardSuggest(kind,showAll=false){
   button.onclick=()=>{$('obStandardSpecies').value=doc.scientific;obStandardInputChanged('Species');};
   box.append(button);
  }
+ const hints84=kind==='Species'?obFOIBreedHints84(box,keyPart):0;
  const labels=[...unique.keys()].sort((a,b)=>priority(b)-priority(a)||a.localeCompare(b,'it'));
  for(const key of labels.slice(0,40)){
   const row=unique.get(key),label=obStandardLabel(kind,row),button=document.createElement('button');
@@ -6360,7 +6369,7 @@ function obStandardSuggest(kind,showAll=false){
   button.type='button';button.className='ob-inline-suggestion';
   button.onclick=()=>{$('obStandardSpecies').value=name;obStandardInputChanged('Species');};
  }
- if(!labels.length&&!historical.length&&!archive.length&&!list.length&&!unlinked.length)box.textContent="Nessuna voce corrispondente nel catalogo.";
+ if(!hints84&&!labels.length&&!historical.length&&!archive.length&&!list.length&&!unlinked.length)box.textContent="Nessuna voce corrispondente nel catalogo.";
  box.classList.remove('hidden');
 }
 function obStandardWordKey(v){
@@ -6370,10 +6379,60 @@ function obStandardPhrase(hay,needle){
  const a=obStandardWordKey(hay),b=obStandardWordKey(needle);
  return !!b&&(' '+a+' ').includes(' '+b+' ');
 }
+// Consultazione soltanto. I nomi brevi non cambiano la razza di un soggetto salvato.
+function obFOIBreedEntries84(){
+ const c=obStandardLibrary;
+ if(c.breedNames84)return c.breedNames84;
+ const entries=[];
+ for(const b of c.breeds.values()){
+  const t=c.taxa.get(b.taxon_id);
+  if(!t||t.active===false||t.group_code!=='CANARINI')continue;
+  const breed=obStandardLabel('Breed',b),species=obStandardLabel('Species',t);
+  const names=new Set(obStandardNames('Breed',b).map(obStandardWordKey).filter(Boolean));
+  if(b.name==='Bossu Belga')names.add('bossu');
+  const variants=b.name==='Timbrado Spagnolo'?['Classico','Floreado']:b.name==='Malinois Waterslager'?['Bianco']:[];
+  for(const mutation of ['',...variants]){
+   const keys=new Set();
+   for(const name of names){
+    const value=obStandardWordKey(name+' '+mutation);
+    keys.add(value);keys.add('canarino '+value);keys.add(value+' canarino');
+    if(b.group_code==='CANTO')keys.add('canarino da canto '+value);
+    if(mutation==='Bianco'){keys.add('bianco '+name);keys.add('canarino bianco '+name);}
+   }
+   entries.push({species,breed,mutation,keys,id:b.id});
+  }
+ }
+ return c.breedNames84=entries;
+}
+function obFOIBreedHints84(box,key){
+ if(key.length<2||'canarino'.startsWith(key))return 0;
+ const options=obFOIBreedEntries84().filter(e=>[...e.keys].some(k=>k.startsWith(key)))
+  .sort((a,b)=>Number(b.keys.has(key))-Number(a.keys.has(key)));
+ let count=0;
+ for(const entry of options.slice(0,8)){
+  const {species,breed,mutation}=entry;
+  const label=breed+(mutation?' · '+mutation:'');
+  const button=obFOIAdd63(box,'button',label+' · '+species);
+  button.type='button';button.className='ob-inline-suggestion';button.dataset.foiBreedHint=entry.id;
+  button.onclick=()=>{
+   $('obStandardSpecies').value=species;obStandardInputChanged('Species');
+   $('obStandardBreed').value=breed;$('obStandardMutation').value=mutation;
+   document.querySelectorAll('#standardFOI .ob-inline-suggestions').forEach(el=>el.classList.add('hidden'));
+  };
+  count++;
+ }
+ return count;
+}
 function obStandardResolveCombined(species,breed,mutation){
  const original={species,breed,mutation};
  const query=obStandardWordKey(species);
- if(!query||!obStandardLibrary||breed.trim()||mutation.trim())return original;
+ if(!query||!obStandardLibrary||breed.trim())return original;
+ if(mutation.trim()){
+  const names=obFOIBreedEntries84().filter(e=>!e.mutation&&e.keys.has(query));
+  if(names.length===1&&!obStandardLibrary.opNames?.has(query)&&![...obStandardLibrary.taxa.values()].some(t=>t.active!==false&&obStandardNames('Species',t).some(n=>obStandardWordKey(n)===query)))
+   return {species:names[0].species,breed:names[0].breed,mutation};
+  return original;
+ }
  const hits=[];
  for(const t of obStandardLibrary.taxa.values()){
   if(t.active===false)continue;
@@ -6392,6 +6451,15 @@ function obStandardResolveCombined(species,breed,mutation){
    obStandardLibrary.versions.some(v=>v.taxon_id===h.t.id&&obFOISelectedForms(v,query.slice(nativeLength).trim()).length)))break;
   if(key.length===nativeLength&&entries.size===1)break;
   return {species:suffix?entries.values().next().value.name:species,breed:'',mutation:suffix};
+ }
+ // Una specie esatta ha la precedenza. Mai dedurre la razza da un frammento di testo.
+ if(nativeLength<query.length&&!obStandardLibrary.opNames?.has(query)){
+  const matches=obFOIBreedEntries84().filter(e=>e.keys.has(query));
+  if(matches.length>1)return original;
+  if(matches.length===1){
+   const {species,breed,mutation}=matches[0];
+   return {species,breed,mutation};
+  }
  }
  if(!hits.length)return original;
  const longest=Math.max(...hits.map(h=>h.key.length));
@@ -6625,7 +6693,24 @@ function obFOIOPResult(parent,x){
  a.href='https://www.foi.it/standard-ondulati-ed-altri-psittaciformi-2026';a.target='_blank';a.rel='noopener noreferrer';
  box.append(a);parent.append(box);
 }
+function obFOIMalinois84(v){
+ const doc=v?.metadata?.foi_italia_pdf_block34;
+ return v?.is_current&&v.source_id==='src:foi:archive:criterigiudizio_malinois_2023.pdf'&&
+  doc?.document==='CriteriGiudizio_Malinois_2023.pdf'&&doc.pages==='1–24'&&
+  doc.sha256==='e5a7702a0c4753bd08b7fa514d76ac0d87b6e8a6739b9409415634fddab250c2'&&
+  ((v.taxon_id==='3abeb8c5-b73b-4939-8bab-8c8536b74802'&&!v.breed_id)||
+   (v.taxon_id==='089be9e7-9f81-4f94-a550-b7843c0d78e3'&&v.breed_id==='46d68686-bb7b-4aa5-84e5-bf5164880a02'));
+}
 function obStandardSearchRows(filters){
+ if(filters.taxa?.size===1&&filters.mutation){
+  const key=obStandardWordKey(filters.mutation);
+  if(['classico','floreado','bianco'].includes(key)){
+   const rows=obStandardLibrary.versions.filter(v=>v.is_current&&(filters.breed||!v.breed_id)&&
+    (key==='bianco'?obFOIMalinois84(v):v.source_id==='src:foi:timbrado:club-published-standard')&&
+    obStandardMatches(v,{...filters,mutation:''}));
+   if(rows.length===1)return {rows,mode:key==='bianco'?'WHITE84':'TIMBRADO84'};
+  }
+ }
  if(filters.taxa?.size===1&&filters.mutation&&!filters.breed){
   const scoped=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOISelectedForms(v,filters.mutation).length);
   if(scoped.length===1)return {rows:scoped,mode:'FORM'};
@@ -6714,7 +6799,7 @@ function obRenderStandardLibrary(){
  if(obFOINameResults(root,filters))return;
  const result=obStandardSearchRows(filters);
  const rows=result.rows.sort((a,b)=>a.title.localeCompare(b.title,'it'));
- const labels={OP_LIST:'Riscontro nell’elenco FOI per le mostre italiane.',EFI_NOTICE:'Nessuna descrizione specifica convalidata. Consulta l’avviso e la griglia del gruppo.',EFI_PARTIAL:'Caratteri di serie. La corrispondenza con la varietà è parziale.',EFI_HISTORY:'Estratto storico FOI per la varietà selezionata.',EFI_EXTRACT:'Caratteri della varietà nel documento FOI. Edizione da confermare.',FORM:'Sottospecie riportata nel fascicolo FOI. Verifica edizione e categoria di mostra.',PROFILE:'Criteri pertinenti dal documento FOI di colore. La combinazione va verificata per la mostra.',EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
+ const labels={TIMBRADO84:'Variante di canto · stato della verifica FOI.',WHITE84:'Malinois bianco · sperimentazione documentata nel 2025.',OP_LIST:'Riscontro nell’elenco FOI per le mostre italiane.',EFI_NOTICE:'Nessuna descrizione specifica convalidata. Consulta l’avviso e la griglia del gruppo.',EFI_PARTIAL:'Caratteri di serie. La corrispondenza con la varietà è parziale.',EFI_HISTORY:'Estratto storico FOI per la varietà selezionata.',EFI_EXTRACT:'Caratteri della varietà nel documento FOI. Edizione da confermare.',FORM:'Sottospecie riportata nel fascicolo FOI. Verifica edizione e categoria di mostra.',PROFILE:'Criteri pertinenti dal documento FOI di colore. La combinazione va verificata per la mostra.',EXACT:'Documento FOI collegato alla varietà: controllare lo stato di verifica.',HISTORICAL_EXACT:'Riferimento storico specifico: controllare l’edizione vigente.',RELATED:'Documenti correlati: le descrizioni possono riguardare anche altre varietà. Non sono necessariamente standard specifici completi.',GENERAL:'Documenti per la specie o razza selezionata.',FALLBACK:'Nessuno standard specifico trovato per la varietà richiesta. Puoi consultare i riferimenti generali seguenti, che non la sostituiscono.',NONE:'Nessuna descrizione FOI corrispondente disponibile nella biblioteca verificabile. Non significa che non esista uno standard ufficiale.'};
  const count=document.createElement('p');count.textContent=labels[result.mode]+(rows.length>1?' ('+rows.length+' documenti)':'');root.append(count);
  if(!rows.length&&filters.taxa.size===1){
   const taxon=obStandardLibrary.taxa.get([...filters.taxa][0]);
@@ -7331,6 +7416,80 @@ function obFOIEFICite(parent,d,detail=false){
  if(detail)line.dataset.foiEfiPage=d.criterion_id;
  line.title=d.document;parent.append(line);
 }
+// Sintesi limitata all'edizione e alle voci controllate. Conserva le righe originali del catalogo.
+function obFOIBossu84(v,criteria){
+ const d=v?.metadata?.foi_italia_pdf_block34;
+ if(!v?.is_current||v.taxon_id!=='089be9e7-9f81-4f94-a550-b7843c0d78e3'||v.breed_id!=='725e9bc8-58df-44cf-b410-c96d6b6cd27f'||
+    v.source_id!=='src:foi:cfpl:standard-2020'||d?.document!=='Criteri_Giudizio_CFPL_agg_8_2023.pdf'||d.pages!=='70–74'||
+    d.sha256!=='f49ec68dbdece8a84c225e730431264214d0e15b6b5f5d2f63f531632353433a')return false;
+ const titles=['Posizione','Forma del corpo','Testa e collo','Zampe','ZAMPE -','Taglia','Piumaggio e coda','PIUMAGGIO - CODA'];
+ return criteria.length===titles.length&&titles.every(title=>criteria.some(c=>c.criterion_name===title&&c.ideal&&c.defects&&!c.exclusions));
+}
+function obFOIBossuSummary84(root){
+ const add=obFOIAdd63,box=add(root,'div','');
+ box.className='card ob-foi-help';box.dataset.foiBossu84='CFPL';
+ add(box,'h4','Bossù Belga · cosa osservare');
+ add(box,'p','Lascia che si ambienti e osservalo senza chinarti sopra la gabbia. In giudizio si usa un piano alto. Il manuale ammette tutti i colori ed esclude la colorazione artificiale.');
+ add(box,'small','FOI · CFPL 2023, pag. 71');
+ const items=[
+  ['Taglia e misure · minimo 17 cm',73,'In posizione di lavoro misura dal becco alla punta della coda, seguendo il profilo del collo e delle spalle. Sono preferiti i soggetti di maggior taglia.','Misura inferiore al minimo.'],
+  ['Posizione',72,'A riposo ha il collo raccolto e la testa all’altezza delle spalle. In un solo movimento si solleva, distende il collo e abbassa la testa. Dorso e coda restano sulla stessa verticale.','Scatti o spostamenti frequenti, testa alta, dorso inclinato, coda sollevata o ripiegata sotto il posatoio. L’appoggio di una zampa alle sbarre è particolarmente penalizzante.'],
+  ['Forma del corpo',72,'Petto pieno, spalle ampie, dorso piatto. Da dietro il profilo si restringe verso le punte delle ali. Al lavoro le spalle disegnano un cuore con un incavo appena visibile.','Spalle strette o angolose, dorso curvo, petto vuoto e ali corte, incrociate o discoste dal corpo.'],
+  ['Testa e collo',73,'Testa piccola e ovale, occhi rivolti in avanti. Un collo sottile, lungo e flessibile facilita la posizione di lavoro.','Testa grande o tonda, collo corto, grosso o non disteso. Anche abbassare troppo testa e collo è un difetto.'],
+  ['Piumaggio e coda',73,'Piume morbide e aderenti, lucide, pulite e sufficienti a coprire le tibie. La coda prosegue il profilo del dorso. Un lieve eccesso di piume in cima al petto è tollerato solo a riposo.','Ricci o sbuffi laterali, piume ruvide o danneggiate, cosce scoperte e coda sporca, corta, larga o aperta a ventaglio.'],
+  ['Zampe',73,'Lunghe e piuttosto rigide, con una lieve inclinazione sul posatoio.','Lunghezza sproporzionata, inclinazione eccessiva, zampe divaricate, sporche o con squame evidenti.']
+ ];
+ for(const [name,page,ideal,defects] of items){
+  const row=add(box,'details','');row.open=name==='Posizione';
+  add(row,'summary',name);add(row,'p',ideal);add(row,'strong','Difetti');add(row,'p',defects);
+  add(row,'small','FOI · CFPL, pag. '+page);
+ }
+ add(box,'p','La griglia a pagina 71 e il modulo del 2023 uniscono la coda al piumaggio. Il verbale del 2024 la unisce alle zampe. In Scheda FOI scegli la dicitura del giudice e conta la coda una volta sola.');
+ obFOILink63(box,'https://www.foi.it/mostre-ornitologiche-giudici/standard/standard-canarini-di-forma-e-posizione-lisci-edizione-2020.html','Apri i criteri FOI dei canarini lisci');
+ obFOIVerbaleLink(box,'https://www.foi.it/news-documenti-pubblicazioni/verbali/ordine-dei-giudici/verbale-odg-e-ccttnn-del-19-marzo-2024-1083.html','Verbale dei giudici del 19 marzo 2024');
+}
+function obFOIMalinoisWhite84(root,open){
+ const add=obFOIAdd63,box=add(root,'details','');
+ box.open=open;box.className='card ob-foi-help';box.dataset.foiWhite84='2025';
+ add(box,'summary','Malinois bianco · cosa prevede il verbale del 2025');
+ add(box,'p','L’11 novembre 2025 il Consiglio direttivo federale ha prorogato di un anno la sperimentazione per il bianco, con partecipazione e premi nelle mostre internazionali. Per la stagione in corso verifica il programma della mostra.');
+ add(box,'p','Il profilo e i punteggi riportati qui si riferiscono al manuale generale del 2023. L’ammissione del bianco per il 2027 resta da verificare.');
+ obFOIVerbaleLink(box,'https://www.foi.it/news-documenti-pubblicazioni/verbali/consiglio-direttivo-federale/verbale-cdf-11-novembre-2025.html','FOI · CDF 11 novembre 2025, delibera 17/2025, Canto');
+}
+// Estremi inclusi delle tre fasce di giudizio, nell'ordine della scheda di pag. 24.
+function obFOITours84(){
+ return [
+  ['Klokkende','7',12,15,24,36],['Bollende','7–8',9,12,18,27],
+  ['Rollende','8',6,8,12,18],['Chor / Knorr','9',6,8,12,18],
+  ['Staaltonen','9',9,15,21,27],['Fluiten','10',9,15,21,27],
+  ['Bellen','10',6,8,12,18],['Belroll','11',6,8,12,18],
+  ['Fluitenroll','11',6,8,12,18],['Tiokken / Roll','12',6,8,12,18]
+ ];
+}
+function obFOITourGuide84(root){
+ const add=obFOIAdd63,box=add(root,'details',''),tours=obFOITours84();
+ box.className='v19-judge-note ob-foi-help';box.dataset.foiTours84='2023';
+ add(box,'summary','Malinois · fasce di punteggio dei 10 tour');
+ const label=add(box,'label','Scegli una voce della scheda');
+ const select=add(label,'select','');select.setAttribute('aria-label','Tour del Malinois');
+ select.style.width='100%';
+ for(const [name] of tours)select.add(new Option(name,name));
+ const result=add(box,'div','');result.setAttribute('aria-live','polite');
+ select.onchange=()=>{
+  const [name,page,min,suff,good,max]=tours[select.selectedIndex]||tours[0];
+  result.replaceChildren();
+  add(result,'p',name+' · pag. '+page);
+  const list=add(result,'ul','');
+  for(const [band,from,to] of [['Sufficiente',min,suff],['Buono',suff+1,good],['Ottimo',good+1,max]])
+   add(list,'li',band+' · '+from+'–'+to+' punti');
+ };
+ select.onchange();
+ add(box,'p','Le fasce riguardano il singolo giro di canto. Per i giri insufficienti controlla la voce sul modulo ricevuto. Schokkel e Woutes compaiono nel modulo a pagina 24 ma a pagina 12 risultano scomparsi dal repertorio.');
+ add(box,'p','Impressione · fino a 9 punti. Le fasce si escludono a vicenda. In presenza di note negative non si assegna l’impressione. L’armonia da 1 a 3 punti riguarda solo lo stamm di quattro soggetti (pagg. 13–14).');
+ add(box,'p','Demeriti · da 1 a 3 punti secondo gravità e persistenza. Il Tjiap comporta la squalifica (pag. 15).');
+ add(box,'p','N.C. significa «non cantato». Un soggetto che ha cantato e totalizzato 60 punti o meno conserva invece il punteggio raggiunto (pag. 21).');
+ obFOILink63(box,'https://www.foi.it/mostre-ornitologiche-giudici/standard/criteri-di-giudizio-canarini-da-canto-malinois-2022.html','FOI · Manuale Malinois 2023, pagg. 7–15, 21 e 24');
+}
 async function obOpenStandard(id){
  const request=++obStandardRequest,root=$('obStandardDetail'),v=obStandardLibrary.versions.find(x=>x.id===id);
  if(!v||!obItalianStandardAllowed(v,obStandardLibrary.sources))return;
@@ -7341,10 +7500,16 @@ async function obOpenStandard(id){
   if(v.source_id==='src:foi:timbrado:club-published-standard'){
    if(request!==obStandardRequest)return;
    root.replaceChildren();
-   const h=document.createElement('h3');h.textContent='Timbrado Spagnolo · Classico e Floreado';
+   const variant=obStandardWordKey($('obStandardMutation').value);
+   const name=variant==='classico'?'Classico':variant==='floreado'?'Floreado':'Classico e Floreado';
+   const h=document.createElement('h3');h.textContent='Timbrado Spagnolo · '+name;
    const p=document.createElement('p');p.textContent='Lo standard è stato ratificato dalla FOI. Il confronto delle due schede con gli originali federali è ancora da fare. I punteggi della copia del club sono esclusi da questa consultazione.';
    const a=document.createElement('a');a.textContent='Ratifica del CDF del 3 e 4 febbraio 2023';a.href='https://www.foi.it/news-documenti-pubblicazioni/verbali/consiglio-direttivo-federale/verbale-cdf-3-e-4-febbraio-2023.html';a.target='_blank';a.rel='noopener noreferrer';
-   root.append(h,p,a);obFOICanaryCompetition(root,v);return;
+   root.append(h,p,a);
+   if(variant==='floreado')obFOIAdd63(root,'p','I prospetti FOI 2026 consultati indicano il Classico. Per il Floreado verifica la categoria con la mostra.');
+   else obFOICanaryCompetition(root,v);
+   if(variant==='classico'||variant==='floreado')obFOIAdd63(root,'p','In Soggetti → Scheda FOI scegli «Timbrado '+name+'» se la copia corrisponde al giudizio ricevuto.');
+   return;
   }
   const op=!$('obStandardBreed')?.value.trim()&&obFOIOPEntry(v,$('obStandardMutation')?.value);
   if(op){
@@ -7470,7 +7635,7 @@ async function obOpenStandard(id){
   }
   if(harz)add(root,'p','È disponibile la griglia di ascolto. La scheda dei punteggi non documenta una descrizione completa dei tour.');
   if(profile?.note)add(root,'p',profile.note);
-  obFOICanaryCompetition(root,v,profile);
+  if(!(requested==='bianco'&&obFOIMalinois84(v)))obFOICanaryCompetition(root,v,profile);
   if(!sourceRef)add(root,'p','Documentazione italiana FOI · '+(v.version_label||'Edizione non indicata'));
   add(root,'p',obStandardScopeLabel(v));
   const italyVerified=v.metadata?.foi_italia_review?.state==='FOI_VIGENTE_VERIFICATO';
@@ -7508,8 +7673,16 @@ async function obOpenStandard(id){
     used.add(key);return true;
    });
   };
+  const bossu=obFOIBossu84(v,primary);
+  if(bossu)obFOIBossuSummary84(root);
+  if(obFOIMalinois84(v)){
+   obFOIMalinoisWhite84(root,requested==='bianco');
+   obFOITourGuide84(root);
+   const limits=card('Quando il giudizio è escluso · manuale 2023, pag. 15');
+   add(limits,'p','La conformità morfologica è richiesta. Sono escluse macchie nere oltre il 30% della superficie del corpo e macchie verdi o brune. Per il bianco consulta anche il verbale del 2025.');
+  }
   const measures=distinct(primary.filter(c=>/taglia|lunghezza|dimension/i.test(c.criterion_name||'')),'ideal');
-  if(measures.length&&!profile){
+  if(measures.length&&!profile&&!bossu){
    const box=card('Taglia e misure');
    for(const c of measures){
     add(box,'p',c.ideal);
@@ -7520,7 +7693,7 @@ async function obOpenStandard(id){
     }
    }
   }
-  if(primary.length){
+  if(primary.length&&!bossu){
    const box=card(italyVerified?'Come deve essere il soggetto':'Caratteristiche descritte dalla fonte FOI (da verificare)');
    for(const c of distinct(primary,'ideal')){
     add(box,'h5',c.criterion_name);
@@ -7550,7 +7723,7 @@ async function obOpenStandard(id){
    for(const c of supplementary){add(box,'h5',c.criterion_name);add(box,'p',c.ideal);if(text(c.defects))add(box,'p',c.defects);}
   }
   const defects=criteria.filter(c=>!supplemental(c)&&text(c.defects));
-  if(defects.length){
+  if(defects.length&&!bossu){
    const box=card(italyVerified?'Difetti da riconoscere':'Difetti riportati nel documento (da verificare)');
    for(const c of distinct(defects,'defects')){
     add(box,'h5',c.criterion_name);add(box,'p',c.defects);
@@ -14567,10 +14740,38 @@ function v19PaperPicker(anchor,t){
  for(const [key,text] of source.options)select.append(new Option(text,key));
  label.append(select);anchor.before(label);
 }
+function v19MalinoisGuide84(table,route){
+ const base=v19JudgeAuto?.template;
+ if(!table||v19PaperSource(base)?.kind!=='malinois'||route?.template?.id!==base.id)return;
+ const fields=route.criteria,tours=obFOITours84(),inputs=[...table.querySelectorAll('input[data-score]')];
+ if(fields.length!==inputs.length||tours.some(([name,,,,,max],i)=>
+    obStandardWordKey(name)!==obStandardWordKey(fields[i]?.criterio)||fields[i]?.massimo!==max))return;
+ const impression=fields.findIndex(c=>c.criterio==='IMPRESSIONE');
+ if(impression<10||fields.length!==impression+6)return;
+ const group=document.createDocumentFragment();
+ obFOITourGuide84(group);
+ const hint=obFOIAdd63(group,'p','');
+ hint.className='v19-judge-note';hint.setAttribute('role','status');hint.hidden=true;
+ table.before(group);
+ // Solo un promemoria durante la trascrizione. Nessuna correzione di punteggi o totali.
+ table.addEventListener('input',()=>{
+  const warnings=[];
+  tours.forEach(([name,,min],i)=>{
+   const n=inputs[i].valueAsNumber;
+   if(n>0&&n<min)warnings.push(name+' sotto il minimo stampato di '+min+' punti.');
+  });
+  if(inputs[impression].valueAsNumber>0&&inputs.slice(impression+1).some(x=>x.valueAsNumber>0))
+   warnings.push('Sono presenti impressione e demeriti insieme. Il manuale esclude l’impressione in presenza di note negative.');
+  hint.textContent=warnings.length?warnings.join(' ')+' Ricontrolla la scheda del giudice.':'';
+  hint.hidden=!warnings.length;
+ });
+}
 function v19PaperRoute(route,key){
  const t=route?.template;
  if(!t)return route;
  const criteria=route.criteria,source=v19PaperSource(t);
+ // Anche la scelta base richiede la prova del modulo nei due casi controversi.
+ if(!source&&['src:foi:canto:malinois','src:foi:cfpl:bossu:delibera-2022-2023'].includes(t.source_id))return null;
  let paper,fields=criteria;
  if(t.source_id==='src:foi:canto:timbrado'){
   const name=v3092Meta(t).selection_label;
@@ -14679,7 +14880,10 @@ function v19RenderSchedaGiudizio(reason=""){
  if(!record)v19CompetitionNotice($("v19JudgeBack").parentElement,route,false);
  if(!record)v19GroupReference64($("v19JudgingRows")?.closest("table"),
    paper?.kind==='deroptyus'&&v19JudgeAuto?.template?.id===paper.base_template_id?v19JudgeAuto:route);
- if(!record)v19ShowGuide73($("v19JudgingRows")?.closest("table"),t);
+ if(!record){
+  const table=$("v19JudgingRows")?.closest("table");
+  v19ShowGuide73(table,t);v19MalinoisGuide84(table,route);
+ }
  const notice=paper?.note||(!record&&obFOIManualNote(t));
  if(notice){
   const note=document.createElement('p');note.textContent=notice;

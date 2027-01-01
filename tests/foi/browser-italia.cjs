@@ -74,6 +74,81 @@ let browser;
  }
  // UI_CASES
  assert.deepEqual(setup,[202,40,689,458]);
+ const checks84=await page.evaluate(async()=>{
+  const c=obStandardLibrary,root=$('obStandardDetail'),errors=[];
+  const search=async term=>{
+   $('obStandardSpecies').value=term;obStandardInputChanged('Species');await obSearchStandard();
+   await new Promise(resolve=>setTimeout(resolve,0));
+   return [root.querySelector('h3')?.textContent,root.querySelectorAll('table').length];
+  };
+  let aliases=0;
+  for(const b of c.breeds.values()){
+   const [title,count]=await search('Canarino '+b.name);
+   if(!title||count!==(b.name==='Timbrado Spagnolo'?0:1))errors.push(['base',b.name]);
+   const names=new Set([b.name,...(b.aliases||[]),...obFOIBreedAliases(b)]);
+   for(const name of names){
+    const [actual,tables]=await search(name);
+    if(title!==actual||tables!==count)errors.push(['razza',name,actual]);
+    if(name!==b.name)aliases++;
+   }
+  }
+  for(const [term,title,hasCodes] of [['Timbrado Classico','Classico',true],['Timbrado Spagnolo Floreado','Floreado',false],
+   ['Canarino da canto Timbrado Español Floreado','Floreado',false],['Canarino Timbrado Classico','Classico',true]]){
+   const [h,n]=await search(term);
+   if(h!=='Timbrado Spagnolo · '+title||n||!root.textContent.includes('ratificato')||
+     !!root.querySelector('[data-foi-canary]')!==hasCodes||(!hasCodes&&/Singolo C2|Stamm C1|Coppia C3/.test(root.textContent)))errors.push(['Timbrado',term]);
+  }
+  for(const [term,breed,variant] of [['boss','Bossu Belga',''],['timbrado flo','Timbrado Spagnolo','Floreado'],['fife','Fife Fancy','']]){
+   $('obStandardSpecies').value=term;obStandardInputChanged('Species');obStandardSuggest('Species');
+   const btn=$('obStandardSpeciesHints').querySelector('[data-foi-breed-hint]');
+   btn?.click();
+   if(!btn||$('obStandardSpecies').value!=='Canarino'||$('obStandardBreed').value!==breed||$('obStandardMutation').value!==variant)errors.push(['suggerimento',term]);
+   await obSearchStandard();await new Promise(r=>setTimeout(r,0));
+   if(!root.querySelector('h3'))errors.push(['apertura',term]);
+  }
+  $('obStandardSpecies').value='Canarino';obStandardInputChanged('Species');
+  $('obStandardBreed').value='Timbrado Spagnolo';obStandardSuggest('Mutation',true);
+  const variants=[...$('obStandardMutationHints').children];
+  if(!['Classico','Floreado'].every(n=>variants.some(e=>e.textContent===n)))errors.push('menu Timbrado');
+  variants.find(e=>e.textContent==='Floreado')?.click();await obSearchStandard();
+  if(!root.querySelector('h3')?.textContent.endsWith('· Floreado')||root.querySelector('[data-foi-canary]'))errors.push('scelta Floreado');
+  $('obStandardSpecies').value='Timbrado Spagnolo';obStandardInputChanged('Species');
+  $('obStandardMutation').value='Classico';await obSearchStandard();
+  if(!root.querySelector('h3')?.textContent.endsWith('· Classico')||!root.querySelector('[data-foi-canary]'))errors.push('ricerca separata');
+  await search('Bossù');
+  const box=root.querySelector('[data-foi-bossu84]');
+  if(box?.querySelectorAll('details').length!==6||!box?.textContent.includes('minimo 17 cm')||root.textContent.includes('ZAMPE -'))errors.push('sintesi Bossù');
+  const wrong=structuredClone(c.versions.find(v=>v.is_current&&v.title==='Standard FOI - Bossu Belga'));
+  const original=fixtures.ob_standard_criteria.filter(x=>x.standard_version_id===wrong.id);
+  if(!obFOIBossu84(wrong,original)||obFOIBossu84(wrong,original.slice(1)))errors.push('criteri Bossù');
+  wrong.metadata.foi_italia_pdf_block34.sha256='incompatibile';
+  if(obFOIBossu84(wrong,original))errors.push('fonte Bossù');
+  const expected=['12–15,16–24,25–36','9–12,13–18,19–27','6–8,9–12,13–18','6–8,9–12,13–18','9–15,16–21,22–27','9–15,16–21,22–27',...Array(4).fill('6–8,9–12,13–18')];
+  let tours=0;
+  for(const term of ['Malinois Waterslager','Canarino da canto Malinois','Malinois bianco','Canarino bianco Malinois']){
+   await search(term);
+   if(term.includes('bianco')&&root.querySelector('[data-foi-canary]'))errors.push('categorie non confermate');
+   const guide=root.querySelector('[data-foi-tours84]'),select=guide?.querySelector('select');
+   if(select?.options.length!==10||root.querySelector('[data-foi-white84]')?.open!==term.includes('bianco')||
+    !guide.textContent.includes('N.C.')||!root.textContent.includes('30%')){errors.push(['Malinois',term]);continue;}
+   for(let i=0;i<10;i++){
+    select.selectedIndex=i;select.dispatchEvent(new Event('change'));
+    if([...guide.querySelectorAll('li')].map(li=>li.textContent.split(' ')[2]).join()!==expected[i])errors.push(['fasce',term,i]);
+    tours++;
+   }
+  }
+  const doc=structuredClone(c.versions.find(obFOIMalinois84));
+  doc.metadata.foi_italia_pdf_block34.sha256='incompatibile';
+  if(obFOIMalinois84(doc))errors.push('fonte Malinois');
+  for(const term of ['Canarino bianco recessivo','Bossù inesistente','Malinois bianco altro','Cardellino','Canarino giallo intenso']){
+   await search(term);
+   if(root.querySelector('[data-foi-tours84],[data-foi-bossu84],[data-foi-white84]'))errors.push(['isolamento',term]);
+  }
+  $('obStandardSpecies').value='';obStandardInputChanged('Species');
+  return {breeds:c.breeds.size,aliases,tours,errors};
+ });
+ console.log('Ricerca per razza e fasce di canto',JSON.stringify(checks84));
+ assert.equal(checks84.breeds,40);assert.ok(checks84.aliases>=30);assert.equal(checks84.tours,40);assert.deepEqual(checks84.errors,[]);
  const checks83=await page.evaluate(async()=>{
   const c=obStandardLibrary,errors=[];
   let species=0,grids=0;
@@ -525,13 +600,26 @@ let browser;
      if(v19JudgeMode!=='history'||$('v19JudgingRows')||!$('v19JudgeStatus').textContent.includes('Indica'))fail('scelta richiesta');
      const bad=structuredClone(v19JudgeAuto);
      obFOIScaleProof(bad.template).sha256='incompatibile';
-     if(v19PaperSource(bad.template)||v19PaperRoute(bad,bossu?'bossu':'both'))fail('impronta');
+     if(v19PaperSource(bad.template)||v19PaperRoute(bad,bossu?'bossu':'both')||v19PaperRoute(bad,'base')||v19PaperRoute(bad))fail('impronta');
      sel.value=option;
     }
     $('v19JudgeNew').click();
     const get=()=>Array.from($('v19JudgingRows').querySelectorAll('input[data-score]'));
     const inputs=get(),copy=v19JudgingRoute.paper,criteria=v19JudgingCriteria;
     if(manual!==!!copy||inputs.length!==count||before!==JSON.stringify(v19JudgeAuto))fail('scelta');
+    const guide=$('v19JudgingContent').querySelector('[data-foi-tours84]');
+    if(breed.startsWith('Malinois')){
+     if(guide?.querySelector('select')?.options.length!==10)throw Error('Guida mancante '+option);
+     const notice=guide.nextElementSibling;
+     inputs[0].value='11';inputs[0].dispatchEvent(new Event('input',{bubbles:true}));
+     if(notice.hidden||!notice.textContent.includes('Klokkende')||inputs[0].value!=='11')fail('soglia');
+     inputs[0].value='12';inputs[0].dispatchEvent(new Event('input',{bubbles:true}));
+     if(!notice.hidden)fail('soglia minima');
+     inputs[count-6].value='4';inputs[count-1].value='1';inputs[count-1].dispatchEvent(new Event('input',{bubbles:true}));
+     if(notice.hidden||!notice.textContent.includes('demeriti')||inputs[count-6].value!=='4'||$('v19JudgeOfficialTotal').value)fail('impressione');
+     inputs[count-1].value='';inputs[count-1].dispatchEvent(new Event('input',{bubbles:true}));
+     if(!notice.hidden)fail('azzeramento');
+    }else if(guide)fail('guida fuori contesto');
     if(club&&(!copy.title.endsWith(option)||!$('v19JudgingContent').textContent.includes('Max copia')))fail('provenienza');
     if(option==='bossu'&&(criteria[3].criterio!=='Piumaggio e coda'||criteria[5].criterio!=='Zampe'||criteria.some(c=>c.id)))fail('coda');
     for(const input of inputs)input.value=input.max;
@@ -568,7 +656,7 @@ let browser;
        !manual&&(!row.template_id||row.tipo!=='ufficiale_trascritto'))fail('contenuto');
     const original=JSON.stringify(snap);
     v19CaricaSchedaSalvata(row.id);
-    if(get().some(x=>!x.readOnly)||get().map(x=>x.value).join()!==values||get().filter(x=>+x.min===3).length!==extra.length||
+    if($('v19JudgingContent').querySelector('[data-foi-tours84]')||get().some(x=>!x.readOnly)||get().map(x=>x.value).join()!==values||get().filter(x=>+x.min===3).length!==extra.length||
      (manual&&!$('v19JudgingContent').textContent.includes(copy.note))||$('v19PaperChoice')||$('v19JudgingContent').querySelector('[data-foi-subject-group]'))fail('riapertura');
     $('v19JudgeBack').click();v19CaricaSchedaSalvata(row.id,true);
     const test=get().find(x=>+x.min===3);
@@ -1599,6 +1687,13 @@ let browser;
  ['Canarino di colore bianco recessivo',1,/Lipocromici bianchi/],
  ['Canarino Gloster',1,/Gloster Fancy/],
  ['Canarino Bossù Belga',1,/Il modulo FOI del 2023 abbina la coda/],
+ ['Bossù Belga',1,/minimo 17 cm/],
+ ['Fife',1,/Fife Fancy/],
+ ['Gloster',1,/Gloster Fancy/],
+ ['Timbrado Spagnolo Classico',0,/Singolo C2/],
+ ['Timbrado Floreado',0,/Timbrado Spagnolo · Floreado/],
+ ['Malinois bianco',1,/sperimentazione/],
+ ['Canarino da canto Malinois',1,/fasce di punteggio dei 10 tour/],
  ['Diamante mascherato',2,/Diamante mascherato · classico/],
  ['Forpus xanthops',1,/tipo selvatico/],
  ['Pyrrhura calliptera',1,/non presenta uno standard individuale/],
