@@ -1,0 +1,339 @@
+Blocco,Sezione,Nome in app,Nome scientifico,Nuova ricerca,Griglie,Codici delle griglie,Voci di giudizio,Voci elenco OP,Pagine elenco OP,Taglie distinte,Taglia variabile,Discordanze gabbia,Forme da verificare con organizzatore,Stato della descrizione individuale,Indicazione per la consultazione,ID taxon
+85,EFI,Amadina fasciata,Amadina fasciata,Golatagliata,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,CITAZIONE_INDIRETTA,,bba28489-e0f9-45c3-ba2b-208d33b698ef
+85,EFI,Astrilde blu,Uraeginthus angolensis,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,fbb0f654-f845-483e-afc4-8cb89099c020
+85,EFI,Astrilde testa blu,Uraeginthus cyanocephalus,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,05a7418c-5f29-48b6-a667-0c80a78417c9
+85,EFI,Becco d'argento,Euodice cantans,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,21571cc5-8ca3-4c59-8112-e6d45ed6670a
+85,EFI,Becco di piombo,Euodice malabarica,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,CITAZIONE_INDIRETTA,,e0de1186-5bfd-416e-8154-5e5d85874944
+85,EFI,Canarino del Mozambico,Crithagra mozambica,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,465b9a8d-47f5-4ee6-b46e-fee22560f440
+85,EFI,Canarino solforato,Crithagra sulphurata,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,cd3046e6-98f9-4d00-9cbb-319fc493d74c
+85,EFI,Canarino ventre bianco,Crithagra dorsostriata,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,29039152-3781-4875-b66e-86bb85f494c2
+85,EFI,Canarino ventre giallo,Crithagra flaviventris,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,8034abe9-4222-4848-ba79-08a32c87214e
+85,EFI,Cantore d’Africa,Crithagra leucopygia,Cantore d'Africa,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,096c0715-3808-4c71-bc82-ff5863340fd4
+85,EFI,Carpodaco codalunga,Carpodacus sibiricus,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,e3a32a38-2e22-45a9-bb49-ae0774a1e570
+85,EFI,Carpodaco del Caucaso,Carpodacus rubicilla,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,1bc22466-099f-4bf9-8af3-d4f4423a4486
+85,EFI,Carpodaco del Pallas,Carpodacus roseus,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,52d02d98-0c8c-42d3-98bc-7aaa5204a3d6
+85,EFI,Carpodaco scarlatto,Carpodacus erythrinus,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,7d462967-e52b-4e9d-bcd2-ac1491e8e953
+85,EFI,Ciuffolotto delle pinete,Pinicola enucleator,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,70a82415-8af1-48c3-8670-2d6d7cacc6e4
+85,EFI,Cordon blu,Uraeginthus bengalus,Cordonblu,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,9f54f921-9ec7-49f1-9b8e-ed5e2ae0d1c0
+85,EFI,Crociere comune,Loxia curvirostra,Crociere,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,"Colore, difetti e tolleranze del primo anno nei verbali 2018 e 2019",6715a2aa-5ff5-4352-8911-67d3a3fc406e
+85,EFI,Diamante guttato,Stagonopleura guttata,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,08fd5093-b7fd-4da4-9fed-9db67fc40d75
+85,EFI,Diamante variopinto,Emblema pictum,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,f875fc7b-c514-4ca7-a80d-f5be76db8e40
+85,EFI,Donacola pettocastano,Lonchura castaneothorax,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,21121308-f593-44e8-a45e-8b6d962301c6
+85,EFI,Frosone,Coccothraustes coccothraustes,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,446b16a1-3eb0-4339-ae04-b7b193ab5c2f
+85,EFI,Granatino,Granatina granatina,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,fe950bad-1868-47c2-b292-2327e531bec8
+85,EFI,Granatino purpureo,Granatina ianthinogaster,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,75201243-930d-4698-a6db-d1355da96e27
+85,EFI,Lucherino americano,Spinus tristis,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,0c39a50d-0a3a-4a95-9c5a-7ec77b64a465
+85,EFI,Lucherino petto nero,Spinus notatus,Lucherino pettonero,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,37ceb6ea-6d02-4a01-bbcc-a2eeb543efae
+85,EFI,Lucherino ventre giallo,Spinus xanthogastrus,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,371b8519-c3d4-4f20-a399-f2284428c1d3
+85,EFI,Merlo,Turdus merula,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,aa4e9a04-5b2c-4d6d-8dae-ee78db7ed25f
+85,EFI,Negrito della Bolivia,Spinus atratus,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,6e9b87be-29da-46ba-a402-a5d114a84b56
+85,EFI,Organetto,Acanthis flammea,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,"Età, sottospecie e visibilità del rosso del petto nelle fonti del 2015 e 2018",cefbb72d-3a74-4bdb-8eaf-c38a0702860d
+85,EFI,Peppola,Fringilla montifringilla,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,bb8681e8-6cee-494c-b8db-0562b99310d6
+85,EFI,Quaglia del Giappone,Coturnix japonica,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,ee3ce3a2-d484-4fee-8f13-ce52e76445b7
+85,EFI,Quaglia della Cina,Synoicus chinensis,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,35e314f0-3f90-4c14-a361-7087b2cc13d3
+85,EFI,Tordo bottaccio,Turdus philomelos,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,CITAZIONE_INDIRETTA,,6bfb97f5-85dd-43fb-a1c0-b3b90888fcf5
+85,EFI,Tordo sassello,Turdus iliacus,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,74d676ca-e4d4-4afc-a7bb-e03a06c6b4eb
+85,EFI,Tortora zebrata,Geopelia striata,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,CITAZIONE_INDIRETTA,,f11bae91-f36c-42f1-ab3c-fca0ad475ff3
+85,EFI,Trombettiere del Lichtenstein,Rhodospiza obsoleta,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,03d73b56-f941-400a-a3be-402a432c0e1e
+85,EFI,Venturone,Carduelis citrinella,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,039c8ed6-b846-418a-809c-12eb880defbd
+85,EFI,Venturone corso,Carduelis corsicana,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,7ef53ba2-f788-46c7-912e-a68dd8aacd6b
+85,EFI,Verdone di Cina,Chloris sinica,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,5e676e2d-be64-4419-8ab0-0de82754580d
+85,EFI,Verdone testa nera,Chloris ambigua,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,RICERCA_APERTA,,b108bec1-82d6-4154-ba75-042af460b574
+85,EFI,Verzellino,Serinus serinus,,2,EFI_STANDARD + EFI_WHITE,9,0,,,,0,,CITAZIONE_INDIRETTA,,1aa66021-2b4d-40d1-a0fd-b50b66d8f14c
+86,OP,Alisterus amboinensis,Alisterus amboinensis,,1,PSITTACIDI_STANDARD,6,6,2,1,No,0,,RICERCA_APERTA,,8ec758b5-cd31-47e4-b037-d82134b3beb7
+86,OP,Alisterus chloropterus,Alisterus chloropterus,,1,PSITTACIDI_STANDARD,6,3,2,1,No,0,,RICERCA_APERTA,,e588c80b-3cdc-42b1-92e3-4d2292635f6f
+86,OP,Amazona albifrons,Amazona albifrons,,1,PSITTACIDI_STANDARD,6,3,2,2,Sì,0,,RICERCA_APERTA,,68a1cae0-e313-4f1e-87ae-833935a17f6c
+86,OP,Amazona barbadensis,Amazona barbadensis,,1,PSITTACIDI_STANDARD,6,2,2,2,Sì,0,,RICERCA_APERTA,,ba668862-f0f6-4b13-9bbe-f0da0647e54c
+86,OP,Amazona farinosa,Amazona farinosa,,1,PSITTACIDI_STANDARD,6,5,2,2,Sì,0,,RICERCA_APERTA,,0a5d2db6-fb36-407e-868f-2e473c94ff01
+86,OP,Amazona festiva,Amazona festiva,,1,PSITTACIDI_STANDARD,6,2,2,2,Sì,1,"Amazona festiva bodini (G.P. in elenco, 3 nel selettore)",RICERCA_APERTA,,ecfd450d-8d8c-48cd-a492-2c431bc8a3b2
+86,OP,Amazona finschi,Amazona finschi,,1,PSITTACIDI_STANDARD,6,2,2 | 3,2,Sì,0,,RICERCA_APERTA,,c369a972-8843-4327-a3ab-30799f630817
+86,OP,Amazona leucocephala,Amazona leucocephala,,1,PSITTACIDI_STANDARD,6,5,3,1,No,0,,RICERCA_APERTA,,272d5f60-6534-423c-ba7f-d3b94750fa44
+86,OP,Amazona mercenaria,Amazona mercenaria,,1,PSITTACIDI_STANDARD,6,2,3,1,No,0,,RICERCA_APERTA,,241a6c15-8bce-43fe-a8b3-5f10fa0c9f9d
+86,OP,Amazona oratrix,Amazona oratrix,,1,PSITTACIDI_STANDARD,6,4,3,3,Sì,0,,RICERCA_APERTA,,ce68e5ad-f4db-4edb-83e6-aab1abf13899
+86,OP,Amazona vittata,Amazona vittata,,1,PSITTACIDI_STANDARD,6,2,3,1,No,0,,RICERCA_APERTA,,9c1a83b5-8bd9-4301-8cfa-f1c7f223a056
+86,OP,Amazone a coda rossa,Amazona brasiliensis,,1,PSITTACIDI_STANDARD,6,1,2,1,No,0,,RICERCA_APERTA,,c45640bf-b4b7-481f-a612-cd25f32f7abb
+86,OP,Amazzone Imperiale,Amazona imperialis,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,a88c363b-751b-48eb-94af-477faf379c77
+86,OP,Amazzone a cappuccio rosso,Amazona viridigenalis,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,4016d597-f8de-47d8-be26-d2d3e7ebb3d9
+86,OP,Amazzone a corona rossa,Amazona rhodocorytha,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,33681441-9f6d-4f1a-9071-f56f8ce0d85f
+86,OP,Amazzone a faccia bianca,Amazona kawalli,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,7466c2b1-56fd-42a8-a8b3-3030ba27f39d
+86,OP,Amazzone a gola rossa,Amazona arausiaca,,1,PSITTACIDI_STANDARD,6,1,2,1,No,0,,RICERCA_APERTA,,454d0ec9-87c7-49ae-a173-cabc8ec97f7d
+86,OP,Amazzone a guance blu,Amazona dufresniana,,1,PSITTACIDI_STANDARD,6,1,2,1,No,0,,RICERCA_APERTA,,9daebccf-132e-43fe-956a-320e2702eef0
+86,OP,Amazzone a occhiali rossi,Amazona pretrei,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,4c434f2f-4701-4bd6-afde-a889658d0104
+86,OP,Amazzone a redini gialle,Amazona xantholora,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,3b114aaa-acee-47eb-bcc2-b845dd9fd307
+86,OP,Amazzone ali arancioni,Amazona amazonica,,1,PSITTACIDI_STANDARD,6,1,2,1,No,0,,RICERCA_APERTA,,f8097580-c3b6-40f4-af0f-bc6e9f437602
+86,OP,Amazzone becco nero,Amazona agilis,,1,PSITTACIDI_STANDARD,6,1,2,1,No,0,,RICERCA_APERTA,,d86527a4-167c-4e75-855a-f52fb45ba42a
+86,OP,Amazzone corona gialla,Amazona ochrocephala,,1,PSITTACIDI_STANDARD,6,5,3,1,No,0,,RICERCA_APERTA,,ceb30a89-31dc-4f4e-a6ad-e1afcae92a57
+86,OP,Amazzone di Santo Domingo,Amazona ventralis,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,6ad03395-b411-4ddf-894e-637dbf91ea5a
+86,OP,Amazzone di St.Lucia,Amazona versicolor,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,9ac492b3-5362-4756-a519-60c54ae3b02b
+86,OP,Amazzone di St.Vincent,Amazona guildingii,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,06e52597-0a75-40d6-b823-136762fe501e
+86,OP,Amazzone di Tucuman,Amazona tucumana,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,dbaacc0a-83ff-4806-9656-704eb57e2a1e
+86,OP,Amazzone faccia gialla,Amazona xanthops,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,b1e55c59-da55-446d-9a20-2ce449d78598
+86,OP,Amazzone fronte blu,Amazona aestiva,,1,PSITTACIDI_STANDARD,6,2,3,1,No,0,,RICERCA_APERTA,,8e907546-de37-4df4-9d9d-d13d0b48f3b1
+86,OP,Amazzone fronte rossa,Amazona autumnalis,,1,PSITTACIDI_STANDARD,6,3,2,3,Sì,3,"Amazona autumnalis autumnalis (3 in elenco, GP nel selettore) | Amazona autumnalis lilacina (3 in elenco, GP nel selettore) | Amazona autumnalis salvini (3 in elenco, GP nel selettore)",RICERCA_APERTA,,97ad39aa-e212-4ad2-ac2b-fce4a7c0f9b4
+86,OP,Amazzone nuca gialla,Amazona auropalliata,,1,PSITTACIDI_STANDARD,6,3,2,1,No,0,,RICERCA_APERTA,,b3ce743e-3cd7-4d10-b348-4dc51e7d38e5
+86,OP,Amazzone vinosa,Amazona vinacea,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,bef62e74-0ceb-4720-a70c-8c6f80c34d5d
+86,OP,Aprosmictus erythropterus,Aprosmictus erythropterus,,1,PSITTACIDI_STANDARD,6,3,3,1,No,0,,RICERCA_APERTA,,1584c0cf-1aac-4146-a239-e85f01246c23
+86,OP,Aprosmictus jonquillaceus,Aprosmictus jonquillaceus,,1,PSITTACIDI_STANDARD,6,2,3,2,Sì,0,,RICERCA_APERTA,,3f9bd7d8-17cd-4fa8-a653-afaea8e73dbf
+86,OP,Ara ali verdi,Ara chloroptera,,1,PSITTACIDI_STANDARD,6,1,4,1,No,0,,RICERCA_APERTA,,8b471ec4-ad05-4740-97f8-1beb3ca8aabc
+86,OP,Ara ambiguus,Ara ambiguus,,1,PSITTACIDI_STANDARD,6,2,3,1,No,0,,RICERCA_APERTA,,7c0b1e31-9f09-4df3-a80a-2a982aa4f22d
+86,OP,Ara dal collare,Ara auricollis,,1,PSITTACIDI_STANDARD,6,1,4,1,No,0,,RICERCA_APERTA,,7794fdad-6927-434f-9414-f23f42b63f50
+86,OP,Ara di Coulon,Ara couloni,,1,PSITTACIDI_STANDARD,6,1,4,1,No,0,,RICERCA_APERTA,,fffe3809-9264-4417-be25-f80e4afbecc8
+86,OP,Ara di Lear,Anodorhynchus leari,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,c0cb277c-d942-444c-a837-7a6e661b0726
+86,OP,Ara di Spix,Cyanopsitta spixii,,1,PSITTACIDI_STANDARD,6,1,8,1,No,0,,RICERCA_APERTA,,3fbdc4bd-d4a8-468f-a211-f69841bbfe8b
+86,OP,Ara fronte rossa,Ara rubrogenys,,1,PSITTACIDI_STANDARD,6,1,4,1,No,0,,RICERCA_APERTA,,1cf178ba-5930-4975-8cb4-bce4d0d19c6b
+86,OP,Ara giacinto,Anodorhynchus hyacinthinus,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,06f1de97-2e35-4475-9e0a-1da1bd891c91
+86,OP,Ara gialloblu,Ara ararauna,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,7f8e8dd6-291e-4e06-80cb-0545cdb792c7
+86,OP,Ara glauca,Anodorhynchus glaucus,,1,PSITTACIDI_STANDARD,6,1,3,1,No,0,,RICERCA_APERTA,,c2ae12e9-1099-4a5e-a884-aacb32cdd9bc
+86,OP,Ara gola blu,Ara glaucogularis,,1,PSITTACIDI_STANDARD,6,1,4,1,No,0,,RICERCA_APERTA,,09091f64-d2eb-4523-9cc1-11e917506a8f
+86,OP,Ara militaris,Ara militaris,,1,PSITTACIDI_STANDARD,6,3,4,2,Sì,0,,RICERCA_APERTA,,c821ce60-1305-451a-9d36-d4ee0e1b1fdc
+86,OP,Ara rossa e gialla,Ara macao,,1,PSITTACIDI_STANDARD,6,1,4,1,No,0,,RICERCA_APERTA,,fe15e633-e1f2-4dc2-8364-2e80badfdd07
+86,OP,Ara severa,Ara severa,,1,PSITTACIDI_STANDARD,6,2,4,2,Sì,0,,RICERCA_APERTA,,45827753-97fc-4780-b9b6-d8990ff193bc
+86,OP,Aratinga acuticaudata,Aratinga acuticaudata,,1,PSITTACIDI_STANDARD,6,5,4,2,Sì,0,,RICERCA_APERTA,,0175e42e-2c80-448e-8ab1-fb0ce2b9c9c0
+86,OP,Aratinga aurea,Aratinga aurea,,1,PSITTACIDI_STANDARD,6,2,4,2,Sì,0,,RICERCA_APERTA,,5039f457-f92a-44de-91bc-b5266eea82be
+86,OP,Aratinga cactorum,Aratinga cactorum,,1,PSITTACIDI_STANDARD,6,2,4,1,No,0,,RICERCA_APERTA,,5714a4da-9af3-4698-be1d-a8a3dd07b391
+86,OP,Aratinga canicularis,Aratinga canicularis,,1,PSITTACIDI_STANDARD,6,3,4,1,No,0,,RICERCA_APERTA,,e01b26c0-13bc-4665-9353-b10eb62ec125
+86,OP,Aratinga holochlora,Aratinga holochlora,,1,PSITTACIDI_STANDARD,6,2,4,1,No,0,,RICERCA_APERTA,,6b56ec1b-21d6-4bd8-a421-c0bb3ab3bc0f
+86,OP,Aratinga leucophthalma,Aratinga leucophthalma,,1,PSITTACIDI_STANDARD,6,3,4,1,No,0,,RICERCA_APERTA,,d173e822-71df-48c8-adbb-d7bc99a878e4
+86,OP,Aratinga mitrata,Aratinga mitrata,,1,PSITTACIDI_STANDARD,6,3,5,1,No,0,,RICERCA_APERTA,,892fd4ae-4f04-45aa-99f1-3233d35d0cfb
+86,OP,Aratinga nana,Aratinga nana,,1,PSITTACIDI_STANDARD,6,3,5,1,No,0,,RICERCA_APERTA,,72618da7-2012-47a5-8f37-508a1641748b
+86,OP,Aratinga pertinax,Aratinga pertinax,,1,PSITTACIDI_STANDARD,6,14,5,1,No,0,,RICERCA_APERTA,,32ea67f0-8750-466a-94ca-2042eb00c2f8
+86,OP,Aratinga wagleri,Aratinga wagleri,,1,PSITTACIDI_STANDARD,6,3,5,1,No,0,,RICERCA_APERTA,,cd6af42a-7a1c-4c1f-a20f-782e1d11d2ce
+86,OP,Bolbopsittacus lunulatus,Bolbopsittacus lunulatus,,1,PSITTACIDI_STANDARD,6,4,5,1,No,0,,RICERCA_APERTA,,adb48f03-01d2-482d-ac4d-34040497af71
+86,OP,Brotogeris chiriri,Brotogeris chiriri,,1,PSITTACIDI_STANDARD,6,2,5 | 6,1,No,0,,RICERCA_APERTA,,30c22217-fa3c-4f49-a006-096605cb88f2
+86,OP,Brotogeris chrysoptera,Brotogeris chrysoptera,,1,PSITTACIDI_STANDARD,6,5,6,1,No,0,,RICERCA_APERTA,,639c4269-3e31-46ec-b49d-48d5bf21686a
+86,OP,Brotogeris cyanoptera,Brotogeris cyanoptera,,1,PSITTACIDI_STANDARD,6,3,6,1,No,0,,RICERCA_APERTA,,af86bc2b-cb65-4ddd-85c9-b990ac52429a
+86,OP,Brotogeris jugularis,Brotogeris jugularis,,1,PSITTACIDI_STANDARD,6,2,6,1,No,0,,RICERCA_APERTA,,cdb75df6-ad3c-4bcf-8d8d-8ed4176b1007
+86,OP,Brotogeris sanctithomae,Brotogeris sanctithomae,,1,PSITTACIDI_STANDARD,6,2,6,1,No,0,,RICERCA_APERTA,,f7db163c-9fac-4682-b31d-5d2792e4f9ba
+86,OP,Cacatua ad occhio blu,Cacatua ophthalmica,,1,PSITTACIDI_CREST,7,1,6,1,No,0,,RICERCA_APERTA,,69bdd7f4-967c-4f4f-ab2b-aaa738cee2c7
+86,OP,Cacatua bianco,Cacatua alba,,1,PSITTACIDI_CREST,7,1,6,1,No,0,,RICERCA_APERTA,,e2aa4984-4e95-4905-b18e-05f96994e1aa
+86,OP,Cacatua dal cimiere,Callocephalon fimbriatum,,1,PSITTACIDI_CREST,7,1,6,1,No,0,,RICERCA_APERTA,,7fe97ac7-6b88-40e8-9999-1ad0c2af84e4
+86,OP,Cacatua delle Molucche,Cacatua moluccensis,,1,PSITTACIDI_CREST,7,1,6,1,No,0,,RICERCA_APERTA,,ba32f632-314c-4baa-b436-2f6a2cebee75
+86,OP,Cacatua di Ducorps,Cacatua ducorpsii,,1,PSITTACIDI_CREST,7,1,6,1,No,0,,RICERCA_APERTA,,e9dd76a7-d467-46d5-b6a7-b7ae073113c1
+86,OP,Cacatua galerita,Cacatua galerita,,1,PSITTACIDI_CREST,7,4,6,2,Sì,0,,RICERCA_APERTA,,9702de6f-3a44-4b08-b9a9-932c9bc6ef5b
+86,OP,Cacatua goffiniana,Cacatua goffiniana,,1,PSITTACIDI_CREST,7,1,6,1,No,0,,RICERCA_APERTA,,70661f4f-c2c8-4905-9cd9-f8269faaad0d
+86,OP,Cacatua leadbeateri,Cacatua leadbeateri,,1,PSITTACIDI_CREST,7,2,6,1,No,0,,RICERCA_APERTA,,fa2add8a-8a0c-4557-b369-77b9ec58ced4
+86,OP,Cacatua nero a becco lungo,Calyptorhynchus baudinii,,1,PSITTACIDI_CREST,7,1,7,1,No,0,,RICERCA_APERTA,,cd328e28-72bb-4d25-829b-e7a2e018d381
+86,OP,Cacatua nero coda bianca minore,Calyptorhynchus latirostris,,1,PSITTACIDI_CREST,7,1,7,1,No,0,,RICERCA_APERTA,,9a140fdd-df90-4429-9dbe-cbeb694ae213
+86,OP,Cacatua nero coda gialla,Calyptorhynchus funereus,,1,PSITTACIDI_CREST,7,1,7,1,No,0,,RICERCA_APERTA,,9065ee5f-056b-449a-b4a3-e9b6a57738e3
+86,OP,Cacatua pastinator,Cacatua pastinator,,1,PSITTACIDI_CREST,7,2,6,2,Sì,0,,RICERCA_APERTA,,0d2e414c-54a3-41aa-afc7-bf740bf6a0c8
+86,OP,Cacatua rosato,Eolophus roseicapilla,,1,PSITTACIDI_CREST,7,3,8,1,No,0,,RICERCA_APERTA,,3f5bea40-29f4-42fb-b968-f4c685b43f82
+86,OP,Cacatua sanguinea,Cacatua sanguinea,,1,PSITTACIDI_CREST,7,5,6,1,No,0,,RICERCA_APERTA,,caeb296a-f97d-48e5-86e6-f061e06280d1
+86,OP,Cacatua sulphurea,Cacatua sulphurea,,1,PSITTACIDI_CREST,7,4,6,3,Sì,0,,RICERCA_APERTA,,f16ad33b-a8fd-441f-b092-7cf43e3d80b9
+86,OP,Cacatua tenuirostris,Cacatua tenuirostris,,1,PSITTACIDI_CREST,7,2,6,1,No,0,,RICERCA_APERTA,,f6545b78-3ba0-4a3a-be00-76990a1cd7de
+86,OP,Cacatua ventre rosso,Cacatua haematuropygia,,1,PSITTACIDI_CREST,7,1,6,1,No,0,,RICERCA_APERTA,,591f22d9-ca56-41c1-ae0a-cc5b1df024f6
+86,OP,Caique testa nera,Pionites melanocephalus,,1,PSITTACIDI_STANDARD,6,2,13,1,No,0,,RICERCA_APERTA,,163c29c8-6cd7-44c5-9724-bc391646681a
+86,OP,Calyptorhynchus banksii,Calyptorhynchus banksii,,1,PSITTACIDI_CREST,7,5,6 | 7,2,Sì,0,,RICERCA_APERTA,,39d28839-c304-4378-819e-9f60e8f4d57a
+86,OP,Calyptorhynchus lathami,Calyptorhynchus lathami,,1,PSITTACIDI_CREST,7,3,7,1,No,0,,RICERCA_APERTA,,0363f9a6-1df8-41fd-9031-bb2fc9c6c353
+86,OP,Chalcopsitta atra,Chalcopsitta atra,,1,PSITTACIDI_STANDARD,6,3,7,2,Sì,0,,RICERCA_APERTA,,677f1808-4071-400d-bfaa-9255eae73307
+86,OP,Chalcopsitta duivenbodei,Chalcopsitta duivenbodei,,1,PSITTACIDI_STANDARD,6,2,7,1,No,0,,RICERCA_APERTA,,1e901dba-4d38-4eec-99fc-e93abc3c8bee
+86,OP,Chalcopsitta sintillata,Chalcopsitta sintillata,,1,PSITTACIDI_STANDARD,6,3,7,1,No,0,,RICERCA_APERTA,,3ecdeb66-beb9-4237-bc9a-2bd63bbadf2b
+86,OP,Charmosyna josefinae,Charmosyna josefinae,,1,PSITTACIDI_STANDARD,6,3,7,1,No,0,,RICERCA_APERTA,,c4fdd81d-c377-41c6-9461-df862a6902c8
+86,OP,Charmosyna papou,Charmosyna papou,,1,PSITTACIDI_STANDARD,6,1,7,1,No,0,,RICERCA_APERTA,,4bf10b89-572a-4931-b136-660f52e8697c
+86,OP,Charmosyna placentis,Charmosyna placentis,,1,PSITTACIDI_STANDARD,6,5,7,1,No,0,,RICERCA_APERTA,,3b8b0841-a7e9-46b0-a1cf-f01193b07465
+86,OP,Charmosyna pulchella,Charmosyna pulchella,,1,PSITTACIDI_STANDARD,6,2,7,1,No,0,,RICERCA_APERTA,,96a7a0b8-3bd9-4c0f-a7e9-7ec9225419e2
+86,OP,Charmosyna rubrigularis,Charmosyna rubrigularis,,1,PSITTACIDI_STANDARD,6,1,7,1,No,0,,RICERCA_APERTA,,0203577c-3c5f-4d01-95e5-f360b4519f47
+86,OP,Charmosyna rubronotata,Charmosyna rubronotata,,1,PSITTACIDI_STANDARD,6,2,7,1,No,0,,RICERCA_APERTA,,a132c90d-beba-4d8e-b8c8-1cdc453b0dee
+86,OP,Charmosyna stellae,Charmosyna stellae,,1,PSITTACIDI_STANDARD,6,3,7,1,No,0,,RICERCA_APERTA,,1c24b3f2-0992-4086-b8f7-3f361e21007c
+86,OP,Conuro Nanday,Aratinga nenday,,1,PSITTACIDI_STANDARD,6,1,12,1,No,0,,RICERCA_APERTA,,a19cdd34-daf7-417f-8b56-2ef7cfab0b63
+86,OP,Conuro a becco lungo,Enicognathus leptorhynchus,,1,PSITTACIDI_STANDARD,6,1,8,1,No,0,,RICERCA_APERTA,,48ad3fd2-3b2e-4bca-9b18-5d32a1069f72
+86,OP,Conuro a faccia rossa,Aratinga erythrogenys,,1,PSITTACIDI_STANDARD,6,1,4,1,No,0,,RICERCA_APERTA,,1c785697-a0b5-4696-89b9-291f40ad675b
+86,OP,Conuro degli altopiani,Leptosittaca branickii,,1,PSITTACIDI_STANDARD,6,1,10,1,No,0,,RICERCA_APERTA,,3a3be37d-cdc1-478c-99fb-e9fc7b7bcc12
+86,OP,Conuro del sole,Aratinga solstitialis,,1,PSITTACIDI_STANDARD,6,1,5,1,No,0,,RICERCA_APERTA,,92b1f517-c4b3-4f15-8f9e-e7737c6678f3
+86,OP,Conuro di Azuero,Pyrrhura eisenmanni,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,OMISSIONE_EDIZIONE,,fc39b31d-bad8-4d9e-9137-ae3ad6899340
+86,OP,Conuro di Chapman,Pyrrhura chapmani,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,OMISSIONE_EDIZIONE,,31cc2bc3-179f-42ef-b4ac-051866f88d5d
+86,OP,Conuro di Cuba,Aratinga euops,,1,PSITTACIDI_STANDARD,6,1,4,1,No,0,,RICERCA_APERTA,,2467d413-85e0-4d23-b3d1-73f52430aada
+86,OP,Conuro di El Oro,Pyrrhura orcesi,,1,PSITTACIDI_STANDARD,6,1,18,1,No,0,,OMISSIONE_EDIZIONE,,7f50d4c5-8e4b-435a-ae88-e9d80cc23296
+86,OP,Conuro di Finsch,Aratinga finschi,,1,PSITTACIDI_STANDARD,6,1,4,1,No,0,,RICERCA_APERTA,,727a59ce-3b97-4552-92e6-29e19510fec7
+86,OP,Conuro di Hispaniola,Aratinga chloroptera,,1,PSITTACIDI_STANDARD,6,1,4,1,No,0,,RICERCA_APERTA,,be2d639c-b8fa-4e2d-8afe-b4ed36ab1d0e
+86,OP,Conuro di Santa Marta,Pyrrhura viridicata,,1,PSITTACIDI_STANDARD,6,1,18,1,No,0,,OMISSIONE_EDIZIONE,,f3d75341-aee3-45f7-9a3a-f2a9bea4e695
+86,OP,Conuro di Sinù,Pyrrhura subandina,,1,PSITTACIDI_STANDARD,6,1,18,1,No,0,,OMISSIONE_EDIZIONE,,8e39b485-fdcd-4884-8287-6a0c9e07ce02
+86,OP,Conuro di Socorro,Aratinga brevipes,,1,PSITTACIDI_STANDARD,6,1,4,1,No,0,,RICERCA_APERTA,,071b0c68-7ebc-4954-a29b-ade7e2b6167a
+86,OP,Conuro di Weddell,Aratinga weddellii,,1,PSITTACIDI_STANDARD,6,1,5,1,No,0,,RICERCA_APERTA,,517a5d2d-0cbd-480a-b138-cb32775e1fc7
+86,OP,Conuro dipinto di Buonaparte,Pyrrhura lucianii,,1,PSITTACIDI_STANDARD,6,1,18,1,No,0,,OMISSIONE_EDIZIONE,,275f75c3-b3da-4731-9a16-7fb94cee712f
+86,OP,Conuro dorato,Aratinga guarouba,,1,PSITTACIDI_STANDARD,6,1,4,1,No,0,,RICERCA_APERTA,,40ef39e4-79cd-42fc-bd92-eb165c0350b0
+86,OP,Conuro gola bianca,Pyrrhura albipectus,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,OMISSIONE_EDIZIONE,,be0edded-4de8-405e-a78b-5d31a944145c
+86,OP,Conuro orecchie gialle,Ognorhyncus icterotis,,1,PSITTACIDI_STANDARD,6,1,13,1,No,0,,RICERCA_APERTA,,c522e699-8f22-40a9-9108-55138bbc1574
+86,OP,Conuro petto bruno,Pyrrhura calliptera,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,OMISSIONE_EDIZIONE,,0bd44b63-6fcf-4857-b226-d00755fefaf9
+86,OP,Conuro petto zolfo,Aratinga maculata,,1,PSITTACIDI_STANDARD,6,1,5,1,No,0,,RICERCA_APERTA,,17b23789-5872-4b6a-9c31-5f4807963eb4
+86,OP,Conuro testa dorata,Aratinga auricapillus,,1,PSITTACIDI_STANDARD,6,2,4,1,No,0,,RICERCA_APERTA,Due forme dell’elenco sotto Aratinga auricapilla,1e30d2d9-fd96-4a47-a04b-bb80999727ad
+86,OP,Conuro verde a gola rossa,Aratinga rubritorquis,,1,PSITTACIDI_STANDARD,6,1,5,1,No,0,,RICERCA_APERTA,,f18f3927-a3f8-4473-a401-d24f0f9dff3c
+86,OP,Conuro verde maggiore,Aratinga strenuus,,1,PSITTACIDI_STANDARD,6,1,5,1,No,0,,RICERCA_APERTA,,4f44e49f-62eb-42b4-bc87-048f0b83b553
+86,OP,Coracopsis nigra,Coracopsis nigra,,1,PSITTACIDI_STANDARD,6,4,8,1,No,0,,RICERCA_APERTA,,58942a92-fa7d-4850-b980-de7ac3187c0b
+86,OP,Coracopsis vasa,Coracopsis vasa,,1,PSITTACIDI_STANDARD,6,3,8,1,No,0,,RICERCA_APERTA,,c3271782-f527-44c7-a051-4bf5b42ceb5a
+86,OP,Cyanoliseus patagonus,Cyanoliseus patagonus,,1,PSITTACIDI_STANDARD,6,4,8,2,Sì,0,,RICERCA_APERTA,,6b9a9b9e-2b2a-4dde-9488-f6de0a249ac9
+86,OP,Deroptyus accipitrinus,Deroptyus accipitrinus,,1,PSITTACIDI_STANDARD,6,2,8,1,No,0,,RICERCA_APERTA,G di base. Per una copia con la voce Ciuffo confrontare H,186c1b14-0483-4e26-aa83-d1a8cbd711c0
+86,OP,Domicella coda verde,Lorius chlorocercus,,1,PSITTACIDI_STANDARD,6,1,11,1,No,0,,RICERCA_APERTA,,76431bf2-1348-4900-be95-18d1dbb79084
+86,OP,Domicella nuca bianca,Lorius albidinucha,,1,PSITTACIDI_STANDARD,6,1,11,1,No,0,,RICERCA_APERTA,,cd36e0c2-871a-4dad-8762-7d59e83e88c2
+86,OP,Domicella nuca viola,Lorius domicella,,1,PSITTACIDI_STANDARD,6,1,11,1,No,0,,RICERCA_APERTA,,c1b297c6-a5ba-4cc2-9829-53256ac72afa
+86,OP,Ecletto,Eclectus roratus,,1,PSITTACIDI_STANDARD,6,10,8,1,No,0,,RICERCA_APERTA,,80540445-e2ef-4243-b78f-5332d232582e
+86,OP,Enicognathus ferrugineus,Enicognathus ferrugineus,,1,PSITTACIDI_STANDARD,6,2,8,2,Sì,0,,RICERCA_APERTA,,31e7098d-608f-458b-b6af-d54c98f8d07e
+86,OP,Eos bornea,Eos bornea,,1,PSITTACIDI_STANDARD,6,4,8 | 9,1,No,0,,RICERCA_APERTA,,507814d3-c5cd-4dbe-9111-e61aa4724339
+86,OP,Eos histrio,Eos histrio,,1,PSITTACIDI_STANDARD,6,3,9,1,No,0,,RICERCA_APERTA,,9c159b3a-a05e-487a-9bc3-940a5304e754
+86,OP,Eos squamata,Eos squamata,,1,PSITTACIDI_STANDARD,6,3,9,1,No,0,,RICERCA_APERTA,,0b6531a9-2ced-4e46-b522-5d7414057f73
+86,OP,Eunymphichus cornutus,Eunymphichus cornutus,,1,PSITTACIDI_CREST,7,2,9,1,No,0,,RICERCA_APERTA,,1c22579e-3ff5-4faf-a42c-403f4dc15e0f
+86,OP,Geoffroyus geoffroyi,Geoffroyus geoffroyi,,1,PSITTACIDI_STANDARD,6,16,9 | 10,1,No,0,,RICERCA_APERTA,,041ae2b7-228f-45c1-9a8f-5108b602659e
+86,OP,Geoffroyus heteroclitus,Geoffroyus heteroclitus,,1,PSITTACIDI_STANDARD,6,2,10,1,No,2,"Geoffroyus heteroclitus heteroclitus (2 in elenco, 1 nel selettore) | Geoffroyus heteroclitus hyacinthinus (2 in elenco, 1 nel selettore)",RICERCA_APERTA,,c7b4b942-3e7b-47d6-8b89-ef8f008da2fe
+86,OP,Geoffroyus simplex,Geoffroyus simplex,,1,PSITTACIDI_STANDARD,6,2,10,1,No,0,,RICERCA_APERTA,,1d7e3d9a-efc0-4030-81d8-a00c3d34e825
+86,OP,Hapalopsittaca amazonina,Hapalopsittaca amazonina,,1,PSITTACIDI_STANDARD,6,3,10,1,No,0,,RICERCA_APERTA,,c2a5e76b-9bfd-4794-b03d-67064eae0ca4
+86,OP,Hapalopsittaca melanotis,Hapalopsittaca melanotis,,1,PSITTACIDI_STANDARD,6,2,10,1,No,0,,RICERCA_APERTA,,cbd0af0f-1d72-44e7-8b3b-850d45405b23
+86,OP,Kaka di Norfolk,Nestor productus,,1,PSITTACIDI_STANDARD,6,1,12,1,No,0,,RICERCA_APERTA,,bf62e4ac-3f4e-460f-8a2b-333c9356db85
+86,OP,Kakariki fr.rossa delle Antipodi,Cyanoramphus hochstetteri,,1,PSITTACIDI_STANDARD,6,1,8,1,No,0,,RICERCA_APERTA,,5aac11d4-ce67-424c-ae95-caab1901e826
+86,OP,Kakariki fr.rossa di New Caledonia,Cyanoramphus saissetti,,1,PSITTACIDI_STANDARD,6,1,8,1,No,0,,RANGO_DIVERSO,,b289caa5-9087-4ea4-8d05-4a5ca0c0af88
+86,OP,Kakariki fronte rossa di Norfolk,Cyanoramphus cookii,,1,PSITTACIDI_STANDARD,6,1,8,1,No,0,,RANGO_DIVERSO,,8700296a-9a5e-414c-bfcc-f875ff6bf819
+86,OP,Kea,Nestor notabilis,,1,PSITTACIDI_STANDARD,6,1,12,1,No,0,,RICERCA_APERTA,,1ca58778-ae88-4955-b9df-811c6da91eb7
+86,OP,Lori ali nere,Eos cyanogenia,,1,PSITTACIDI_STANDARD,6,1,9,1,No,0,,RICERCA_APERTA,,b21eb92a-58ac-49d1-ac02-003045a9babc
+86,OP,Lori arcobaleno,Trichoglossus moluccanus,,1,PSITTACIDI_STANDARD,6,1,19,1,No,0,,RICERCA_APERTA,,fbb91135-d555-480b-8946-e37f4e1a6a35
+86,OP,Lori blustriato,Eos reticulata,,1,PSITTACIDI_STANDARD,6,1,9,1,No,0,,RICERCA_APERTA,,4b28342d-0532-4b8f-8251-43d47f80f316
+86,OP,Lori bruno,Pseudeos fuscata,,1,PSITTACIDI_STANDARD,6,1,15,1,No,0,,RICERCA_APERTA,,17f1f8b6-f130-445c-92b4-c60fcb957dd6
+86,OP,Lori cardinale,Chalcopsitta cardinalis,,1,PSITTACIDI_STANDARD,6,1,7,1,No,0,,RICERCA_APERTA,,acfd538b-dc02-45d9-b316-77eb10501c94
+86,OP,Lori orecchie blu,Eos semilarvata,,1,PSITTACIDI_STANDARD,6,1,9,1,No,0,,RICERCA_APERTA,,553bd047-9562-4d74-bd0e-6f92d7a211fa
+86,OP,Lori petto squamato,Trichoglossus chlorolepidotus,,1,PSITTACIDI_STANDARD,6,1,19,1,No,0,,RICERCA_APERTA,,c5183062-8759-448d-af52-0e93e236c9c0
+86,OP,Lori solitario,Phighys solitarius,,1,PSITTACIDI_STANDARD,6,1,13,1,No,0,,RICERCA_APERTA,,4103ed6a-a660-4717-b528-151ba5dc67e0
+86,OP,Lorichetto a corona porpora,Glossopsitta porphyrocephala,,1,PSITTACIDI_STANDARD,6,1,10,1,No,0,,RICERCA_APERTA,,0f31e4fb-7cd6-4449-8529-3cde1a92d50f
+86,OP,Lorichetto blu di Tahiti,Vini peruviana,,1,PSITTACIDI_STANDARD,6,1,20,1,No,0,,RICERCA_APERTA,,67996506-0149-4ba4-8626-ab118d4d1ef8
+86,OP,Lorichetto corona blu,Vini australis,,1,PSITTACIDI_STANDARD,6,1,20,1,No,0,,RICERCA_APERTA,,8d4aacfb-f100-4fd0-98fd-cb8473aaa7db
+86,OP,Lorichetto dal diadema,Charmosyna diadema,,1,PSITTACIDI_STANDARD,6,1,7,1,No,0,,RICERCA_APERTA,,4b81fe75-6ccb-4cdf-a611-16526843cfd0
+86,OP,Lorichetto della Duchessa,Charmosyna margarethae,,1,PSITTACIDI_STANDARD,6,1,7,1,No,0,,RICERCA_APERTA,,e542a08a-36a3-43e4-81db-a9298f702238
+86,OP,Lorichetto delle palme,Charmosyna palmarum,,1,PSITTACIDI_STANDARD,6,1,7,1,No,0,,RICERCA_APERTA,,0aca7f8c-3ef5-4a6a-863d-05b99d1c8704
+86,OP,Lorichetto di Buru,Charmosyna toxopei,,1,PSITTACIDI_STANDARD,6,1,8,1,No,0,,RICERCA_APERTA,,d32f16b9-c2c8-4a4d-ab99-78945d1c5dd6
+86,OP,Lorichetto di Goldie,Psitteleutes goldie,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,RICERCA_APERTA,,4accc260-8ae5-47c5-a382-a55390e018ff
+86,OP,Lorichetto di Guglielmina,Charmosyna wilhelminae,,1,PSITTACIDI_STANDARD,6,1,8,1,No,0,,RICERCA_APERTA,,e8171d7f-2659-4ad5-96b8-a1d3a2a44e14
+86,OP,Lorichetto di Kuhl,Vini kuhlii,,1,PSITTACIDI_STANDARD,6,1,20,1,No,0,,RICERCA_APERTA,,f2a95e10-b5eb-4fa1-b7f7-beb7c1688158
+86,OP,Lorichetto di Meek,Charmosyna meeki,,1,PSITTACIDI_STANDARD,6,1,7,1,No,0,,RICERCA_APERTA,,9b5e706b-dd0a-46df-b0e9-976a7cff1cbb
+86,OP,Lorichetto di Stephen,Vini stepheni,,1,PSITTACIDI_STANDARD,6,1,20,1,No,0,,RICERCA_APERTA,,e48cf999-b303-4764-beec-0747eee8ce82
+86,OP,Lorichetto gola rossa,Charmosyna amabilis,,1,PSITTACIDI_STANDARD,6,1,7,1,No,0,,RICERCA_APERTA,,6084f39d-d266-497c-9ef5-c50a70c19cfe
+86,OP,Lorichetto muschiato,Glossopsitta concinna,,1,PSITTACIDI_STANDARD,6,1,10,1,No,0,,RICERCA_APERTA,,6b02e52f-eabd-44cd-94e5-a015bdd4b91b
+86,OP,Lorichetto muschiato nano,Glossopsitta pusilla,,1,PSITTACIDI_STANDARD,6,1,10,1,No,0,,RICERCA_APERTA,,9042a701-058c-411c-8657-d3f5b00ade84
+86,OP,Lorichetto striato,Charmosyna multistriata,,1,PSITTACIDI_STANDARD,6,1,7,1,No,0,,RICERCA_APERTA,,370d28ef-fce9-4e24-98a7-2d7aaf874b0b
+86,OP,Lorichetto ultramarino,Vini ultramarina,,1,PSITTACIDI_STANDARD,6,1,20,1,No,0,,RICERCA_APERTA,,8d5f15b3-cdce-4bf7-9246-173575a107b9
+86,OP,Lorichetto versicolore,Psitteuteles versicolor,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,RICERCA_APERTA,,a2d3a9cd-1106-4002-b124-692f5a44f0f1
+86,OP,Loricolo di Camiguin,Loriculus camiguinensis,,1,PSITTACIDI_STANDARD,6,1,11,1,No,0,,RICERCA_APERTA,,d4596c64-ea26-49fe-b489-bd45861d6a2e
+86,OP,Loricolo di Ceylon,Loriculus beryllinus,,1,PSITTACIDI_STANDARD,6,1,10,1,No,0,,RICERCA_APERTA,,a28b89ff-422e-42bc-a0c8-495b1a1b2c14
+86,OP,Loricolo di Flores,Loriculus flosculus,,1,PSITTACIDI_STANDARD,6,1,10,1,No,0,,RICERCA_APERTA,,667b0dec-e669-44c7-96a0-cc9ba6af605c
+86,OP,Loricolo di Java,Loriculus pusillus,,1,PSITTACIDI_STANDARD,6,1,11,1,No,0,,RICERCA_APERTA,,7436dca7-183a-4852-96dc-e8c063b6d4ea
+86,OP,Loricolo di Sclater,Loriculus sclateri,,1,PSITTACIDI_STANDARD,6,1,11,1,No,0,,RICERCA_APERTA,,616cbcb7-b549-41f2-a03d-812f17b1190e
+86,OP,Loricolo filippino delle Sule,Loriculus bonapartei,,1,PSITTACIDI_STANDARD,6,1,10,1,No,0,,RICERCA_APERTA,,3d3a7319-6233-4dc8-8410-a27fb5413d5f
+86,OP,Loricolo fronte verde delle Bismark,Loriculus tener,,1,PSITTACIDI_STANDARD,6,1,11,1,No,0,,RICERCA_APERTA,,3350ac0f-bfdb-4c29-9e3f-84fc4628daf1
+86,OP,Loricolo nano,Loriculus exilis,,1,PSITTACIDI_STANDARD,6,1,11,1,No,0,,RICERCA_APERTA,,20a43bc8-ad68-4f82-867a-a7864487a504
+86,OP,Loricolo vernale,Loriculus vernalis,,1,PSITTACIDI_STANDARD,6,1,11,1,No,0,,RICERCA_APERTA,,5ca56af0-50c8-4a74-b0db-97770e8b6382
+86,OP,Loriculus amabilis,Loriculus amabilis,,1,PSITTACIDI_STANDARD,6,2,10,1,No,0,,RICERCA_APERTA,,1fd53ca2-807e-4396-b079-85af71a7e94e
+86,OP,Loriculus aurantiifrons,Loriculus aurantiifrons,,1,PSITTACIDI_STANDARD,6,3,10,1,No,0,,RICERCA_APERTA,,7a4365b9-dfae-47c1-89c9-52b4f015c9fb
+86,OP,Loriculus galgulus,Loriculus galgulus,,1,PSITTACIDI_STANDARD,6,2,10,1,No,0,,RICERCA_APERTA,,d0a602b5-ff7c-422b-aa0f-be7aea93f9b7
+86,OP,Loriculus philippensis,Loriculus philippensis,,1,PSITTACIDI_STANDARD,6,10,10 | 11,1,No,0,,RICERCA_APERTA,,1481b114-bdcb-43b3-91f6-bceef3b94613
+86,OP,Loriculus stigmatus,Loriculus stigmatus,,1,PSITTACIDI_STANDARD,6,3,11,1,No,0,,RICERCA_APERTA,,7c8e7ccf-0c4c-4df2-a5a7-94eb87d9c4c6
+86,OP,Lorius garrulus,Lorius garrulus,,1,PSITTACIDI_STANDARD,6,3,11,1,No,0,,RICERCA_APERTA,,3ed33e10-bc1b-4d35-b184-70fca1462862
+86,OP,Lorius hypoinochrous,Lorius hypoinochrous,,1,PSITTACIDI_STANDARD,6,3,11,1,No,0,,RICERCA_APERTA,,672c8d10-c45c-41d1-93d8-b65cc3397165
+86,OP,Lorius lory,Lorius lory,,1,PSITTACIDI_STANDARD,6,7,11,1,No,0,,RICERCA_APERTA,,718505b2-2ce6-4777-8581-1c42d88ab683
+86,OP,Micropsitta bruijnii,Micropsitta bruijnii,,1,PSITTACIDI_STANDARD,6,4,11,1,No,0,,RICERCA_APERTA,,05623ac0-f893-4e3a-90bc-0d5c218bb2f7
+86,OP,Micropsitta finschii,Micropsitta finschii,,1,PSITTACIDI_STANDARD,6,5,11 | 12,1,No,0,,RICERCA_APERTA,,db7814bd-471f-44c9-9925-8c5909a74f16
+86,OP,Micropsitta geelvinkiana,Micropsitta geelvinkiana,,1,PSITTACIDI_STANDARD,6,2,12,1,No,0,,RICERCA_APERTA,,5ff5ab4d-2cee-4c03-bc77-ea9c91cc270c
+86,OP,Micropsitta keiensis,Micropsitta keiensis,,1,PSITTACIDI_STANDARD,6,3,12,1,No,0,,RICERCA_APERTA,,e990887c-659e-4f62-8796-5ba31902cedf
+86,OP,Micropsitta meeki,Micropsitta meeki,,1,PSITTACIDI_STANDARD,6,2,12,1,No,0,,RICERCA_APERTA,,4ded7589-54e6-4e09-9c34-2769ee6e1384
+86,OP,Micropsitta pusio,Micropsitta pusio,,1,PSITTACIDI_STANDARD,6,4,12,1,No,0,,RICERCA_APERTA,,59b8d965-3952-4459-94d2-6897b9f2df44
+86,OP,Neopsittacus musschenbroekii,Neopsittacus musschenbroekii,,1,PSITTACIDI_STANDARD,6,2,12,1,No,0,,RICERCA_APERTA,,b0d7c60d-6afe-4ddb-8393-e66c447094a1
+86,OP,Neopsittacus pullicauda,Neopsittacus pullicauda,,1,PSITTACIDI_STANDARD,6,3,12,1,No,0,,RICERCA_APERTA,,57dfb7b4-939c-4c1c-a408-9fe54d979c2c
+86,OP,Nestor meridionalis,Nestor meridionalis,,1,PSITTACIDI_STANDARD,6,2,12,1,No,0,,RICERCA_APERTA,,09fe8a70-49af-454f-b217-49a24f827c5f
+86,OP,Opopsitta diophthalma,Opopsitta diophthalma,,1,PSITTACIDI_STANDARD,6,8,13,1,No,0,,RICERCA_APERTA,,901b212d-d8b4-498c-b667-f28e6d452e4b
+86,OP,Opopsitta gulielmiterti,Opopsitta gulielmiterti,,1,PSITTACIDI_STANDARD,6,2,13,1,No,0,,RICERCA_APERTA,,8673cf78-2707-4493-9e74-894c3e6d0e7b
+86,OP,Opopsitta melanogenia,Opopsitta melanogenia,,1,PSITTACIDI_STANDARD,6,3,13,1,No,0,,RICERCA_APERTA,,9a5021d6-0e4e-4c15-a7c3-9c07bf5d102c
+86,OP,Opopsitta nigrifrons,Opopsitta nigrifrons,,1,PSITTACIDI_STANDARD,6,3,13,1,No,0,,RICERCA_APERTA,,7570c234-4cf2-42a5-a8ab-78d6d5e9ba96
+86,OP,Oreopsittacus arfaki,Oreopsittacus arfaki,,1,PSITTACIDI_STANDARD,6,3,13,1,No,0,,RICERCA_APERTA,,24a2b786-4686-461a-8bcf-8fb98203e880
+86,OP,Pappagalletto ali macchiate,Touit stictopterus,,1,PSITTACIDI_STANDARD,6,1,19,1,No,0,,RICERCA_APERTA,,fc955a88-80d0-426d-90c3-32eeb3517ff2
+86,OP,Pappagalletto ali rosse,Touit dilectissimus,,1,PSITTACIDI_STANDARD,6,1,19,1,No,0,,RICERCA_APERTA,,d7e781f4-f48c-4a75-b8a0-492adf1da3d1
+86,OP,Pappagalletto ali rosse occid.,Touit costaricensis,,1,PSITTACIDI_STANDARD,6,1,19,1,No,0,,RICERCA_APERTA,,54bbdb47-1fc2-420a-ba48-f117cb47f7aa
+86,OP,Pappagalletto ali turchesi,Forpus spengeli,,1,PSITTACIDI_STANDARD,6,1,9,1,No,0,,RANGO_DIVERSO,,db4cd79a-b329-4b38-a3ea-52268e86fcb2
+86,OP,Pappagalletto del Tepui,Nannopsittaca panychlora,,1,PSITTACIDI_STANDARD,6,1,12,1,No,0,,RICERCA_APERTA,,ffe79615-5416-4b25-92f3-41d702dadf08
+86,OP,Pappagalletto schiena bruna,Touit melanotus,,1,PSITTACIDI_STANDARD,6,1,19,1,No,0,,RICERCA_APERTA,,363f6f4c-1871-4716-8b2f-288222856e97
+86,OP,Pappagalletto sette colori,Touit batavicus,,1,PSITTACIDI_STANDARD,6,1,19,1,No,0,,RICERCA_APERTA,,0c496453-e706-480a-b88b-389ddd118a7c
+86,OP,Pappagalletto spalle rosse,Touit huetii,,1,PSITTACIDI_STANDARD,6,1,19,1,No,0,,RICERCA_APERTA,,1988823a-e509-43b8-97c9-73e62d6bfa9e
+86,OP,Pappagallino dell'Amazzonia,Nannopsittaca dachilleae,,1,PSITTACIDI_STANDARD,6,1,12,1,No,0,,RICERCA_APERTA,,867ed956-cd5b-4277-a1c1-408fbac27af8
+86,OP,Pappagallo Volturino,Gypopsitta vulturina,,1,PSITTACIDI_STANDARD,6,1,10,1,No,0,,RICERCA_APERTA,,ab98f173-620b-43ed-aca8-5e27d3b18025
+86,OP,Pappagallo a redini nere,Tanygnathus gramineus,,1,PSITTACIDI_STANDARD,6,1,18,1,No,0,,RICERCA_APERTA,,b0599ec8-f8db-4eb3-a555-5c876586385b
+86,OP,Pappagallo becco grosso,Rhynchopsitta pachyrhyncha,,1,PSITTACIDI_STANDARD,6,1,18,1,No,0,,RICERCA_APERTA,,e56cf45a-99e0-43be-96fb-f8bdf6328bef
+86,OP,Pappagallo becco grosso fronte castana,Rhynchopsitta terrisi,,1,PSITTACIDI_STANDARD,6,1,18,1,No,0,,RICERCA_APERTA,,ba087469-cea6-4c34-84ee-afddf83c76ed
+86,OP,Pappagallo calvo,Pionopsitta aurantiocephala,,1,PSITTACIDI_STANDARD,6,1,13,1,No,0,,RICERCA_APERTA,,84b3b99b-15be-4d4c-8f5c-56cdc43be0be
+86,OP,Pappagallo cappuccio rosso,Pionopsitta pileata,,1,PSITTACIDI_STANDARD,6,1,13,1,No,0,,RICERCA_APERTA,,b5734d18-8c83-4be6-b074-89169e262cbf
+86,OP,Pappagallo cenerino,Psittacus erithacus,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,RICERCA_APERTA,,42e49773-a06f-448b-9250-d72598f6121e
+86,OP,Pappagallo civetta,Strigops habroptilus,,1,PSITTACIDI_STANDARD,6,1,18,1,No,0,,RICERCA_APERTA,,0acf495e-e94b-4703-9a50-0d7c9ed9cbc5
+86,OP,Pappagallo coda spatola corona rossa Celebes,Prioniturus flavicans,,1,PSITTACIDI_STANDARD,6,1,15,1,No,0,,RICERCA_APERTA,,4f796ccb-300a-4a5d-ae30-07c2c0d33b58
+86,OP,Pappagallo coda spatola di Buru,Prioniturus mada,,1,PSITTACIDI_STANDARD,6,1,15,1,No,0,,RICERCA_APERTA,,afecdbc2-5b19-4c80-b72a-255e668eb923
+86,OP,Pappagallo coda spatola montano di Luzon,Prioniturus montanus,,1,PSITTACIDI_STANDARD,6,1,15,1,No,0,,RICERCA_APERTA,,e525666e-b448-4c7f-84a8-93af1c327264
+86,OP,Pappagallo coda spatola montano di Sulu,Prioniturus verticalis,,1,PSITTACIDI_STANDARD,6,1,15,1,No,0,,RICERCA_APERTA,,43d01147-8ac5-40a5-aa7a-03dc6b18a00e
+86,OP,Pappagallo coda spatola nuca blu di Mindoro,Prioniturus mindorensis,,1,PSITTACIDI_STANDARD,6,1,15,1,No,0,,RICERCA_APERTA,,289e749f-e3c1-4b2a-a9f7-509d7ea46ee0
+86,OP,Pappagallo coda spatola verde,Prioniturus luconensis,,1,PSITTACIDI_STANDARD,6,1,15,1,No,0,,RICERCA_APERTA,,6efa2601-e67a-40be-a526-2270a5a86536
+86,OP,Pappagallo codacorta,Graydidascalus brachyurus,,1,PSITTACIDI_STANDARD,6,1,10,1,No,0,,RICERCA_APERTA,,13e25235-8e1a-4fb5-af56-cd97f6308b2d
+86,OP,Pappagallo dei Caica,Pionopsitta caica,,1,PSITTACIDI_STANDARD,6,1,13,1,No,0,,RICERCA_APERTA,,64f4092c-acd9-4939-bb47-487ae3f27ff2
+86,OP,Pappagallo dei fichi di Edward,Psittaculirostris edwardsii,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,RICERCA_APERTA,,cf69f264-c248-45b3-930a-d3213a63e89f
+86,OP,Pappagallo dei fichi di Salvadori,Psittaculirostris salvadorii,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,RICERCA_APERTA,,46b41a3f-b76d-46f2-a0fa-45e6457b2683
+86,OP,Pappagallo del Niam-Niam,Poicephalus crassus,,1,PSITTACIDI_STANDARD,6,1,14,1,No,0,,RICERCA_APERTA,,d3bd2845-9df6-479d-9729-b13235b65fd8
+86,OP,Pappagallo di Bonaparte,Pionopsitta pyrilia,,1,PSITTACIDI_STANDARD,6,1,13,1,No,0,,RICERCA_APERTA,,ceaaf9c5-39f0-4948-8c9b-e644d73d56e2
+86,OP,Pappagallo di Pesquet,Psittrichas fulgidus,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,RICERCA_APERTA,,91199a97-f652-46d3-a914-290017e07a26
+86,OP,Pappagallo di Ruppel,Poicephalus rueppellii,,1,PSITTACIDI_STANDARD,6,1,15,1,No,0,,RICERCA_APERTA,,72cc36c5-73ea-44f1-b56e-2f3bbee04637
+86,OP,Pappagallo faccia rossa,Pionopsitta pulchra,,1,PSITTACIDI_STANDARD,6,1,13,1,No,0,,RICERCA_APERTA,,78caa576-50a0-4421-985a-b8c501508be4
+86,OP,Pappagallo faccia rugginosa merid.,Hapalopsittaca pyrrhops,,1,PSITTACIDI_STANDARD,6,1,10,1,No,0,,RICERCA_APERTA,,b1293787-537a-4f18-b52e-8c3635d9ce88
+86,OP,Pappagallo groppone verde di Abbott,Psittinus abbotti,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,RICERCA_APERTA,,480917ad-137d-4168-93f1-d39296a62f91
+86,OP,Pappagallo llo faccia rugginosa di Fuertes,Hapalopsittaca fuertesi,,1,PSITTACIDI_STANDARD,6,1,10,1,No,0,,RICERCA_APERTA,,c80185b3-812c-49c6-bb68-a201fc669a60
+86,OP,Pappagallo pileo bianco,Pionus senilis,,1,PSITTACIDI_STANDARD,6,1,14,1,No,0,,RICERCA_APERTA,,b6f5f6d6-dae9-4951-94bb-f99c59c63df5
+86,OP,Pappagallo scuro,Pionus fuscus,,1,PSITTACIDI_STANDARD,6,1,14,1,No,0,,RICERCA_APERTA,,772cc34c-c6c8-4f2c-a306-2c96870e3d05
+86,OP,Pappagallo spalle rosse,Poicephalus robustus,,1,PSITTACIDI_STANDARD,6,1,15,1,No,0,,RICERCA_APERTA,,345eb235-6617-423a-a957-4ee005ce21f6
+86,OP,Pappagallo testa di prugna,Pionus tumultuosus,,1,PSITTACIDI_STANDARD,6,1,14,1,No,0,,RICERCA_APERTA,,5d33b132-d5bc-4afa-abe3-594a062c0ca3
+86,OP,Pappagallo testa grigia,Pionus seniloides,,1,PSITTACIDI_STANDARD,6,1,14,1,No,0,,RICERCA_APERTA,,bff6f292-b960-4590-bfcc-7e5254aa7721
+86,OP,Pappagallo ventre viola,Triclaria malachitacea,,1,PSITTACIDI_STANDARD,6,1,20,1,No,0,,RICERCA_APERTA,,723f61bd-7eec-4822-b5e8-a98b65d09154
+86,OP,Parrocchetto Tirica,Brotogeris tirica,,1,PSITTACIDI_STANDARD,6,1,6,1,No,0,,RICERCA_APERTA,,dd9b1d2d-e8b9-49fb-a857-67e0f9ddf8a5
+86,OP,Parrocchetto ali bianche,Brotogeris versicolorus,,1,PSITTACIDI_STANDARD,6,1,6,1,No,0,,RICERCA_APERTA,,40c8f4d8-46a6-403a-b498-8815555b345c
+86,OP,Parrocchetto cappuccio rosso,Purpureicephalus spurius,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,RICERCA_APERTA,,62d26d86-fa54-41be-acfc-2193d2e7c0e8
+86,OP,Parrocchetto delle Ande,Bolborhynchus orbygnesius,,1,PSITTACIDI_STANDARD,6,1,5,1,No,0,,OMISSIONE_EDIZIONE,,40477442-a791-4dfb-a8ad-9c988f81879e
+86,OP,Parrocchetto di Rothschild,Psittacula intermedia,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,OMISSIONE_EDIZIONE,Manca il testo anche a pagina 12 del fascicolo 2014,4f21068f-7bec-4834-8e6d-9f6c23b6c73f
+86,OP,Parrocchetto guance grigie,Brotogeris pyrrhoptera,,1,PSITTACIDI_STANDARD,6,1,6,1,No,0,,RICERCA_APERTA,,582baabb-9f71-4bfb-9f6c-7eb7dfa66ba1
+86,OP,Parrocchetto reale australiano,Alisterus scapularis,,1,PSITTACIDI_STANDARD,6,1,2,1,No,0,,RICERCA_APERTA,,53c2dae7-0c61-42c8-9d9c-7b0da0af924d
+86,OP,Parrocchetto splendende cremisi,Prosopeia splendens,,1,PSITTACIDI_STANDARD,6,1,15,1,No,0,,RICERCA_APERTA,,a655124f-ce24-49bd-abce-58fa9bdabdf7
+86,OP,Parrocchetto splendente mascherato,Prosopeia personata,,1,PSITTACIDI_STANDARD,6,1,15,1,No,0,,RICERCA_APERTA,,3880e371-5c8e-4edc-8db2-58518eb18f8f
+86,OP,Parrocchetto terragnolo ventre giallo,Geopsittacus flaviventris,,1,PSITTACIDI_STANDARD,6,1,10,1,No,0,,RICERCA_APERTA,,d3452866-2d2c-4ec3-8dbe-e1deb353115e
+86,OP,Pezoporus wallicus,Pezoporus wallicus,,1,PSITTACIDI_STANDARD,6,2,13,1,No,0,,RICERCA_APERTA,,c69e1dad-d3d0-4088-a475-cd1b236edf75
+86,OP,Pionites leucogaster,Pionites leucogaster,,1,PSITTACIDI_STANDARD,6,3,13,1,No,0,,RICERCA_APERTA,,575518ed-ebfe-430c-b8cd-85256839f1f5
+86,OP,Pionopsitta barrabandi,Pionopsitta barrabandi,,1,PSITTACIDI_STANDARD,6,2,13,1,No,0,,RICERCA_APERTA,,74a9587a-e5ee-4dd0-8a29-067a6db4dafc
+86,OP,Pionopsitta haematotis,Pionopsitta haematotis,,1,PSITTACIDI_STANDARD,6,2,13,1,No,0,,RICERCA_APERTA,,affd46b6-35a9-4b0c-a4f9-7956f6300381
+86,OP,Pionus chalcopterus,Pionus chalcopterus,,1,PSITTACIDI_STANDARD,6,2,14,1,No,0,,RICERCA_APERTA,,04855b1e-1d8e-4d8b-a7ff-b1c952ec4c50
+86,OP,Pionus maximiliani,Pionus maximiliani,,1,PSITTACIDI_STANDARD,6,4,14,1,No,0,,RICERCA_APERTA,,c2389423-cbd9-4d5c-9792-341ff19234cb
+86,OP,Pionus menstruus,Pionus menstruus,,1,PSITTACIDI_STANDARD,6,3,14,1,No,0,,RICERCA_APERTA,,5a806df2-9ee2-45b6-9759-b8fae114551e
+86,OP,Pionus sordidus,Pionus sordidus,,1,PSITTACIDI_STANDARD,6,4,14,2,Sì,0,,RICERCA_APERTA,,13ba977b-9a93-4a44-800b-26ebc2abafc4
+86,OP,Poicephalus cryptoxanthus,Poicephalus cryptoxanthus,,1,PSITTACIDI_STANDARD,6,2,14,1,No,0,,RICERCA_APERTA,,d6fd6ce5-0030-4897-999e-7fe52de78c8d
+86,OP,Poicephalus flavifrons,Poicephalus flavifrons,,1,PSITTACIDI_STANDARD,6,2,14,1,No,0,,RICERCA_APERTA,,ede9f5e4-5f03-4fc1-b027-21aa921d8425
+86,OP,Poicephalus fuscicollis,Poicephalus fuscicollis,,1,PSITTACIDI_STANDARD,6,2,15,2,Sì,0,,RICERCA_APERTA,,434f04b3-1ce0-49e8-9b0e-a4affcad1818
+86,OP,Poicephalus gulielmi,Poicephalus gulielmi,,1,PSITTACIDI_STANDARD,6,3,14,1,No,0,,RICERCA_APERTA,,5ee7ada9-8238-44aa-bfeb-154da5c1de3d
+86,OP,Poicephalus meyeri,Poicephalus meyeri,,1,PSITTACIDI_STANDARD,6,6,14 | 15,1,No,0,,RICERCA_APERTA,,a1fa6fc7-acd8-401e-a655-1c29672ccafb
+86,OP,Poicephalus rufiventris,Poicephalus rufiventris,,1,PSITTACIDI_STANDARD,6,2,15,1,No,0,,RICERCA_APERTA,,e2c12df3-ccc9-4a81-9924-efd9ebbc103d
+86,OP,Poicephalus senegalus,Poicephalus senegalus,,1,PSITTACIDI_STANDARD,6,3,15,1,No,0,,RICERCA_APERTA,,08e9ddac-75f2-417c-bc71-5db415ab54d5
+86,OP,Prioniturus discurus,Prioniturus discurus,,1,PSITTACIDI_STANDARD,6,2,15,1,No,0,,RICERCA_APERTA,,9d1912aa-459d-4439-a838-a4011c0dc1ba
+86,OP,Prioniturus platurus,Prioniturus platurus,,1,PSITTACIDI_STANDARD,6,3,15,1,No,3,"Prioniturus platurus platurus (2 in elenco, 3 nel selettore) | Prioniturus platurus sinerubris (2 in elenco, 3 nel selettore) | Prioniturus platurus talautensis (2 in elenco, 3 nel selettore)",RICERCA_APERTA,,ab4b5b4d-69b1-4877-a840-edd739bbafa1
+86,OP,Prioniturus waterstradti,Prioniturus waterstradti,,1,PSITTACIDI_STANDARD,6,2,15,1,No,0,,RICERCA_APERTA,,503ab027-5c43-4ac8-abd4-ee5a5624b696
+86,OP,Probosciger aterrimus,Probosciger aterrimus,,1,PSITTACIDI_CREST,7,3,15,2,Sì,0,,RICERCA_APERTA,,b5e73d6c-d4d2-48d0-aa94-5ae39f54b0cd
+86,OP,Prosopeia tabuensis,Prosopeia tabuensis,,1,PSITTACIDI_STANDARD,6,3,15,1,No,0,,RICERCA_APERTA,,1f60d5c3-4f42-4b35-9a33-af8e67e8246c
+86,OP,Psittacella brehmii,Psittacella brehmii,,1,PSITTACIDI_STANDARD,6,4,16,2,Sì,0,,RICERCA_APERTA,,4e81c4fe-ee32-4770-b697-185f35994f38
+86,OP,Psittacella madaraszi,Psittacella madaraszi,,1,PSITTACIDI_STANDARD,6,4,16,1,No,0,,RICERCA_APERTA,,9344c71e-d99e-47fe-857a-7fb351e06ac1
+86,OP,Psittacella modesta,Psittacella modesta,,1,PSITTACIDI_STANDARD,6,3,16,1,No,0,,RICERCA_APERTA,,0d8bfcef-6a9d-4cf9-9410-ab128e4f6530
+86,OP,Psittacella picta,Psittacella picta,,1,PSITTACIDI_STANDARD,6,3,16,1,No,0,,RICERCA_APERTA,,ea3158ef-c842-4722-9f66-a214803982f8
+86,OP,Psittacula eques,Psittacula eques,,1,PSITTACIDI_STANDARD,6,1,16,1,No,0,,SOLO_ECHO,Solo echo ancestrale. Confrontare 42 in elenco e 50 cm nel fascicolo storico. Cercare Psittacula echo,1c6291c1-91e3-411d-9bb4-529dd3707c52
+86,OP,Psittaculirostris desmarestii,Psittaculirostris desmarestii,,1,PSITTACIDI_STANDARD,6,6,17,1,No,0,,RICERCA_APERTA,,9dce25c6-b73d-469e-8804-a4f83a5ddea7
+86,OP,Psittacus timneh,Psittacus timneh,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,RICERCA_APERTA,,a3fe7800-ba30-471d-bc26-f76acc991c64
+86,OP,Psitteleutes iris,Psitteleutes iris,,1,PSITTACIDI_STANDARD,6,1,17,1,No,0,,RICERCA_APERTA,,01ebee70-89f6-4ed7-bd00-a05b4c0deaec
+86,OP,Psitteuteles iris,Psitteuteles iris,,1,PSITTACIDI_STANDARD,6,2,17,1,No,0,,RICERCA_APERTA,,f5488372-7001-4c11-825a-e3ee45db866d
+86,OP,Psittinus cyanurus,Psittinus cyanurus,,1,PSITTACIDI_STANDARD,6,2,17,1,No,0,,RICERCA_APERTA,,0680ae36-66ea-42c5-b3e2-c0a745464882
+86,OP,Pyrrhura hoematotis,Pyrrhura hoematotis,,1,PSITTACIDI_STANDARD,6,2,18,1,No,0,,OMISSIONE_EDIZIONE,,de17f437-c96c-4825-9efc-b0e9b02e87cf
+86,OP,Pyrrhura peruviana,Pyrrhura peruviana,,1,PSITTACIDI_STANDARD,6,2,18,1,No,0,,OMISSIONE_EDIZIONE,,996254cb-76b9-4ff6-9e2b-cd1a4059c877
+86,OP,Pyrrhura snethlageae,Pyrrhura snethlageae,,1,PSITTACIDI_STANDARD,6,2,18,1,No,0,,GRAFIA_DA_VERIFICARE,,ab81b1b3-6bee-465f-9be8-06850d9be8bd
+86,OP,Tanygnathus everetti,Tanygnathus everetti,,1,PSITTACIDI_STANDARD,6,4,19,1,No,0,,RICERCA_APERTA,,26aea681-f1bc-4203-ae18-1249fc5094ec
+86,OP,Tanygnathus lucionensis,Tanygnathus lucionensis,,1,PSITTACIDI_STANDARD,6,4,18,1,No,0,,RICERCA_APERTA,,6e92e05d-a1e4-45a1-b6e6-ee36314f3a24
+86,OP,Tanygnathus megalorynchos,Tanygnathus megalorynchos,,1,PSITTACIDI_STANDARD,6,7,19,1,No,0,,RICERCA_APERTA,,1cb2773e-b2bb-499d-b236-f2326e64b110
+86,OP,Tanygnathus sumatranus,Tanygnathus sumatranus,,1,PSITTACIDI_STANDARD,6,2,19,1,No,0,,RICERCA_APERTA,,2d19f863-47b7-4179-b2ae-8159abe7a613
+86,OP,Touit purpuratus,Touit purpuratus,,1,PSITTACIDI_STANDARD,6,2,19,1,No,0,,RICERCA_APERTA,,2b7a33b6-0ffa-4c55-88a5-8a37825971bd
+86,OP,Touit surdus,Touit surdus,,1,PSITTACIDI_STANDARD,6,2,19,1,No,0,,RICERCA_APERTA,,392f4927-a516-47a3-a7ec-6ee618732d64
+86,OP,Trichoglossus capistratus,Trichoglossus capistratus,,1,PSITTACIDI_STANDARD,6,3,19,1,No,0,,RICERCA_APERTA,,ab8a1cb5-1169-4374-9ae9-173abeb26808
+86,OP,Trichoglossus forsteni,Trichoglossus forsteni,,1,PSITTACIDI_STANDARD,6,4,19,1,No,0,,RICERCA_APERTA,,22635225-6d9c-4edb-bca1-16e94e9dc04d
+86,OP,Trichoglossus haematodus,Trichoglossus haematodus,,1,PSITTACIDI_STANDARD,6,9,19 | 20,1,No,0,,RICERCA_APERTA,,fdf56e8d-91cb-42cc-b427-c617e1024a9d
+86,OP,Trichoglossus johnstoniae,Trichoglossus johnstoniae,,1,PSITTACIDI_STANDARD,6,1,20,1,No,0,,RICERCA_APERTA,,0e884b1d-2506-42f8-a6ae-aaa18f6fe2f7
+86,OP,Trichoglossus saudareos,Trichoglossus saudareos,,1,PSITTACIDI_STANDARD,6,4,19 | 20,3,Sì,0,,RICERCA_APERTA,,67918066-6f5c-4a1c-97d7-b5e3b8c3d11b
+86,OP,Tricoglosso collare rosso,Trichoglossus rubritorquis,,1,PSITTACIDI_STANDARD,6,1,20,1,No,0,,RICERCA_APERTA,,eefea2ba-4169-4c12-a031-f4ad8b4febb0
+86,OP,Tricoglosso petto verde di Weber,Trichoglossus weberi,,1,PSITTACIDI_STANDARD,6,1,20,1,No,0,,RICERCA_APERTA,,7f7dbd67-b80f-4213-ac3f-4c18f0e90b39
+86,OP,Tricoglosso rugginoso,Trichoglossus rubiginosus,,1,PSITTACIDI_STANDARD,6,1,20,1,No,0,,RICERCA_APERTA,,71dbb2b6-0f97-4571-96eb-49cdb469c4d5
+86,OP,Tricoglosso testa gialla,Trichoglossus euteles,,1,PSITTACIDI_STANDARD,6,1,19,1,No,0,,RICERCA_APERTA,,b4c8d201-4611-4a19-aa71-cbe7673b95a7

@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.122"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.123"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -468,6 +468,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .ob-foi-help details{border-top:1px solid #d5e0dc;padding:5px 0}
 .ob-foi-help p{margin:6px 0 10px}
 .ob-foi-help a{color:#145c4c;text-decoration:underline}
+#obStandardResults a{overflow-wrap:anywhere}
+[data-foi-read85]>summary{color:#145c4c}
+[data-foi-read85] [aria-live="polite"]:not(:empty){border-left:3px solid #34755e;border-radius:4px;padding:8px 10px;background:#eef7f3;margin:8px 0 12px}
+[data-foi-read85] p:last-child{margin-bottom:0}
+[data-foi-read85]>details{margin-top:12px}
+[data-foi-read85] select{box-sizing:border-box;min-height:44px}
 .v19-judge-note{padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e5e7eb;margin:10px 0;font-size:13px}
 .v19-judge-history{margin-top:18px}.v19-judge-history-item{border:1px solid #e5e7eb;border-radius:12px;padding:10px;margin-top:8px}
 @media(max-width:650px){.v19-judge-grid{grid-template-columns:1fr}.v19-judge-table{font-size:12px}.v19-judge-table th,.v19-judge-table td{padding:6px}.v19-judge-table input{width:70px}}
@@ -3147,7 +3153,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.122";
+const OB_APP_VERSION="34.18.123";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3224,7 +3230,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.122","title":"OrniAlleva Sviluppo — Standard e schede FOI Italia","notes":["In Standard FOI puoi scrivere direttamente una delle 40 razze, ad esempio Bossù Belga o Fife Fancy.","Per il Bossù trovi sei voci con pregi e difetti. Puoi cercare separatamente Timbrado Classico e Timbrado Floreado.","Per il Malinois consulta le fasce dei 10 tour e i suggerimenti mentre trascrivi il giudizio. Il totale resta quello del giudice."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.123","title":"OrniAlleva Sviluppo — Standard e schede FOI Italia","notes":["In Standard FOI e nella scheda del soggetto puoi consultare le voci e i massimi delle griglie di gruppo per 41 specie EFI e 297 psittaciformi.","Per i pappagalli scegli la forma esatta fra le 608 voci dell’elenco CTN per leggere taglia, anni di esposizione e pagina di riferimento.","Puoi cercare anche Crociere, Golatagliata e Cordonblu. Trovi nuove indicazioni storiche sul Crociere, sull’Organetto e su Psittacula echo."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -5757,7 +5763,14 @@ async function obFOIArchiveResult72(raw){
  obFOILink63(source,obFOIIndexURL69,'Indice FOI · fascicolo '+ref.species.split(' ')[0]);
  source.querySelector('a').title=ref.document;
  add(source,'br','');add(source,'small','Ed. '+ref.edition+' · pag. '+ref.page);
- if(ref.state==='SOLO_ECHO')obFOILink63(add(block,'p',''),'https://www.foi.it/ondulati-ed-altri-psittaciformi','Indice FOI · Psittacula echo');
+ if(ref.state==='SOLO_ECHO'){
+  add(block,'strong','Confronto con il fascicolo del 2014 · solo echo ancestrale');
+  add(block,'p','Maschio · Linea sottile e nera sulla fronte, copritrici di un verde scuro e sottocoda giallastro. Parte superiore del becco rossiccia con punta nera, mandibola inferiore nera.');
+  add(block,'p','Femmina · Tinte più tenui, fascia giallo-verde al posto di quella rosata e becco nero.');
+  add(block,'p','Struttura · Testa grande, collo corto e petto ampio e arrotondato. Il dorso prosegue diritto verso la coda. Zampe e dita robuste e complete, unghie regolari.');
+  obFOILink63(add(block,'p',''),'https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Psittacula_2014#page=9','CTN OP · 1 settembre 2014, pag. 9');
+  obFOILink63(add(block,'p',''),'https://www.foi.it/ondulati-ed-altri-psittaciformi','Indice FOI · Psittacula echo');
+ }
  const button=add(block,'button','Consulta '+ref.species+' nel catalogo');
  button.type='button';button.className='secondary';
  button.onclick=()=>{$('obStandardSpecies').value=ref.species;obStandardInputChanged('Species');void obSearchStandard();};
@@ -6001,7 +6014,10 @@ function obStandardLabel(kind,row){
  return obReadableMutationName(label,taxon?.common_name||taxon?.scientific_name||$('obStandardSpecies')?.value||"");
 }
 function obStandardNames(kind,row){
- const extra=kind==='Breed'?obFOIBreedAliases(row):[];
+ const extra=kind==='Breed'?obFOIBreedAliases(row):kind==='Species'&&row?.group_code==='EFI'?({
+  'Amadina fasciata':['Golatagliata'],'Uraeginthus bengalus':['Cordonblu'],'Spinus notatus':['Lucherino pettonero'],
+  'Crithagra leucopygia':["Cantore d'Africa"],'Loxia curvirostra':['Crociere']
+ }[row.scientific_name]||[]):[];
  return [obStandardLabel(kind,row),row.common_name,row.scientific_name,row.name,...(row.aliases||[]),...extra].filter(Boolean).map(obStandardNorm);
 }
 function obFOIBreedAliases(row){
@@ -6059,6 +6075,7 @@ function obFOIColourHistory63(container,taxon,sheets,term){
  if(loxia){
   add(box,'p','Maschio · La decisione di novembre considera sia la livrea rossa sia quella giallo-verde naturale. Supera la precedente indicazione che prevedeva solo il rosso.');
   add(box,'p','Femmina · I verbali indicano la livrea naturale, senza colorazione artificiale.');
+  add(box,'p','Criteri di giugno 2018 · Nel maschio rosso si cercavano brillantezza e uniformità. Zone pigmentate a chiazze o solo in parte erano difetti. Nella femmina il giallo del lipocromo dà il verde naturale. Riflessi arancioni o colore irregolare erano penalizzati.');
   add(box,'p','Nel testo tecnico di giugno, la lieve sfumatura bruna sul bordo esterno delle penne alari del primo anno era tollerata in entrambi i sessi.');
  }else{
   const group=scope==='CARPODACHI'||scope==='TROMBETTIERI';
@@ -6069,6 +6086,14 @@ function obFOIColourHistory63(container,taxon,sheets,term){
  }
  add(box,'small','Riferimento storico, con applicabilità alla stagione da verificare. Nessuna valutazione automatica.');
  const refs=add(box,'details','');add(refs,'summary','Consulta i verbali FOI');
+ if(scope==='ORGANETTO'){
+  const history=add(box,'section','');box.insertBefore(history,refs);
+  add(history,'strong','Il rosso del petto permette di distinguere i sessi?');
+  add(history,'p','Secondo la CTN nel primo anno non è un segno sicuro. In seguito può essere utile per flammea e cabaret. Lo Scuro, anche in combinazione, può nascondere il rosso del maschio.');
+  add(history,'p','Per exilipes, hornemanni e rostrata il colore del petto resta insufficiente anche da adulti. Le denominazioni seguono il verbale del 2018.');
+  obFOILink63(add(refs,'p',''),root+'download.html?e=pdf&n=IO_08_e_09_2015_Art_02#page=3','Italia Ornitologica · agosto e settembre 2015, Organetto scuro');
+  obFOILink63(add(refs,'p',''),minutes+'verbali-commissioni-tecniche-nazionali/verbale-ctn-efi-n-2-2018.html','Commissione EFI · verbale 2 del 2018, Organetto');
+ }
  obFOILink63(add(refs,'p',''),ctn.web,'Commissione EFI · giugno 2018, punti 3 e 13');
  obFOILink63(add(refs,'p',''),link,'Consiglio federale · 23 e 24 novembre 2018');
  if(loxia)obFOILink63(add(refs,'p',''),later,'Ordine dei Giudici · 2 febbraio 2019');
@@ -7140,6 +7165,11 @@ function obFOIOPGroup(container,taxon,sheets,term){
   add(box,'p','Il riferimento storico alla sottospecie non descrive la varietà cercata.');
  else if(d.note)add(box,'p',d.note);
  if(d.state==='SOLO_ECHO')add(box,'p','Il riferimento riguarda solo echo. Verifica la sottospecie del soggetto.');
+ if(neutral&&d.state==='OMISSIONE_EDIZIONE'&&d.scientific==='Psittacula intermedia'&&d.edition==='01/09/2019 v1.1'&&
+    d.sha256==='8c5bea0fc8d7fb54f1c1fe9346ef8eace86821768080813e584bb702c4d804ef'){
+  add(box,'p','Anche nel 2014 la CTN segnalava documentazione insufficiente per descrivere intermedia ancestrale. Non applicare le caratteristiche di himalayana riportate sulla stessa pagina.');
+  link(box,'CTN OP · 1 settembre 2014, pag. 12','https://www.foi.it/download.html?e=pdf&n=CTN_OP_STANDARD_Psittacula_2014#page=12');
+ }
  if(d.document){
   link(box,d.document+' · ed. '+d.edition+' · pag. '+d.page,'https://www.foi.it/standard-ondulati-ed-altri-psittaciformi-2026');
  }
@@ -7273,6 +7303,7 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
   if(!populated.length){container.textContent='Scheda ufficiale di giudizio non confermata per questo riferimento. Nessun punteggio ricostruito o non verificato viene mostrato.';return;}
   if(!id&&standardOverride&&taxon&&!obStandardLibrary.versions.some(v=>v.taxon_id===taxon.id)){
    obFOIGroup75(container,taxon,populated);
+   obFOIRead85(container,taxon,populated,requested||$('obStandardBreed')?.value.trim()?'':$('obStandardSpecies')?.value);
    obFOIColourHistory63(container,taxon,populated,requested);
    obFOIEFIResearch(container,taxon,populated);
    const opGroup=obFOIOPGroup(container,taxon,populated,requested);
@@ -14633,6 +14664,122 @@ function obFOIScope75(taxon,t){
  ]);
  if(notes.has(d.state))return {state:d.state,note:notes.get(d.state)};
 }
+// Guide di lettura delle sole schede di gruppo. I dati restano separati dalla trascrizione.
+function obFOIGrid85(taxon,t){
+ const proof=obFOIScaleProof(t),code=v3092Meta(t).grid_code;
+ if(!obFOIScope75(taxon,t)||proof.code!==code||proof.page!==1||proof.scope!=='PRINTED_GRID_ONLY'||
+    proof.individual_standard_verified!==false||proof.category_verified!==false)return;
+ const efi=taxon.group_code==='EFI',white=code==='EFI_WHITE',crest=code==='PSITTACIDI_CREST';
+ if(efi){
+  if(!['EFI_STANDARD','EFI_WHITE'].includes(code)||proof.sha256!=='96ccb99dbd0d8c15bf9b7ef30805cc090f67d922784890663d6a64a77e2ca3e3')return;
+ }else if(!['PSITTACIDI_STANDARD','PSITTACIDI_CREST'].includes(code)||proof.column!==(crest?'H':'G')||
+   proof.sha256!=='0fa08c5bc1a806c19631fecdf27c114f816cdbffceecf5fb53b029723e97ee86')return;
+ const scale=efi?[['Struttura',25],...(white?[['Colore e Disegno',50]]:[['Colore',25],['Disegno',25]]),
+   ['Piumaggio',15],['Portamento - Condizioni',10]]:crest?obFOICrest67():
+   [['Colore e Disegno',35],['Portamento e struttura',20],['Taglia',15],['Piumaggio',15],['Zampe dita e unghie',10],['Condizioni generali',5]];
+ if(JSON.stringify(proof.scale)!==JSON.stringify(scale))return;
+ return {code,scale,label:efi?(white?'Bianchi e apigmentati':'Ordinaria'):'Colonna '+proof.column};
+}
+function obFOIForms86(taxon,t){
+ if(taxon?.group_code!=='PSITTACIFORMI'||!obFOIGrid85(taxon,t))return [];
+ const m=v3092Meta(t),d=m.foi_italia_op_table53,n=m.foi_italia_op_lookup59;
+ const alt=obFOIAlias68(taxon,t);
+ if(alt?.forms?.length)return alt.forms.map(([name,it,size,years,cage])=>({name,it,size,years,cage,page:alt.page,updated:''}));
+ if(!obFOICheckNames(taxon,n,d)||d.scope==='VERIFICA'||!d.rows.every(r=>Array.isArray(r)&&r.length===5&&
+     typeof r[3]==='string'&&/^\d+(,\d+)?$/.test(r[3])&&Number(r[3].replace(',','.'))>0&&[2,3,4,5,7].includes(r[4])))return [];
+ const extra=obFOIShow66Meta(taxon,t);
+ return d.rows.map(([name,updated,page,size,years],i)=>{
+  const row=extra?.cages?.[i],other=row&&obFOIShow66Conflict(extra,row);
+  return {name,updated,page,size,years,it:n.rows[i][3],cage:row?.[2],conflict:other?extra.ctn.cage:''};
+ });
+}
+function obFOISelect85(parent,label,options,placeholder){
+ const add=obFOIAdd63,wrap=add(parent,'label',label),sel=add(wrap,'select','');
+ wrap.style.display='block';sel.style.cssText='display:block;width:100%;max-width:100%;min-width:0;margin:6px 0;font-size:16px';
+ sel.setAttribute('aria-label',label);
+ if(placeholder)add(sel,'option',placeholder).value='';
+ options.forEach((s,i)=>{add(sel,'option',s).value=String(i);});
+ return sel;
+}
+function obFOIFormPicker86(parent,taxon,t,query){
+ const forms=obFOIForms86(taxon,t);
+ if(!forms.length)return;
+ const add=obFOIAdd63,section=add(parent,'section',''),different=new Set(forms.map(f=>f.size)).size>1;
+ section.dataset.foiForms86=taxon.id;
+ if(different)add(section,'p','La taglia varia tra le forme. Controlla la denominazione esatta sul cartellino.');
+ const label=f=>[f.name,f.it].filter(Boolean).join(' · ');
+ const sel=obFOISelect85(section,'Forma nell’elenco CTN OP',forms.map(label),'Scegli una voce ('+forms.length+')');
+ const panel=add(section,'div','');
+ panel.setAttribute('aria-live','polite');
+ const term=obStandardWordKey(query),hits=term?forms.filter(f=>[f.name,f.updated,f.it].some(n=>n&&obStandardWordKey(n)===term)):[];
+ if(hits.length===1&&![taxon.scientific_name,taxon.common_name].some(n=>obStandardWordKey(n)===term))sel.value=String(forms.indexOf(hits[0]));
+ const render=()=>{
+  panel.replaceChildren();
+  const f=forms[sel.value];
+  if(!f)return;
+  add(panel,'strong',label(f));
+  if(f.updated)add(panel,'p','Nuova nomenclatura · '+f.updated);
+  add(panel,'p','Taglia in elenco '+f.size+' · Anni di esposizione '+f.years+' · pag. '+f.page);
+  if(f.cage)add(panel,'p','Gabbia in elenco · '+f.cage);
+  if(f.conflict)add(panel,'strong','Per la specie il selettore CTN riporta '+f.conflict+'. Prima di scegliere la gabbia conferma la sottospecie con l’organizzatore.');
+  const d=v3092Meta(t).foi_italia_op_table53;
+  if(d?.note&&d.rows?.length)add(panel,'p',d.note);
+  add(panel,'small','Il valore si riferisce solo alla voce selezionata. Non indica una soglia di esclusione. La scelta non cambia il soggetto.');
+  obFOILink63(add(panel,'p',''),'https://www.foi.it/standard-ondulati-ed-altri-psittaciformi-2026','Elenco FOI 2027 · valido dal 15 luglio 2026');
+ };
+ sel.onchange=render;render();
+}
+function obFOIRead85(container,taxon,sheets,query='',subject=false,crestCopy=false){
+ const efi=taxon?.group_code==='EFI';
+ if(!sheets.length||sheets.length>(efi?2:1)||efi&&!subject&&sheets.length!==2)return;
+ const grids=sheets.map(t=>obFOIGrid85(taxon,t));
+ if(grids.some(g=>!g)||new Set(grids.map(g=>g.code)).size!==grids.length||
+    sheets.some(t=>obFOIScope75(taxon,t).state!==obFOIScope75(taxon,sheets[0]).state))return;
+ const source=!efi&&v19PaperSource(sheets[0]);
+ if(crestCopy){
+  if(source?.kind!=='deroptyus')return;
+  grids[0]={code:'PSITTACIDI_CREST',scale:source.rows,label:'Colonna H'};
+ }
+ const add=obFOIAdd63,box=add(container,'details','');
+ box.className=(subject?'v19-judge-note':'card')+' ob-foi-help';box.dataset.foiRead85=taxon.id;
+ box.style.cssText='overflow-wrap:anywhere;min-width:0;max-width:100%;box-sizing:border-box';
+ add(box,'summary',(efi?'Come leggere le voci':'Taglia e voci di giudizio')+' · '+taxon.common_name);
+ add(box,'p','Guida alla scheda di gruppo per '+taxon.scientific_name+'. La descrizione del soggetto ideale resta da verificare.');
+ if(!efi)obFOIFormPicker86(box,taxon,sheets[0],query);
+ if(efi&&grids.length===2)add(box,'p','Nella scheda ordinaria colore e disegno hanno 25 punti ciascuno. Per i bianchi e gli apigmentati trovi una voce unica da 50. Segui la scheda ricevuta.');
+ if(!crestCopy&&source?.kind==='deroptyus')add(box,'p','Qui leggi la colonna G. Se hai ricevuto la H, usa la griglia alternativa con il ciuffo.');
+ const legs='Se manca un arto, un dito o un’unghia, oppure se le dita non fanno presa, il giudice deve astenersi (art. 45).';
+ const health='Salute precaria o cecità anche parziale richiedono l’astensione del giudice (art. 45).';
+ const help={
+  'Struttura':'Confronta le proporzioni di testa, tronco e coda. La scheda non fissa una misura ideale per questa specie.',
+  'Colore':'Osserva la tonalità nelle varie zone e confronta i due lati. Per il disegno usa la voce successiva.',
+  'Disegno':'Osserva dove iniziano e finiscono strie, fasce e macchie. Distingui la loro disposizione dalla tonalità del fondo.',
+  'Colore e Disegno':'Descrivi insieme tonalità, distribuzione del colore e disegno visibile. Trascrivi un solo valore per questa voce.',
+  'Piumaggio':'Guarda separatamente corpo, ali e coda. Il giudice deve astenersi se la mancanza di remiganti o timoniere è importante o evidente (art. 45).',
+  'Portamento - Condizioni':'Osserva come il soggetto sta sul posatoio e se fa presa con le dita. '+legs+' '+health,
+  'Portamento e struttura':'Osserva il profilo sul posatoio, le proporzioni e la posizione delle ali. Verifica gli angoli nella fonte della singola forma.',
+  'Taglia':'Confronta il nome completo con la voce dell’elenco CTN. Il massimo in punti non esprime una lunghezza.',
+  'Zampe dita e unghie':'Controlla entrambe le zampe e la presa sul posatoio. '+legs,
+  'Ciuffo':'Osserva la disposizione delle penne sulla testa. La voce separata del ciuffo appartiene alla colonna H.',
+  'Condizioni generali':'Osserva lo stato generale del soggetto. '+health
+ };
+ const items=grids.flatMap(g=>g.scale.map(([name,max])=>({name,max,label:g.label+' · '+name+' ('+max+')'})));
+ const sel=obFOISelect85(box,'Voce della griglia e massimo',items.map(i=>i.label));
+ sel.dataset.foiCriterion85='1';
+ const panel=add(box,'div','');panel.setAttribute('aria-live','polite');
+ const render=()=>{
+  const item=items[sel.value];panel.replaceChildren();if(!item)return;
+  add(panel,'strong',item.name+' · massimo '+item.max+' punti');
+  add(panel,'p',help[item.name]);
+ };
+ sel.onchange=render;render();
+ add(box,'small','Suggerimenti di OrniAlleva per leggere la scheda. Solo il giudice valuta ogni voce e attribuisce i punti.');
+ const rules=add(box,'details','');add(rules,'summary','Giudizio individuale e stamm');
+ add(rules,'p','Per ciascuna voce il giudice distingue quattro livelli, da insufficiente a ottimo, passando per sufficiente e buono. La griglia riporta i massimi (art. 34).');
+ add(rules,'p','Per lo stamm somma i quattro totali individuali e aggiungi una volta sola i punti di armonia del giudice, da 0 a 6 (art. 38).');
+ obFOILink63(add(rules,'p',''),obFOIShowSources73.rgm,'Regolamento generale mostre · artt. 34, 38 e 45');
+ obFOILink63(add(rules,'p',''),'https://www.foi.it/schede-di-giudizio',efi?'Scheda EFI · 7 settembre 2026':'Scheda Psittacidi · 2022');
+}
 function obFOIGroup75(container,taxon,sheets){
  const scope=obFOIScope75(taxon,sheets[0]);
  if(!scope||sheets.length!==(taxon.group_code==='EFI'?2:1)||!sheets.every(t=>obFOIScope75(taxon,t)?.state===scope.state))return;
@@ -14650,7 +14797,7 @@ function obFOIGroup75(container,taxon,sheets){
  });
  container.prepend(box);
 }
-function v19GroupReference64(anchor,route){
+function v19GroupReference64(anchor,route,history=false,crestCopy=false){
  const t=route?.template,taxon=route?.taxon,meta=v3092Meta(t);
  if(!anchor||!taxon?.active||!t?.is_current||!v3092OfficialTemplate(t)||t.taxon_id!==taxon.id||
     obFOIScaleProof(t)?.state!=='FOI_PRINTED_SCALE_CHECKED')return;
@@ -14700,7 +14847,10 @@ function v19GroupReference64(anchor,route){
  if(ctn)obFOICard70(box,ctn,ctn.level==='SPECIE');
  if(op){obFOIWarning70(box,taxon,t);obFOIManual68(box);}
  if(op&&!ctn&&!details?.ctn&&!alias)obFOILink63(box,'https://www.ctnop.it/categorie/','Controlla la specie nel selettore CTN OP');
- anchor.before(box);
+ const guide=document.createDocumentFragment();
+ const list=efi&&history&&(route.gridChoices||route.efiChoices);
+ obFOIRead85(guide,taxon,list?.length===2?list.map(x=>x.template):[t],'',true,crestCopy);
+ anchor.before(box,guide);
 }
 // Per le trascrizioni contano le voci presenti sulla scheda ricevuta.
 // Le copie alternative vengono conservate solo nello storico del soggetto.
@@ -14816,7 +14966,7 @@ function v19JudgeShowHistory(message=""){
  const choices=v19JudgeAuto?.gridChoices||v19JudgeAuto?.efiChoices||[];
  const current=v19JudgeAuto?.template;
  v19CompetitionNotice($("v19JudgeNew").parentElement,v19JudgeAuto,true);
- v19GroupReference64($("v19JudgeNew").parentElement,v19JudgeAuto);
+ v19GroupReference64($("v19JudgeNew").parentElement,v19JudgeAuto,true);
  v19ShowGuide73($("v19JudgeNew").parentElement,current);
  const warning=obFOIManualNote(current);
  const club=current?.source_id==='src:foi:canto:timbrado';
@@ -14879,7 +15029,7 @@ function v19RenderSchedaGiudizio(reason=""){
  (criteria.length?'<div class="v19-judge-grid">'+field(v19J("date"),"v19JudgeDate","date",record?.data_giudizio)+field(v19J("show"),"v19JudgeShow","text",record?.mostra)+field(v19J("judge"),"v19JudgeName","text",record?.giudice)+field(v19J("award"),"v19JudgeAward","text",record?.premio)+'</div><table class="v19-judge-table"><thead><tr><th>'+v19Esc(v19J("criterion"))+'</th><th>'+(paper?'Max copia':v19Esc(v19J("max")))+'</th><th>'+v19Esc(v19J("score"))+'</th></tr></thead><tbody id="v19JudgingRows">'+rows+'</tbody></table>'+(song?'<div class="v19-judge-note">Trascrivi i meriti e i demeriti come valori positivi. Inserisci il totale ufficiale attribuito dal giudice'+(individualMax?' (massimo individuale '+individualMax+' punti).':'.')+'</div><label>Totale ufficiale del giudice<input id="v19JudgeOfficialTotal" type="number" min="0" '+(individualMax?'max="'+individualMax+'" ':'')+'step="1" value="'+v19Esc(record?.totale??'')+'" '+(readonly?'readonly':'')+'></label>':'<div class="v19-judge-total"><span>'+v19Esc(v19J("total"))+'</span><span id="v19JudgingTotal">—</span><span>/ '+max+'</span></div>')+'<label><b>'+v19Esc(v19J("notes"))+'</b><textarea id="v19JudgeNotes" rows="4" '+(readonly?'readonly':'')+'>'+v19Esc(record?.note||"")+'</textarea></label>'+(readonly?'':'<div class="v19-judge-actions"><button id="v19JudgeSave" type="button" class="success">💾 '+v19Esc(edit?"Salva modifiche":v19J("save"))+'</button></div>'):'<div class="v19-judge-note">'+v19Esc(reason||(record?"Criteri storici non disponibili: questa scheda non può essere modificata in sicurezza.":"Scheda ufficiale verificata non ancora disponibile per il soggetto registrato."))+'</div>'+(record?'<p>Totale salvato: '+v19Esc(record.totale??"—")+'</p>':''));
  if(!record)v19CompetitionNotice($("v19JudgeBack").parentElement,route,false);
  if(!record)v19GroupReference64($("v19JudgingRows")?.closest("table"),
-   paper?.kind==='deroptyus'&&v19JudgeAuto?.template?.id===paper.base_template_id?v19JudgeAuto:route);
+   paper?.kind==='deroptyus'&&v19JudgeAuto?.template?.id===paper.base_template_id?v19JudgeAuto:route,false,paper?.kind==='deroptyus'&&paper.choice==='crest');
  if(!record){
   const table=$("v19JudgingRows")?.closest("table");
   v19ShowGuide73(table,t);v19MalinoisGuide84(table,route);

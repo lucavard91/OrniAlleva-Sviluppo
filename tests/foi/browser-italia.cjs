@@ -151,13 +151,59 @@ let browser;
  assert.equal(checks84.breeds,40);assert.ok(checks84.aliases>=30);assert.equal(checks84.tours,40);assert.deepEqual(checks84.errors,[]);
  const checks83=await page.evaluate(async()=>{
   const c=obStandardLibrary,errors=[];
-  let species=0,grids=0;
+  let species=0,grids=0,criteria=0,forms=0,multiple=0,varying=0;
   for(const t of c.taxa.values()){
    if(c.versions.some(v=>v.taxon_id===t.id))continue;
    species++;
    $('obStandardSpecies').value=t.scientific_name;obStandardInputChanged('Species');await obSearchStandard();
    await new Promise(resolve=>setTimeout(resolve,0));
    const root=$('obStandardResults'),box=root.querySelector('[data-foi-group75]');
+   const efi=t.group_code==='EFI',guide=root.querySelector('[data-foi-read85]');
+   const pick=guide?.querySelector('[data-foi-criterion85]'),list=guide?.querySelector('[data-foi-forms86] select');
+   const sources=fixtures.ob_judging_sheet_templates.filter(j=>j.taxon_id===t.id&&j.official_sheet&&j.is_current);
+   const fields=sources.flatMap(j=>obFOIScaleProof(j).scale);
+   if(guide?.dataset.foiRead85!==t.id||!pick||pick.options.length!==fields.length||!!list===efi){
+    errors.push([t.scientific_name,'guida']);continue;
+   }
+   for(const opt of pick.options){
+    pick.value=opt.value;pick.dispatchEvent(new Event('change'));
+    const out=pick.parentElement.nextElementSibling;
+    if(!fields.some(([n,m])=>opt.text.endsWith(n+' ('+m+')')&&out.textContent.startsWith(n+' · massimo '+m+' punti'))||
+     !out.querySelector('p')?.textContent)errors.push([t.scientific_name,opt.value]);
+    criteria++;
+   }
+   const altered=structuredClone(sources[0]);
+   obFOIScaleProof(altered).scale[0][1]++;
+   if(obFOIGrid85(t,altered)||obFOIGrid85({...t,id:'errato'},sources[0]))errors.push([t.scientific_name,'massimo o specie errati']);
+   if(list){
+    const m=sources[0].metadata,alt=m.foi_italia_op_alias68;
+    const rows=m.foi_italia_op_table53.rows.length?m.foi_italia_op_table53.rows:alt.forms.map(([n,,size,years])=>[n,'',alt.page,size,years]);
+    if(list.value||list.options.length!==rows.length+1)errors.push([t.scientific_name,'selezione iniziale']);
+    if(rows.length>1)multiple++;
+    if(new Set(rows.map(r=>r[3])).size>1)varying++;
+    const out=list.parentElement.nextElementSibling;
+    rows.forEach(([n,,p,size,years],i)=>{
+     list.value=String(i);list.dispatchEvent(new Event('change'));
+     if(!out.textContent.startsWith(n)||!out.textContent.includes('Taglia in elenco '+size+' · Anni di esposizione '+years+' · pag. '+p))errors.push([t.scientific_name,'forma',i]);
+     const cage=m.foi_italia_op_table53.rows.length?m.foi_italia_op_show66.cages[i][2]:alt.forms[i][4];
+     const ctn=m.foi_italia_op_show67?.ctn||m.foi_italia_op_show66?.ctn;
+     const conflict=!!ctn&&ctn.cage!==cage.replaceAll('.','');
+     if(!out.textContent.includes('Gabbia in elenco · '+cage)||out.textContent.includes('Prima di scegliere la gabbia')!==conflict)errors.push([n,'gabbia',i]);
+     forms++;
+    });
+    list.value='';list.dispatchEvent(new Event('change'));
+    if(out.textContent)errors.push([t.scientific_name,'azzeramento']);
+    const copy=structuredClone(sources[0]);
+    copy.metadata.foi_italia_op_table53.sha256='errata';
+    if(obFOIForms86(t,copy).length)errors.push([t.scientific_name,'documento errato']);
+    if(t.scientific_name==='Amazona albifrons'){
+     const fragment=document.createDocumentFragment();
+     obFOIFormPicker86(fragment,t,sources[0],'Amazona albifrons nana');
+     if(fragment.querySelector('select')?.value!=='1'||!fragment.querySelector('div').textContent.includes('Taglia in elenco 24'))errors.push([t.scientific_name,'forma diretta']);
+     const bad=structuredClone(sources[0]);bad.metadata.foi_italia_op_table53.rows[0][3]='0';
+     if(obFOIForms86(t,bad).length)errors.push([t.scientific_name,'taglia invalida']);
+    }
+   }
    const buttons=box?.querySelectorAll('button')||[];
    if(box?.dataset.foiGroup75!==t.id||buttons.length!==(t.group_code==='EFI'?2:1)){
     errors.push([t.scientific_name,root.textContent.slice(0,64)]);continue;
@@ -171,10 +217,11 @@ let browser;
    });
   }
   $('obStandardSpecies').value='';obStandardInputChanged('Species');
-  return {species,grids,errors};
+  return {species,grids,criteria,forms,multiple,varying,errors};
  });
  console.log('Griglie dai nomi scientifici',checks83.species,checks83.grids,checks83.errors.length,checks83.errors.slice(0,6));
- assert.deepEqual(checks83,{species:338,grids:379,errors:[]});
+ console.log('Voci, forme, specie con più forme e taglie diverse',checks83.criteria,checks83.forms,checks83.multiple,checks83.varying);
+ assert.deepEqual(checks83,{species:338,grids:379,criteria:2172,forms:608,multiple:132,varying:24,errors:[]});
  const report74=await page.evaluate(async()=>{
   const c=obStandardLibrary,errors=[],forms=[],docs=c.historical72;
   const guide=$('obFOIHelp73').querySelector('[data-foi-guide73]');
@@ -525,7 +572,7 @@ let browser;
     };
     const root=run(t),menu=root.querySelector('select[data-foi-organetto]');
     const broken=structuredClone(t);broken.metadata.foi_italia_organetto_block49.forms.pop();
-    if(run(broken).querySelector('select')||!menu||menu.value||menu.options.length!==13||root.querySelector('[data-foi-competition]'))throw Error('Offerta Organetto');
+    if(run(broken).querySelector('[data-foi-subject-group] select, [data-foi-organetto]')||!menu||menu.value||menu.options.length!==13||root.querySelector('[data-foi-competition]'))throw Error('Offerta Organetto');
     for(const item of [...proof.forms,...proof.variants.filter(v=>v.name!=='Ancestrale')]){
      const v=library.variants.get(item.variant_id||proof.variants.find(v=>v.name==='Ancestrale').variant_id);
      const d=v.metadata.foi_italia_categories51,match=d.forms?.find(f=>f.id===item.form_id);
@@ -606,6 +653,7 @@ let browser;
     $('v19JudgeNew').click();
     const get=()=>Array.from($('v19JudgingRows').querySelectorAll('input[data-score]'));
     const inputs=get(),copy=v19JudgingRoute.paper,criteria=v19JudgingCriteria;
+    if(der&&$('v19JudgingContent').querySelector('[data-foi-criterion85]')?.options.length!==count)fail('guida G/H');
     if(manual!==!!copy||inputs.length!==count||before!==JSON.stringify(v19JudgeAuto))fail('scelta');
     const guide=$('v19JudgingContent').querySelector('[data-foi-tours84]');
     if(breed.startsWith('Malinois')){
@@ -836,7 +884,7 @@ let browser;
    if(!el)continue;
    histories++;
    if(el.dataset.foiColourHistory!==t.id||el.querySelector('table')||
-    el.querySelectorAll('a').length!==(t.scientific_name==='Loxia curvirostra'?3:2)||
+    el.querySelectorAll('a').length!==(t.scientific_name==='Loxia curvirostra'?3:t.scientific_name==='Acanthis flammea'?4:2)||
     [...el.querySelectorAll('a')].some(a=>a.hostname!=='www.foi.it'))errors.push(t.scientific_name);
    obFOIColourHistory63(scratch,t,sheets,'bianco');obFOIColourHistory63(scratch,t,[sheets[0],sheets[0]],'');
    obFOIColourHistory63(scratch,{...t,id:'errato'},sheets,'');
@@ -1687,6 +1735,15 @@ let browser;
  ['Canarino di colore bianco recessivo',1,/Lipocromici bianchi/],
  ['Canarino Gloster',1,/Gloster Fancy/],
  ['Canarino Bossù Belga',1,/Il modulo FOI del 2023 abbina la coda/],
+ ['Crociere',2,/Riflessi arancioni/],
+ ['Organetto',2,/il colore del petto resta insufficiente/],
+ ['Golatagliata',2,/Amadina fasciata/],
+ ['Cordonblu',2,/Uraeginthus bengalus/],
+ ['Lucherino pettonero',2,/Spinus notatus/],
+ ["Cantore d'Africa",2,/Crithagra leucopygia/],
+ ['Amazona albifrons nana',1,/La taglia varia tra le forme/],
+ ['Psittacula intermedia',1,/documentazione insufficiente/],
+ ['Psittacula echo ancestrale',0,/fascia giallo-verde/],
  ['Bossù Belga',1,/minimo 17 cm/],
  ['Fife',1,/Fife Fancy/],
  ['Gloster',1,/Gloster Fancy/],
@@ -1859,6 +1916,18 @@ let browser;
     const checkGroup=(x,step)=>{
      const m=x.metadata||{},expected=!!(m.foi_italia_op_scope58||m.foi_italia_efi_scope60);
      const panel=$('v19JudgingContent').querySelector('[data-foi-subject-group]');
+     const guide=$('v19JudgingContent').querySelector('[data-foi-read85]');
+     if(!!guide!==expected||guide&&guide.dataset.foiRead85!==t.id)fail('guida di gruppo',step,t.scientific_name);
+     if(guide){
+      const size=guide.querySelector('[data-foi-forms86] select'),item=guide.querySelector('[data-foi-criterion85]');
+      if(!!size!==!!m.foi_italia_op_scope58||!item||step==='nuova'&&item.options.length!==obFOIScaleProof(x).scale.length)fail('voci di gruppo',step,t.scientific_name);
+      const old=JSON.stringify(v19JudgeAuto);
+      const scores=()=>[...$('v19JudgingContent').querySelectorAll('input[data-score]')].map(e=>e.value).join('|'),values=scores();
+      for(const select of [size,item].filter(Boolean)){
+       select.selectedIndex=select.options.length-1;select.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+      if(old!==JSON.stringify(v19JudgeAuto)||scores()!==values)fail('guida modifica scheda',step,t.scientific_name);
+     }
      if(!!panel?.querySelector('[data-foi-ctn]')!==!!(m.foi_italia_op_show67?.ctn||m.foi_italia_op_show66?.ctn))fail('CTN OP',step,t.scientific_name);
      if(!!panel?.querySelector('[data-foi-manual68]')!==!!m.foi_italia_op_scope58||
         !!panel?.querySelector('[data-foi-alias68]')!==!!m.foi_italia_op_alias68)fail('prospetti OP',step,t.scientific_name);
