@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="OrniAlleva_Banner_Interno.png?v=20261101" fetchpriority="high">
-<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.124"><meta name="ornibreed-release-channel" content="development">
+<title>OrniAlleva — Smart Aviculture Management</title><meta name="ornibreed-version" content="V34.18.125"><meta name="ornibreed-release-channel" content="development">
 <script defer src="./vendor/supabase.js"></script>
 <script defer src="./vendor/html2pdf.bundle.min.js"></script>
 <script defer src="./vendor/html2canvas.min.js"></script>
@@ -481,6 +481,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 [data-foi-extract87]>strong{color:#145c4c;font-size:16px}
 [data-foi-extract87]>p{font-size:15px;line-height:1.55}
 [data-foi-extract87]>p.small{font-size:13px;margin:6px 0 0}
+#obFOIBrowse96 label{display:block;margin:7px 0}
+#obFOIBrowse96 [hidden]{display:none!important}
+#obFOIBrowse96 input,#obFOIBrowse96 select,#obFOIBrowse96 button{box-sizing:border-box;width:100%;max-width:100%;min-width:0;font-size:16px;min-height:44px}
+#obFOIBrowse96,[data-foi-size92],[data-foi-cage92]{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+[data-foi-compare92="diversa"]>summary{color:#8f4c10;font-weight:650}
+[data-foi-cage92]{font-size:14px;margin:5px 0}
 .v19-judge-note{padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e5e7eb;margin:10px 0;font-size:13px}
 .v19-judge-history{margin-top:18px}.v19-judge-history-item{border:1px solid #e5e7eb;border-radius:12px;padding:10px;margin-top:8px}
 @media(max-width:650px){.v19-judge-grid{grid-template-columns:1fr}.v19-judge-table{font-size:12px}.v19-judge-table th,.v19-judge-table td{padding:6px}.v19-judge-table input{width:70px}}
@@ -2165,6 +2171,7 @@ html.ob-return-from-admin #obAdminReturnTransition,#obAdminReturnTransition.ob-t
     <div id="obStandardMutationHints" class="ob-inline-suggestions hidden" aria-label="Suggerimenti mutazione / varietà (facoltativa)"></div>
     </div>
     <button type="button" class="secondary" onclick="obSearchStandard()">Cerca standard</button>
+    <details hidden id="obFOIBrowse96" class="v19-judge-note ob-foi-help"></details>
     <div id="obFOIHelp73"></div>
     <details hidden id="obFOIIndex69" class="v19-judge-note"></details>
     <div id="obStandardResults" aria-live="polite"></div>
@@ -3160,7 +3167,7 @@ const SUPABASE_URL="https://pystaqeovjgbfmraaxnl.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iv_6cpNnxsqUVPeziLb1fw_FAmMRhtv";
 const FOTO_BUCKET="myagari-fot";
 /* V34.15 — rilasci controllati via Supabase. Non cambia i dati degli allevatori. */
-const OB_APP_VERSION="34.18.124";
+const OB_APP_VERSION="34.18.125";
 const OB_RELEASE_CHANNEL=document.querySelector('meta[name="ornibreed-release-channel"]')?.content==="production"?"production":"development";
 const OB_AI_ENABLED=OB_RELEASE_CHANNEL==="development";
 if(OB_AI_ENABLED){const a=document.getElementById("obAiPairIntro"),b=document.getElementById("obAiPairButton");a.before(a.content.cloneNode(true));b.before(b.content.cloneNode(true));document.getElementById("obPairAvailableTitle").remove();const info=document.getElementById("obAiInfo");if(info)info.before(info.content.cloneNode(true));} 
@@ -3237,7 +3244,7 @@ async function obV34161NotificaRelease(row){
 }
 /* V34.18.1 — informazioni sulle versioni: provenienza Supabase, archivio locale e conferma reale.
    Gli esempi di specie e mutazioni NON sono pubblicati come novità: solo modifiche effettive. */
-const OB_CURRENT_RELEASE={"version":"34.18.124","title":"OrniAlleva Sviluppo — Standard e schede FOI Italia","notes":["In Standard FOI puoi cercare 395 voci dei fascicoli italiani per 11 specie, tra cui Ondulato di colore, Calopsitta e Diamante bavetta.","Nella scheda del soggetto puoi consultare i caratteri del fascicolo senza modificare il giudizio. I riferimenti storici restano distinti dalle categorie di gara.","Trovi dettagli aggiuntivi per 24 specie e l’anno di redazione di otto schede EFI."],"published_at":null};
+const OB_CURRENT_RELEASE={"version":"34.18.125","title":"OrniAlleva Sviluppo — Standard e schede FOI Italia","notes":["In Standard FOI puoi sfogliare 458 voci per gruppo, specie, razza o varietà e distinguere i riferimenti individuali dalle griglie di gruppo.","Trovi 87 nuove descrizioni per 9 specie, con indicazioni separate per le sottospecie.","Per 86 psittaciformi puoi confrontare taglia e portamento del fascicolo con l’elenco CTN. Le differenze di taglia sono segnalate. Per le gabbie 1, 2 e 3 sono disponibili le misure della tavola storica."],"published_at":null};
 const OB_RELEASE_HISTORY_KEY="ornibreed_release_history_v1_"+OB_RELEASE_CHANNEL;
 let obReleaseHistoryLoaded=false;
 function obV34181NormalizzaNote(a){
@@ -5551,6 +5558,7 @@ function obFOIRecord69(root,row){
  if(it)add(panel,'p',name);
  if(updated)add(panel,'p','Nuova nomenclatura in elenco · '+updated);
  add(panel,'p','Taglia in elenco '+size+' · Gabbia '+cage+' · Anni di esposizione '+years);
+ obFOICage92(panel,cage,diff);
  if(diff)add(panel,'p','Il selettore CTN indica la gabbia '+diff+' per la specie. Verifica la sottospecie con l’organizzatore.');
  if(!id)add(panel,'p','Voce consultabile separatamente. Nessuna attribuzione automatica a una specie o a una scheda del catalogo.');
  add(panel,'p','Elenco CTN valido dal 15 luglio 2026 · pag. '+page+'. Verifica la categoria sul programma della mostra.');
@@ -6005,6 +6013,7 @@ async function obLoadStandardLibrary(){
  obStandardLibrary.historical72=obFOIArchiveNames72();
  $('obFOIHelp73').replaceChildren(obFOIGuide73());
  obFOIPicker69(index69);
+ obFOIBrowse96();
  }
  obStandardInputChanged();
  const focused=document.activeElement?.id?.match(/^obStandard(Species|Breed|Mutation)$/);
@@ -6485,7 +6494,8 @@ function obStandardResolveCombined(species,breed,mutation){
   if(!entries?.size)continue;
   const suffix=query.slice(key.length).trim();
   if(entries.size===1&&hits.some(h=>entries.has(h.t.id)&&h.key.length===nativeLength&&
-   obStandardLibrary.versions.some(v=>v.taxon_id===h.t.id&&obFOISelectedForms(v,query.slice(nativeLength).trim()).length)))break;
+   obStandardLibrary.versions.some(v=>v.taxon_id===h.t.id&&(obFOISelectedForms(v,query.slice(nativeLength).trim()).length||
+    obFOIPages92[v.id]?.forms.length&&obFOIFind87(obFOIExtract87(v),query.slice(nativeLength).trim())?.selected))))break;
   if(key.length===nativeLength&&entries.size===1)break;
   return {species:suffix?entries.values().next().value.name:species,breed:'',mutation:suffix};
  }
@@ -7236,8 +7246,314 @@ const obFOIPages87={"008da4f8-244c-4288-96c5-e7cb93ee7de1":{"versionState":"VERI
 ["Quando il soggetto non è giudicabile","Il fascicolo considera sufficiente anche la mancanza parziale di dita o unghie per impedire il giudizio."]],"forms":[],"base":["Ancestrale","Tipo selvatico"]},
 "fde9fb3b-9669-466e-8583-3f4f5186e2f2":{"versionState":"VERIFIED","sourceState":"VERIFIED","id":"01cbb0f9-f45b-4b26-94a3-5ae526e187c8","name":"Barnardius zonarius semitorquatus","ref":"src:foi:archive:ctn_op_standard_barnardius_2025.pdf","sha":"fc551a9828fbd4c539b3d044cf81ed0620a3de57fddfec58015a5be3c9eb3f83","file":"CTN_OP_STANDARD_Barnardius_2025.pdf","edition":"Edizione 01/09/2014 versione 1.1","page":"3","year":null,"info":[["Confronto con la forma nominale","Il disegno resta simile. La tinta generale diventa più scura, il sottocoda è verde come ventre e addome. La femmina è descritta come simile al maschio."],
 ["Taglia e limiti","Circa 40 cm. La fonte indica una misura approssimativa per semitorquatus, senza prescrivere un angolo proprio."]],"forms":[],"base":["Ancestrale","Tipo selvatico"]}};
+// Blocchi 92–96 · Confronto tra il fascicolo individuale e la singola riga CTN.
+const obFOIPages92={"00383751-6287-4c5c-9e2d-f2326d44e4d5":{"name":"Pyrrhura leucotis","id":"ac4ba9f5-de2d-475e-a36f-d322b5e95beb","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"10","length":"22","pose":"Circa 45–50° sul posatoio.","row":["Pyrrhura leucotis","",18,"23",3],"forms":[],"info":[],"base":[]},
+"008da4f8-244c-4288-96c5-e7cb93ee7de1":{"name":"Melopsittacus undulatus","id":"46239006-6857-47fa-aee5-9c1c7fcb8029","ref":"src:foi:archive:ctn_op_standard_ondulato-di-colore_2025.pdf","file":"CTN_OP_STANDARD_Ondulato-di-Colore_2025.pdf","sha":"a93d8250e9f5b7cd6582d92712f67894ca0483b2fe3cb3f9d5b8fb657810023c","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 23/04/2025 versione 1.3","page":"2–3","length":"17","pose":"Per la femmina 45° dalla verticale. Il maschio può stare più eretto e arrivare a 18 cm. Il confronto riguarda l’Ondulato di colore.","row":["Melopsittacus Undulatus Colore","",11,"17",2],"forms":[],"info":[],"base":[]},
+"06985db1-0524-400a-aca9-b79e6aaf00a3":{"name":"Forpus sclateri","id":"e52fe1c7-1470-4f21-8858-ea04137b22b7","ref":"src:foi:archive:ctn_op_standard_forpus_2025.pdf","file":"CTN_OP_STANDARD_Forpus_2025.pdf","sha":"bc771ac3238abbbac7b8029ec0582bdebdf02f50d53fc0c95c3e71e6f7e23735","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"01/09/2014 v1.1","page":"10","length":"12","pose":"65° sul posatoio.","row":["Forpus sclateri sclateri","Forpus modestus modestus",9,"12,5",2],"forms":[],"info":[],"base":[]},
+"100b7b4a-d542-4584-b27a-eb1791199c47":{"name":"Neopsephotus bourkii","id":"4a03966a-ae7c-4aad-ab2c-4f23e2d4ae46","ref":"src:foi:archive:ctn_op_standard_neopsephotus_2025.pdf","file":"CTN_OP_STANDARD_Neopsephotus_2025.pdf","sha":"6590bd98ca6d16771468679dbdd108323d566881a092cbddf09ed9a9ceb16bf9","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2019   versione 1.1","page":"2","length":"23","pose":"30° dalla verticale.","row":["Neopsephotus bourkii","",12,"19",3],"forms":[],"info":[],"base":[]},
+"125515a6-87d2-49ee-a5f0-46c0edaa50e7":{"name":"Northiella narethae","id":"6e3970fc-e15a-4b70-9caf-7edb4bee5c59","ref":"src:foi:archive:ctn_op_standard_northiella-psephotus-psephotellus_2025.pdf","file":"CTN_OP_STANDARD_Northiella-Psephotus-Psephotellus_2025.pdf","sha":"b9150c477796b66deada23d44db26fa5defcdfd63dc9399e68ab707420ddd31e","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"01/06/2024 v1.1","page":"3","length":"28","pose":"La sezione su narethae si ferma a colore e taglia. Il portamento del soggetto successivo riguarda un’altra specie.","row":["Northiella narethae","",13,"28",3],"forms":[],"info":[],"base":[]},
+"129d459a-3552-44c4-b678-aafffadfe107":{"name":"Cyanoramphus forbesi","id":"57dab209-e3ba-46f2-8a6b-75309540fd92","ref":"src:foi:archive:ctn_op_standard_cyanoramphus_2025.pdf","file":"CTN_OP_STANDARD_Cyanoramphus_2025.pdf","sha":"7167d9c36ce7927c31e89f241d98017e325232fafda2226609f893624cb508a2","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/07/2015 versione 1.1","page":"5","length":"23","pose":"40–45° dalla verticale. La femmina è leggermente più piccola.","row":["Cyanoramphus forbesi","",8,"23",3],"forms":[],"info":[],"base":[]},
+"13ac7cf9-0401-4826-85a0-421594cc12cb":{"name":"Pyrrhura perlata","id":"38abe63a-4265-4d94-acf1-acc06b72b92f","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"15–16","length":"24","pose":"70° sul posatoio.","row":["Pyrrhura perlata","",18,"24",3],"forms":[],"info":[],"base":[]},
+"165b8a93-7c38-4d33-a098-36e585eb92f0":{"name":"Agapornis swindernianus","id":"947317bf-c711-4668-a7ac-f1778cd117e2","ref":"src:foi:agapornis:swindernianus:2011","file":"CTN_OP_STANDARD_Ag.-Canus-Pullarius-taranta_2025.pdf","sha":"cec71647678575060798c71d0d90e40fa2c074d6f1e6c491eec30f5ce87e8c36","versionState":"PARTIAL","sourceState":"PARTIAL","edition":"Edizione 01/07/2015 versione 1.1","page":"6","length":"13","pose":"65° dal posatoio.","row":["Agapornis swindernianus swindernianus","",2,"13",3],"forms":[],"info":[],"base":[]},
+"1df479aa-a26f-48b3-9868-798a636cba74":{"name":"Pyrrhura cruentata","id":"1222e336-65d1-43cc-9136-c1becb91e4b2","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"5","length":"30","pose":"70° sul posatoio.","row":["Pyrrhura cruentata","",17,"30",3],"forms":[],"info":[],"base":[]},
+"26759e08-1717-478c-8909-b152b227fcfb":{"name":"Bolborhynchus lineola","id":"cce14774-9977-413a-b8a2-002044620799","ref":"src:foi:archive:ctn_op_standard_bolborhynchus_2025.pdf","file":"CTN_OP_STANDARD_Bolborhynchus_2025.pdf","sha":"fb4e87e2e24689910badbd264c7079e9301b465cb8ff9d72898ae2effec9852a","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/05/2024 versione 1.1","page":"3","length":"16","pose":"Posizione naturale di circa 45–50°. I 10° rispetto all’orizzontale descrivono l’atteggiamento timoroso.","row":["Bolborhynchus lineola lineola","",5,"17",2],"forms":[],"info":[],"base":[]},
+"290cc098-8003-4549-985c-35c3acbdc983":{"name":"Forpus xanthops","id":"60e3c2d5-52e4-4283-861a-1970b9be9c04","ref":"src:foi:archive:ctn_op_standard_forpus_2025.pdf","file":"CTN_OP_STANDARD_Forpus_2025.pdf","sha":"bc771ac3238abbbac7b8029ec0582bdebdf02f50d53fc0c95c3e71e6f7e23735","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"01/09/2014 v1.1","page":"4","length":"14,5","pose":"65° sul posatoio.","row":["Forpus xanthops","",9,"14,5",2],"forms":[],"info":[],"base":[]},
+"2d3fcf96-0820-43bb-8c0b-f6b2d1e81769":{"name":"Agapornis pullarius","id":"a602d06e-1a06-4dae-a79b-1b3fcbf91e84","ref":"src:foi:archive:ctn_op_standard_ag.-canus-pullarius-taranta_2025.pdf","file":"CTN_OP_STANDARD_Ag.-Canus-Pullarius-taranta_2025.pdf","sha":"cec71647678575060798c71d0d90e40fa2c074d6f1e6c491eec30f5ce87e8c36","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/07/2015 versione 1.1","page":"3","length":"14,5","pose":"65° dal posatoio.","row":["Agapornis pullarius pullarius","",2,"15",3],"forms":[],"info":[],"base":[]},
+"2f741a1d-fd26-4e0a-ab6d-9c58f789982e":{"name":"Cyanoramphus auriceps","id":"e47701b7-4e99-4512-afda-db9c3c4f799e","ref":"src:foi:cyanoramphus:2015-archive","file":"CTN_OP_STANDARD_Cyanoramphus_2025.pdf","sha":"7167d9c36ce7927c31e89f241d98017e325232fafda2226609f893624cb508a2","versionState":"PARTIAL","sourceState":"PARTIAL","edition":"Edizione 01/07/2015 versione 1.1","page":"6","length":"23","pose":"40–45° dalla verticale. La femmina è leggermente più piccola.","row":["Cyanoramphus auriceps","",8,"23",3],"forms":[],"info":[],"base":[]},
+"3381e342-6ca0-4751-8371-cb097da47f4e":{"name":"Forpus coelestis","id":"ef775026-c4e9-4685-91c1-d183639b6e7e","ref":"src:foi:archive:ctn_op_standard_forpus_2025.pdf","file":"CTN_OP_STANDARD_Forpus_2025.pdf","sha":"bc771ac3238abbbac7b8029ec0582bdebdf02f50d53fc0c95c3e71e6f7e23735","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"2","length":"13","pose":"65° sul posatoio.","row":["Forpus coelestis","",9,"13",2],"forms":[],"info":[],"base":[]},
+"34072b4e-b351-49bc-8cb1-5c5b9b302d6c":{"name":"Barnardius zonarius zonarius","id":"d6a8384a-b071-4de2-9557-933749e9c2c6","ref":"src:foi:archive:ctn_op_standard_barnardius_2025.pdf","file":"CTN_OP_STANDARD_Barnardius_2025.pdf","sha":"fc551a9828fbd4c539b3d044cf81ed0620a3de57fddfec58015a5be3c9eb3f83","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"2","length":"38","pose":"70° sul posatoio. La femmina è leggermente più piccola.","row":["barnardius z. zonarius","",5,"38",3],"forms":[],"info":[],"base":[]},
+"351b1548-0fe7-415f-b5fe-e4f8b0216608":{"name":"Agapornis nigrigenis","id":"17b60a1c-0e01-4b33-ac77-cee0b78ce0f8","ref":"src:foi:archive:ctn_op_standard_ag.-nigrigenis_2025.pdf","file":"CTN_OP_STANDARD_Ag.-Nigrigenis_2025.pdf","sha":"e9b96de50e1c0a37bbc1567b4094b6000493c17a8ae34bbb31d77122dedaf5d1","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.10","page":"2","length":"13,5","pose":"65° dal posatoio.","row":["Agapornis nigrigenis","",1,"13,5",3],"forms":[],"info":[],"base":[]},
+"37c95ed8-b113-4e29-9989-41ca93286ee5":{"name":"Platycercus adelaidae","id":"1a948a85-9e2a-48b0-b0c7-15a3cb07472e","ref":"src:foi:archive:ctn_op_standard_platycercus_2025.pdf","file":"CTN_OP_STANDARD_Platycercus_2025.pdf","sha":"2c2c684d396a5d54207919fe93f306754f44c65fd8e1fad0bc77b2c098199bd3","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"2","length":"35","pose":"70° sul posatoio. La femmina è leggermente più piccola.","row":null,"forms":[],"info":[],"base":[]},
+"3bd781da-c69d-4d18-a526-8de8ae8e4888":{"name":"Polytelis alexandrae","id":"71ca8442-69d8-4c09-ab91-008cff3f5da4","ref":"src:foi:archive:ctn_op_standard_polytelis_2025.pdf","file":"CTN_OP_STANDARD_Polytelis_2025.pdf","sha":"f14912891a9a74479194f250633acfbbb42674c9e7dab0d8642c874485fa7ac6","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"4","length":"45","pose":"70° sul posatoio. La femmina è leggermente più piccola.","row":["Polytelis alexandrae","",15,"45",3],"forms":[],"info":[],"base":[]},
+"3fadf4c0-a953-4c3c-a4aa-20a54b058935":{"name":"Psittacula alexandri","id":"8843f326-e5e0-40c7-87f1-2ef39c46f569","ref":"src:foi:archive:ctn_op_standard_psittacula_2025.pdf","file":"CTN_OP_STANDARD_Psittacula_2025.pdf","sha":"8c5bea0fc8d7fb54f1c1fe9346ef8eace86821768080813e584bb702c4d804ef","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2019 versione 1.1","page":"3","length":"33","pose":"75–80° dal posatoio. Il confronto usa l’edizione del 2019. Le citazioni del 2014 si riferiscono a un testo precedente.","row":["Psittacula alexandri alexandri","",16,"33",5],"forms":[],"info":[],"base":[]},
+"52c16038-d43b-44ad-8d11-4088af172802":{"name":"Psilopsiagon aurifrons","id":"39746f90-8ea6-428d-97e9-cb3db7bb6f8a","ref":"src:foi:archive:ctn_op_standard_psilopsiagon_2025.pdf","file":"CTN_OP_STANDARD_Psilopsiagon_2025.pdf","sha":"399cbdcafa5be91b4712b46a45b86f5de9a7fe9bdbd9d298ac60079760082a2b","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"2","length":"18","pose":"Posizione naturale di circa 60°. I 10° rispetto all’orizzontale descrivono l’atteggiamento timoroso.","row":["Psilopsiagon aurifrons aurifrons","",16,"18",2],"forms":[],"info":[],"base":[]},
+"55599c34-35e2-487c-b912-9eafbc285b5b":{"name":"Pyrrhura picta","id":"ccc25dfe-68b9-49db-b686-d33850b4f926","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"16–17","length":"22","pose":"70° dall’orizzontale.","row":["Pyrrhura picta","",18,"22",3],"forms":[],"info":[],"base":[]},
+"569522e1-276f-400e-afe3-385ef820d426":{"name":"Pyrrhura roseifrons","id":"75ee5f37-d2dc-4c3f-a257-0cae0da74874","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"17","length":"22","pose":"70° dall’orizzontale.","row":["Pyrrhura roseifrons roseifrons","",18,"22",3],"forms":[],"info":[],"base":[]},
+"5979199e-6387-48c8-815e-68652ec85359":{"name":"Forpus cyanopygius","id":"13b02a2d-4d84-4570-9343-8a2f5f46f41b","ref":"src:foi:archive:ctn_op_standard_forpus_2025.pdf","file":"CTN_OP_STANDARD_Forpus_2025.pdf","sha":"bc771ac3238abbbac7b8029ec0582bdebdf02f50d53fc0c95c3e71e6f7e23735","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"5","length":"13","pose":"65° sul posatoio.","row":["Forpus cyanopygius cyanopygius","",9,"13",2],"forms":[],"info":[],"base":[]},
+"59982b99-db75-46b2-b802-0100b6b3c6c5":{"name":"Psittacula roseata","id":"09229d8f-3936-4ea6-8619-0e7a2f833d4a","ref":"src:foi:psittacula:2014-archive","file":"CTN_OP_STANDARD_Psittacula_2025.pdf","sha":"8c5bea0fc8d7fb54f1c1fe9346ef8eace86821768080813e584bb702c4d804ef","versionState":"PARTIAL","sourceState":"PARTIAL","edition":"Edizione 01/09/2019 versione 1.1","page":"23","length":"33","pose":"75–80° dal posatoio.","row":["Psittacula roseata roseata","",17,"30",4],"forms":[],"info":[],"base":[]},
+"5b1e826a-6944-4c38-8e18-5fc68bb5d437":{"name":"Pyrrhura lepida","id":"f4a9d637-0e84-4e97-bb2f-faaf78bcb558","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"9–10","length":"24","pose":"70° dall’orizzontale.","row":["Pyrrhura lepida lepida","",18,"24",3],"forms":[],"info":[],"base":[]},
+"5e3594eb-b27b-495c-a197-8e7cf3c47bcf":{"name":"Forpus xanthopterygius","id":"3fb4660c-227c-4aaa-be6c-b49f147cdb82","ref":"src:foi:archive:ctn_op_standard_forpus_2025.pdf","file":"CTN_OP_STANDARD_Forpus_2025.pdf","sha":"bc771ac3238abbbac7b8029ec0582bdebdf02f50d53fc0c95c3e71e6f7e23735","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"8","length":"13","pose":"65° sul posatoio.","row":["Forpus xanthopterygius xanthopterygius","",9,"12",2],"forms":[],"info":[],"base":[]},
+"5fffe049-22da-4c0f-b001-5341e6e6b55f":{"name":"Neophema pulchella","id":"e9598fad-2b58-4f7f-ae0b-cd0e841399e3","ref":"src:foi:archive:ctn_op_standard_neophema_2025.pdf","file":"CTN_OP_STANDARD_Neophema_2025.pdf","sha":"b0c1220bca9a6c792103853bc79ce40927efdec101f282f61a30c0a0055313bd","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/05/2020 versione 1.1","page":"6","length":"23","pose":"30° dalla verticale.","row":["Neophema pulchella","",12,"20",3],"forms":[["Verde scuro",6,"Maschio con fronte di colore cobalto intenso, dorso e groppone di colore verde scuro. Nella femmina manca la macchia rossa sull’ala e il disegno del capo è meno esteso.",[],""],
+["Verde oliva",7,"Maschio con fronte di colore blu velato di grigio scuro, dorso e groppone di colore verde oliva. Nella femmina manca la macchia rossa sull’ala e il disegno del capo è meno esteso.",[],""],
+["Grigioverde",7,"Maschio con fronte di colore grigio intenso, dorso e groppone di colore grigioverde. Nella femmina manca la macchia rossa sull’ala e il disegno del capo è meno esteso.",[],""],
+["Cannella verde",7,"Maschio con fronte di colore blu, dorso e groppone di colore verde senape chiaro. Nella femmina manca la macchia rossa sull’ala e il disegno del capo è meno esteso. Nel Cannella la melanina appare bruna (pag. 7). Il velo arancio al centro del ventre è un difetto.",[],""],
+["Cannella verde scuro",8,"Maschio con fronte di colore cobalto, dorso e groppone di colore verde senape. Nella femmina manca la macchia rossa sull’ala e il disegno del capo è meno esteso. Nel Cannella la melanina appare bruna (pag. 7). Il velo arancio al centro del ventre è un difetto.",[],""],
+["Cannella verde oliva",8,"Maschio con fronte di colore blu velato di grigio scuro, dorso e groppone di colore verde senape carico. Nella femmina manca la macchia rossa sull’ala e il disegno del capo è meno esteso. Nel Cannella la melanina appare bruna (pag. 7). Il velo arancio al centro del ventre è un difetto.",[],""],
+["Cannella grigioverde",8,"Maschio con fronte di colore grigio intenso, dorso e groppone di colore verde senape opaco. Nella femmina manca la macchia rossa sull’ala e il disegno del capo è meno esteso. Nel Cannella la melanina appare bruna (pag. 7). Il velo arancio al centro del ventre è un difetto.",[],""],
+["Diluito verde",9,"Maschio con fronte di colore azzurro chiaro, dorso e groppone di colore giallo velato di verde. Nella femmina manca la macchia rossa sull’ala e il disegno del capo è meno esteso. Diluizione del 70–80% da distribuire in modo uniforme (pag. 9). Il velo arancio al centro del ventre è un difetto.",[],""],
+["Diluito verde scuro",9,"Maschio con fronte di colore azzurro chiaro, dorso e groppone di colore giallo velato di verde scuro. Nella femmina manca la macchia rossa sull’ala e il disegno del capo è meno esteso. Diluizione del 70–80% da distribuire in modo uniforme (pag. 9). Il velo arancio al centro del ventre è un difetto.",[],""],
+["Diluito verde oliva",9,"Maschio con fronte di colore azzurro chiaro, dorso e groppone di colore giallo velato di verde oliva. Nella femmina manca la macchia rossa sull’ala e il disegno del capo è meno esteso. Diluizione del 70–80% da distribuire in modo uniforme (pag. 9). Il velo arancio al centro del ventre è un difetto.",[],""],
+["Diluito grigioverde",10,"Maschio con fronte di colore grigio azzurro chiaro, dorso e groppone di colore giallo velato di grigioverde. Nella femmina manca la macchia rossa sull’ala e il disegno del capo è meno esteso. Diluizione del 70–80% da distribuire in modo uniforme (pag. 9). Il velo arancio al centro del ventre è un difetto.",[],""],
+["Opalino verde",10,"Rispetto alla forma verde si osservano copritrici gialle, fascia gialla sulle remiganti e timoniere schiarite. L’opalescenza gialla deve essere uniforme su almeno il 60% del dorso. Il velo arancio al centro del ventre è un difetto (pag. 10).",[],""],
+["Opalino verde scuro",10,"Rispetto alla forma verde scuro si osservano copritrici gialle, fascia gialla sulle remiganti e timoniere schiarite. L’opalescenza gialla deve essere uniforme su almeno il 60% del dorso. Il velo arancio al centro del ventre è un difetto (pag. 10).",[],""],
+["Opalino verde oliva",10,"Rispetto alla forma verde oliva si osservano copritrici gialle, fascia gialla sulle remiganti e timoniere schiarite. L’opalescenza gialla deve essere uniforme su almeno il 60% del dorso. Il velo arancio al centro del ventre è un difetto (pag. 10).",[],""],
+["Opalino grigioverde",10,"Rispetto alla forma grigioverde si osservano copritrici gialle, fascia gialla sulle remiganti e timoniere schiarite. L’opalescenza gialla deve essere uniforme su almeno il 60% del dorso. Il velo arancio al centro del ventre è un difetto (pag. 10).",[],""]],"info":[],"base":[]},
+"60d263fb-c205-4c0b-9c8d-f71a44df0505":{"name":"Pyrrhura amazonum","id":"f5ebcc50-1dcf-4922-bbfc-a48844ca0f2d","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"4","length":"22","pose":"Circa 45–50° sul posatoio.","row":["Pyrrhura amazonum amazonum","",17,"22",3],"forms":[],"info":[],"base":[]},
+"67fa4e66-a97a-497e-983e-e292ace062b9":{"name":"Psittacula eupatria","id":"69a1a5cc-80a5-4b54-ba26-db160edf544b","ref":"src:foi:archive:ctn_op_standard_psittacula_2025.pdf","file":"CTN_OP_STANDARD_Psittacula_2025.pdf","sha":"8c5bea0fc8d7fb54f1c1fe9346ef8eace86821768080813e584bb702c4d804ef","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2019 versione 1.1","page":"11","length":"58","pose":"75–80° dal posatoio. Il confronto usa l’edizione del 2019. Le citazioni del 2014 si riferiscono a un testo precedente.","row":["Psittacula eupatria eupatria","",16,"58",5],"forms":[],"info":[],"base":[]},
+"6af4510f-c299-4d69-bb9d-05c5a8ec0f41":{"name":"Psittacula derbiana","id":"40089891-6a3d-4bc6-8880-431cd68a8d85","ref":"src:foi:psittacula:2014-archive","file":"CTN_OP_STANDARD_Psittacula_2025.pdf","sha":"8c5bea0fc8d7fb54f1c1fe9346ef8eace86821768080813e584bb702c4d804ef","versionState":"PARTIAL","sourceState":"PARTIAL","edition":"Edizione 01/09/2019 versione 1.1","page":"9","length":"50","pose":"75–80° dal posatoio.","row":["Psittacula derbiana","",16,"50",5],"forms":[],"info":[],"base":[]},
+"6c7131db-f767-48bf-90eb-8a3075f9b101":{"name":"Psephotus haematonotus","id":"c333c0dc-bf9d-47c5-8de1-1fbe7b7e1ffe","ref":"src:foi:archive:ctn_op_standard_northiella-psephotus-psephotellus_2025.pdf","file":"CTN_OP_STANDARD_Northiella-Psephotus-Psephotellus_2025.pdf","sha":"b9150c477796b66deada23d44db26fa5defcdfd63dc9399e68ab707420ddd31e","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/06/2024 versione 1.1","page":"3","length":"28","pose":"25° dalla verticale. La femmina è leggermente più piccola.","row":["Psephotus haematonotus haematonotus","",15,"27",3],"forms":[],"info":[],"base":[]},
+"70d31c50-48d3-4406-bdba-04f4140f7ee6":{"name":"Neophema chrysogaster","id":"32e9d220-65c9-442f-afe1-d85f6c1df3e8","ref":"src:foi:archive:ctn_op_standard_neophema_2025.pdf","file":"CTN_OP_STANDARD_Neophema_2025.pdf","sha":"b0c1220bca9a6c792103853bc79ce40927efdec101f282f61a30c0a0055313bd","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/05/2020 versione 1.1","page":"2","length":"21","pose":"30° dalla verticale.","row":["Neophema chrysogaster","",12,"20",3],"forms":[],"info":[],"base":[]},
+"795773f0-3a71-42b3-90b9-c2d86065eb88":{"name":"Agapornis canus","id":"01ef1cdb-fa5e-4655-a7b2-5afdda6e42e8","ref":"src:foi:archive:ctn_op_standard_ag.-canus-pullarius-taranta_2025.pdf","file":"CTN_OP_STANDARD_Ag.-Canus-Pullarius-taranta_2025.pdf","sha":"cec71647678575060798c71d0d90e40fa2c074d6f1e6c491eec30f5ce87e8c36","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/07/2015 versione 1.1","page":"2","length":"13","pose":"60° dal posatoio.","row":["Agapornis canus canus","",1,"14",3],"forms":[],"info":[],"base":[]},
+"7c67e299-33e3-432d-a054-6b2fa8595d11":{"name":"Cyanoramphus malherbi","id":"2177793b-c461-4ca2-976e-c6eabcb0e30a","ref":"src:foi:cyanoramphus:2015-archive","file":"CTN_OP_STANDARD_Cyanoramphus_2025.pdf","sha":"7167d9c36ce7927c31e89f241d98017e325232fafda2226609f893624cb508a2","versionState":"PARTIAL","sourceState":"PARTIAL","edition":"Edizione 01/07/2015 versione 1.1","page":"7","length":"20","pose":"40–45° dalla verticale. La femmina è leggermente più piccola.","row":["Cyanoramphus malherbi","",8,"20",3],"forms":[],"info":[],"base":[]},
+"80db9b0a-3d2a-40ce-8acf-44328eaa4771":{"name":"Platycercus eximius","id":"9497fd4c-9c30-4167-91ec-86b103245df1","ref":"src:foi:archive:ctn_op_standard_platycercus_2025.pdf","file":"CTN_OP_STANDARD_Platycercus_2025.pdf","sha":"2c2c684d396a5d54207919fe93f306754f44c65fd8e1fad0bc77b2c098199bd3","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"7","length":"30","pose":"70° dalla verticale. La femmina è leggermente più piccola.","row":["Platycercus eximius eximius","",14,"30",3],"forms":[["Pastello",7,"Rosso dalla testa al petto, guance bianche. Il giallo dell’addome sfuma in verde chiaro. Disegno dorsale grigio con bordi giallo intenso. Nella femmina i colori sono meno intensi.",[],"eximius"],
+["Cannella",8,"Testa e petto rossi, guance bianche. Il dorso ha disegno bruno orlato di giallo carico. L’addome passa dal giallo al verde. Nella femmina i colori sono meno intensi.",[],"eximius"],
+["Opalino",8,"Il rosso comprende anche l’addome. Sul dorso il disegno nero è circondato di rosso. Guance bianche e groppone rosso. Nella femmina i colori sono meno intensi.",["Rossa","Opalino rossa"],"eximius"],
+["Lutino",8,"Rosso su capo e petto, guance bianche e addome giallo oro. Il disegno dorsale bianco è circondato dal giallo, presente anche sul groppone. Nella femmina i colori sono meno intensi.",[],"eximius"],
+["Opalino pastello",8,"Il rosso prosegue su addome e groppone. Il disegno grigio chiaro sul dorso e sulle copritrici è circondato di rosso. Nella femmina i colori sono meno intensi.",[],"eximius"],
+["Opalino cannella",9,"Addome e groppone rossi. La zona bianca delle guance raggiunge i lati del collo. Sul dorso si distinguono disegno bruno e sfumature rosse. Nella femmina i colori sono meno intensi.",[],"eximius"],
+["Opalino ino",9,"Sul dorso il disegno bianco è circondato da sfumature rosse. Addome e groppone sono rossi. Il bianco sulle guance arriva ai lati del collo. Nella femmina i colori sono meno intensi.",["Lutino rossa","Opalino lutino"],"eximius"],
+["Cecilae tipo selvatico",9,"Rosso più intenso, orlature giallo oro e meno verde sul ventre. Nella femmina le ali e il dorso hanno colore meno carico e sotto l’ala è presente la banda.",["Cecilae","Cecilae ancestrale"],"cecilae"]],"info":[],"base":[]},
+"80dc297a-1731-46b6-a1be-edff559fc41e":{"name":"Agapornis taranta","id":"58bdecbd-d7f8-43cb-b6ed-2735108e7e44","ref":"src:foi:archive:ctn_op_standard_ag.-canus-pullarius-taranta_2025.pdf","file":"CTN_OP_STANDARD_Ag.-Canus-Pullarius-taranta_2025.pdf","sha":"cec71647678575060798c71d0d90e40fa2c074d6f1e6c491eec30f5ce87e8c36","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/07/2015 versione 1.1","page":"4","length":"17","pose":"65–70° dal posatoio.","row":["Agapornis taranta taranta","",2,"17",3],"forms":[],"info":[],"base":[]},
+"81d35c10-1575-428e-a06e-0acce5297205":{"name":"Neophema chrysostoma","id":"edcb7695-b8f0-4eac-8e06-255f290dc862","ref":"src:foi:archive:ctn_op_standard_neophema_2025.pdf","file":"CTN_OP_STANDARD_Neophema_2025.pdf","sha":"b0c1220bca9a6c792103853bc79ce40927efdec101f282f61a30c0a0055313bd","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/05/2020 versione 1.1","page":"3","length":"21","pose":"30° dalla verticale.","row":["Neophema chrysostoma","",12,"23",3],"forms":[],"info":[],"base":[]},
+"8221c9c5-0e2e-4f38-9a05-57e64d3da688":{"name":"Bolborhynchus ferrugineifrons","id":"1eed2c57-acfa-4292-8990-4e4fae2104c7","ref":"src:foi:bolborhynchus:2014-archive","file":"CTN_OP_STANDARD_Bolborhynchus_2025.pdf","sha":"fb4e87e2e24689910badbd264c7079e9301b465cb8ff9d72898ae2effec9852a","versionState":"PARTIAL","sourceState":"PARTIAL","edition":"Edizione 01/05/2024 versione 1.1","page":"2","length":"18","pose":"Posizione naturale di circa 60°. I 10° rispetto all’orizzontale descrivono l’atteggiamento timoroso.","row":["Bolborhynchus ferrugineifrons","",5,"18",2],"forms":[],"info":[],"base":[]},
+"84bf42d5-6479-4536-bb25-7cae25d0aabe":{"name":"Pyrrhura devillei","id":"6e594667-6e3e-4bf2-8745-aa4be565a76c","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"5","length":"24","pose":"70° sul posatoio.","row":["Pyrrhura devillei","",17,"26",3],"forms":[],"info":[],"base":[]},
+"87006907-dbee-4af9-8f38-a29592a4b3c1":{"name":"Pyrrhura molinae","id":"0686ee3f-df90-4b6d-b896-97aafb2ec1f1","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 16/05/2022   versione 1.1","page":"12","length":"26","pose":"70–75° sul posatoio.","row":["Pyrrhura molinae molinae","",18,"26",3],"forms":[],"info":[],"base":[]},
+"8739f026-a5a0-4670-a269-e6523b43eb81":{"name":"Nymphicus hollandicus","id":"6ed45007-5688-4720-8e56-5283bdc2f7f1","ref":"src:foi:archive:ctn_op_standard_nymphicus_2025.pdf","file":"CTN_OP_STANDARD_Nymphicus_2025.pdf","sha":"5304941df66e58c37f2cf1797e88890eb00821cc61ac2ae0b3b641bb20e5339e","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 20/12/2021 versione 1.1","page":"3","length":"35","pose":"45° dal posatoio. I 35 cm riguardano il maschio. La femmina è leggermente più piccola.","row":["Nymphicus hollandicus","",13,"32",3],"forms":[],"info":[],"base":[]},
+"87640c86-ccc6-401e-ad41-5f386c1e8870":{"name":"Polytelis anthopeplus","id":"f296f03f-a79b-466d-b184-a125c1556a92","ref":"src:foi:archive:ctn_op_standard_polytelis_2025.pdf","file":"CTN_OP_STANDARD_Polytelis_2025.pdf","sha":"f14912891a9a74479194f250633acfbbb42674c9e7dab0d8642c874485fa7ac6","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"3","length":"40","pose":"70° sul posatoio. La femmina è leggermente più piccola.","row":["Polytelis anthopeplus","",15,"40",3],"forms":[],"info":[],"base":[]},
+"8d1f8223-1279-44d3-92e1-84972b7da8de":{"name":"Pyrrhura pfrimeri","id":"ac5f80dd-3dee-4889-a834-96d8c6bba0f5","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"16","length":"22","pose":"70° sul posatoio.","row":["Pyrrhura pfrimeri","",18,"22",3],"forms":[],"info":[],"base":[]},
+"8da3310f-d318-473f-bc22-0288bdf51270":{"name":"Myiopsitta monachus","id":"afe0f7f3-0ed0-4970-ab23-c1350f3a5a51","ref":"src:foi:archive:ctn_op_standard_myiopsitta_2025.pdf","file":"CTN_OP_STANDARD_Myiopsitta_2025.pdf","sha":"28b60359bde504570f601511a4547e8352b61bd26d5f2001566ecb0b967d2231","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/06/2019   versione 1.1","page":"2","length":"29","pose":"70° dal posatoio. Per calita e cotorra consulta i dati di pagina 6.","row":["Myiopsitta monachus monachus","",12,"29",3],"forms":[["Grigioverde",2,"Dorso e nuca di colore grigioverde. Sul petto grigio azzurro il bordo delle piume è grigio scuro. Remiganti grigio scuro con apice verde avorio.",[],""],
+["Blu",2,"Dorso e nuca di colore blu. Sul petto grigio azzurro il bordo delle piume è grigio scuro. Remiganti blu scure con apice blu avorio.",[],""],
+["Grigio",3,"Dorso e nuca di colore grigio. Sul petto grigio azzurro il bordo delle piume è grigio scuro. Remiganti grigio scuro con apice grigio avorio.",[],""],
+["Avorio blu",3,"Dorso e nuca di colore blu velato di giallo. Sul petto grigio azzurro il bordo delle piume è grigio scuro. Remiganti blu scure con apice blu avorio.",[],""],
+["Avorio grigio",3,"Dorso e nuca di colore grigio velato di giallo. Sul petto grigio azzurro il bordo delle piume è grigio scuro. Remiganti grigio scuro con apice grigio avorio.",[],""],
+["Pallido verde",3,"Dorso e nuca di colore verde pallido. Sul petto grigio azzurro il bordo delle piume è grigio chiaro. Remiganti grigie con apice verde avorio.",["Pallid verde"],""],
+["Pallido grigioverde",3,"Dorso e nuca di colore grigioverde pallido. Sul petto grigio azzurro il bordo delle piume è grigio chiaro. Remiganti grigie con apice verde avorio.",["Pallid grigioverde"],""],
+["Pallido blu",4,"Dorso e nuca di colore blu pallido. Sul petto grigio azzurro il bordo delle piume è grigio chiaro. Remiganti grigie con apice blu avorio.",["Pallid blu"],""],
+["Pallido grigio",4,"Dorso e nuca di colore grigio pallido. Sul petto grigio azzurro il bordo delle piume è grigio chiaro. Remiganti grigie con apice grigio avorio.",["Pallid grigio"],""],
+["Opalino verde",4,"Dorso e nuca di colore verde chiaro brillante. Sul petto grigio azzurro il bordo delle piume è grigio scuro. Remiganti blu scure con apice verde avorio. Nei giovanissimi la velatura del capo è gialla.",[],""],
+["Opalino grigioverde",4,"Dorso e nuca di colore grigioverde senape. Sul petto grigio azzurro il bordo delle piume è grigio scuro. Remiganti grigio scuro con apice verde avorio. Nei giovanissimi la velatura del capo è gialla.",[],""],
+["Opalino blu",5,"Dorso e nuca di colore blu. Sul petto grigio azzurro il bordo delle piume è grigio scuro. Remiganti blu scure con apice blu avorio. Nei giovanissimi la velatura del capo è bianca.",[],""],
+["Opalino grigio",5,"Dorso e nuca di colore grigio. Sul petto grigio azzurro il bordo delle piume è grigio scuro. Remiganti grigio scuro con apice grigio avorio. Nei giovanissimi la velatura del capo è bianca.",[],""],
+["Lutino",5,"Giallo intenso su nuca, dorso e copritrici. La fronte è bianca. Le remiganti bianche hanno sfumature gialle. Iride rossa e area intorno all’occhio bianca.",[],""],
+["Albino",5,"Il bianco resta continuo dalla testa alla coda, anche sulle penne del volo. Becco carnicino. Iride rossa e area intorno all’occhio bianca.",[],""],
+["Avorio-ino",5,"Sulla fronte bianca spicca la debole tinta gialla di nuca e dorso. Si ritrova anche su codrione e remiganti. Iride rossa e area intorno all’occhio bianca.",[],""],
+["Calita tipo selvatico",6,"Lunghezza 27 cm. Calotta con meno grigio e senza velatura blu, fronte priva di blu. Disegno pettorale ridotto, tinte più gialle.",["Calita","Calita ancestrale"],"calita"],
+["Cotorra tipo selvatico",6,"Lunghezza 27 cm. Verde più vivo su calotta e nuca, petto più grigio e meno giallo sull’addome. Timoniere centrali blu sul lato superiore.",["Cotorra","Cotorra ancestrale"],"cotorra"],
+["Luchsi tipo selvatico",6,"Fronte, calotta e petto grigio biancastro molto chiaro. Mancano le orlature pettorali. Fascia addominale alta giallo ocra. La fonte paragona la taglia a quella nominale senza indicare una misura distinta.",["Luchsi","Luchsi ancestrale"],"luchsi"]],"info":[],"base":[]},
+"8e2b1481-3bb8-49b5-b322-125d1632589f":{"name":"Psittacula krameri","id":"1013bbee-b1b8-4eee-bc0f-ef228c78b8de","ref":"src:foi:archive:ctn_op_standard_psittacula_2025.pdf","file":"CTN_OP_STANDARD_Psittacula_2025.pdf","sha":"8c5bea0fc8d7fb54f1c1fe9346ef8eace86821768080813e584bb702c4d804ef","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2019 versione 1.1","page":"14","length":"40","pose":"75–80° dal posatoio. I 40 cm riguardano krameri krameri. Per manillensis il testo riporta 43 cm.","row":["Psittacula krameri krameri","",16,"41",4],"forms":[["Manillensis cannella verde",16,"Fronte e guance verde giallastro, dorso verde chiaro e petto velato di bruno. Nel maschio il collare bruno scuro è accompagnato da una linea rosa sulla nuca. La femmina è più tenue, senza fascia frontale e senza collare evidente.",[],"manillensis"],
+["Manillensis cannella grigioverde",16,"Dorso e codrione grigioverde chiaro. Una velatura bruna interessa il petto. Nel maschio il collare bruno scuro è accompagnato da una linea rosa sulla nuca. La femmina è più tenue, senza fascia frontale e senza collare evidente.",[],"manillensis"],
+["Manillensis cannella blu",17,"Dorso azzurro più scuro del petto. Ventre celeste chiaro e codrione celeste. Nel maschio il collare bruno scuro è accompagnato da una linea bianca sulla nuca. La femmina è più tenue, senza fascia frontale e senza collare evidente.",[],"manillensis"],
+["Manillensis cannella viola",17,"Sul petto viola è visibile un velo bruno grigio. Il dorso è più scuro e il ventre viola chiaro. Nel maschio il collare bruno scuro è accompagnato da una linea bianca sulla nuca. La femmina è più tenue, senza fascia frontale e senza collare evidente.",[],"manillensis"],
+["Manillensis cannella grigio",17,"Il petto grigio ha una velatura bruna. Dorso più scuro e ventre grigio chiaro. Nel maschio il collare bruno scuro è accompagnato da una linea bianca sulla nuca. La femmina è più tenue, senza fascia frontale e senza collare evidente.",[],"manillensis"],
+["Manillensis pallido verde",18,"Testa gialla velata di verde, più chiara del corpo. Il maschio presenta collare grigio scuro e una linea rosa sulla nuca. Nella femmina mancano collare e fascia frontale.",["Manillensis pallid verde"],"manillensis"],
+["Manillensis pallido grigioverde",18,"Testa gialla velata di grigioverde, più chiara del corpo. Il maschio presenta collare grigio scuro e una linea rosa sulla nuca. Nella femmina mancano collare e fascia frontale.",["Manillensis pallid grigioverde"],"manillensis"],
+["Manillensis pallido blu",18,"Testa bianca velata di blu, più chiara del corpo. Il maschio presenta collare grigio scuro e una linea bianca sulla nuca. Nella femmina mancano collare e fascia frontale.",["Manillensis pallid blu"],"manillensis"],
+["Manillensis pallido viola",19,"Testa bianca velata di viola, più chiara del corpo. Il maschio presenta collare grigio scuro e una linea bianca sulla nuca. Nella femmina mancano collare e fascia frontale.",["Manillensis pallid viola"],"manillensis"],
+["Manillensis pallido grigio",19,"Testa bianca velata di grigio, più chiara del corpo. Il maschio presenta collare grigio scuro e una linea bianca sulla nuca. Nella femmina mancano collare e fascia frontale.",["Manillensis pallid grigio"],"manillensis"],
+["Manillensis testa e coda chiara verde",19,"Maschio con fronte e guance giallo vivo, ventre giallo e dorso di colore verde brillante. Nella femmina la testa è di colore verde chiaro e la coda conserva l’aspetto descritto per il maschio.",["Manillensis cleartail verde"],"manillensis"],
+["Manillensis testa e coda chiara grigioverde",20,"Maschio con fronte e guance giallo vivo, ventre giallo e dorso di colore grigioverde. Nella femmina la testa è di colore grigioverde chiaro e la coda conserva l’aspetto descritto per il maschio.",["Manillensis cleartail grigioverde"],"manillensis"],
+["Manillensis testa e coda chiara blu",20,"Maschio con testa e ventre bianchi e dorso di colore blu cielo. Nella femmina la testa è di colore celeste chiaro e la coda conserva l’aspetto descritto per il maschio.",["Manillensis cleartail blu"],"manillensis"],
+["Manillensis testa e coda chiara viola",20,"Maschio con testa e ventre bianchi e dorso di colore viola brillante. Nella femmina la testa è di colore viola chiaro e la coda conserva l’aspetto descritto per il maschio.",["Manillensis cleartail viola"],"manillensis"],
+["Manillensis testa e coda chiara grigio",21,"Maschio con testa e ventre bianchi e dorso di colore grigio. Nella femmina la testa è di colore grigio chiaro e la coda conserva l’aspetto descritto per il maschio.",["Manillensis cleartail grigio"],"manillensis"]],"info":[],"base":[]},
+"8ecd89b3-78c7-41e0-9a79-d58aac2efeae":{"name":"Neophema elegans","id":"57f20f30-7746-47e9-babf-e3d1792d56e6","ref":"src:foi:archive:ctn_op_standard_neophema_2025.pdf","file":"CTN_OP_STANDARD_Neophema_2025.pdf","sha":"b0c1220bca9a6c792103853bc79ce40927efdec101f282f61a30c0a0055313bd","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/05/2020 versione 1.1","page":"4","length":"23","pose":"30° dalla verticale.","row":["Neophema elegans elegans","",12,"23",3],"forms":[["Lutino",4,"Maschio giallo intenso con linea frontale bianca che collega gli occhi e una lieve sfumatura arancio al centro del ventre. Nella femmina la banda bianca è più stretta e l’arancio può mancare.",[],""]],"info":[],"base":[]},
+"9059a5f2-27c3-4ece-b20a-2687b10e2d46":{"name":"Pyrrhura emma","id":"ec91a158-669f-4fc6-95e1-bed3979fd4d1","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"7","length":"23","pose":"Circa 45–50° sul posatoio.","row":["Pyrrhura emma","",17,"23",3],"forms":[],"info":[],"base":[]},
+"970cc11d-563b-4735-8c5d-daa57de6e7db":{"name":"Pyrrhura hoffmanni","id":"4f6610f4-2f81-4e3c-aacd-dc8d9986f8c3","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"9","length":"24","pose":"70° sul posatoio.","row":["Pyrrhura hoffmanni hoffmanni","",18,"24",3],"forms":[],"info":[],"base":[]},
+"9c63e965-5ec2-4425-aa84-d2b12b7779d7":{"name":"Agapornis personatus","id":"2b93b666-6ccc-4ca1-a2cc-1bd490d0542a","ref":"src:foi:archive:ctn_op_standard_ag.-personatus_2025.pdf","file":"CTN_OP_STANDARD_Ag.-Personatus_2025.pdf","sha":"398357473b1e5897c296347d21bbfa29161ccc195fcb01856a8d136ae35729f0","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"2","length":"15","pose":"65° dal posatoio.","row":["Agapornis personatus","",1,"15",3],"forms":[],"info":[],"base":[]},
+"9f559ba0-a982-404c-9b31-40eb97596411":{"name":"Agapornis roseicollis","id":"d9835a9d-2340-4b43-b66a-3779a5f90c12","ref":"src:foi:archive:ctn_op_standard_ag.-roseicollis_2025.pdf","file":"CTN_OP_STANDARD_Ag.-Roseicollis_2025.pdf","sha":"a115722cc5a369d4fbd3200217789031ad4e3c66c5447d6825488eae15208d04","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 07/03/2021 versione 1.1","page":"2","length":"17","pose":"65° dal posatoio.","row":["Agapornis roseicollis roseicollis","",1,"17",3],"forms":[],"info":[],"base":[]},
+"9f8490ea-52a7-4541-ab9d-336a51b2db2d":{"name":"Agapornis lilianae","id":"5a03df53-7329-4268-a19f-fa3f7bd06cfa","ref":"src:foi:archive:ctn_op_standard_ag.-lilianae_2025.pdf","file":"CTN_OP_STANDARD_Ag.-Lilianae_2025.pdf","sha":"7e7661443b9d69514b9f87ea50af6de66e0d8b101a4913f5d2b41e8f8ace7f75","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"2","length":"13,5","pose":"65° dal posatoio.","row":["Agapornis lilianae","",1,"13,5",3],"forms":[],"info":[],"base":[]},
+"a570c342-e625-4915-9a00-529a18e1595e":{"name":"Psephotellus varius","id":"c50201dc-2ca4-40a9-9d29-ae55244f0460","ref":"src:foi:archive:ctn_op_standard_northiella-psephotus-psephotellus_2025.pdf","file":"CTN_OP_STANDARD_Northiella-Psephotus-Psephotellus_2025.pdf","sha":"b9150c477796b66deada23d44db26fa5defcdfd63dc9399e68ab707420ddd31e","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/06/2024 versione 1.1","page":"12","length":"27","pose":"25° dalla verticale. La femmina è leggermente più piccola.","row":["Psephotus varius","Psephotellus varius",15,"27",3],"forms":[],"info":[],"base":[]},
+"a75fdd4f-54e2-4245-a465-8f722bc0b3f9":{"name":"Forpus passerinus","id":"238ab162-a204-4e59-88cf-1f03f07d3ba3","ref":"src:foi:archive:ctn_op_standard_forpus_2025.pdf","file":"CTN_OP_STANDARD_Forpus_2025.pdf","sha":"bc771ac3238abbbac7b8029ec0582bdebdf02f50d53fc0c95c3e71e6f7e23735","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"6","length":"13","pose":"65° sul posatoio.","row":["Forpus passerinus passerinus","",9,"12",2],"forms":[],"info":[],"base":[]},
+"aa987b4c-4ba5-4131-85a3-504124aca901":{"name":"Pyrrhura rupicola","id":"c0b1627c-d987-462c-9b91-c4d2c064165d","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"18","length":"25","pose":"70° sul posatoio.","row":["Pyrrhura rupicola rupicola","",18,"25",3],"forms":[],"info":[],"base":[]},
+"ab32db1a-afe7-447f-91c6-b45405249079":{"name":"Psittacula calthorpae","id":"a161f45a-d21a-4db1-a3c1-25e557acb43e","ref":"src:foi:psittacula:2014-archive","file":"CTN_OP_STANDARD_Psittacula_2025.pdf","sha":"8c5bea0fc8d7fb54f1c1fe9346ef8eace86821768080813e584bb702c4d804ef","versionState":"PARTIAL","sourceState":"PARTIAL","edition":"Edizione 01/09/2019 versione 1.1","page":"4","length":"29","pose":"75–80° dal posatoio.","row":["Psittacula calthorpae","",16,"29",5],"forms":[],"info":[],"base":[]},
+"ac1516cf-b06e-4b7d-a699-5b2af41b0ab8":{"name":"Psephotus chrysopterygius","id":"5be04b8b-b338-493b-8813-a27e9d0f254b","ref":"src:foi:archive:ctn_op_standard_northiella-psephotus-psephotellus_2025.pdf","file":"CTN_OP_STANDARD_Northiella-Psephotus-Psephotellus_2025.pdf","sha":"b9150c477796b66deada23d44db26fa5defcdfd63dc9399e68ab707420ddd31e","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"01/06/2024 v1.1","page":"10","length":"26","pose":"25° dalla verticale. La femmina è leggermente più piccola.","row":["Psephotus chrysopterygius","Psephotellus chrysopterygius",15,"26",3],"forms":[],"info":[],"base":[]},
+"af1d5f71-13f0-4bde-b405-14a8b286be07":{"name":"Pyrrhura rhodocephala","id":"96b10d92-aead-4d1c-9136-85bbe4acb77a","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"17–18","length":"24","pose":"70° sul posatoio.","row":["Pyrrhura rhodocephala","",18,"24",3],"forms":[],"info":[],"base":[]},
+"b1a2a023-c2a9-4d5e-8b93-211ad3cb245b":{"name":"Psittacula columboides","id":"e31bdf51-d5a3-4ede-bd08-91ac88eefe8a","ref":"src:foi:psittacula:2014-archive","file":"CTN_OP_STANDARD_Psittacula_2025.pdf","sha":"8c5bea0fc8d7fb54f1c1fe9346ef8eace86821768080813e584bb702c4d804ef","versionState":"PARTIAL","sourceState":"PARTIAL","edition":"Edizione 01/09/2019 versione 1.1","page":"6","length":"38","pose":"75–80° dal posatoio.","row":["Psittacula columboides","",16,"38",5],"forms":[],"info":[],"base":[]},
+"b3419406-fb20-4504-a1da-978b437a65e3":{"name":"Psephotus dissimilis","id":"2300beeb-1675-49bb-9dea-e457336422c5","ref":"src:foi:archive:ctn_op_standard_northiella-psephotus-psephotellus_2025.pdf","file":"CTN_OP_STANDARD_Northiella-Psephotus-Psephotellus_2025.pdf","sha":"b9150c477796b66deada23d44db26fa5defcdfd63dc9399e68ab707420ddd31e","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"01/06/2024 v1.1","page":"11","length":"26","pose":"25° dalla verticale. La femmina è leggermente più piccola.","row":["Psephotus dissimilis","Psephotellus dissimilis",15,"26",3],"forms":[],"info":[],"base":[]},
+"b5bbdf84-8897-4382-bb9e-5178b3c33125":{"name":"Cyanoramphus novaezelandiae","id":"e46dffbf-f02f-4c77-9c67-b4236971aeb6","ref":"src:foi:archive:ctn_op_standard_cyanoramphus_2025.pdf","file":"CTN_OP_STANDARD_Cyanoramphus_2025.pdf","sha":"7167d9c36ce7927c31e89f241d98017e325232fafda2226609f893624cb508a2","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/07/2015 versione 1.1","page":"2","length":"27","pose":"40–45° dalla verticale. La femmina è leggermente più piccola.","row":["Cyanoramphus novaezelandiae novaezelandiae","",8,"27",3],"forms":[],"info":[],"base":[]},
+"b7887989-7b24-43cc-8e42-1ee8756ab2fa":{"name":"Lathamus discolor","id":"d7b65a14-38e0-428a-9927-7f7f47f9e446","ref":"src:foi:archive:ctn_op_standard_lathamus_2025.pdf","file":"CTN_OP_STANDARD_Lathamus_2025.pdf","sha":"014ebc7116d7c15fe744a51ae8158c719e72d8f5be7ac322a83b76341a251b59","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/07/2015 versione 1.1","page":"2","length":"25","pose":"20° dalla verticale.","row":["Lathamus discolor","",10,"25",3],"forms":[],"info":[],"base":[]},
+"b818adce-3b51-45c1-b94e-3c46b9a01e7a":{"name":"Psittacula cyanocephala","id":"ed6d7cb9-9b38-4eaa-a4a6-18e816e6f9e5","ref":"src:foi:archive:ctn_op_standard_psittacula_2025.pdf","file":"CTN_OP_STANDARD_Psittacula_2025.pdf","sha":"8c5bea0fc8d7fb54f1c1fe9346ef8eace86821768080813e584bb702c4d804ef","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2019 versione 1.1","page":"7","length":"33","pose":"75–80° dal posatoio. Il confronto usa l’edizione del 2019. Le citazioni del 2014 si riferiscono a un testo precedente.","row":["Psittacula cyanocephala","",16,"33",4],"forms":[["Grigioverde",8,"Nel maschio la testa rossa ha poco blu sulla nuca. Un sottile collare nero la separa dal collo grigioverde oliva. Nella femmina la testa è grigia, appena velata di blu.",[],""],
+["Lutino",8,"Il maschio ha capo rosso vivo, sottogola e collare bianchi, petto e ventre giallo carico. La testa della femmina è rosa e le tinte inferiori sono meno accese.",[],""]],"info":[],"base":[]},
+"bf17126f-001b-471d-bc93-ab7112d0a16c":{"name":"Neophema petrophila","id":"7da42d0b-1b74-4b5c-969f-01f373e8d082","ref":"src:foi:archive:ctn_op_standard_neophema_2025.pdf","file":"CTN_OP_STANDARD_Neophema_2025.pdf","sha":"b0c1220bca9a6c792103853bc79ce40927efdec101f282f61a30c0a0055313bd","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/05/2020 versione 1.1","page":"5","length":"22","pose":"30° dalla verticale.","row":["Neophema petrophila petrophila","",12,"22",3],"forms":[],"info":[],"base":[]},
+"c2fda2e2-ce2b-4bc7-bef2-882d551a9ddc":{"name":"Platycercus caledonicus","id":"618991a2-7714-4479-8a92-8c8c83663d29","ref":"src:foi:archive:ctn_op_standard_platycercus_2025.pdf","file":"CTN_OP_STANDARD_Platycercus_2025.pdf","sha":"2c2c684d396a5d54207919fe93f306754f44c65fd8e1fad0bc77b2c098199bd3","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"4","length":"37","pose":"70° sul posatoio. La femmina è leggermente più piccola.","row":["Platycercus caledonicus","",14,"36",3],"forms":[],"info":[],"base":[]},
+"c36a4cd3-0708-46a2-9cf4-763efa0ec0f2":{"name":"Psittacula himalayana","id":"33978dbe-44ba-4469-b84d-157ddcd1bc2d","ref":"src:foi:psittacula:2014-archive","file":"CTN_OP_STANDARD_Psittacula_2025.pdf","sha":"8c5bea0fc8d7fb54f1c1fe9346ef8eace86821768080813e584bb702c4d804ef","versionState":"PARTIAL","sourceState":"PARTIAL","edition":"Edizione 01/09/2019 versione 1.1","page":"13","length":"40","pose":"75–80° dal posatoio.","row":["Psittacula himalayana himalayana","",16,"40",4],"forms":[],"info":[],"base":[]},
+"c47e669b-8ddb-47c6-adc2-0e74c8f0b6c5":{"name":"Pyrrhura melanura","id":"31c299f9-25cf-42d0-b60f-40fcedd0cc1a","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"11","length":"24","pose":"70° sul posatoio.","row":["Pyrrhura melanura melanura","",18,"24",3],"forms":[],"info":[],"base":[]},
+"c5afe1c3-b6a1-423f-985f-83bc04b57e4f":{"name":"Platycercus adscitus palliceps","id":"45e1771b-2e44-4b43-a117-dc43fe509b20","ref":"src:foi:archive:ctn_op_standard_platycercus_2025.pdf","file":"CTN_OP_STANDARD_Platycercus_2025.pdf","sha":"2c2c684d396a5d54207919fe93f306754f44c65fd8e1fad0bc77b2c098199bd3","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"3","length":"30","pose":"Per la taglia di palliceps il testo rinvia alla forma nominale. Non assegna un angolo distinto a palliceps.","row":["Platycercus adscitus palliceps","",14,"30",3],"forms":[],"info":[],"base":[]},
+"c7e26c1f-33ba-4668-ad01-ae5cac7d2923":{"name":"Psittacula longicauda","id":"eeafc858-41d4-4f0f-a38f-ed2d0d533458","ref":"src:foi:psittacula:2014-archive","file":"CTN_OP_STANDARD_Psittacula_2025.pdf","sha":"8c5bea0fc8d7fb54f1c1fe9346ef8eace86821768080813e584bb702c4d804ef","versionState":"PARTIAL","sourceState":"PARTIAL","edition":"Edizione 01/09/2019 versione 1.1","page":"22","length":"42","pose":"75–80° dal posatoio.","row":["Psittacula longicauda longicauda","",17,"42",5],"forms":[],"info":[],"base":[]},
+"cf2a278e-b6ee-4704-82ba-4d09a2e397e7":{"name":"Pyrrhura frontalis","id":"329198a2-ea77-41b6-8c80-5ce7c1bf68a7","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 16/05/2022   versione 1.1","page":"7","length":"26","pose":"70° dall’orizzontale.","row":["Pyrrhura frontalis frontalis","",17,"26",3],"forms":[],"info":[],"base":[]},
+"d9c70312-a323-485d-b70d-9bb45c841229":{"name":"Pyrrhura pacifica","id":"c0e5a429-dcb1-4dc7-917a-231f16b3600c","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"15","length":"24","pose":"70° sul posatoio.","row":["Pyrrhura pacifica","",18,"24",3],"forms":[],"info":[],"base":[]},
+"dc4931ad-291f-4e21-af31-af5c49b10da7":{"name":"Polytelis swainsonii","id":"c707f959-8c42-4ce1-b8d5-fd89e9806104","ref":"src:foi:archive:ctn_op_standard_polytelis_2025.pdf","file":"CTN_OP_STANDARD_Polytelis_2025.pdf","sha":"f14912891a9a74479194f250633acfbbb42674c9e7dab0d8642c874485fa7ac6","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"2","length":"40","pose":"70° sul posatoio. La femmina è leggermente più piccola.","row":["Polytelis swainsonii","",15,"40",3],"forms":[],"info":[],"base":[]},
+"de479a99-776e-457c-ae3c-dca6f4a91e06":{"name":"Barnardius zonarius barnardi","id":"8c2e9add-a77c-478f-92cb-5fe42b1a8a1d","ref":"src:foi:archive:ctn_op_standard_barnardius_2025.pdf","file":"CTN_OP_STANDARD_Barnardius_2025.pdf","sha":"fc551a9828fbd4c539b3d044cf81ed0620a3de57fddfec58015a5be3c9eb3f83","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"3","length":null,"pose":"Nessuna misura autonoma nella sezione barnardi. I 40 cm a inizio pagina si riferiscono a semitorquatus.","row":["barnardius z. barnardi","",5,"33",3],"forms":[],"info":[],"base":[]},
+"deb1e3cc-a733-46b1-81ea-b8b059e06da2":{"name":"Forpus conspicillatus","id":"fe6e9dfa-6959-46be-b90f-e35d62a258d2","ref":"src:foi:archive:ctn_op_standard_forpus_2025.pdf","file":"CTN_OP_STANDARD_Forpus_2025.pdf","sha":"bc771ac3238abbbac7b8029ec0582bdebdf02f50d53fc0c95c3e71e6f7e23735","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"9","length":"12","pose":"65° sul posatoio.","row":["Forpus conspicillatus conspicillatus","",9,"12",2],"forms":[],"info":[],"base":[]},
+"df2cef12-e880-4492-9c34-26561d193a1a":{"name":"Northiella haematogaster","id":"7d3ef2a3-aca3-49c0-84fa-ffecc45d3619","ref":"src:foi:archive:ctn_op_standard_northiella-psephotus-psephotellus_2025.pdf","file":"CTN_OP_STANDARD_Northiella-Psephotus-Psephotellus_2025.pdf","sha":"b9150c477796b66deada23d44db26fa5defcdfd63dc9399e68ab707420ddd31e","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"01/06/2024 v1.1","page":"2","length":"33","pose":"25° dalla verticale. La femmina è leggermente più piccola.","row":["Northiella haematogaster haematogaster","",12,"28",3],"forms":[],"info":[],"base":[]},
+"dfaf9dd5-1386-42f7-86bf-05658b220bb5":{"name":"Platycercus elegans","id":"a96cbc3d-c33c-40a8-802e-24ba8f73648a","ref":"src:foi:archive:ctn_op_standard_platycercus_2025.pdf","file":"CTN_OP_STANDARD_Platycercus_2025.pdf","sha":"2c2c684d396a5d54207919fe93f306754f44c65fd8e1fad0bc77b2c098199bd3","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"5","length":"36","pose":"70° sul posatoio. La femmina è leggermente più piccola.","row":["Platycercus elegans elegans","",14,"36",3],"forms":[["Blu",5,"Fondo grigio biancastro con guance cobalto tendenti al viola. Sul dorso il nero è orlato di grigio chiaro. Nella femmina compare una fascia sotto l’ala.",["Blu forma nominale"],"elegans"],
+["Cannella",6,"Testa e parti inferiori carminio, guance blu intenso. Le copritrici brune hanno bordi rosso carico. Nella femmina compare una fascia sotto l’ala.",["Cannella forma nominale"],"elegans"],
+["Cannella blu",6,"Fondo grigio bruno con guance blu intenso. Sul dorso il bruno è orlato di grigio chiaro sfumato di bruno. Nella femmina compare una fascia sotto l’ala.",["Cannella blu forma nominale"],"elegans"]],"info":[],"base":[]},
+"e3f022cd-c45c-4ab9-ba27-b239b6868b47":{"name":"Psilopsiagon aymara","id":"a2690c5c-4f8d-4e39-b8ad-aeee7dc054da","ref":"src:foi:archive:ctn_op_standard_psilopsiagon_2025.pdf","file":"CTN_OP_STANDARD_Psilopsiagon_2025.pdf","sha":"399cbdcafa5be91b4712b46a45b86f5de9a7fe9bdbd9d298ac60079760082a2b","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"6","length":"20","pose":"Posizione naturale di circa 60°. I 10° rispetto all’orizzontale descrivono l’atteggiamento timoroso.","row":["Psilopsiagon aymara","",16,"20",2],"forms":[],"info":[],"base":[]},
+"e3f90f23-a99e-451f-895e-9781257145ce":{"name":"Cyanoramphus unicolor","id":"9aa0cfa4-95ca-4d42-a7bd-2511d9ec056b","ref":"src:foi:cyanoramphus:2015-archive","file":"CTN_OP_STANDARD_Cyanoramphus_2025.pdf","sha":"7167d9c36ce7927c31e89f241d98017e325232fafda2226609f893624cb508a2","versionState":"PARTIAL","sourceState":"PARTIAL","edition":"Edizione 01/07/2015 versione 1.1","page":"4","length":"30","pose":"40–45° dalla verticale. La femmina è leggermente più piccola.","row":["Cyanoramphus unicolor","",8,"30",3],"forms":[],"info":[],"base":[]},
+"e4fee7ac-345c-4831-8adf-d1f39e21a3c3":{"name":"Neophema splendida","id":"08d79bd5-6fb9-489b-8d6e-f3855f7e23b5","ref":"src:foi:archive:ctn_op_standard_neophema_2025.pdf","file":"CTN_OP_STANDARD_Neophema_2025.pdf","sha":"b0c1220bca9a6c792103853bc79ce40927efdec101f282f61a30c0a0055313bd","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/05/2020 versione 1.1","page":"11","length":"22","pose":"30° dalla verticale.","row":["Neophema splendida","",12,"19",3],"forms":[["Grigioverde",11,"Dorso grigioverde, volto grafite e petto scarlatto nel maschio. Nella femmina il grigio sul capo è meno esteso e il giallo ventrale è attenuato.",[],""],
+["Avorio blu",12,"Maschio con dorso smeraldo a riflessi blu e petto salmone chiaro e uniforme. Nella femmina il petto è grigiastro e il ventre bianco sporco. L’avorio dimezza circa la psittacofulvina. Il velo arancio sul ventre è penalizzato (pag. 12).",[],""],
+["Avorio grigio",12,"Maschio grigio a riflessi verdi sul dorso e con petto salmone chiaro e uniforme. Nella femmina il petto è grigio e il ventre bianco sporco. L’avorio dimezza circa la psittacofulvina. Il velo arancio sul ventre è penalizzato (pag. 12).",[],""],
+["Blu",12,"Maschio con dorso blu, petto bianco puro e ventre bianco. La femmina ha un petto grigiastro con un riflesso blu. Evitare riflessi gialli o verdi e sfumature arancio sul ventre (pag. 12).",["Blu a petto bianco","Blu PB","Blu P.B.","Petto bianco blu"],""],
+["Blu-viola",12,"Confronta con il Blu a petto bianco. In entrambi i sessi il viola si osserva dove compare il blu, soprattutto su testa e ali. Evitare riflessi gialli o verdi e sfumature arancio sul ventre (pag. 12).",["Blu-viola a petto bianco","Blu-viola PB","Blu-viola P.B.","Petto bianco blu-viola"],""],
+["Grigio",13,"Dorso grigio, petto e ventre bianchi nel maschio. Nella femmina il petto è grigio e il bianco del ventre resta evidente. Evitare riflessi gialli o verdi e sfumature arancio sul ventre (pag. 12).",["Grigio a petto bianco","Grigio PB","Grigio P.B.","Petto bianco grigio"],""],
+["Cannella verde",13,"Dorso verde senape, rosso sul petto e giallo sul ventre nel maschio. La femmina presenta petto verde senape e dorso meno carico. Nel Cannella la melanina è bruna. Il velo arancio al centro del ventre è un difetto (pag. 13).",[],""],
+["Cannella grigioverde",13,"Dorso grigioverde chiaro. Il petto del maschio è scarlatto, quello della femmina color senape. Il ventre è giallo. Nel Cannella la melanina è bruna. Il velo arancio al centro del ventre è un difetto (pag. 13).",[],""],
+["Cannella blu",13,"Maschio grigio bruno chiaro con riflessi azzurri e petto bianco. Nella femmina il petto è grigiastro velato di blu. Nel Cannella la melanina è bruna. Il velo arancio al centro del ventre è un difetto (pag. 13).",["Cannella blu a petto bianco","Cannella blu PB","Cannella blu P.B."],""],
+["Cannella blu-viola",14,"Il confronto è con il Cannella blu a petto bianco. Verifica le sfumature viola sul capo e sulle ali, nelle zone normalmente blu. Nel Cannella la melanina è bruna. Il velo arancio al centro del ventre è un difetto (pag. 13).",["Cannella blu-viola a petto bianco","Cannella blu-viola PB","Cannella blu-viola P.B."],""],
+["Cannella grigio",14,"Nel maschio il dorso grigio bruno contrasta con il bianco netto del petto. La femmina ha petto grigio bruno e ventre bianco. Nel Cannella la melanina è bruna. Il velo arancio al centro del ventre è un difetto (pag. 13).",["Cannella grigio a petto bianco","Cannella grigio PB","Cannella grigio P.B."],""],
+["Pallido verde",14,"Maschio verde pallido sul dorso, rosso sul petto e giallo limone sul ventre. Nella femmina gola e petto sono verde pallido. Nel Pallido la fonte indica una riduzione del 40% dell’eumelanina e remiganti grigie (pag. 14).",["Pallid verde"],""],
+["Pallido grigioverde",14,"Dorso grigioverde chiaro e ventre giallo limone nel maschio. Il rosso del petto maschile lascia posto al grigioverde nella femmina. Nel Pallido la fonte indica una riduzione del 40% dell’eumelanina e remiganti grigie (pag. 14).",["Pallid grigioverde"],""],
+["Pallido blu",15,"Blu velato di grigio sul dorso. Nel maschio la parte inferiore è bianca, nella femmina il petto grigiastro mostra riflessi blu. Nel Pallido la fonte indica una riduzione del 40% dell’eumelanina e remiganti grigie (pag. 14).",["Pallido blu a petto bianco","Pallido blu PB","Pallido blu P.B.","Pallid blu"],""],
+["Pallido blu-viola",15,"Rispetto al Pallido blu a petto bianco il viola è visibile soprattutto su testa e ali, nelle zone blu di entrambi i sessi. Nel Pallido la fonte indica una riduzione del 40% dell’eumelanina e remiganti grigie (pag. 14).",["Pallido blu-viola a petto bianco","Pallido blu-viola PB","Pallido blu-viola P.B.","Pallid blu-viola"],""],
+["Pallido grigio",15,"Maschio con dorso grigio medio e petto bianco. Nella femmina il petto è grigiastro e il ventre bianco. Nel Pallido la fonte indica una riduzione del 40% dell’eumelanina e remiganti grigie (pag. 14).",["Pallido grigio a petto bianco","Pallido grigio PB","Pallido grigio P.B.","Pallid grigio"],""],
+["Lutino",16,"Nel maschio il bianco perlaceo sul viso accompagna il giallo del dorso e il rosso scarlatto del petto. La femmina ha il petto giallo intenso.",[],""],
+["Albino",16,"In entrambi i sessi il piumaggio appare interamente bianco puro, con occhio rosso. Zampe, dita e unghie sono color carne.",[],""],
+["Opalino verde",15,"Rispetto alla forma verde si nota una fascia gialla sulle remiganti. Le copritrici sono gialle e le timoniere schiarite. Si ricerca opalescenza uniforme su almeno il 70% del dorso. Il velo arancio sul ventre è un difetto (pag. 15).",[],""],
+["Opalino grigioverde",15,"Rispetto alla forma grigioverde si nota una fascia gialla sulle remiganti. Le copritrici sono gialle e le timoniere schiarite. Si ricerca opalescenza uniforme su almeno il 70% del dorso. Il velo arancio sul ventre è un difetto (pag. 15).",[],""],
+["Opalino blu",16,"Rispetto alla forma blu si nota una fascia bianca sulle remiganti. Le copritrici sono bianche e le timoniere schiarite. Si ricerca opalescenza uniforme su almeno il 70% del dorso. Il velo arancio sul ventre è un difetto (pag. 15).",["Opalino blu a petto bianco","Opalino blu PB"],""],
+["Opalino blu-viola",16,"Rispetto alla forma blu-viola si nota una fascia bianca sulle remiganti. Le copritrici sono bianche e le timoniere schiarite. Si ricerca opalescenza uniforme su almeno il 70% del dorso. Il velo arancio sul ventre è un difetto (pag. 15).",["Opalino blu-viola a petto bianco","Opalino blu-viola PB"],""],
+["Opalino grigio",16,"Rispetto alla forma grigio si nota una fascia bianca sulle remiganti. Le copritrici sono bianche e le timoniere schiarite. Si ricerca opalescenza uniforme su almeno il 70% del dorso. Il velo arancio sul ventre è un difetto (pag. 15).",["Opalino grigio a petto bianco","Opalino grigio PB"],""]],"info":[],"base":[]},
+"eb1d9162-1b61-48bd-b124-6117f8116be5":{"name":"Psittacula caniceps","id":"2c041efc-6452-4f91-86a3-6e933bdc89b6","ref":"src:foi:psittacula:2014-archive","file":"CTN_OP_STANDARD_Psittacula_2025.pdf","sha":"8c5bea0fc8d7fb54f1c1fe9346ef8eace86821768080813e584bb702c4d804ef","versionState":"PARTIAL","sourceState":"PARTIAL","edition":"Edizione 01/09/2019 versione 1.1","page":"5","length":"56","pose":"75–80° dal posatoio.","row":["Psittacula caniceps","",16,"56",5],"forms":[],"info":[],"base":[]},
+"f09581f0-14d5-4c49-bfda-b4a56ae73878":{"name":"Platycercus icterotis","id":"b8aedc40-7c26-4aec-8714-0668d24be4be","ref":"src:foi:archive:ctn_op_standard_platycercus_2025.pdf","file":"CTN_OP_STANDARD_Platycercus_2025.pdf","sha":"2c2c684d396a5d54207919fe93f306754f44c65fd8e1fad0bc77b2c098199bd3","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"11","length":"25","pose":"70° sul posatoio. La femmina è leggermente più piccola.","row":["Platycercus icterotis icterotis","",14,"25",3],"forms":[["Blu",11,"Testa, petto e parti inferiori grigio cenere. Sul dorso spicca il nero con larghi contorni blu. Le guance bianche sono più sbiadite nella femmina.",[],"icterotis"]],"info":[],"base":[]},
+"f11c3d71-5905-4122-a453-a648d90ee2c1":{"name":"Platycercus venustus","id":"670a4792-5b0f-49f3-997e-cf678787a6ee","ref":"src:foi:platycercus:2014-archive","file":"CTN_OP_STANDARD_Platycercus_2025.pdf","sha":"2c2c684d396a5d54207919fe93f306754f44c65fd8e1fad0bc77b2c098199bd3","versionState":"PARTIAL","sourceState":"PARTIAL","edition":"Edizione 01/09/2014 versione 1.1","page":"12","length":"28","pose":"70° sul posatoio. La femmina è leggermente più piccola.","row":["Platycercus venustus","",14,"28",3],"forms":[],"info":[],"base":[]},
+"f84b4b69-7db1-4a8d-9942-66c0f8b57047":{"name":"Pyrrhura griseipectus","id":"203ebed5-348e-4c74-9be9-6f91149ccf56","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"8","length":"23","pose":"Circa 45–50° sul posatoio.","row":["Pyrrhura griseipectus","",18,"23",3],"forms":[],"info":[],"base":[]},
+"f857b06f-a7d7-4f74-8b14-ebb2b42cc60f":{"name":"Agapornis fischeri","id":"fcc390e5-9cf7-49bd-a1e3-857433175554","ref":"src:foi:archive:ctn_op_standard_ag.-fischeri_2025.pdf","file":"CTN_OP_STANDARD_Ag.-Fischeri_2025.pdf","sha":"4123f64f96a14968834a0d3840639bbde84af58c24f5ff5dcb460791563927bd","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/05/2020 versione 1.1","page":"2","length":"15","pose":"65° dal posatoio.","row":["Agapornis fischeri","",1,"15",3],"forms":[],"info":[],"base":[]},
+"f8c41c7e-d191-443c-8e80-6524ed08c177":{"name":"Platycercus flaveolus","id":"b66ff987-9797-4f7f-8507-f7290943f70a","ref":"src:foi:archive:ctn_op_standard_platycercus_2025.pdf","file":"CTN_OP_STANDARD_Platycercus_2025.pdf","sha":"2c2c684d396a5d54207919fe93f306754f44c65fd8e1fad0bc77b2c098199bd3","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"10","length":"33","pose":"70° sul posatoio. La femmina è leggermente più piccola.","row":null,"forms":[],"info":[],"base":[]},
+"fd3affb7-18f1-446e-b426-51567a6759c7":{"name":"Pyrrhura egregia","id":"57afaed8-3f15-45a3-ba94-5808bdf8c88c","ref":"src:foi:archive:ctn_op_standard_pyrrhura_2025.pdf","file":"CTN_OP_STANDARD_Pyrrhura_2025.pdf","sha":"36e69f0ad3cae40d0084bc82049d6586741d624a359162bd03cdcf9e59041019","versionState":"PARTIAL","sourceState":"VERIFIED","edition":"16/05/2022 v1.1","page":"6","length":"25","pose":"70° sul posatoio.","row":["Pyrrhura egregia egregia","",17,"25",3],"forms":[],"info":[],"base":[]},
+"fde9fb3b-9669-466e-8583-3f4f5186e2f2":{"name":"Barnardius zonarius semitorquatus","id":"01cbb0f9-f45b-4b26-94a3-5ae526e187c8","ref":"src:foi:archive:ctn_op_standard_barnardius_2025.pdf","file":"CTN_OP_STANDARD_Barnardius_2025.pdf","sha":"fc551a9828fbd4c539b3d044cf81ed0620a3de57fddfec58015a5be3c9eb3f83","versionState":"VERIFIED","sourceState":"VERIFIED","edition":"Edizione 01/09/2014 versione 1.1","page":"3","length":"40","pose":"Il testo indica circa 40 cm per semitorquatus. Non estendere il dato a barnardi.","row":["barnardius z. semitorquatus","",5,"33",3],"forms":[],"info":[],"base":[]}};
+const obFOIRegistry92={...obFOIPages92,...obFOIPages87};
+function obFOICompare92(parent,taxon,sheets,d){
+ if(!d||!taxon?.active||d.id!==taxon.id||d.name!==taxon.scientific_name||!sheets.length)return;
+ const meta=t=>v3092Meta(t).foi_italia_op_table53;
+ const valid=sheets.every(t=>{
+  const list=meta(t);
+  return t.is_current&&v3092OfficialTemplate(t)&&t.taxon_id===d.id&&list?.taxon_id===d.id&&
+   list.scientific===d.name&&list.issuer==='FOI'&&list.standard_confirmed===false&&
+   list.edition==='2026-06-26'&&list.valid_from==='2026-07-15'&&
+   list.sha256==='33866ad307dbd7e845f34e0d1ca92bef55cfbf97edc813c47aca992dcff04eae'&&
+   Array.isArray(list.rows)&&(d.row?list.scope!=='VERIFICA'&&list.rows.filter(r=>JSON.stringify(r)===JSON.stringify(d.row)).length===1:
+    list.scope==='VERIFICA'&&!list.rows.length);
+ });
+ if(!valid)return;
+ const add=obFOIAdd63,box=add(parent,'details','');box.className='ob-foi-help v19-judge-note';
+ const discordant=d.row&&d.length&&d.length!==d.row[3];
+ box.dataset.foiSize92=d.id;
+ box.dataset.foiCompare92=!d.length?'senza misura':!d.row?'denominazione':discordant?'diversa':'uguale';
+ add(box,'summary',discordant?'Taglia da confrontare · '+d.length+' cm nel fascicolo, '+d.row[3]+' in elenco':'Taglia e portamento · confronto tra le fonti');
+ add(box,'strong',d.name==='Melopsittacus undulatus'?'Ondulato di colore':'Forma di riferimento · '+d.name);
+ const loc=add(box,'p','');
+ if(d.length)add(loc,'b',(d.name.endsWith(' semitorquatus')?'Circa ':'')+d.length+' cm nel fascicolo. ');
+ add(loc,'span',d.pose);
+ obFOICite87(box,d,d.page);
+ if(d.row){
+  const [name,,page,value]=d.row;
+  add(box,'p','Elenco CTN · '+name+' · taglia '+value+' · pag. '+page+'.');
+  obFOILink63(box,obFOIIndexURL69,'Elenco FOI 2027 · edizione del 26 giugno 2026');
+ }else add(box,'p','La denominazione dell’elenco è diversa. Le due voci restano separate.');
+ if(discordant)add(box,'p','Le due fonti indicano valori diversi. Controlla la forma del soggetto e il programma della mostra. La differenza da sola non determina l’esclusione.');
+ add(box,'small','Il confronto riguarda la voce indicata. Non estendere i valori ad altre forme.');
+ return box;
+}
+// La tavola Gabbie_OndulatiPsittacidi.pdf distingue solo i tre tipi numerati.
+function obFOICage92(root,code,conflict){
+ const cage=new Map([['1',[356,165,307,1998]],['2',[510,245,460,1999]],['3',[650,305,610,1999]]]).get(code);
+ if(!cage||conflict)return;
+ const [w,b,h,year]=cage,add=obFOIAdd63,details=add(root,'details','');
+ details.dataset.foiCage92=code;details.className='ob-foi-help';
+ add(details,'summary','Misure della gabbia '+code+' · tavola storica');
+ add(details,'p','Larghezza '+w+' mm · profondità '+b+' mm · altezza '+h+' mm.');
+ add(details,'p','Disegno del '+year+'. Controlla il modello previsto dalla mostra.');
+ obFOILink63(details,obFOIIndexURL69,'Prospetto FOI · Gabbie_OndulatiPsittacidi.pdf, pag. 1');
+}
+function obFOIDraft92(root,d,term){
+ if(d?.name!=='Psittacula krameri')return;
+ const key=obStandardWordKey(term).replace(/^manillensis /,'');
+ if(!/^(?:turchese(?: blu| viola| grigio| ino)?|opalino)$/.test(key))return;
+ const box=obFOIAdd63(root,'section','');
+ box.className='v19-judge-note ob-foi-help';box.dataset.foiDraft92='manillensis';
+ obFOIAdd63(box,'p','Per la forma manillensis la voce cercata compare in una bozza FOI del 2026. La ratifica e l’ammissione alla mostra restano da verificare.');
+ obFOILink63(box,'https://www.foi.it/news/bozze-standard-ondulato-di-colore-fulvo-e-psittacula-krameri-manillensis.html','Avviso FOI del 26 agosto 2026');
+}
+function obFOIScope92(d,form){
+ if(!d?.forms?.length||!form)return d;
+ const key=obStandardWordKey(form).replace(obStandardWordKey(d.name)+' ','');
+ if(!key)return d;
+ const rows=d.forms.filter(row=>row[4]&&obStandardWordKey(row[4])===key);
+ return rows.length?{...d,forms:rows}:null;
+}
+function obFOIBrowse96(){
+ const root=$('obFOIBrowse96'),c=obStandardLibrary,add=obFOIAdd63;
+ if(!root||!c)return;
+ root.replaceChildren();
+ const taxa=[...c.taxa.values()].filter(t=>t.active),refs=new Set(c.versions.map(v=>v.taxon_id));
+ if(!taxa.length){root.hidden=true;return;}
+ const views=taxa.map(t=>{
+  const title=obStandardLabel('Species',t)||t.common_name||t.scientific_name;
+  const latin=t.scientific_name&&obStandardWordKey(title)!==obStandardWordKey(t.scientific_name)?t.scientific_name:'';
+  const names=[...obStandardNames('Species',t)];
+  const inputs=c.versions.filter(v=>v.taxon_id===t.id);
+  const variants=[];
+  for(const v of inputs){
+   for(const [name,,,aliases] of obFOIExtract87(v)?.forms||[])variants.push({name,aliases});
+   for(const f of obFOIForms(v))variants.push({name:f.name,aliases:f.aliases});
+   const items=v.metadata?.foi_italia_colour_block36?.profiles;
+   if(t.group_code==='CANARINI'&&Array.isArray(items)){
+    for(const f of items)if(obFOIColourProfile(v,f.name))variants.push({name:f.name,aliases:f.aliases,colour:true});
+   }
+   if(t.group_code==='CANARINI'&&v.breed_id){
+    const breed=c.breeds.get(v.breed_id);
+    if(breed&&breed.taxon_id===t.id)variants.push({breed:true,name:breed.name,aliases:obFOIBreedAliases(breed)});
+   }
+  }
+  for(const v of variants)v.terms=[v.name,...(v.aliases||[])].map(obStandardWordKey);
+  const label=[title,latin].filter(Boolean).join(' · ');
+  return {t,label,names:names.filter(Boolean).map(obStandardWordKey),ref:refs.has(t.id),variants};
+ }).sort((a,b)=>a.label.localeCompare(b.label,'it'));
+ const count=views.filter(x=>x.ref).length;
+ root.hidden=false;
+ add(root,'summary','Sfoglia il catalogo FOI · '+views.length+' voci');
+ add(root,'p',count+' voci con riferimenti individuali, anche storici o parziali. Per altre '+(views.length-count)+' è disponibile la griglia di gruppo. La presenza di un testo non ne conferma la validità per la stagione.');
+ const groupNames={CANARINI:'Canarini',CANTO:'Canto',EFI:'Estrildidi, fringillidi e affini',PSITTACIFORMI:'Ondulati e altri psittaciformi'};
+ const keys=Object.keys(groupNames).filter(k=>views.some(x=>x.t.group_code===k));
+ const group=obFOISelect85(root,'Gruppo',['Tutti i gruppi',...keys.map(k=>groupNames[k])]);
+ const state=obFOISelect85(root,'Documentazione',['Tutte le voci','Con riferimento individuale','Con sola griglia di gruppo']);
+ const label=add(root,'label','Filtra per specie, razza o varietà');
+ const q=add(label,'input','');q.type='search';q.autocomplete='off';q.placeholder='Per esempio lutino, Gloster o Merlo';
+ const found=add(root,'small','');found.setAttribute('aria-live','polite');
+ const taxon=obFOISelect85(root,'Scegli una specie',[],'Scegli…');
+ const list=obFOISelect85(root,'Razza o varietà del fascicolo',[],'Scheda generale');
+ const open=add(root,'button','Apri in Standard FOI');open.type='button';open.disabled=true;open.className='secondary';
+ let result=[],items=[];
+ function choose(){
+  const view=result[taxon.value];items=view?.items||[];
+  list.replaceChildren(new Option('Scheda generale',''));
+  list.parentElement.hidden=!items.length;
+  for(const [i,r] of items.entries())list.add(new Option(r.name,String(i)));
+  if(view?.filtered&&items.length===1)list.value='0';
+  open.disabled=!view;
+ }
+ function update(){
+  const term=obStandardWordKey(q.value),kind=keys[Number(group.value)-1];
+  result=[];
+  for(const item of views){
+   if(kind&&kind!==item.t.group_code||state.value==='1'&&!item.ref||state.value==='2'&&item.ref)continue;
+   const filtered=!!term&&!item.names.some(n=>n.includes(term));
+   const items=filtered?item.variants.filter(r=>r.terms.some(n=>n.includes(term))):item.variants;
+   if(!filtered||items.length)result.push({...item,items,filtered});
+  }
+  found.textContent=result.length?result.length+' voci trovate':'Nessuna voce nel filtro. Prova con il nome della specie.';
+  taxon.replaceChildren(new Option('Scegli una voce',''));
+  for(const [i,r] of result.entries())taxon.add(new Option(r.label,String(i)));
+  taxon.disabled=!result.length;
+  if(result.length===1)taxon.value='0';
+  choose();
+ }
+ q.oninput=state.onchange=group.onchange=update;taxon.onchange=choose;
+ open.onclick=()=>{
+  const entry=result[taxon.value],v=items[list.value];
+  if(!entry||c!==obStandardLibrary||!entry.t.active)return;
+  $('obStandardSpecies').value=entry.t.scientific_name||entry.t.common_name;
+  obStandardInputChanged('Species');
+  if(v?.breed)$('obStandardBreed').value=v.name;
+  else if(v)$('obStandardMutation').value=v.name;
+  root.open=false;
+  void obSearchStandard();
+ };
+ update();
+}
+
 function obFOIReference87(v,taxon,sources){
- const d=obFOIPages87[v?.id],m=v?.metadata,proof=m?.foi_italia_pdf_block35||m?.foi_italia_pdf_block34;
+ const d=obFOIRegistry92[v?.id],m=v?.metadata,proof=m?.foi_italia_pdf_block35||m?.foi_italia_pdf_block34;
  if(!d||!taxon?.active||d.id!==taxon.id||d.name!==taxon.scientific_name||
     d.id!==v.taxon_id||v.breed_id||v.mutation_id||v.exhibition_variant_id||v.form_id||
     v.organization_id&&v.organization_id!=='FOI'||d.ref!==v.source_id||v.status!==d.versionState||
@@ -7251,16 +7567,31 @@ function obFOIExtract87(v){
  const c=obStandardLibrary;
  return c&&obFOIReference87(v,c.taxa.get(v?.taxon_id),c.sources);
 }
+function obFOIForQuery92(v,raw){
+ const d=obFOIExtract87(v);
+ if(!d||!obFOIPages92[v.id]?.forms.length)return d;
+ const species=obStandardWordKey(raw),t=obStandardLibrary.taxa.get(d.id);
+ if(obStandardNames('Species',t).some(n=>obStandardWordKey(n)===species))return d;
+ const rows=obStandardLibrary.opNames?.get(species)?.get(d.id)?.rows||[];
+ const terms=new Set(rows.map(r=>obStandardWordKey(r[0])));
+ if(terms.size!==1)return;
+ const scientific=[...terms][0];
+ if(scientific===obStandardWordKey(d.name))return d;
+ if(scientific.startsWith(obStandardWordKey(d.name)+' '))return obFOIScope92(d,scientific);
+}
 function obFOIFind87(d,term){
  let key=obStandardWordKey(term);
  if(!d||!key)return;
  if(d.name==='Nymphicus hollandicus')key=key.replace(/\b(ala perlata|perlato)\b/g,'opalino');
+ if(d.name==='Psittacula krameri'&&key==='manillensis')return;
  if(d.base.some(n=>obStandardWordKey(n)===key))return {base:true};
  const rows=d.forms.filter(([name,,,aliases])=>[name,...aliases].some(n=>obStandardWordKey(n)===key));
  if(rows.length===1)return {selected:rows[0]};
  // Una famiglia di colori richiede la scelta della voce completa.
  if(key.length<3)return;
  const group=d.forms.filter(([name,,,aliases])=>[name,...aliases].some(n=>obStandardPhrase(n,key)));
+ if(d.name==='Psittacula krameri'&&!key.startsWith('manillensis ')&&!/^(cannella|pallid|pallido|cleartail|testa e coda chiara)( |$)/.test(key))return;
+ if(d.name==='Psittacula krameri'&&group.length===1&&!key.startsWith('manillensis '))return {group,scope:true};
  if(group.length>1)return {group};
 }
 function obFOIDate87(d){
@@ -7279,6 +7610,10 @@ function obFOIRow87(parent,d,row){
  const article=add(parent,'section','');
  article.dataset.foiExtract87=name;
  add(article,'strong',name+' · pag. '+page);
+ if(warning&&warning!=='fulvo'){
+  add(article,'p','Forma descritta · '+d.name+' '+warning);
+  if(warning==='cecilae')add(article,'small','Il fascicolo scrive cecilae. La voce ceciliae nell’elenco CTN richiede una verifica separata.');
+ }
  add(article,'p',description);
  if(warning==='fulvo'){
   add(article,'p','Questa sintesi segue l’edizione del 2025. Il 26 agosto 2026 la FOI ha annunciato una bozza per il Fulvo. Verifica quale testo si applica alla mostra.');
@@ -7339,7 +7674,7 @@ async function obFOIOpen87(root,v,d,match,request){
  add(root,'h3',obStandardLibrary.taxa.get(v.taxon_id).common_name+' · '+(match.selected?.[0]||'Scegli la varietà'));
  const box=add(root,'div','');box.className='ob-foi-help card';box.dataset.foiProfile87=d.id;
  if(match.group){
-  add(box,'p','Il nome riguarda più descrizioni. Seleziona quella del tuo soggetto.');
+  add(box,'p',match.scope?'Questa descrizione riguarda solo la sottospecie manillensis. Se corrisponde al tuo soggetto, selezionala.':'Il nome riguarda più descrizioni. Seleziona quella del tuo soggetto.');
   obFOIBrowse87(box,d,match.group);return;
  }
  obFOIRow87(box,d,match.selected);
@@ -7356,7 +7691,7 @@ async function obFOIOpen87(root,v,d,match,request){
 async function v19FOIRef87(route){
  const t=route?.taxon;
  if(!t?.active||!route.template?.is_current||route.template.taxon_id!==t.id||!v3092OfficialTemplate(route.template))return;
- const reg=Object.entries(obFOIPages87).find(([,d])=>d.id===t.id&&d.info.length);
+ const reg=Object.entries(obFOIRegistry92).find(([key,d])=>d.id===t.id&&(d.info.length||obFOIPages92[key]));
  if(!reg)return;
  try{
   const [id,d]=reg;
@@ -7370,20 +7705,28 @@ async function v19FOIRef87(route){
  }catch(e){console.warn('Riferimento FOI non disponibile',e);}
 }
 function v19FOINote87(anchor,route){
- const d=obFOIPages87[route?.extractId87],taxon=route?.taxon;
- if(!anchor||!d||d.id!==taxon?.id||!d.info.length||!taxon.active)return;
- const ond=d.name==='Melopsittacus undulatus';
+ const id=route?.extractId87,taxon=route?.taxon,ref=obFOIRegistry92[id];
+ if(!anchor||!ref||ref.id!==taxon?.id||!taxon.active||route.template?.taxon_id!==taxon.id)return;
+ const ond=ref.name==='Melopsittacus undulatus';
  if(ond&&!['src:foi:ondulato:colore-2022','src:foi:ondulato:arricciato-ciuffato-2022'].includes(route.template?.source_id))return;
- const term=route.variant||v3092SubjectMutation(v19JudgingSubject),match=obFOIFind87(d,term);
- const neutral=!obStandardWordKey(term)||match?.base;
- if(!neutral&&!d.forms.length)return;
+ const term=route.variant||v3092SubjectMutation(v19JudgingSubject);
+ const form=route.ctnForm70||v19JudgingSubject?.forma||v19JudgingSubject?.sottospecie;
+ const limited=obFOIPages92[id]?.forms.length&&form;
+ const d=limited?obFOIScope92(ref,form):ref;
+ if(!d)return;
+ const key=obStandardWordKey(term),neutral=!key||obFOIFind87(d,term)?.base;
+ const match=limited?(obFOIFind87(d,form+' '+term)||obFOIFind87(d,term)):obFOIFind87(d,term);
+ const measures=obFOIPages92[id]&&!form&&obFOIBase72(term);
+ if(!d.forms.length&&(!neutral||!d.info.length)&&!measures)return;
  const panel=document.createElement('details');panel.className='ob-foi-help v19-judge-note';panel.dataset.foiBird87=d.id;
  const add=obFOIAdd63;add(panel,'summary','Caratteristiche nel fascicolo · '+taxon.common_name);
  if(match?.selected)obFOIRow87(panel,d,match.selected);
  else if(!neutral)add(panel,'p','Verifica la varietà completa prima di confrontare le caratteristiche.');
- if(neutral||ond)obFOIInfo87(panel,d).open=true;
+ if((neutral||ond)&&d.info.length)obFOIInfo87(panel,d).open=true;
+ if(measures)obFOICompare92(panel,taxon,[route.template],obFOIPages92[id]);
+ if(!form||obStandardWordKey(form)==='manillensis')obFOIDraft92(panel,d,term);
  if(d.forms.length)obFOIBrowse87(panel,d,match?.group||d.forms,true);
- anchor.before(panel);
+ if(panel.children.length>1)anchor.before(panel);
 }
 
 function obStandardSearchRows(filters){
@@ -7399,7 +7742,7 @@ function obStandardSearchRows(filters){
  if(filters.taxa?.size===1&&filters.mutation&&!filters.breed){
   const scoped=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOISelectedForms(v,filters.mutation).length);
   if(scoped.length===1)return {rows:scoped,mode:'FORM'};
-  const matches=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOIFind87(obFOIExtract87(v),filters.mutation));
+  const matches=obStandardLibrary.versions.filter(v=>filters.taxa.has(v.taxon_id)&&obFOIFind87(obFOIForQuery92(v,filters.species),filters.mutation));
   if(matches.length===1)return {rows:matches,mode:'EXTRACT87'};
  }
  const colourBreed=['','di colore','canarino di colore','canarini di colore'].includes(filters.breed||'');
@@ -7438,6 +7781,7 @@ function obStandardSearchRows(filters){
  return {rows:general,mode:general.length?'FALLBACK':'NONE'};
 }
 function obStandardInputChanged(kind){
+ if($('obFOIBrowse96'))$('obFOIBrowse96').open=false;
  ++obStandardRequest;
  const index=$('obFOIIndex69'),genus=index?.querySelector('select');
  if(index)index.open=false;
@@ -7496,6 +7840,7 @@ function obRenderStandardLibrary(){
   }
  }
  if(rows.length===1&&result.mode==='FALLBACK')obFOIBreed74(root,rows[0]);
+ if(rows.length===1&&result.mode==='FALLBACK'&&!filters.breed)obFOIDraft92(root,obFOIForQuery92(rows[0],filters.species),filters.mutation);
  if(rows.length===1&&result.mode!=='FALLBACK'){void obOpenStandard(rows[0].id);return;}
  for(const v of rows){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=v.title+' — '+(v.metadata?.learning_reference?.edition||v.version_label||'Edizione non indicata')+' — '+obStandardScopeLabel(v);b.onclick=()=>obOpenStandard(v.id);const p=document.createElement('p');p.append(b);root.append(p);}
 }
@@ -7899,6 +8244,7 @@ function obFOITaxonMeasures(container,taxon,sheets){
    const item=forms?[name,p,forms[i][4]]:extra.cages[i],diff=!forms&&obFOIShow66Conflict(extra,item);
    const label=add(row,'span','Gabbia in elenco '+item[2]);
    label.style.display='block';label.dataset.foiCage=item[2];
+   obFOICage92(block,item[2],diff);
    if(diff){
     label.dataset.foiCageCheck='1';
     add(row,'strong','Verifica la sottospecie con l’organizzatore. Per la specie il selettore indica '+extra.ctn.cage+'.');
@@ -7912,7 +8258,7 @@ function obFOITaxonMeasures(container,taxon,sheets){
   obFOILink63(block,'https://www.ctnop.it/categorie/','Cerca la specie nel selettore CTN OP');
  }
 }
-async function obRenderStandardJudging(id,container,request,standardOverride=null,profile=null,source87=null){
+async function obRenderStandardJudging(id,container,request,standardOverride=null,profile=null,source87=null,compare92=null){
  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;};
  try{
   const templates=id?await sb.from('ob_judging_sheet_templates').select('id,taxon_id,title,version_label,status,is_current,metadata,organization_id,official_sheet,source_id').eq('standard_version_id',id).order('title'):{data:[],error:null};
@@ -7981,6 +8327,9 @@ async function obRenderStandardJudging(id,container,request,standardOverride=nul
     const a=add(p,'a','Elenco FOI degli psittaciformi');a.href='https://www.foi.it/generi-specie-razze-riconosciute/ondulati-ed-altri-psittaciformi.html';a.target='_blank';a.rel='noopener noreferrer';
    }
   }
+  if(compare92&&standard&&obFOIPages92[standard.id]&&obFOIBase72(requested)&&!$('obStandardBreed')?.value.trim()&&
+     obStandardNames('Species',taxon).some(n=>obStandardWordKey(n)===obStandardWordKey($('obStandardSpecies').value))&&obFOIExtract87(standard))
+   obFOICompare92(compare92,taxon,populated,obFOIPages92[standard.id]);
   obFOITaxonMeasures(container,taxon,populated);
   obFOIEFISpecies(container,taxon,populated,requested);
   for(const sheet of populated){
@@ -8247,7 +8596,7 @@ async function obOpenStandard(id){
    await obRenderStandardJudging(id,judging,request);
    return;
   }
-  const reference87=!$('obStandardBreed')?.value.trim()?obFOIExtract87(v):null;
+  const reference87=!$('obStandardBreed')?.value.trim()?obFOIForQuery92(v,$('obStandardSpecies').value):null;
   const match87=obFOIFind87(reference87,$('obStandardMutation')?.value);
   if(match87?.selected||match87?.group){
    if(request===obStandardRequest)await obFOIOpen87(root,v,reference87,match87,request);
@@ -8264,7 +8613,10 @@ async function obOpenStandard(id){
    if(selected.length>1){
     add('h3',selected[0].taxon+' '+selected[0].subspecies);
     add('p','Scegli la varietà per leggere le caratteristiche corrette.');
-    obFOIFormChoices(root,selected);return;
+    obFOIFormChoices(root,selected);
+    if(reference87?.name==='Psittacula krameri'&&selected[0].subspecies==='manillensis'&&reference87.forms.length)
+     obFOIBrowse87(root,reference87,reference87.forms);
+    return;
    }
    const f=selected[0];
    add('h3',f.taxon+' '+f.name);
@@ -8316,6 +8668,7 @@ async function obOpenStandard(id){
    add(root,'p',(reference87?.year?obFOIDate87(reference87):sourceRef.edition)+' · '+(profile?'criteri selezionati':('pag. '+sourceRef.pages)));
    if(sourceRef.scope)add(root,'p',sourceRef.scope);
   }
+  const compare92=reference87&&obFOIPages92[v.id]&&obFOIBase72(requested)?add(root,'div',''):null;
   if(reference87&&(!requested||match87?.base)){
    if(reference87.forms.length)obFOIBrowse87(root,reference87,reference87.forms);
    if(reference87.info.length)obFOIInfo87(root,reference87);
@@ -8454,7 +8807,7 @@ async function obOpenStandard(id){
   const details=add(root,'details','');details.className='card';add(details,'summary','Consulta la scheda di giudizio FOI');
   const judging=add(details,'div','Caricamento scheda di giudizio…');
   if(profile)details.open=true;
-  await obRenderStandardJudging(id,judging,request,null,profile);
+  await obRenderStandardJudging(id,judging,request,null,profile,null,compare92);
   if(request!==obStandardRequest)return;
   const sources=add(root,'details','');sources.className='card';add(sources,'summary','Fonte FOI ed edizione da verificare');
   const source=obStandardLibrary.sources.get(v.source_id);
@@ -15239,8 +15592,8 @@ function v19RenderStorico(){
 // Il giudizio trascritto può provenire da un'altra stagione. Mostra l'ambito 2026 senza alterare lo storico.
 async function v19ResolveForTranscription(subject){
  const route=await v3092AutoResolve(subject),taxon=route?.taxon,term=route?.variant||v3092SubjectMutation(subject);
- const source87=await v19FOIRef87(route);
- if(source87)return {...route,extractId87:Object.keys(obFOIPages87).find(k=>obFOIPages87[k]===source87)};
+ const source87=term&&/^(Agapornis|Forpus) /.test(taxon?.scientific_name||'')?null:await v19FOIRef87(route);
+ if(source87)return {...route,extractId87:Object.keys(obFOIRegistry92).find(k=>obFOIRegistry92[k]===source87)};
  if(!term||route?.template?.source_id!=='src:foi:psittacidi:scheda-2022'||
     !/^(Agapornis|Forpus) /.test(taxon?.scientific_name||''))return route;
  const pending={...route,opSeason:{unknown:true}};
@@ -15397,6 +15750,7 @@ function obFOIFormPicker86(parent,taxon,t,query){
   if(f.updated)add(panel,'p','Nuova nomenclatura · '+f.updated);
   add(panel,'p','Taglia in elenco '+f.size+' · Anni di esposizione '+f.years+' · pag. '+f.page);
   if(f.cage)add(panel,'p','Gabbia in elenco · '+f.cage);
+  obFOICage92(panel,f.cage,f.conflict);
   if(f.conflict)add(panel,'strong','Per la specie il selettore CTN riporta '+f.conflict+'. Prima di scegliere la gabbia conferma la sottospecie con l’organizzatore.');
   const d=v3092Meta(t).foi_italia_op_table53;
   if(d?.note&&d.rows?.length)add(panel,'p',d.note);

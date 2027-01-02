@@ -149,6 +149,127 @@ let browser;
  });
  console.log('Ricerca per razza e fasce di canto',JSON.stringify(checks84));
  assert.equal(checks84.breeds,40);assert.ok(checks84.aliases>=30);assert.equal(checks84.tours,40);assert.deepEqual(checks84.errors,[]);
+ const qa92=await page.evaluate(async()=>{
+  const errors=[],fail=(...s)=>{if(errors.length<16)errors.push(s)};
+  const c=obStandardLibrary,stats={records:0,forms:0,aliases:0,poses:0,changed:0,nominal:0,unpaired:0,guards:0,opened:0},probes=[];
+  const change=(node,value,event='change')=>{node.value=value;node.dispatchEvent(new Event(event,{bubbles:true}));};
+  const settle=async()=>{for(let i=0;i<32;i++)await Promise.resolve()};
+  const result=$('obStandardDetail'),root=$('obStandardResults');
+  async function search(s){
+   $('obStandardSpecies').value=s;obStandardInputChanged('Species');await obSearchStandard();await settle();
+  }
+  for(const [id,d] of Object.entries(obFOIPages92)){
+   const version=c.versions.find(v=>v.id===id),t=c.taxa.get(d.id);
+   if(!version||!t||!obFOIExtract87(version)){fail('riferimento',d.name);continue;}
+   stats.records++;
+   await search(d.name);
+   if(!result.children.length&&root.querySelector('button'))await obOpenStandard(id);
+   const area=result.querySelector('[data-foi-size92]');
+   if(area?.dataset.foiSize92!==t.id||!area.textContent.includes(d.pose)||!area.textContent.includes(d.file))fail('dimensioni',d.name);
+   const mismatch=!!(d.row&&d.length&&d.length!==d.row[3]);
+   if(mismatch!==(area?.dataset.foiCompare92==='diversa'))fail('scarto',d.name);
+   if(d.pose.includes('°'))stats.poses++;
+   if(mismatch)stats.changed++;
+   else if(!d.row||!d.length)stats.unpaired++;
+   else stats.nominal++;
+   const original=fixtures.ob_judging_sheet_templates.find(x=>x.is_current&&x.taxon_id===t.id&&v3092OfficialTemplate(x)&&x.metadata?.foi_italia_op_table53);
+   const altered=structuredClone(original);
+   altered.metadata.foi_italia_op_table53.sha256='altro';
+   if(obFOICompare92(document.createDocumentFragment(),t,[altered],d)||
+      obFOICompare92(document.createDocumentFragment(),{...t,id:'errato'},[original],d)||
+      obFOIExtract87({...version,is_current:false}))fail('protezione',d.name);
+   stats.guards+=3;
+   for(const [name,pg,txt,aliases] of d.forms){
+    await search(d.name+' '+name);
+    const panel=result.querySelector('[data-foi-extract87]');
+    if(panel?.dataset.foiExtract87!==name||!panel.textContent.includes(txt)||!panel.textContent.includes('pag. '+pg)||
+        !panel.textContent.includes(d.file)||result.querySelectorAll('table').length!==1||result.querySelector('[data-foi-size92]'))fail('profilo',d.name,name);
+    for(const alias of aliases){
+     if(obFOIFind87(d,alias)?.selected?.[0]!==name)fail('alias',d.name,alias);stats.aliases++;
+    }
+    stats.forms++;
+   }
+  }
+  const browse=$('obFOIBrowse96'),input=browse.querySelector('input'),[group,scope,taxon,items]=browse.querySelectorAll('select'),open=browse.querySelector('button');
+  const filter=text=>change(input,text,'input');
+  if(browse.hidden||taxon.options.length!==459||!open.disabled)fail('catalogo',taxon.options.length);
+  for(const [key,n] of [['1',120],['2',338]]){
+   change(scope,key);if(taxon.options.length!==n+1||!open.disabled)fail('filtro gruppo',key,taxon.options.length);
+  }
+  const counts=[];
+  for(const opt of [...group.options].slice(1)){
+   change(group,opt.value);counts.push(taxon.options.length-1);
+  }
+  if(counts.join()!=='0,0,41,297')fail('sezioni',counts);
+  change(group,'0');change(scope,'0');
+  filter('lutino');const lutino=taxon.options.length-1;
+  if(lutino<5||!open.disabled||items.options.length!==1)fail('filtro lutino');
+  for(const [term,title,marker] of [
+   ['Gloster','Canarino','Gloster'],['Giallo intenso','Canarino','Giallo intenso'],['Lutino','Nymphicus hollandicus','Remiganti bianche'],
+   ['Opalino verde','Neophema pulchella','60%'],['Parrocchetto monaco','Myiopsitta monachus','29 cm'],['Crociere','Loxia curvirostra','Riflessi arancioni']
+  ]){
+   browse.open=true;filter(term);
+   const option=[...taxon.options].find(o=>o.value!==''&&o.textContent.toLowerCase().includes(title.toLowerCase()));
+   if(!option){fail('nome nel filtro',term,title,[...taxon.options].slice(0,3).map(o=>o.text));continue;}
+   change(taxon,option.value);
+   const select=[...items.options].find(o=>o.value!==''&&o.textContent.toLowerCase().startsWith(term.toLowerCase()));
+   if(select)change(items,select.value);
+   open.click();await settle();
+   if(browse.open||!(root.textContent+result.textContent).toLowerCase().includes(marker.toLowerCase()))fail('apertura dal filtro',term,root.textContent.slice(0,49),result.textContent.slice(0,64));
+   stats.opened++;
+  }
+  filter('test senza corrispondenze');if(!open.disabled||!taxon.disabled||items.options.length!==1)fail('reset');filter('');
+  await search('Psittacula krameri cannella blu');
+  if(result.querySelector('table,[data-foi-extract87]')||!result.textContent.includes('solo la sottospecie manillensis'))fail('scelta forma');
+  await search('Psittacula krameri manillensis');
+  if(!result.querySelector('[data-foi-browse87]')||result.querySelectorAll('button').length<7)fail('alternative manillensis');
+  for(const s of ['Parrocchetto dal collare turchese','Psittacula krameri opalino']){
+   await search(s);if(!root.querySelector('[data-foi-draft92]')||result.querySelector('table'))fail('bozza',s,root.textContent.slice(0,128));
+  }
+  for(const s of ['Psittacula krameri borealis cannella blu','Parrocchetto monaco calita blu','Platycercus eximius diemenensis cannella','Neophema splendida mutazione non presente']){
+   await search(s);if(result.querySelector('[data-foi-extract87],[data-foi-size92]'))fail('altra forma',s);
+  }
+  const prev=leggi;
+  try{
+   obStandardLibrary=null;
+   for(const [species,mutation,form,expected] of [
+    ['Myiopsitta monachus','Blu','','Blu'],['Psittacula krameri','Cannella blu','manillensis','Manillensis cannella blu'],
+    ['Psittacula krameri','Cannella blu','borealis',null],['Platycercus eximius','Cannella','diemenensis',null],
+    ['Neophema pulchella','Opalino verde','','Opalino verde'],['Neophema splendida','Albino','','Albino'],['Neopsephotus bourkii','','',null]
+   ]){
+    const fixture={id:'anon',specie:species,mutazione:mutation,forma:form};leggi=async name=>name==='soggetti'?[fixture]:[];
+    await v19ApriSchedaGiudizio(fixture.id);
+    const container=$('v19JudgingContent');
+    const check=mode=>{
+     const shown=container.querySelector('[data-foi-bird87] [data-foi-extract87]');
+     if((shown?.dataset.foiExtract87||null)!==expected)fail('soggetto',mode,species,form,shown?.dataset.foiExtract87||'');
+     if(!mutation&&!container.querySelector('[data-foi-size92]'))fail('confronto in scheda',mode,species);
+    };
+    check('storico');$('v19JudgeNew').click();check('nuovo');
+    const points=$('v19JudgingRows')?.querySelector('input'),menu=container.querySelector('[data-foi-browse87] select');
+    if(expected&&points&&menu){points.value='2';change(menu,'0');if(points.value!=='2')fail('punteggi');}
+    v19ChiudiSchedaGiudizio();
+   }
+  }finally{obStandardLibrary=c;leggi=prev;}
+  const cages={},dims={'1':[356,165,307],'2':[510,245,460],'3':[650,305,610]};
+  const panel=document.createElement('div');
+  for(const row of c.index69){
+   panel.replaceChildren();
+   obFOIRecord69(panel,row);
+   const code=row[6],block=panel.querySelector('[data-foi-cage92]');
+   const label=row[8]?'conflitto':code;
+   cages[label]=(cages[label]||0)+1;
+   if(row[8]||code==='G.P.'){if(block)fail('gabbia non deducibile',row[0]);continue;}
+   if(block?.dataset.foiCage92!==code||dims[code].some(n=>!block.textContent.includes(n+' mm')))fail('gabbia',row[0]);
+  }
+  $('obStandardSpecies').value='';obStandardInputChanged('Species');
+  return {stats,cages,lutino,errors};
+ });
+ console.log('Standard FOI 92–96',JSON.stringify(qa92));
+ assert.deepEqual(qa92.errors,[]);
+
+ assert.deepEqual(qa92.stats,{records:86,forms:87,aliases:70,poses:82,changed:20,nominal:63,unpaired:3,guards:258,opened:6});
+ assert.deepEqual(qa92.cages,{'1':265,'2':269,'3':121,'G.P.':112,conflitto:9});
  const audit87=await page.evaluate(async()=>{
   const errors=[],library=obStandardLibrary,full=Object.entries(obFOIPages87);
   let rows=0,sections=0,dates=0,guards=0,aliases=0,forms=0,birds=0;
@@ -1832,6 +1953,20 @@ let browser;
  ['Canarino di colore bianco recessivo',1,/Lipocromici bianchi/],
  ['Canarino Gloster',1,/Gloster Fancy/],
  ['Canarino Bossù Belga',1,/Il modulo FOI del 2023 abbina la coda/],
+ ['Parrocchetto monaco blu',1,/Dorso e nuca di colore blu/],
+ ['Myiopsitta monachus calita',1,/Lunghezza 27 cm/],
+ ['Rosella comune cannella',1,/disegno bruno orlato di giallo/],
+ ['Rosella cremisi Cannella blu',1,/grigio bruno con guance blu/],
+ ['Neophema pulchella opalino verde',1,/60% del dorso/],
+ ['Neophema splendida opalino verde',1,/70% del dorso/],
+ ['Psittacula cyanocephala Lutino',1,/testa della femmina è rosa/],
+ ['Parrocchetto dal collare manillensis pallido blu',1,/Testa bianca velata di blu/],
+ ['Psittacula krameri cannella blu',0,/solo la sottospecie manillensis/],
+ ['Psittacula krameri turchese',0,/bozza FOI del 2026/],
+ ['Nymphicus hollandicus',1,/35 cm nel fascicolo, 32 in elenco/],
+ ['Neopsephotus bourkii',1,/23 cm nel fascicolo, 19 in elenco/],
+ ['Pyrrhura devillei',1,/24 cm nel fascicolo, 26 in elenco/],
+ ['Northiella narethae',1,/riguarda un’altra specie/],
  ['Calopsitta Lutino',1,/Remiganti bianche e occhi rossi/],
  ['Cocorita comune verde scuro',2,/Fondo verde alloro scuro/],
  ['Pappagallino ondulato Pezzato dominante viola',2,/Fondo viola carico con riflessi purpurei/],
