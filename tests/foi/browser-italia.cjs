@@ -149,6 +149,103 @@ let browser;
  });
  console.log('Ricerca per razza e fasce di canto',JSON.stringify(checks84));
  assert.equal(checks84.breeds,40);assert.ok(checks84.aliases>=30);assert.equal(checks84.tours,40);assert.deepEqual(checks84.errors,[]);
+ const audit87=await page.evaluate(async()=>{
+  const errors=[],library=obStandardLibrary,full=Object.entries(obFOIPages87);
+  let rows=0,sections=0,dates=0,guards=0,aliases=0,forms=0,birds=0;
+  const fail=(...s)=>{if(errors.length<10)errors.push(s)};
+  const search=async term=>{
+   $('obStandardSpecies').value=term;obStandardInputChanged('Species');await obSearchStandard();
+   for(let j=0;j<20;j++)await Promise.resolve();
+   return $('obStandardDetail');
+  };
+  for(const [id,d] of full){
+   const version=library.versions.find(v=>v.id===id),t=library.taxa.get(d.id);
+   if(obFOIExtract87(version)!==d){fail('identità',d.name);continue;}
+   const copy=structuredClone(version);
+   (copy.metadata.foi_italia_pdf_block35||copy.metadata.foi_italia_pdf_block34).sha256='errata';
+   const foreign=new Map(library.sources);foreign.set(d.ref,{...foreign.get(d.ref),organization_id:'ALTRO'});
+   for(const test of [obFOIExtract87(copy),obFOIExtract87({...version,is_current:false}),obFOIReference87(version,{...t,scientific_name:'altro'},library.sources),obFOIReference87(version,t,foreign)]){
+    if(test)fail('fonte',d.name);guards++;
+   }
+   const root=await search(d.name);
+   if(d.year){
+    if(!root.textContent.includes('Elaborazione CTN IEI del '+d.year[0])||root.textContent.includes('Data della redazione da verificare'))fail('data',d.name);
+    dates++;
+   }
+   if(d.info.length){
+    const panel=root.querySelector('[data-foi-info87]');
+    if(panel?.dataset.foiInfo87!==t.id||d.info.some(([label,text])=>!panel.textContent.includes(text)))fail('paragrafi',d.name);
+    sections+=d.info.length;
+   }
+   if(!d.forms.length)continue;
+   forms++;
+   for(const [name,pg,text,other,warning] of d.forms){
+    const r=await search(d.name+' '+name),out=r.querySelector('[data-foi-extract87]');
+    if(out?.dataset.foiExtract87!==name||!out.textContent.includes(text)||!out.textContent.includes('pag. '+pg)||
+       !out.textContent.includes(d.file)||!!out.querySelector('a[href*="bozze"]')!==(warning==='fulvo')||
+       r.querySelectorAll('table').length!==((t.group_code==='EFI'||d.name==='Melopsittacus undulatus')?2:1))fail('voce',d.name,name,r.textContent.slice(0,53));
+    if(d.name==='Melopsittacus undulatus'&&/^(Ciuffo |Hagoromo)/.test(name)!==r.textContent.includes('arricciato e ciuffato'))fail('scheda',name);
+    for(const alias of other){
+     if(obFOIFind87(d,alias)?.selected?.[0]!==name)fail('alias',d.name,alias);aliases++;
+    }
+    rows++;
+   }
+   const wrong=await search(d.name+' mutazione non censita');
+   if(wrong.querySelector('[data-foi-extract87],[data-foi-info87]'))fail('abbinamento non trovato',d.name);
+  }
+  for(const q of ['Calopsitta pezzato','Ondulato di colore opalino','Calopsitta perlato']){
+   const root=await search(q),menu=root.querySelector('[data-foi-browse87] select');
+   if(root.querySelector('table,[data-foi-extract87]')||!menu||menu.value||menu.options.length<3)fail('scelta',q);
+  }
+  const panel=await search('Ondulato di colore'),widget=panel.querySelector('[data-foi-browse87]');
+  const filter=widget.querySelector('input'),menu=widget.querySelector('select');
+  filter.value='Arcobaleno';filter.dispatchEvent(new Event('input'));
+  if(menu.options.length!==6||menu.value)fail('filtro arcobaleno');
+  menu.selectedIndex=1;menu.dispatchEvent(new Event('change'));
+  widget.querySelector('button').click();
+  for(let j=0;j<35;j++)await Promise.resolve();
+  if(!panel.querySelector('[data-foi-extract87]')?.textContent.includes('penalizzato'))fail('apertura dal filtro');
+  const previous=leggi;
+  try{
+   obStandardLibrary=null;
+   for(const [species,mutation,expected] of [['Nymphicus hollandicus','Lutino','Lutino'],['Padda','Feo','Feo'],['Diamante bavetta','Ino','Ino'],['Ondulato di colore','Opalino verde','Opalino verde']]){
+    const fixture={id:'anon',specie:species,razza:species.startsWith("Ondulato")?"Ondulato di colore":"",mutazione:mutation};
+    leggi=async name=>name==='soggetti'?[fixture]:[];
+    await v19ApriSchedaGiudizio(fixture.id);
+    const guide=$('v19JudgingContent').querySelector('[data-foi-bird87]');
+    if(guide?.querySelector('[data-foi-extract87]')?.dataset.foiExtract87!==expected)fail('scheda senza catalogo',species,v19JudgeAuto?.template?.title);
+    if(guide){
+     const before=JSON.stringify(v19JudgeAuto),picker=guide.querySelector('select');
+     picker.selectedIndex=1;picker.dispatchEvent(new Event('change',{bubbles:true}));
+     if(JSON.stringify(v19JudgeAuto)!==before)fail('consultazione',species);
+    }
+    const pick=$('v19EFIGrid');
+    if(pick&&!pick.value)pick.selectedIndex=1;
+    $('v19JudgeNew').click();
+    const sheet=$('v19JudgingContent').querySelector('[data-foi-bird87]');
+    if(sheet?.querySelector('[data-foi-extract87]')?.dataset.foiExtract87!==expected)fail('nuova scheda',species);
+    else{
+     const input=$('v19JudgingRows').querySelector('input'),choice=sheet.querySelector('select');
+     input.value='3';choice.selectedIndex=2;choice.dispatchEvent(new Event('change'));
+     if(input.value!=='3'||!sheet.querySelector('select').value)fail('punti modificati',species);
+    }
+    v19ChiudiSchedaGiudizio();birds++;
+   }
+   const fixture={id:'anon',specie:'Ondulato',mutazione:'Opalino verde'};
+   leggi=async name=>name==='soggetti'?[fixture]:[];
+   await v19ApriSchedaGiudizio(fixture.id);
+   if($('v19JudgingContent').querySelector('[data-foi-bird87]')||$('v19EFIGrid')?.value!==''||v19JudgeAuto.gridChoices?.length!==6)fail('ondulato senza razza');
+   const variant=v19JudgeAuto.gridChoices.find(r=>v3092Meta(r.template).grid_code==='C');
+   $('v19EFIGrid').value=variant.template.id;$('v19JudgeNew').click();
+   if($('v19JudgingContent').querySelector('[data-foi-bird87] [data-foi-extract87]')?.dataset.foiExtract87!=='Opalino verde')fail('scelta esplicita C');
+   v19ChiudiSchedaGiudizio();
+  }finally{obStandardLibrary=library;leggi=previous;}
+  $('obStandardSpecies').value='';obStandardInputChanged('Species');
+  return {docs:full.length,forms,sections,rows,aliases,dates,guards,birds,errors};
+ });
+ console.log('Fascicoli FOI 87–91',JSON.stringify(audit87));
+ assert.deepEqual(audit87.errors,[]);
+ assert.deepEqual([audit87.docs,audit87.forms,audit87.sections,audit87.rows,audit87.dates,audit87.guards,audit87.birds],[30,11,107,395,8,120,4]);
  const checks83=await page.evaluate(async()=>{
   const c=obStandardLibrary,errors=[];
   let species=0,grids=0,criteria=0,forms=0,multiple=0,varying=0;
@@ -1046,7 +1143,7 @@ let browser;
     if(sourceId&&type==='variants'&&found.mode==='EXACT'&&(found.rows.length!==1||found.rows[0].exhibition_variant_id!==sourceId))errors.push(['wrong variant',query]);
     const label={variants:'Varietà espositiva',mutations:'Mutazione',breeds:'Razza',profiles:'Profilo colore'}[type];
     if(type==='variants'&&found.mode.startsWith('EFI_')&&(obFOIEFINotice(found.rows[0],mutation)||obFOIEFISelected(found.rows[0],mutation))?.variant_id!==sourceId)errors.push(['wrong EFI variant',query]);
-    const mode={OP_LIST:'Elenco mostre OP 2026',EFI_NOTICE:'Solo avviso EFI',EFI_HISTORY:'Estratto storico EFI',EFI_PARTIAL:'Riscontro parziale EFI',EFI_EXTRACT:'Estratto EFI da convalidare',GENERAL:'Riferimento per razza',PROFILE:'Profilo colore',EXACT:'Varietà corrispondente',RELATED:'Testo correlato',FALLBACK:'Riferimento generale',NONE:'Nessun testo',FORM:'Sottospecie'}[found.mode]||found.mode;
+    const mode={EXTRACT87:'Voce o gruppo del fascicolo',OP_LIST:'Elenco mostre OP 2026',EFI_NOTICE:'Solo avviso EFI',EFI_HISTORY:'Estratto storico EFI',EFI_PARTIAL:'Riscontro parziale EFI',EFI_EXTRACT:'Estratto EFI da convalidare',GENERAL:'Riferimento per razza',PROFILE:'Profilo colore',EXACT:'Varietà corrispondente',RELATED:'Testo correlato',FALLBACK:'Riferimento generale',NONE:'Nessun testo',FORM:'Sottospecie'}[found.mode]||found.mode;
     const selected=r.explicitChoice?(r.gridChoices||[]).map(g=>g.template.metadata.grid_code).join(' / '):r.template.metadata.grid_code||r.template.title;
     audit.push([label,sourceId||breedId||'',t.id,subject.specie,query,scientific.query,mode,found.rows.length,r.explicitChoice?'Scelta richiesta':'Proposta',selected,correct?'Sì':'No']);
    }
@@ -1735,6 +1832,26 @@ let browser;
  ['Canarino di colore bianco recessivo',1,/Lipocromici bianchi/],
  ['Canarino Gloster',1,/Gloster Fancy/],
  ['Canarino Bossù Belga',1,/Il modulo FOI del 2023 abbina la coda/],
+ ['Calopsitta Lutino',1,/Remiganti bianche e occhi rossi/],
+ ['Cocorita comune verde scuro',2,/Fondo verde alloro scuro/],
+ ['Pappagallino ondulato Pezzato dominante viola',2,/Fondo viola carico con riflessi purpurei/],
+ ['Conuro guance verdi Cannella verde',1,/grigio caffellatte/],
+ ['Conuro dalle guance verdi Cannella verde',1,/grigio caffellatte/],
+ ['Parrocchetto barrato Ala grigia verde',1,/doppio fattore/],
+ ['Parrocchetto lineola Ala grigia verde',1,/doppio fattore/],
+ ['Calopsitta Faccia bianca ino',1,/Il bottone auricolare arancio è assente/],
+ ['Calopsitta pezzato',0,/Seleziona quella del tuo soggetto/],
+ ['Ondulato di colore opalino verde',2,/La V dorsale/],
+ ['Ondulato di colore Hagoromo',2,/fioriture alari/],
+ ['Ondulato di colore Fulvo verde',2,/una bozza per il Fulvo/],
+ ['Ondulato di colore Arcobaleno cobalto-viola',2,/velatura gialla/],
+ ['Padda Feo',2,/Calotta ruggine scuro/],
+ ['Diamante bavetta Topazio',2,/corpo beige rossiccio/],
+ ['Diamante codarossa Giallo',2,/Il giallo sostituisce/],
+ ['Parrocchetto di Bourke rosa',1,/punteggiatur|macchiettature/],
+ ['Kakariki fronte rossa Pezzato',1,/copertura inferiore al 20%/],
+ ['Pyrrhura molinae Cannella verde',1,/grigio caffellatte/],
+ ['Bolborhynchus lineola Ala grigia verde',1,/doppio fattore/],
  ['Crociere',2,/Riflessi arancioni/],
  ['Organetto',2,/il colore del petto resta insufficiente/],
  ['Golatagliata',2,/Amadina fasciata/],
